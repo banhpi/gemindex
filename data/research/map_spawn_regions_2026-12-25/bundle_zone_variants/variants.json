@@ -1,0 +1,3215 @@
+[
+  {
+    "bundle": "06f9127259f1fd8a8c6b911ffe2fb01c/2901e216542f3183d5d62db84e1ad1a6",
+    "name": "IMG_Map_Zone_VironCity_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "49ece547c39a",
+    "alpha_nonzero": 73531,
+    "alpha_gt128": 67012
+  },
+  {
+    "bundle": "06f9127259f1fd8a8c6b911ffe2fb01c/2901e216542f3183d5d62db84e1ad1a6",
+    "name": "IMG_Map_Zone_VironBattle_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "5d206ce7b49d",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "06f9127259f1fd8a8c6b911ffe2fb01c/2901e216542f3183d5d62db84e1ad1a6",
+    "name": "IMG_Map_Zone_VironBattle2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "d53b86a41a45",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "06f9127259f1fd8a8c6b911ffe2fb01c/2901e216542f3183d5d62db84e1ad1a6",
+    "name": "IMG_Map_Zone_VironCity_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "2a3f6ddb369f",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "06f9127259f1fd8a8c6b911ffe2fb01c/2901e216542f3183d5d62db84e1ad1a6",
+    "name": "IMG_Map_Zone_VironBattle_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "76b14f855cd7",
+    "alpha_nonzero": 47424,
+    "alpha_gt128": 43781
+  },
+  {
+    "bundle": "06f9127259f1fd8a8c6b911ffe2fb01c/2901e216542f3183d5d62db84e1ad1a6",
+    "name": "IMG_Map_Zone_VironBattle2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "378367dbbb22",
+    "alpha_nonzero": 73223,
+    "alpha_gt128": 68634
+  },
+  {
+    "bundle": "07423d308e1ac8214501b677c1618a9a/1783bfd604f2fec314c68675c2eb8a2c",
+    "name": "IMG_Map_Zone_TorscheBoss_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "b36b5dc65b0f",
+    "alpha_nonzero": 145195,
+    "alpha_gt128": 140432
+  },
+  {
+    "bundle": "07423d308e1ac8214501b677c1618a9a/1783bfd604f2fec314c68675c2eb8a2c",
+    "name": "IMG_Map_Zone_TorscheField_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "aa09956e84fa",
+    "alpha_nonzero": 43968,
+    "alpha_gt128": 41788
+  },
+  {
+    "bundle": "07423d308e1ac8214501b677c1618a9a/1783bfd604f2fec314c68675c2eb8a2c",
+    "name": "IMG_Map_Zone_TorscheField_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "226d67bb7e7c",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "07423d308e1ac8214501b677c1618a9a/1783bfd604f2fec314c68675c2eb8a2c",
+    "name": "IMG_Map_Zone_TorscheLab_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "1dd5452ea393",
+    "alpha_nonzero": 103792,
+    "alpha_gt128": 102011
+  },
+  {
+    "bundle": "07423d308e1ac8214501b677c1618a9a/1783bfd604f2fec314c68675c2eb8a2c",
+    "name": "IMG_Map_Zone_TorscheLab_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "a55753730396",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "07423d308e1ac8214501b677c1618a9a/1783bfd604f2fec314c68675c2eb8a2c",
+    "name": "IMG_Map_Zone_TorscheDungeon2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "e63c081096b8",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "07423d308e1ac8214501b677c1618a9a/1783bfd604f2fec314c68675c2eb8a2c",
+    "name": "IMG_Map_Zone_TorscheBoss_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "bce1ab7e16ec",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "07423d308e1ac8214501b677c1618a9a/1783bfd604f2fec314c68675c2eb8a2c",
+    "name": "IMG_Map_Zone_TorscheDungeon2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "e3ff85e48d44",
+    "alpha_nonzero": 53422,
+    "alpha_gt128": 47379
+  },
+  {
+    "bundle": "07423d308e1ac8214501b677c1618a9a/1783bfd604f2fec314c68675c2eb8a2c",
+    "name": "IMG_Map_Zone_TorscheDungeon4_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "e1df694cb095",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "07423d308e1ac8214501b677c1618a9a/1783bfd604f2fec314c68675c2eb8a2c",
+    "name": "IMG_Map_Zone_TorscheDungeon4_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "5481b2ee1e16",
+    "alpha_nonzero": 47077,
+    "alpha_gt128": 43317
+  },
+  {
+    "bundle": "07423d308e1ac8214501b677c1618a9a/1783bfd604f2fec314c68675c2eb8a2c",
+    "name": "IMG_Map_Zone_TorscheDungeon_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "4cba34724726",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "07423d308e1ac8214501b677c1618a9a/1783bfd604f2fec314c68675c2eb8a2c",
+    "name": "IMG_Map_Zone_TorscheDungeon_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "5f28450a5688",
+    "alpha_nonzero": 98301,
+    "alpha_gt128": 93549
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurBattle4_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "3cc86a385803",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurDungeon2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "ad93a86f43e6",
+    "alpha_nonzero": 40830,
+    "alpha_gt128": 36689
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurBattle_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "e444fbd97410",
+    "alpha_nonzero": 22599,
+    "alpha_gt128": 20842
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurBattle2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "4ae69a10e635",
+    "alpha_nonzero": 96994,
+    "alpha_gt128": 93030
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurBoss_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "aaeb8e0ad446",
+    "alpha_nonzero": 65508,
+    "alpha_gt128": 63484
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurDungeon_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "a1f8ede48336",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurDungeon3_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "67cceeb575d9",
+    "alpha_nonzero": 41487,
+    "alpha_gt128": 37513
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurBattle3_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "c5f167dcbbd1",
+    "alpha_nonzero": 117105,
+    "alpha_gt128": 113036
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurBattle3_02",
+    "width": 512,
+    "height": 512,
+    "sha1": "7e540fa42f6e",
+    "alpha_nonzero": 131403,
+    "alpha_gt128": 127971
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurCity_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "a4e1e9c77896",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurDungeon4_02_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "2e1b9819d7ed",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurDungeon3_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "253360865b5e",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurBattle3_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "e8584a68a474",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurDungeon5_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "3bf06011fc76",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurDungeon2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "15e6ad4987de",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurDungeon5_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "83213d3a2fdb",
+    "alpha_nonzero": 42042,
+    "alpha_gt128": 38077
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurBoss_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "46f1957068ef",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurDungeon_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "4dd0befa3ee7",
+    "alpha_nonzero": 41416,
+    "alpha_gt128": 37395
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurBattle2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "5f06c817e65d",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurBattle_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "f26bb1e70cc5",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurBattle4_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "ce4e96840f4c",
+    "alpha_nonzero": 105144,
+    "alpha_gt128": 101052
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurDungeon4_02",
+    "width": 512,
+    "height": 512,
+    "sha1": "ccb796fc32b7",
+    "alpha_nonzero": 59115,
+    "alpha_gt128": 54974
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurDungeon4_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "d663eab5d98a",
+    "alpha_nonzero": 40153,
+    "alpha_gt128": 35982
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurCity_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "7b336ffb2196",
+    "alpha_nonzero": 76703,
+    "alpha_gt128": 73386
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurBattle3_02_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "d2440abff50c",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "088786e8d47a47adf1d1b5746923c503/967ff7aabe85ff8127b24c409be20107",
+    "name": "IMG_MAP_Zone_UstiurDungeon4_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "ffda1bb17d00",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "0ace446b7b70faad45f33ebb3b3d4ac8/c21bf570773affc18c65b8621bd9e7c1",
+    "name": "IMG_Map_Zone_SewerageDungeon_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "410ba01221f1",
+    "alpha_nonzero": 45351,
+    "alpha_gt128": 41855
+  },
+  {
+    "bundle": "0ace446b7b70faad45f33ebb3b3d4ac8/c21bf570773affc18c65b8621bd9e7c1",
+    "name": "IMG_Map_Zone_SewerageDungeon_02_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "2f918b51289b",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "0ace446b7b70faad45f33ebb3b3d4ac8/c21bf570773affc18c65b8621bd9e7c1",
+    "name": "IMG_Map_Zone_SewerageDungeon_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "ccc07d15c79a",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "0ace446b7b70faad45f33ebb3b3d4ac8/c21bf570773affc18c65b8621bd9e7c1",
+    "name": "IMG_Map_Zone_SewerageDungeon_02",
+    "width": 512,
+    "height": 512,
+    "sha1": "455d805d1896",
+    "alpha_nonzero": 67160,
+    "alpha_gt128": 62854
+  },
+  {
+    "bundle": "1036e5405b322b94a84d4d7228db6778/264857a27d917a915eca9d755354a2f4",
+    "name": "IMG_Map_Zone_TigresBoss_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "388184ff2da7",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "1036e5405b322b94a84d4d7228db6778/264857a27d917a915eca9d755354a2f4",
+    "name": "IMG_Map_Zone_TigresBoss_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "fff19d5a63da",
+    "alpha_nonzero": 49465,
+    "alpha_gt128": 47345
+  },
+  {
+    "bundle": "1537ecc80268bdf2260dc9b6d4a07157/1b8f83b474af0a91d413762defd8c69b",
+    "name": "IMG_Map_Zone_LuciferBattle2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "400582933b35",
+    "alpha_nonzero": 27562,
+    "alpha_gt128": 24632
+  },
+  {
+    "bundle": "1537ecc80268bdf2260dc9b6d4a07157/1b8f83b474af0a91d413762defd8c69b",
+    "name": "IMG_Map_Zone_LuciferBattle2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "70c0d1ee9aed",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "1537ecc80268bdf2260dc9b6d4a07157/1b8f83b474af0a91d413762defd8c69b",
+    "name": "IMG_Map_Zone_LuciferDungeon2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "881dee6418d2",
+    "alpha_nonzero": 50468,
+    "alpha_gt128": 46501
+  },
+  {
+    "bundle": "1537ecc80268bdf2260dc9b6d4a07157/1b8f83b474af0a91d413762defd8c69b",
+    "name": "IMG_Map_Zone_LuciferDungeon2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "dbe2352a4fbc",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "1dc108394d22e809523818b20cfe731f/2a1be48404f06fd74cacfaa81c0da9a7",
+    "name": "IMG_Map_Zone_LuciferDungeon3_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "3c660de9a337",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "1dc108394d22e809523818b20cfe731f/2a1be48404f06fd74cacfaa81c0da9a7",
+    "name": "IMG_Map_Zone_LuciferBoss_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "c7b8908ce85c",
+    "alpha_nonzero": 33045,
+    "alpha_gt128": 31815
+  },
+  {
+    "bundle": "1dc108394d22e809523818b20cfe731f/2a1be48404f06fd74cacfaa81c0da9a7",
+    "name": "IMG_Map_Zone_LuciferBattle_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "f4a12656543b",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "1dc108394d22e809523818b20cfe731f/2a1be48404f06fd74cacfaa81c0da9a7",
+    "name": "IMG_Map_Zone_LuciferDungeon_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "7b4395b390c9",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "1dc108394d22e809523818b20cfe731f/2a1be48404f06fd74cacfaa81c0da9a7",
+    "name": "IMG_Map_Zone_LuciferDungeon_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "4c58937eaa3e",
+    "alpha_nonzero": 87148,
+    "alpha_gt128": 79813
+  },
+  {
+    "bundle": "1dc108394d22e809523818b20cfe731f/2a1be48404f06fd74cacfaa81c0da9a7",
+    "name": "IMG_Map_Zone_LuciferDungeon4_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "16f2e1a125e4",
+    "alpha_nonzero": 34454,
+    "alpha_gt128": 31227
+  },
+  {
+    "bundle": "1dc108394d22e809523818b20cfe731f/2a1be48404f06fd74cacfaa81c0da9a7",
+    "name": "IMG_Map_Zone_LuciferDungeon4_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "a69043f2c6d1",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "1dc108394d22e809523818b20cfe731f/2a1be48404f06fd74cacfaa81c0da9a7",
+    "name": "IMG_Map_Zone_LuciferDungeon3_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "e7886cd6aaa5",
+    "alpha_nonzero": 24508,
+    "alpha_gt128": 21596
+  },
+  {
+    "bundle": "1dc108394d22e809523818b20cfe731f/2a1be48404f06fd74cacfaa81c0da9a7",
+    "name": "IMG_Map_Zone_LuciferBattle_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "7ef5ea57c9d4",
+    "alpha_nonzero": 54995,
+    "alpha_gt128": 50585
+  },
+  {
+    "bundle": "1dc108394d22e809523818b20cfe731f/2a1be48404f06fd74cacfaa81c0da9a7",
+    "name": "IMG_Map_Zone_LuciferBoss_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "39e7f1a8360e",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "240e6d4b654e9a12508d1d04f728b180/52653eea9441ebf93f74ff5fba70ea8a",
+    "name": "IMG_Map_Zone_PortoBelloDungeon_Demonic7_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "90b3e2d7a7e5",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "240e6d4b654e9a12508d1d04f728b180/52653eea9441ebf93f74ff5fba70ea8a",
+    "name": "IMG_Map_Zone_PortoBelloBattle2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "41d8b1426c80",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "240e6d4b654e9a12508d1d04f728b180/52653eea9441ebf93f74ff5fba70ea8a",
+    "name": "IMG_Map_Zone_PortoBelloBattle2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "34c34eb5253e",
+    "alpha_nonzero": 90583,
+    "alpha_gt128": 85574
+  },
+  {
+    "bundle": "240e6d4b654e9a12508d1d04f728b180/52653eea9441ebf93f74ff5fba70ea8a",
+    "name": "IMG_Map_Zone_PortoBelloBoss_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "30e3cdf7ec36",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "240e6d4b654e9a12508d1d04f728b180/52653eea9441ebf93f74ff5fba70ea8a",
+    "name": "IMG_Map_Zone_PortoBelloDungeon3_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "2ca717b30771",
+    "alpha_nonzero": 33016,
+    "alpha_gt128": 29986
+  },
+  {
+    "bundle": "240e6d4b654e9a12508d1d04f728b180/52653eea9441ebf93f74ff5fba70ea8a",
+    "name": "IMG_Map_Zone_PortoBelloDungeon_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "b2147c0e1d71",
+    "alpha_nonzero": 20175,
+    "alpha_gt128": 17709
+  },
+  {
+    "bundle": "240e6d4b654e9a12508d1d04f728b180/52653eea9441ebf93f74ff5fba70ea8a",
+    "name": "IMG_Map_Zone_PortoBelloDungeon2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "86ff98178cb0",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "240e6d4b654e9a12508d1d04f728b180/52653eea9441ebf93f74ff5fba70ea8a",
+    "name": "IMG_Map_Zone_PortoBelloDungeon_Demonic7",
+    "width": 512,
+    "height": 512,
+    "sha1": "9d4689d26a98",
+    "alpha_nonzero": 53571,
+    "alpha_gt128": 46857
+  },
+  {
+    "bundle": "240e6d4b654e9a12508d1d04f728b180/52653eea9441ebf93f74ff5fba70ea8a",
+    "name": "IMG_Map_Zone_PortoBelloDungeon3_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "4e8252290395",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "240e6d4b654e9a12508d1d04f728b180/52653eea9441ebf93f74ff5fba70ea8a",
+    "name": "IMG_Map_Zone_PortoBelloBattle_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "94d638357ec3",
+    "alpha_nonzero": 19927,
+    "alpha_gt128": 17935
+  },
+  {
+    "bundle": "240e6d4b654e9a12508d1d04f728b180/52653eea9441ebf93f74ff5fba70ea8a",
+    "name": "IMG_Map_Zone_PortoBelloDungeon2_Demonic_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "abf0afec1328",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "240e6d4b654e9a12508d1d04f728b180/52653eea9441ebf93f74ff5fba70ea8a",
+    "name": "IMG_Map_Zone_PortoBelloField_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "bd121f83f5a8",
+    "alpha_nonzero": 52581,
+    "alpha_gt128": 49036
+  },
+  {
+    "bundle": "240e6d4b654e9a12508d1d04f728b180/52653eea9441ebf93f74ff5fba70ea8a",
+    "name": "IMG_Map_Zone_PortoBelloDungeon_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "1389c5999e69",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "240e6d4b654e9a12508d1d04f728b180/52653eea9441ebf93f74ff5fba70ea8a",
+    "name": "IMG_Map_Zone_PortoBelloField_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "331e8e2a3d9b",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "240e6d4b654e9a12508d1d04f728b180/52653eea9441ebf93f74ff5fba70ea8a",
+    "name": "IMG_Map_Zone_PortoBelloBoss_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "e7cc8096c6fb",
+    "alpha_nonzero": 124459,
+    "alpha_gt128": 123500
+  },
+  {
+    "bundle": "240e6d4b654e9a12508d1d04f728b180/52653eea9441ebf93f74ff5fba70ea8a",
+    "name": "IMG_Map_Zone_PortoBelloDungeon2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "f6fd5af710f3",
+    "alpha_nonzero": 38889,
+    "alpha_gt128": 34949
+  },
+  {
+    "bundle": "240e6d4b654e9a12508d1d04f728b180/52653eea9441ebf93f74ff5fba70ea8a",
+    "name": "IMG_Map_Zone_PortoBelloDungeon2_Demonic",
+    "width": 512,
+    "height": 512,
+    "sha1": "3f6108a62df9",
+    "alpha_nonzero": 41209,
+    "alpha_gt128": 38618
+  },
+  {
+    "bundle": "240e6d4b654e9a12508d1d04f728b180/52653eea9441ebf93f74ff5fba70ea8a",
+    "name": "IMG_Map_Zone_PortoBelloBattle_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "1aedf9e7d049",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "4cff1380e3a67770ce41e9e7bff37e58/c629a9a348022c4f8c488fe19013db46",
+    "name": "IMG_Map_Zone_BristiaDungeon_04_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "fdd2f0ff645b",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "4cff1380e3a67770ce41e9e7bff37e58/c629a9a348022c4f8c488fe19013db46",
+    "name": "IMG_Map_Zone_BristiaField_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "f10a5a9872df",
+    "alpha_nonzero": 42985,
+    "alpha_gt128": 40339
+  },
+  {
+    "bundle": "4cff1380e3a67770ce41e9e7bff37e58/c629a9a348022c4f8c488fe19013db46",
+    "name": "IMG_Map_Zone_BristiaBoss_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "8931ddb9ce14",
+    "alpha_nonzero": 106155,
+    "alpha_gt128": 104271
+  },
+  {
+    "bundle": "4cff1380e3a67770ce41e9e7bff37e58/c629a9a348022c4f8c488fe19013db46",
+    "name": "IMG_Map_Zone_BristiaDungeon_04",
+    "width": 512,
+    "height": 512,
+    "sha1": "91d882b68f5c",
+    "alpha_nonzero": 72501,
+    "alpha_gt128": 68560
+  },
+  {
+    "bundle": "4cff1380e3a67770ce41e9e7bff37e58/c629a9a348022c4f8c488fe19013db46",
+    "name": "IMG_Map_Zone_BristiaDungeon_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "f976b522a3d6",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "4cff1380e3a67770ce41e9e7bff37e58/c629a9a348022c4f8c488fe19013db46",
+    "name": "IMG_Map_Zone_BristiaCity_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "abf19ef20625",
+    "alpha_nonzero": 87506,
+    "alpha_gt128": 81221
+  },
+  {
+    "bundle": "4cff1380e3a67770ce41e9e7bff37e58/c629a9a348022c4f8c488fe19013db46",
+    "name": "IMG_Map_Zone_BristiaBattle2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "c4e0790205f6",
+    "alpha_nonzero": 145714,
+    "alpha_gt128": 141366
+  },
+  {
+    "bundle": "4cff1380e3a67770ce41e9e7bff37e58/c629a9a348022c4f8c488fe19013db46",
+    "name": "IMG_Map_Zone_BristiaBattle_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "f6e042aee05a",
+    "alpha_nonzero": 39308,
+    "alpha_gt128": 37048
+  },
+  {
+    "bundle": "4cff1380e3a67770ce41e9e7bff37e58/c629a9a348022c4f8c488fe19013db46",
+    "name": "IMG_Map_Zone_BristiaDungeon_03_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "e51a86e0be4a",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "4cff1380e3a67770ce41e9e7bff37e58/c629a9a348022c4f8c488fe19013db46",
+    "name": "IMG_Map_Zone_BristiaBattle2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "878945744deb",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "4cff1380e3a67770ce41e9e7bff37e58/c629a9a348022c4f8c488fe19013db46",
+    "name": "IMG_Map_Zone_BristiaDungeon_02_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "bb2804fe08f0",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "4cff1380e3a67770ce41e9e7bff37e58/c629a9a348022c4f8c488fe19013db46",
+    "name": "IMG_Map_Zone_BristiaField_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "26b6bf981e1c",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "4cff1380e3a67770ce41e9e7bff37e58/c629a9a348022c4f8c488fe19013db46",
+    "name": "IMG_Map_Zone_BristiaCity_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "01faebf1eb93",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "4cff1380e3a67770ce41e9e7bff37e58/c629a9a348022c4f8c488fe19013db46",
+    "name": "IMG_Map_Zone_BristiaBattle_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "f9e42a98e4c0",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "4cff1380e3a67770ce41e9e7bff37e58/c629a9a348022c4f8c488fe19013db46",
+    "name": "IMG_Map_Zone_BristiaDungeon_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "d681f1cd2fb8",
+    "alpha_nonzero": 72244,
+    "alpha_gt128": 68195
+  },
+  {
+    "bundle": "4cff1380e3a67770ce41e9e7bff37e58/c629a9a348022c4f8c488fe19013db46",
+    "name": "IMG_Map_Zone_BristiaDungeon2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "53b4e87a953a",
+    "alpha_nonzero": 55658,
+    "alpha_gt128": 51444
+  },
+  {
+    "bundle": "4cff1380e3a67770ce41e9e7bff37e58/c629a9a348022c4f8c488fe19013db46",
+    "name": "IMG_Map_Zone_BristiaDungeon_02",
+    "width": 512,
+    "height": 512,
+    "sha1": "7b563b5f1801",
+    "alpha_nonzero": 70816,
+    "alpha_gt128": 66955
+  },
+  {
+    "bundle": "4cff1380e3a67770ce41e9e7bff37e58/c629a9a348022c4f8c488fe19013db46",
+    "name": "IMG_Map_Zone_BristiaDungeon2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "e11fcc7bd5ce",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "4cff1380e3a67770ce41e9e7bff37e58/c629a9a348022c4f8c488fe19013db46",
+    "name": "IMG_Map_Zone_BristiaDungeon_03",
+    "width": 512,
+    "height": 512,
+    "sha1": "03022cbe8142",
+    "alpha_nonzero": 70865,
+    "alpha_gt128": 66916
+  },
+  {
+    "bundle": "509abe879547ec40d86a89fa2f34e286/e5fa40c1f018aa0e3676eebb29b5db4d",
+    "name": "IMG_Map_Zone_LosToldosBattle_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "07b7800090aa",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "509abe879547ec40d86a89fa2f34e286/e5fa40c1f018aa0e3676eebb29b5db4d",
+    "name": "IMG_Map_Zone_LosToldosCity_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "b4e53f456af8",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "509abe879547ec40d86a89fa2f34e286/e5fa40c1f018aa0e3676eebb29b5db4d",
+    "name": "IMG_Map_Zone_LosToldosBattle_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "d3d5d0ea3e83",
+    "alpha_nonzero": 79248,
+    "alpha_gt128": 75349
+  },
+  {
+    "bundle": "509abe879547ec40d86a89fa2f34e286/e5fa40c1f018aa0e3676eebb29b5db4d",
+    "name": "IMG_Map_Zone_LosToldosCity_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "07a3b44bfb2b",
+    "alpha_nonzero": 15699,
+    "alpha_gt128": 14813
+  },
+  {
+    "bundle": "608cd2fdbea6f788cea71defb51bc627/26bc701c296160a768d4043c71409fe7",
+    "name": "IMG_Map_Zone_MissionQuarry_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "29cf06fb7666",
+    "alpha_nonzero": 79704,
+    "alpha_gt128": 76682
+  },
+  {
+    "bundle": "608cd2fdbea6f788cea71defb51bc627/26bc701c296160a768d4043c71409fe7",
+    "name": "IMG_Map_Zone_MissionTrinity_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "21a270ec47dc",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "608cd2fdbea6f788cea71defb51bc627/26bc701c296160a768d4043c71409fe7",
+    "name": "IMG_Map_Zone_MissionTrinity_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "9e5fc10e2616",
+    "alpha_nonzero": 53086,
+    "alpha_gt128": 50016
+  },
+  {
+    "bundle": "608cd2fdbea6f788cea71defb51bc627/26bc701c296160a768d4043c71409fe7",
+    "name": "IMG_Map_Zone_MissionQuarry_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "e8c84d3daa7f",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "62908b70913f5ea8f81c002fc58f994f/13aef8bd84bfaa0dd04bd747ee35c8ef",
+    "name": "IMG_Map_Zone_PalaceDungeon_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "e3c72bf5408a",
+    "alpha_nonzero": 25619,
+    "alpha_gt128": 22661
+  },
+  {
+    "bundle": "62908b70913f5ea8f81c002fc58f994f/13aef8bd84bfaa0dd04bd747ee35c8ef",
+    "name": "IMG_Map_Zone_PalaceDungeon_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "35b7e9238914",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaDungeon5_Rion6",
+    "width": 512,
+    "height": 512,
+    "sha1": "44f03afda2f6",
+    "alpha_nonzero": 39808,
+    "alpha_gt128": 36073
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaDungeon4_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "83b6284dd046",
+    "alpha_nonzero": 22179,
+    "alpha_gt128": 19859
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaBoss_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "b86241020e08",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaBattle_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "2e2a7786253e",
+    "alpha_nonzero": 7153,
+    "alpha_gt128": 6283
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaDungeon3_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "9cdc3ee4e82a",
+    "alpha_nonzero": 35097,
+    "alpha_gt128": 30627
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaDungeon5_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "cca16b7a2e68",
+    "alpha_nonzero": 31519,
+    "alpha_gt128": 28776
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaDungeon3_Demonic",
+    "width": 512,
+    "height": 512,
+    "sha1": "258423a8e36d",
+    "alpha_nonzero": 67985,
+    "alpha_gt128": 63003
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaDungeon2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "b2450660e4a7",
+    "alpha_nonzero": 5119,
+    "alpha_gt128": 3917
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaDungeon2_Demonic_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "152cedc64a36",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaDungeon3_Rion7_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "9d3d3e0d5a81",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaDungeon3_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "7a66614dbfff",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaDungeon3_Demonic_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "592cdb5e237e",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaDungeon3_Rion7",
+    "width": 512,
+    "height": 512,
+    "sha1": "249ae8dfe547",
+    "alpha_nonzero": 68715,
+    "alpha_gt128": 62013
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaField_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "c621740c4201",
+    "alpha_nonzero": 26327,
+    "alpha_gt128": 23851
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaDungeon2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "ff11ce217e55",
+    "alpha_nonzero": 29031,
+    "alpha_gt128": 25753
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaDungeon_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "42944776d68f",
+    "alpha_nonzero": 52141,
+    "alpha_gt128": 42337
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaBattle_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "8c2fcd34b497",
+    "alpha_nonzero": 37019,
+    "alpha_gt128": 33770
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaBoss_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "d1ff9449afea",
+    "alpha_nonzero": 143185,
+    "alpha_gt128": 142050
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaDungeon5_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "020800175a52",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaDungeon3_Rion5_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "4b89f3a6a10f",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaDungeon3_Rion5",
+    "width": 512,
+    "height": 512,
+    "sha1": "f31e02a5a31c",
+    "alpha_nonzero": 33453,
+    "alpha_gt128": 29058
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaDungeon2_Demonic",
+    "width": 512,
+    "height": 512,
+    "sha1": "7ad82f38a3b3",
+    "alpha_nonzero": 76522,
+    "alpha_gt128": 72222
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaDungeon5_Rion6_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "41090f2a71aa",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaDungeon5_02_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "57f19e64e166",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaDungeon4_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "a7149d5e3460",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaDungeon5_02",
+    "width": 512,
+    "height": 512,
+    "sha1": "58bbd6045443",
+    "alpha_nonzero": 38746,
+    "alpha_gt128": 34794
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaField_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "f5c0aeea2874",
+    "alpha_nonzero": 5153,
+    "alpha_gt128": 4565
+  },
+  {
+    "bundle": "640b078dd0a839d209e47f20d4189546/d3b0193a8252efc70d3dd3794be91533",
+    "name": "IMG_Map_Zone_AlQueltMorezaDungeon_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "2f36d929a49a",
+    "alpha_nonzero": 8839,
+    "alpha_gt128": 7469
+  },
+  {
+    "bundle": "7b3225f139a46a6da91caecc9e6a49d9/d79969f53197daa6cfe7ae3b8b1b7bcf",
+    "name": "IMG_Map_Zone_GiganteBattle_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "6b83479cb689",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "7b3225f139a46a6da91caecc9e6a49d9/d79969f53197daa6cfe7ae3b8b1b7bcf",
+    "name": "IMG_Map_Zone_GiganteBoss_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "7f2ce3081ded",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "7b3225f139a46a6da91caecc9e6a49d9/d79969f53197daa6cfe7ae3b8b1b7bcf",
+    "name": "IMG_Map_Zone_GiganteField_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "b8e528050dd9",
+    "alpha_nonzero": 134773,
+    "alpha_gt128": 130722
+  },
+  {
+    "bundle": "7b3225f139a46a6da91caecc9e6a49d9/d79969f53197daa6cfe7ae3b8b1b7bcf",
+    "name": "IMG_Map_Zone_GiganteBattle_03",
+    "width": 512,
+    "height": 512,
+    "sha1": "e0ee647f443d",
+    "alpha_nonzero": 72294,
+    "alpha_gt128": 69807
+  },
+  {
+    "bundle": "7b3225f139a46a6da91caecc9e6a49d9/d79969f53197daa6cfe7ae3b8b1b7bcf",
+    "name": "IMG_Map_Zone_GiganteField_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "962ba3c73dd3",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "7b3225f139a46a6da91caecc9e6a49d9/d79969f53197daa6cfe7ae3b8b1b7bcf",
+    "name": "IMG_Map_Zone_GiganteBattle_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "13de96030fae",
+    "alpha_nonzero": 69082,
+    "alpha_gt128": 65871
+  },
+  {
+    "bundle": "7b3225f139a46a6da91caecc9e6a49d9/d79969f53197daa6cfe7ae3b8b1b7bcf",
+    "name": "IMG_Map_Zone_GiganteBattle_02",
+    "width": 512,
+    "height": 512,
+    "sha1": "6d67ed12bd67",
+    "alpha_nonzero": 75395,
+    "alpha_gt128": 71877
+  },
+  {
+    "bundle": "7b3225f139a46a6da91caecc9e6a49d9/d79969f53197daa6cfe7ae3b8b1b7bcf",
+    "name": "IMG_Map_Zone_GiganteBattle_04_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "4a5d8f2b2cb9",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "7b3225f139a46a6da91caecc9e6a49d9/d79969f53197daa6cfe7ae3b8b1b7bcf",
+    "name": "IMG_Map_Zone_GiganteBattle_02_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "42f84f4bda2e",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "7b3225f139a46a6da91caecc9e6a49d9/d79969f53197daa6cfe7ae3b8b1b7bcf",
+    "name": "IMG_Map_Zone_GiganteCity_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "fc1830044c9c",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "7b3225f139a46a6da91caecc9e6a49d9/d79969f53197daa6cfe7ae3b8b1b7bcf",
+    "name": "IMG_Map_Zone_GiganteBoss_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "028a4d2f56e7",
+    "alpha_nonzero": 46159,
+    "alpha_gt128": 43596
+  },
+  {
+    "bundle": "7b3225f139a46a6da91caecc9e6a49d9/d79969f53197daa6cfe7ae3b8b1b7bcf",
+    "name": "IMG_Map_Zone_GiganteCity_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "9d8ba0baef21",
+    "alpha_nonzero": 51564,
+    "alpha_gt128": 48091
+  },
+  {
+    "bundle": "7b3225f139a46a6da91caecc9e6a49d9/d79969f53197daa6cfe7ae3b8b1b7bcf",
+    "name": "IMG_Map_Zone_GiganteBattle_04",
+    "width": 512,
+    "height": 512,
+    "sha1": "546cd7b1e12a",
+    "alpha_nonzero": 74004,
+    "alpha_gt128": 70325
+  },
+  {
+    "bundle": "7b3225f139a46a6da91caecc9e6a49d9/d79969f53197daa6cfe7ae3b8b1b7bcf",
+    "name": "IMG_Map_Zone_GiganteBattle_03_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "0ba37ed4e12f",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinBattle2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "fdfc4ebfb68a",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinBattle3_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "4e1923f20258",
+    "alpha_nonzero": 47844,
+    "alpha_gt128": 44383
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinDungeon3_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "32d7a7cf9293",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinBattle3_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "116094eedc33",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinDungeon_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "b3232d2fbb76",
+    "alpha_nonzero": 27167,
+    "alpha_gt128": 23941
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinBattle4_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "cfbb349a1fad",
+    "alpha_nonzero": 55147,
+    "alpha_gt128": 51248
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinDungeon4_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "2bbea47d5bd6",
+    "alpha_nonzero": 13595,
+    "alpha_gt128": 12976
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinField_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "bb5f0e4cc301",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinBattle_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "1a476f93404d",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinBattle2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "172b3470be37",
+    "alpha_nonzero": 36418,
+    "alpha_gt128": 33409
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinBoss_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "324903cbe287",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinBoss_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "64715e0170b2",
+    "alpha_nonzero": 56432,
+    "alpha_gt128": 54750
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinDungeon3_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "b8249cc5048f",
+    "alpha_nonzero": 30667,
+    "alpha_gt128": 26977
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinBattle_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "9eb84c137e49",
+    "alpha_nonzero": 34942,
+    "alpha_gt128": 32019
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinDungeon5_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "c6035d1b4e38",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinDungeon_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "6218eaa1fe25",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinDungeon6_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "9b95f27fd9f6",
+    "alpha_nonzero": 30123,
+    "alpha_gt128": 27406
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinDungeon5_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "e180867893e9",
+    "alpha_nonzero": 60906,
+    "alpha_gt128": 57648
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinDungeon2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "45e1cc6f9994",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinBattle4_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "b9f4df5e2270",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinDungeon6_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "4e0a318848e6",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinDungeon2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "eee635b6346b",
+    "alpha_nonzero": 23858,
+    "alpha_gt128": 21693
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinDungeon4_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "a1689ab8a406",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "7dca35447b5327e40d8ee5a9ff44d598/33dace953af9cdb15895cef9c4243d04",
+    "name": "IMG_MAP_Zone_JaquinField_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "70085491dafe",
+    "alpha_nonzero": 26425,
+    "alpha_gt128": 23685
+  },
+  {
+    "bundle": "8158d90bcbf876a050dfbbe07a111f72/e6ad71d60887675d00c00ab745dc2e64",
+    "name": "IMG_Map_Zone_ErracDungeon_02",
+    "width": 512,
+    "height": 512,
+    "sha1": "0123f68acc6d",
+    "alpha_nonzero": 28196,
+    "alpha_gt128": 25437
+  },
+  {
+    "bundle": "8158d90bcbf876a050dfbbe07a111f72/e6ad71d60887675d00c00ab745dc2e64",
+    "name": "IMG_Map_Zone_ErracBoss_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "42bb1d4b8c1a",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "8158d90bcbf876a050dfbbe07a111f72/e6ad71d60887675d00c00ab745dc2e64",
+    "name": "IMG_Map_Zone_ErracDungeon_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "592b370cd92d",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "8158d90bcbf876a050dfbbe07a111f72/e6ad71d60887675d00c00ab745dc2e64",
+    "name": "IMG_Map_Zone_ErracCity_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "ce3401880061",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "8158d90bcbf876a050dfbbe07a111f72/e6ad71d60887675d00c00ab745dc2e64",
+    "name": "IMG_Map_Zone_ErracBattle_02_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "ebbaf5a57d71",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "8158d90bcbf876a050dfbbe07a111f72/e6ad71d60887675d00c00ab745dc2e64",
+    "name": "IMG_Map_Zone_ErracDungeon_03_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "310912271e35",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "8158d90bcbf876a050dfbbe07a111f72/e6ad71d60887675d00c00ab745dc2e64",
+    "name": "IMG_Map_Zone_ErracBattle2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "b13b1b1fe36a",
+    "alpha_nonzero": 73777,
+    "alpha_gt128": 69559
+  },
+  {
+    "bundle": "8158d90bcbf876a050dfbbe07a111f72/e6ad71d60887675d00c00ab745dc2e64",
+    "name": "IMG_Map_Zone_ErracBattle_02",
+    "width": 512,
+    "height": 512,
+    "sha1": "b13b1b1fe36a",
+    "alpha_nonzero": 73777,
+    "alpha_gt128": 69559
+  },
+  {
+    "bundle": "8158d90bcbf876a050dfbbe07a111f72/e6ad71d60887675d00c00ab745dc2e64",
+    "name": "IMG_Map_Zone_ErracBattle_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "b13b1b1fe36a",
+    "alpha_nonzero": 73777,
+    "alpha_gt128": 69559
+  },
+  {
+    "bundle": "8158d90bcbf876a050dfbbe07a111f72/e6ad71d60887675d00c00ab745dc2e64",
+    "name": "IMG_Map_Zone_ErracDungeon_03",
+    "width": 512,
+    "height": 512,
+    "sha1": "44ac85d0b527",
+    "alpha_nonzero": 56315,
+    "alpha_gt128": 51389
+  },
+  {
+    "bundle": "8158d90bcbf876a050dfbbe07a111f72/e6ad71d60887675d00c00ab745dc2e64",
+    "name": "IMG_Map_Zone_ErracBoss_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "d51a25078f0c",
+    "alpha_nonzero": 87066,
+    "alpha_gt128": 84689
+  },
+  {
+    "bundle": "8158d90bcbf876a050dfbbe07a111f72/e6ad71d60887675d00c00ab745dc2e64",
+    "name": "IMG_Map_Zone_ErracCity_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "23af6ad7e367",
+    "alpha_nonzero": 129127,
+    "alpha_gt128": 124849
+  },
+  {
+    "bundle": "8158d90bcbf876a050dfbbe07a111f72/e6ad71d60887675d00c00ab745dc2e64",
+    "name": "IMG_Map_Zone_ErracDungeon_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "5ea2a47bcbf0",
+    "alpha_nonzero": 23687,
+    "alpha_gt128": 21263
+  },
+  {
+    "bundle": "8158d90bcbf876a050dfbbe07a111f72/e6ad71d60887675d00c00ab745dc2e64",
+    "name": "IMG_Map_Zone_ErracBattle_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "ebbaf5a57d71",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "8158d90bcbf876a050dfbbe07a111f72/e6ad71d60887675d00c00ab745dc2e64",
+    "name": "IMG_Map_Zone_ErracDungeon_02_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "db1ce901b3ae",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "8158d90bcbf876a050dfbbe07a111f72/e6ad71d60887675d00c00ab745dc2e64",
+    "name": "IMG_Map_Zone_ErracBattle2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "ebbaf5a57d71",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "898c166daaaed5d7199b8edaca397086/ca5bdc7c5f696070912e6fdda1c51407",
+    "name": "IMG_Map_Zone_VironBattle2_02_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "c3f33cebe5d8",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "898c166daaaed5d7199b8edaca397086/ca5bdc7c5f696070912e6fdda1c51407",
+    "name": "IMG_Map_Zone_VironBattle_02",
+    "width": 512,
+    "height": 512,
+    "sha1": "400997c0d99f",
+    "alpha_nonzero": 47424,
+    "alpha_gt128": 43781
+  },
+  {
+    "bundle": "898c166daaaed5d7199b8edaca397086/ca5bdc7c5f696070912e6fdda1c51407",
+    "name": "IMG_Map_Zone_VironBattle_02_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "5d206ce7b49d",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "898c166daaaed5d7199b8edaca397086/ca5bdc7c5f696070912e6fdda1c51407",
+    "name": "IMG_Map_Zone_VironBattle2_02",
+    "width": 512,
+    "height": 512,
+    "sha1": "a8b7bdfefa94",
+    "alpha_nonzero": 77957,
+    "alpha_gt128": 73107
+  },
+  {
+    "bundle": "89ce96ce5cb1f29bb76c20c2039d583a/441cae17c3c91ee076e2d0d9fa9b2e9a",
+    "name": "IMG_Map_Zone_StartoniaBattle_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "343da765d14a",
+    "alpha_nonzero": 60572,
+    "alpha_gt128": 58458
+  },
+  {
+    "bundle": "89ce96ce5cb1f29bb76c20c2039d583a/441cae17c3c91ee076e2d0d9fa9b2e9a",
+    "name": "IMG_Map_Zone_StartoniaBattle_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "1825d02ae8d2",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "8df9fa12bdb70027a0c5c1c776a11575/092e02f1f729221fd1416ab454338d87",
+    "name": "IMG_Map_Zone_CoimbraField_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "63c24c83e511",
+    "alpha_nonzero": 48670,
+    "alpha_gt128": 45081
+  },
+  {
+    "bundle": "8df9fa12bdb70027a0c5c1c776a11575/092e02f1f729221fd1416ab454338d87",
+    "name": "IMG_Map_Zone_CoimbraBattle_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "0ce3a21245d5",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "8df9fa12bdb70027a0c5c1c776a11575/092e02f1f729221fd1416ab454338d87",
+    "name": "IMG_Map_Zone_CoimbraBattle2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "b76618e0cfda",
+    "alpha_nonzero": 91506,
+    "alpha_gt128": 84367
+  },
+  {
+    "bundle": "8df9fa12bdb70027a0c5c1c776a11575/092e02f1f729221fd1416ab454338d87",
+    "name": "IMG_Map_Zone_CoimbraBattle_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "2828197d35c0",
+    "alpha_nonzero": 38270,
+    "alpha_gt128": 34298
+  },
+  {
+    "bundle": "8df9fa12bdb70027a0c5c1c776a11575/092e02f1f729221fd1416ab454338d87",
+    "name": "IMG_Map_Zone_CoimbraField_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "dea32ec95026",
+    "alpha_nonzero": 9638,
+    "alpha_gt128": 8490
+  },
+  {
+    "bundle": "8df9fa12bdb70027a0c5c1c776a11575/092e02f1f729221fd1416ab454338d87",
+    "name": "IMG_Map_Zone_CoimbraCity_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "b70430777815",
+    "alpha_nonzero": 17661,
+    "alpha_gt128": 16208
+  },
+  {
+    "bundle": "8df9fa12bdb70027a0c5c1c776a11575/092e02f1f729221fd1416ab454338d87",
+    "name": "IMG_Map_Zone_CoimbraCity_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "4fac7b09df80",
+    "alpha_nonzero": 85857,
+    "alpha_gt128": 80195
+  },
+  {
+    "bundle": "8df9fa12bdb70027a0c5c1c776a11575/092e02f1f729221fd1416ab454338d87",
+    "name": "IMG_Map_Zone_CoimbraBattle2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "31d4364164c7",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "8fc92f2be3169b96c8a1429ea8ab3be0/ef458b928e42b4f403cddd792d4c4014",
+    "name": "IMG_Map_Zone_SecretTowerBoss_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "8f87beb1d5ca",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "8fc92f2be3169b96c8a1429ea8ab3be0/ef458b928e42b4f403cddd792d4c4014",
+    "name": "IMG_Map_Zone_SecretTowerBoss_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "51905493b1e5",
+    "alpha_nonzero": 111617,
+    "alpha_gt128": 109809
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicBattle4_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "ad02afb44a74",
+    "alpha_nonzero": 60549,
+    "alpha_gt128": 56191
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicDungeon5_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "14406d885c92",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicBattle5_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "9ffa123e874d",
+    "alpha_nonzero": 47282,
+    "alpha_gt128": 44162
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicDungeon_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "6a801a5c6a75",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicBoss_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "3d5eca29429b",
+    "alpha_nonzero": 147402,
+    "alpha_gt128": 144383
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicBattle_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "6c0db397f66a",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicBattle3_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "6286e624222a",
+    "alpha_nonzero": 68321,
+    "alpha_gt128": 64328
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicDungeon5_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "2f44173e2f01",
+    "alpha_nonzero": 197687,
+    "alpha_gt128": 193568
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicDungeon4_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "5ac984a73b76",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicBoss_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "e9f959777879",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicBattle2_02",
+    "width": 512,
+    "height": 512,
+    "sha1": "e28952229816",
+    "alpha_nonzero": 70190,
+    "alpha_gt128": 66725
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicBattle3_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "286131d8fe71",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicDungeon3_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "b310efbdc17a",
+    "alpha_nonzero": 170658,
+    "alpha_gt128": 164708
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicDungeon2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "26accb1912f6",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicDungeon3_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "f42c0f1c31c6",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicBattle5_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "4c7a5c4d9cc9",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicDungeon4_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "e54d15b78450",
+    "alpha_nonzero": 180330,
+    "alpha_gt128": 174235
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicCity_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "da9ee09ae421",
+    "alpha_nonzero": 179451,
+    "alpha_gt128": 176483
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicBattle2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "999cc1435b8b",
+    "alpha_nonzero": 71850,
+    "alpha_gt128": 68329
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicDungeon2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "d5d4f4839bda",
+    "alpha_nonzero": 180213,
+    "alpha_gt128": 173656
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicDungeon_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "597b64b136d9",
+    "alpha_nonzero": 153293,
+    "alpha_gt128": 147537
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicBattle4_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "faf907fd7858",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicBattle2_02_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "038d4a39965a",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicBattle2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "65cf3d130d02",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicBattle_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "2b7d9b9ebc73",
+    "alpha_nonzero": 62716,
+    "alpha_gt128": 58957
+  },
+  {
+    "bundle": "92ab7b9f3b45ea2ac8ca882d515b7269/859e9cd743aa2237cf1cc8ea57b8cb1e",
+    "name": "IMG_Map_Zone_KatovicCity_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "6bf4ce91befd",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "adabda89b8109b540cf75a2cb4350082/fffe8169ceb7281d30e42de2974063b4",
+    "name": "IMG_Map_Zone_BahamarBattle_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "327c3009d4aa",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "adabda89b8109b540cf75a2cb4350082/fffe8169ceb7281d30e42de2974063b4",
+    "name": "IMG_Map_Zone_BahamarDungeon_02_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "a6632d06f8a4",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "adabda89b8109b540cf75a2cb4350082/fffe8169ceb7281d30e42de2974063b4",
+    "name": "IMG_Map_Zone_BahamarBattle2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "f9e2ba48f063",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "adabda89b8109b540cf75a2cb4350082/fffe8169ceb7281d30e42de2974063b4",
+    "name": "IMG_Map_Zone_BahamarBattle4_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "f41a0c3bee1e",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "adabda89b8109b540cf75a2cb4350082/fffe8169ceb7281d30e42de2974063b4",
+    "name": "IMG_Map_Zone_BahamarOldWitchHouse_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "c3f75d5389b1",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "adabda89b8109b540cf75a2cb4350082/fffe8169ceb7281d30e42de2974063b4",
+    "name": "IMG_Map_Zone_BahamarBattle2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "37db763e5be0",
+    "alpha_nonzero": 84089,
+    "alpha_gt128": 80169
+  },
+  {
+    "bundle": "adabda89b8109b540cf75a2cb4350082/fffe8169ceb7281d30e42de2974063b4",
+    "name": "IMG_Map_Zone_BahamarDungeon4_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "e0ad5cc8688c",
+    "alpha_nonzero": 61855,
+    "alpha_gt128": 56657
+  },
+  {
+    "bundle": "adabda89b8109b540cf75a2cb4350082/fffe8169ceb7281d30e42de2974063b4",
+    "name": "IMG_Map_Zone_BahamarBattle3_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "d28c32e2d840",
+    "alpha_nonzero": 100984,
+    "alpha_gt128": 95953
+  },
+  {
+    "bundle": "adabda89b8109b540cf75a2cb4350082/fffe8169ceb7281d30e42de2974063b4",
+    "name": "IMG_Map_Zone_BahamarDungeon4_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "d90537c8ef18",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "adabda89b8109b540cf75a2cb4350082/fffe8169ceb7281d30e42de2974063b4",
+    "name": "IMG_Map_Zone_BahamarBattle_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "eea40a23ed5e",
+    "alpha_nonzero": 113380,
+    "alpha_gt128": 109306
+  },
+  {
+    "bundle": "adabda89b8109b540cf75a2cb4350082/fffe8169ceb7281d30e42de2974063b4",
+    "name": "IMG_Map_Zone_BahamarBattle3_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "1e20b5eb5108",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "adabda89b8109b540cf75a2cb4350082/fffe8169ceb7281d30e42de2974063b4",
+    "name": "IMG_Map_Zone_BahamarCity_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "8b553b879176",
+    "alpha_nonzero": 21664,
+    "alpha_gt128": 19425
+  },
+  {
+    "bundle": "adabda89b8109b540cf75a2cb4350082/fffe8169ceb7281d30e42de2974063b4",
+    "name": "IMG_Map_Zone_BahamarDungeon2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "0fabd82b8671",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "adabda89b8109b540cf75a2cb4350082/fffe8169ceb7281d30e42de2974063b4",
+    "name": "IMG_Map_Zone_BahamarDungeon_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "ab16ff6f40a5",
+    "alpha_nonzero": 57927,
+    "alpha_gt128": 53212
+  },
+  {
+    "bundle": "adabda89b8109b540cf75a2cb4350082/fffe8169ceb7281d30e42de2974063b4",
+    "name": "IMG_Map_Zone_BahamarCity_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "5c15237bc92b",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "adabda89b8109b540cf75a2cb4350082/fffe8169ceb7281d30e42de2974063b4",
+    "name": "IMG_Map_Zone_BahamarBattle4_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "da9245f2abec",
+    "alpha_nonzero": 116300,
+    "alpha_gt128": 112498
+  },
+  {
+    "bundle": "adabda89b8109b540cf75a2cb4350082/fffe8169ceb7281d30e42de2974063b4",
+    "name": "IMG_Map_Zone_BahamarDungeon_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "550f2334a5d3",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "adabda89b8109b540cf75a2cb4350082/fffe8169ceb7281d30e42de2974063b4",
+    "name": "IMG_Map_Zone_BahamarDungeon2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "ff7b69167a56",
+    "alpha_nonzero": 91293,
+    "alpha_gt128": 86209
+  },
+  {
+    "bundle": "adabda89b8109b540cf75a2cb4350082/fffe8169ceb7281d30e42de2974063b4",
+    "name": "IMG_Map_Zone_BahamarOldWitchHouse_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "aa4feadfd18e",
+    "alpha_nonzero": 141311,
+    "alpha_gt128": 139861
+  },
+  {
+    "bundle": "adabda89b8109b540cf75a2cb4350082/fffe8169ceb7281d30e42de2974063b4",
+    "name": "IMG_Map_Zone_BahamarDungeon_02",
+    "width": 512,
+    "height": 512,
+    "sha1": "b2b87eb266fa",
+    "alpha_nonzero": 59813,
+    "alpha_gt128": 55044
+  },
+  {
+    "bundle": "b02a19bf3885334177c162bbf6ed9202/ecb8c8a4b32573735726702a8a8cf639",
+    "name": "IMG_Map_Zone_TubkalDungeon2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "de7e34750db6",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "b02a19bf3885334177c162bbf6ed9202/ecb8c8a4b32573735726702a8a8cf639",
+    "name": "IMG_Map_Zone_TubkalBattle3_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "d0fbafbf610f",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "b02a19bf3885334177c162bbf6ed9202/ecb8c8a4b32573735726702a8a8cf639",
+    "name": "IMG_Map_Zone_TubkalBoss_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "45926b6a22b6",
+    "alpha_nonzero": 96534,
+    "alpha_gt128": 95367
+  },
+  {
+    "bundle": "b02a19bf3885334177c162bbf6ed9202/ecb8c8a4b32573735726702a8a8cf639",
+    "name": "IMG_Map_Zone_TubkalBattle2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "d81e96eb6f92",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "b02a19bf3885334177c162bbf6ed9202/ecb8c8a4b32573735726702a8a8cf639",
+    "name": "IMG_Map_Zone_TubkalBoss_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "ca3789860eca",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "b02a19bf3885334177c162bbf6ed9202/ecb8c8a4b32573735726702a8a8cf639",
+    "name": "IMG_Map_Zone_TubkalBattle_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "c6f070439442",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "b02a19bf3885334177c162bbf6ed9202/ecb8c8a4b32573735726702a8a8cf639",
+    "name": "IMG_Map_Zone_TubkalDungeon_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "05c1befc769f",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "b02a19bf3885334177c162bbf6ed9202/ecb8c8a4b32573735726702a8a8cf639",
+    "name": "IMG_Map_Zone_TubkalBattle3_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "982e48aca1ad",
+    "alpha_nonzero": 79895,
+    "alpha_gt128": 76039
+  },
+  {
+    "bundle": "b02a19bf3885334177c162bbf6ed9202/ecb8c8a4b32573735726702a8a8cf639",
+    "name": "IMG_Map_Zone_TubkalDungeon2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "270350bec47a",
+    "alpha_nonzero": 34416,
+    "alpha_gt128": 30292
+  },
+  {
+    "bundle": "b02a19bf3885334177c162bbf6ed9202/ecb8c8a4b32573735726702a8a8cf639",
+    "name": "IMG_Map_Zone_TubkalDungeon_02_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "06c6657e5725",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "b02a19bf3885334177c162bbf6ed9202/ecb8c8a4b32573735726702a8a8cf639",
+    "name": "IMG_Map_Zone_TubkalDungeon_02",
+    "width": 512,
+    "height": 512,
+    "sha1": "04844c9e3197",
+    "alpha_nonzero": 44942,
+    "alpha_gt128": 40798
+  },
+  {
+    "bundle": "b02a19bf3885334177c162bbf6ed9202/ecb8c8a4b32573735726702a8a8cf639",
+    "name": "IMG_Map_Zone_TubkalDungeon_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "4e66aeab0a33",
+    "alpha_nonzero": 40924,
+    "alpha_gt128": 36851
+  },
+  {
+    "bundle": "b02a19bf3885334177c162bbf6ed9202/ecb8c8a4b32573735726702a8a8cf639",
+    "name": "IMG_Map_Zone_TubkalBattle2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "ae902d2886aa",
+    "alpha_nonzero": 115596,
+    "alpha_gt128": 111487
+  },
+  {
+    "bundle": "b02a19bf3885334177c162bbf6ed9202/ecb8c8a4b32573735726702a8a8cf639",
+    "name": "IMG_Map_Zone_TubkalBattle_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "fce0c1593054",
+    "alpha_nonzero": 156804,
+    "alpha_gt128": 153859
+  },
+  {
+    "bundle": "b55108b7903e221d3aa766002a07f19d/aa1a48337c7e7e21baf6e8f0e1831f36",
+    "name": "IMG_Map_Zone_ClockTowerDungeon3_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "a6bcf20e49a3",
+    "alpha_nonzero": 53072,
+    "alpha_gt128": 48940
+  },
+  {
+    "bundle": "b55108b7903e221d3aa766002a07f19d/aa1a48337c7e7e21baf6e8f0e1831f36",
+    "name": "IMG_Map_Zone_ClockTowerDungeon2_02",
+    "width": 512,
+    "height": 512,
+    "sha1": "d2f18a24a5d1",
+    "alpha_nonzero": 48829,
+    "alpha_gt128": 46110
+  },
+  {
+    "bundle": "b55108b7903e221d3aa766002a07f19d/aa1a48337c7e7e21baf6e8f0e1831f36",
+    "name": "IMG_MAP_Zone_ClockTowerBoss_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "abf36cc22947",
+    "alpha_nonzero": 68020,
+    "alpha_gt128": 66120
+  },
+  {
+    "bundle": "b55108b7903e221d3aa766002a07f19d/aa1a48337c7e7e21baf6e8f0e1831f36",
+    "name": "IMG_Map_Zone_ClockTowerDungeon2_03",
+    "width": 512,
+    "height": 512,
+    "sha1": "d2f18a24a5d1",
+    "alpha_nonzero": 48829,
+    "alpha_gt128": 46110
+  },
+  {
+    "bundle": "b55108b7903e221d3aa766002a07f19d/aa1a48337c7e7e21baf6e8f0e1831f36",
+    "name": "IMG_MAP_Zone_ClockTowerBoss_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "129ba935bc40",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "b55108b7903e221d3aa766002a07f19d/aa1a48337c7e7e21baf6e8f0e1831f36",
+    "name": "IMG_Map_Zone_ClockTowerDungeon2_02_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "d897dc9edad3",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "b55108b7903e221d3aa766002a07f19d/aa1a48337c7e7e21baf6e8f0e1831f36",
+    "name": "IMG_Map_Zone_ClockTowerDungeon3_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "b60ffad2bc1b",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "b55108b7903e221d3aa766002a07f19d/aa1a48337c7e7e21baf6e8f0e1831f36",
+    "name": "IMG_Map_Zone_ClockTowerDungeon_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "1d709d46518c",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "b55108b7903e221d3aa766002a07f19d/aa1a48337c7e7e21baf6e8f0e1831f36",
+    "name": "IMG_Map_Zone_ClockTowerDungeon3_03_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "47006eef8902",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "b55108b7903e221d3aa766002a07f19d/aa1a48337c7e7e21baf6e8f0e1831f36",
+    "name": "IMG_Map_Zone_ClockTowerDungeon3_03",
+    "width": 512,
+    "height": 512,
+    "sha1": "194ebe4802cb",
+    "alpha_nonzero": 52757,
+    "alpha_gt128": 48666
+  },
+  {
+    "bundle": "b55108b7903e221d3aa766002a07f19d/aa1a48337c7e7e21baf6e8f0e1831f36",
+    "name": "IMG_Map_Zone_ClockTowerDungeon2_03_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "d897dc9edad3",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "b55108b7903e221d3aa766002a07f19d/aa1a48337c7e7e21baf6e8f0e1831f36",
+    "name": "IMG_Map_Zone_ClockTowerDungeon2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "d2f18a24a5d1",
+    "alpha_nonzero": 48829,
+    "alpha_gt128": 46110
+  },
+  {
+    "bundle": "b55108b7903e221d3aa766002a07f19d/aa1a48337c7e7e21baf6e8f0e1831f36",
+    "name": "IMG_Map_Zone_ClockTowerDungeon_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "bd09a1c24d23",
+    "alpha_nonzero": 196794,
+    "alpha_gt128": 194830
+  },
+  {
+    "bundle": "b55108b7903e221d3aa766002a07f19d/aa1a48337c7e7e21baf6e8f0e1831f36",
+    "name": "IMG_Map_Zone_ClockTowerDungeon2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "d897dc9edad3",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "b62f9645d88204c65c33f598e2bfa637/1a95350560b62ea21a867d70daabcfff",
+    "name": "IMG_Map_Zone_ReboldoeuxBattle2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "19a23529a9b3",
+    "alpha_nonzero": 21245,
+    "alpha_gt128": 19103
+  },
+  {
+    "bundle": "b62f9645d88204c65c33f598e2bfa637/1a95350560b62ea21a867d70daabcfff",
+    "name": "IMG_Map_Zone_ReboldoeuxWeaponShop_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "ad6ffd974d6a",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "b62f9645d88204c65c33f598e2bfa637/1a95350560b62ea21a867d70daabcfff",
+    "name": "IMG_Map_Zone_ReboldoeuxBattle6_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "02bc24d3c6f1",
+    "alpha_nonzero": 70835,
+    "alpha_gt128": 67589
+  },
+  {
+    "bundle": "b62f9645d88204c65c33f598e2bfa637/1a95350560b62ea21a867d70daabcfff",
+    "name": "IMG_Map_Zone_ReboldoeuxWeaponShop_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "249ae036225c",
+    "alpha_nonzero": 134970,
+    "alpha_gt128": 132083
+  },
+  {
+    "bundle": "b62f9645d88204c65c33f598e2bfa637/1a95350560b62ea21a867d70daabcfff",
+    "name": "IMG_Map_Zone_ReboldoeuxCity_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "8ecc74e05e70",
+    "alpha_nonzero": 60369,
+    "alpha_gt128": 56932
+  },
+  {
+    "bundle": "b62f9645d88204c65c33f598e2bfa637/1a95350560b62ea21a867d70daabcfff",
+    "name": "IMG_Map_Zone_ReboldoeuxBattle_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "f110eb58dc2f",
+    "alpha_nonzero": 34994,
+    "alpha_gt128": 32322
+  },
+  {
+    "bundle": "b62f9645d88204c65c33f598e2bfa637/1a95350560b62ea21a867d70daabcfff",
+    "name": "IMG_Map_Zone_ReboldoeuxBattle_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "da9bb42b693f",
+    "alpha_nonzero": 7063,
+    "alpha_gt128": 6423
+  },
+  {
+    "bundle": "b62f9645d88204c65c33f598e2bfa637/1a95350560b62ea21a867d70daabcfff",
+    "name": "IMG_Map_Zone_ReboldoeuxItemShop_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "c3f37931d958",
+    "alpha_nonzero": 141712,
+    "alpha_gt128": 135933
+  },
+  {
+    "bundle": "b62f9645d88204c65c33f598e2bfa637/1a95350560b62ea21a867d70daabcfff",
+    "name": "IMG_Map_Zone_ReboldoeuxBattle3_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "3a13f004041a",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "b62f9645d88204c65c33f598e2bfa637/1a95350560b62ea21a867d70daabcfff",
+    "name": "IMG_Map_Zone_ReboldoeuxCity_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "701b1b609092",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "b62f9645d88204c65c33f598e2bfa637/1a95350560b62ea21a867d70daabcfff",
+    "name": "IMG_Map_Zone_ReboldoeuxItemShop_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "ce8515cc0f84",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "b62f9645d88204c65c33f598e2bfa637/1a95350560b62ea21a867d70daabcfff",
+    "name": "IMG_Map_Zone_ReboldoeuxField_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "0484f7b328cf",
+    "alpha_nonzero": 11124,
+    "alpha_gt128": 9947
+  },
+  {
+    "bundle": "b62f9645d88204c65c33f598e2bfa637/1a95350560b62ea21a867d70daabcfff",
+    "name": "IMG_Map_Zone_ReboldoeuxBattle4_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "be4136b2aa36",
+    "alpha_nonzero": 13364,
+    "alpha_gt128": 12391
+  },
+  {
+    "bundle": "b62f9645d88204c65c33f598e2bfa637/1a95350560b62ea21a867d70daabcfff",
+    "name": "IMG_Map_Zone_ReboldoeuxBattle4_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "50c9b6b25e1d",
+    "alpha_nonzero": 61187,
+    "alpha_gt128": 58679
+  },
+  {
+    "bundle": "b62f9645d88204c65c33f598e2bfa637/1a95350560b62ea21a867d70daabcfff",
+    "name": "IMG_Map_Zone_ReboldoeuxBattle3_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "61e32acdd07d",
+    "alpha_nonzero": 73446,
+    "alpha_gt128": 69442
+  },
+  {
+    "bundle": "b62f9645d88204c65c33f598e2bfa637/1a95350560b62ea21a867d70daabcfff",
+    "name": "IMG_Map_Zone_ReboldoeuxField_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "dfdaa94a1864",
+    "alpha_nonzero": 52704,
+    "alpha_gt128": 49428
+  },
+  {
+    "bundle": "b62f9645d88204c65c33f598e2bfa637/1a95350560b62ea21a867d70daabcfff",
+    "name": "IMG_Map_Zone_ReboldoeuxBattle2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "1851a9afd33a",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "b62f9645d88204c65c33f598e2bfa637/1a95350560b62ea21a867d70daabcfff",
+    "name": "IMG_Map_Zone_ReboldoeuxBattle6_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "546ac5d6840b",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "b789c23d6d2a6280243749f85927b566/c30b9e6114bbd0109abd41f07d0e500f",
+    "name": "IMG_Map_Zone_TubkalBattle4_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "6135890fb59b",
+    "alpha_nonzero": 114971,
+    "alpha_gt128": 111220
+  },
+  {
+    "bundle": "b789c23d6d2a6280243749f85927b566/c30b9e6114bbd0109abd41f07d0e500f",
+    "name": "IMG_Map_Zone_TubkalBattle4_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "d86df6ff2055",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "c68f5242c72e6ca2315254f2d013a670/01ad49ab9de13ca8e8f979d55bf1437f",
+    "name": "IMG_Map_Zone_AuchCity_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "c035e4270c56",
+    "alpha_nonzero": 68166,
+    "alpha_gt128": 63020
+  },
+  {
+    "bundle": "c68f5242c72e6ca2315254f2d013a670/01ad49ab9de13ca8e8f979d55bf1437f",
+    "name": "IMG_Map_Zone_AuchBattle_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "98b5859a30d4",
+    "alpha_nonzero": 36063,
+    "alpha_gt128": 34153
+  },
+  {
+    "bundle": "c68f5242c72e6ca2315254f2d013a670/01ad49ab9de13ca8e8f979d55bf1437f",
+    "name": "IMG_Map_Zone_AuchBattle2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "ae3ab78e8252",
+    "alpha_nonzero": 70856,
+    "alpha_gt128": 67467
+  },
+  {
+    "bundle": "c68f5242c72e6ca2315254f2d013a670/01ad49ab9de13ca8e8f979d55bf1437f",
+    "name": "IMG_Map_Zone_AuchBattle3_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "3ddec2acfd05",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "c68f5242c72e6ca2315254f2d013a670/01ad49ab9de13ca8e8f979d55bf1437f",
+    "name": "IMG_Map_Zone_AuchBattle3_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "28a6736a2edb",
+    "alpha_nonzero": 94348,
+    "alpha_gt128": 90380
+  },
+  {
+    "bundle": "c68f5242c72e6ca2315254f2d013a670/01ad49ab9de13ca8e8f979d55bf1437f",
+    "name": "IMG_Map_Zone_AuchBattle2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "1b232a4890e2",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "c68f5242c72e6ca2315254f2d013a670/01ad49ab9de13ca8e8f979d55bf1437f",
+    "name": "IMG_Map_Zone_AuchBattle_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "fcff212e5f38",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "c68f5242c72e6ca2315254f2d013a670/01ad49ab9de13ca8e8f979d55bf1437f",
+    "name": "IMG_Map_Zone_AuchField_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "8377fdd6f7b5",
+    "alpha_nonzero": 45865,
+    "alpha_gt128": 41586
+  },
+  {
+    "bundle": "c68f5242c72e6ca2315254f2d013a670/01ad49ab9de13ca8e8f979d55bf1437f",
+    "name": "IMG_Map_Zone_AuchField_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "27c4c7b83ce9",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "c68f5242c72e6ca2315254f2d013a670/01ad49ab9de13ca8e8f979d55bf1437f",
+    "name": "IMG_Map_Zone_AuchCity_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "1d57018dc924",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "c6ce008c9bf1591361d4861ee7f66f45/cff167b8b99e593ef340a50dc9d7ccc7",
+    "name": "IMG_Map_Zone_TetraField_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "d360aab633de",
+    "alpha_nonzero": 5884,
+    "alpha_gt128": 4698
+  },
+  {
+    "bundle": "c6ce008c9bf1591361d4861ee7f66f45/cff167b8b99e593ef340a50dc9d7ccc7",
+    "name": "IMG_Map_Zone_TetraDungeon2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "c820eaa1721f",
+    "alpha_nonzero": 31173,
+    "alpha_gt128": 27517
+  },
+  {
+    "bundle": "c6ce008c9bf1591361d4861ee7f66f45/cff167b8b99e593ef340a50dc9d7ccc7",
+    "name": "IMG_Map_Zone_TetraBattle2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "2c9832057efe",
+    "alpha_nonzero": 36170,
+    "alpha_gt128": 33020
+  },
+  {
+    "bundle": "c6ce008c9bf1591361d4861ee7f66f45/cff167b8b99e593ef340a50dc9d7ccc7",
+    "name": "IMG_Map_Zone_TetraDungeon2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "7f3f3b8ff23d",
+    "alpha_nonzero": 5331,
+    "alpha_gt128": 4011
+  },
+  {
+    "bundle": "c6ce008c9bf1591361d4861ee7f66f45/cff167b8b99e593ef340a50dc9d7ccc7",
+    "name": "IMG_Map_Zone_TetraBattle2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "19491832844e",
+    "alpha_nonzero": 6928,
+    "alpha_gt128": 5975
+  },
+  {
+    "bundle": "c6ce008c9bf1591361d4861ee7f66f45/cff167b8b99e593ef340a50dc9d7ccc7",
+    "name": "IMG_Map_Zone_TetraDungeon_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "664843224676",
+    "alpha_nonzero": 23260,
+    "alpha_gt128": 21172
+  },
+  {
+    "bundle": "c6ce008c9bf1591361d4861ee7f66f45/cff167b8b99e593ef340a50dc9d7ccc7",
+    "name": "IMG_Map_Zone_TetraDungeon2_Demonic6_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "8d38f387ac52",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "c6ce008c9bf1591361d4861ee7f66f45/cff167b8b99e593ef340a50dc9d7ccc7",
+    "name": "IMG_Map_Zone_TetraBoss_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "0195054bbd23",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "c6ce008c9bf1591361d4861ee7f66f45/cff167b8b99e593ef340a50dc9d7ccc7",
+    "name": "IMG_Map_Zone_TetraDungeon_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "a05cb7c5f2d4",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "c6ce008c9bf1591361d4861ee7f66f45/cff167b8b99e593ef340a50dc9d7ccc7",
+    "name": "IMG_Map_Zone_TetraDungeon2_Demonic6",
+    "width": 512,
+    "height": 512,
+    "sha1": "72236cc119a5",
+    "alpha_nonzero": 52032,
+    "alpha_gt128": 46396
+  },
+  {
+    "bundle": "c6ce008c9bf1591361d4861ee7f66f45/cff167b8b99e593ef340a50dc9d7ccc7",
+    "name": "IMG_Map_Zone_TetraDungeon3_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "ed6ed7741a4d",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "c6ce008c9bf1591361d4861ee7f66f45/cff167b8b99e593ef340a50dc9d7ccc7",
+    "name": "IMG_Map_Zone_TetraDungeon2_Demonic3",
+    "width": 512,
+    "height": 512,
+    "sha1": "4f2089b4c38f",
+    "alpha_nonzero": 45317,
+    "alpha_gt128": 41824
+  },
+  {
+    "bundle": "c6ce008c9bf1591361d4861ee7f66f45/cff167b8b99e593ef340a50dc9d7ccc7",
+    "name": "IMG_Map_Zone_TetraBoss_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "026bc5c395c7",
+    "alpha_nonzero": 181813,
+    "alpha_gt128": 179576
+  },
+  {
+    "bundle": "c6ce008c9bf1591361d4861ee7f66f45/cff167b8b99e593ef340a50dc9d7ccc7",
+    "name": "IMG_Map_Zone_TetraBattle_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "f44940aaec4c",
+    "alpha_nonzero": 73697,
+    "alpha_gt128": 68960
+  },
+  {
+    "bundle": "c6ce008c9bf1591361d4861ee7f66f45/cff167b8b99e593ef340a50dc9d7ccc7",
+    "name": "IMG_Map_Zone_TetraDungeon2_Demonic3_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "503a09fe1c8c",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "c6ce008c9bf1591361d4861ee7f66f45/cff167b8b99e593ef340a50dc9d7ccc7",
+    "name": "IMG_Map_Zone_TetraBattle_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "942d605ba61e",
+    "alpha_nonzero": 15319,
+    "alpha_gt128": 13685
+  },
+  {
+    "bundle": "c6ce008c9bf1591361d4861ee7f66f45/cff167b8b99e593ef340a50dc9d7ccc7",
+    "name": "IMG_Map_Zone_TetraField_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "bce8a6d069e1",
+    "alpha_nonzero": 31153,
+    "alpha_gt128": 28072
+  },
+  {
+    "bundle": "c6ce008c9bf1591361d4861ee7f66f45/cff167b8b99e593ef340a50dc9d7ccc7",
+    "name": "IMG_Map_Zone_TetraDungeon3_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "b251bae3ae22",
+    "alpha_nonzero": 23830,
+    "alpha_gt128": 21837
+  },
+  {
+    "bundle": "c6ce008c9bf1591361d4861ee7f66f45/cff167b8b99e593ef340a50dc9d7ccc7",
+    "name": "IMG_Map_Zone_TetraDungeon2_Demonic",
+    "width": 512,
+    "height": 512,
+    "sha1": "f3dfdffa7acf",
+    "alpha_nonzero": 65897,
+    "alpha_gt128": 60650
+  },
+  {
+    "bundle": "c6ce008c9bf1591361d4861ee7f66f45/cff167b8b99e593ef340a50dc9d7ccc7",
+    "name": "IMG_Map_Zone_TetraDungeon2_Demonic_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "1e7d2de159e7",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "ce894984f32d1eb8798e6328a195512e/3f8a6a2bd02a904e3130f012c038aaab",
+    "name": "IMG_Map_Zone_SilentMazeBoss_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "f05fcaa3b36b",
+    "alpha_nonzero": 89628,
+    "alpha_gt128": 88191
+  },
+  {
+    "bundle": "ce894984f32d1eb8798e6328a195512e/3f8a6a2bd02a904e3130f012c038aaab",
+    "name": "IMG_Map_Zone_SilentMazeBoss_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "c2bce212dc98",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "f0f013c8090d5cd1a6b256a4cb65f274/b274e94888e5fc80e3f71caf0394d16f",
+    "name": "IMG_Map_Zone_CastillaBoss_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "496734a95a72",
+    "alpha_nonzero": 139501,
+    "alpha_gt128": 137579
+  },
+  {
+    "bundle": "f0f013c8090d5cd1a6b256a4cb65f274/b274e94888e5fc80e3f71caf0394d16f",
+    "name": "IMG_Map_Zone_CastillaDungeon3_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "b82083a97324",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "f0f013c8090d5cd1a6b256a4cb65f274/b274e94888e5fc80e3f71caf0394d16f",
+    "name": "IMG_Map_Zone_CastillaBattle_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "b5e2f3fa45c8",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "f0f013c8090d5cd1a6b256a4cb65f274/b274e94888e5fc80e3f71caf0394d16f",
+    "name": "IMG_Map_Zone_CastillaBattle3_02_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "772477be3b70",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "f0f013c8090d5cd1a6b256a4cb65f274/b274e94888e5fc80e3f71caf0394d16f",
+    "name": "IMG_Map_Zone_CastillaBattle2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "8fde0326b42e",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "f0f013c8090d5cd1a6b256a4cb65f274/b274e94888e5fc80e3f71caf0394d16f",
+    "name": "IMG_Map_Zone_CastillaDungeon2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "3e590d9761b3",
+    "alpha_nonzero": 30182,
+    "alpha_gt128": 26621
+  },
+  {
+    "bundle": "f0f013c8090d5cd1a6b256a4cb65f274/b274e94888e5fc80e3f71caf0394d16f",
+    "name": "IMG_Map_Zone_CastillaBattle3_02",
+    "width": 512,
+    "height": 512,
+    "sha1": "a74a1a8c1231",
+    "alpha_nonzero": 75196,
+    "alpha_gt128": 70715
+  },
+  {
+    "bundle": "f0f013c8090d5cd1a6b256a4cb65f274/b274e94888e5fc80e3f71caf0394d16f",
+    "name": "IMG_Map_Zone_CastillaCity_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "7af5aeb3e534",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "f0f013c8090d5cd1a6b256a4cb65f274/b274e94888e5fc80e3f71caf0394d16f",
+    "name": "IMG_Map_Zone_CastillaBattle2_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "2e2b8c725340",
+    "alpha_nonzero": 80987,
+    "alpha_gt128": 75901
+  },
+  {
+    "bundle": "f0f013c8090d5cd1a6b256a4cb65f274/b274e94888e5fc80e3f71caf0394d16f",
+    "name": "IMG_Map_Zone_CastillaDungeon_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "5fa80dc54c8c",
+    "alpha_nonzero": 21504,
+    "alpha_gt128": 18243
+  },
+  {
+    "bundle": "f0f013c8090d5cd1a6b256a4cb65f274/b274e94888e5fc80e3f71caf0394d16f",
+    "name": "IMG_Map_Zone_CastillaCity_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "d1f2722de2b3",
+    "alpha_nonzero": 59091,
+    "alpha_gt128": 56702
+  },
+  {
+    "bundle": "f0f013c8090d5cd1a6b256a4cb65f274/b274e94888e5fc80e3f71caf0394d16f",
+    "name": "IMG_Map_Zone_CastillaBattle3_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "a74a1a8c1231",
+    "alpha_nonzero": 75196,
+    "alpha_gt128": 70715
+  },
+  {
+    "bundle": "f0f013c8090d5cd1a6b256a4cb65f274/b274e94888e5fc80e3f71caf0394d16f",
+    "name": "IMG_Map_Zone_CastillaDungeon3_03",
+    "width": 512,
+    "height": 512,
+    "sha1": "441f40c79141",
+    "alpha_nonzero": 48587,
+    "alpha_gt128": 43891
+  },
+  {
+    "bundle": "f0f013c8090d5cd1a6b256a4cb65f274/b274e94888e5fc80e3f71caf0394d16f",
+    "name": "IMG_Map_Zone_CastillaDungeon3_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "c0c0e0c74316",
+    "alpha_nonzero": 44990,
+    "alpha_gt128": 40398
+  },
+  {
+    "bundle": "f0f013c8090d5cd1a6b256a4cb65f274/b274e94888e5fc80e3f71caf0394d16f",
+    "name": "IMG_Map_Zone_CastillaDungeon3_02",
+    "width": 512,
+    "height": 512,
+    "sha1": "2ed9b3d9005a",
+    "alpha_nonzero": 63657,
+    "alpha_gt128": 57788
+  },
+  {
+    "bundle": "f0f013c8090d5cd1a6b256a4cb65f274/b274e94888e5fc80e3f71caf0394d16f",
+    "name": "IMG_Map_Zone_CastillaDungeon3_02_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "5f476fa92ed2",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "f0f013c8090d5cd1a6b256a4cb65f274/b274e94888e5fc80e3f71caf0394d16f",
+    "name": "IMG_Map_Zone_CastillaDungeon_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "2cf6fd4304e7",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "f0f013c8090d5cd1a6b256a4cb65f274/b274e94888e5fc80e3f71caf0394d16f",
+    "name": "IMG_Map_Zone_CastillaDungeon3_03_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "a46b1167a677",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "f0f013c8090d5cd1a6b256a4cb65f274/b274e94888e5fc80e3f71caf0394d16f",
+    "name": "IMG_Map_Zone_CastillaBattle_01",
+    "width": 512,
+    "height": 512,
+    "sha1": "266a14349c41",
+    "alpha_nonzero": 66465,
+    "alpha_gt128": 61415
+  },
+  {
+    "bundle": "f0f013c8090d5cd1a6b256a4cb65f274/b274e94888e5fc80e3f71caf0394d16f",
+    "name": "IMG_Map_Zone_CastillaDungeon2_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "61c50edf7d7b",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "f0f013c8090d5cd1a6b256a4cb65f274/b274e94888e5fc80e3f71caf0394d16f",
+    "name": "IMG_Map_Zone_CastillaBattle3_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "772477be3b70",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  },
+  {
+    "bundle": "f0f013c8090d5cd1a6b256a4cb65f274/b274e94888e5fc80e3f71caf0394d16f",
+    "name": "IMG_Map_Zone_CastillaBoss_01_NavMesh",
+    "width": 256,
+    "height": 256,
+    "sha1": "415aba9cb7bf",
+    "alpha_nonzero": 65536,
+    "alpha_gt128": 65536
+  }
+]

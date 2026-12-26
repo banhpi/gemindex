@@ -1,0 +1,155 @@
+craft_index,category,main_type,sub_type,require_type,require_value,price_type,price_value,material_count,materials,outputs,output_item_ids,sequence,max_count
+1011001,NONE,WEAPON,NONE,NONE,0,VIS,1000,2,Talt x5; Abrasive x2,SUCCESS 90% Practice Sword & Shield x1; GREAT 10% Practice Sword & Shield x1,4010110006;4010115006,2,100
+1012001,NONE,WEAPON,NONE,NONE,0,VIS,5000,2,Talt x10; Abrasive x10,SUCCESS 90% Orb of Protection x1; GREAT 10% Orb of Protection x1,4010120005;4010125005,3,100
+1012002,NONE,WEAPON,NONE,NONE,0,VIS,10000,3,Talt x10; Abrasive x10; Shiny Verdant Shard x1,SUCCESS 90% Staff De Perito x1; GREAT 10% Staff De Perito x1,4010120008;4010125008,4,100
+1012003,NONE,WEAPON,NONE,NONE,0,VIS,25000,2,Talt x10; Abrasive x15,SUCCESS 90% Crescemento Main-Gauche x1; GREAT 10% Crescemento Main-Gauche x1,4010120014;4010125014,5,100
+1013001,NONE,WEAPON,NONE,NONE,0,VIS,150000,3,Talt x25; Abrasive x70; Etretanium x15,SUCCESS 90% Templar Guard x1; GREAT 10% Templar Guard x1,4010130006;4010135006,8,100
+1013002,NONE,WEAPON,NONE,NONE,0,VIS,250000,4,Talt x25; Abrasive x70; Etretanium x10; Shiny Verdant Shard x3,SUCCESS 90% Dreyse .36 Cal. x1; GREAT 10% Dreyse .36 Cal. x1,4010130007;4010135007,9,100
+1013003,NONE,WEAPON,NONE,NONE,0,VIS,350000,4,Talt x25; Abrasive x150; Etretanium x30; Relic Piece x1,SUCCESS 90% Basket Hilt De Perito x1; GREAT 10% Basket Hilt De Perito x1,4010130011;4010135011,10,100
+1013004,NONE,WEAPON,NONE,NONE,0,VIS,650000,5,Talt x25; Abrasive x300; Etretanium x70; Relic Piece x2; Aidanium Piece x10,SUCCESS 90% Mysterious Book x1; GREAT 10% Mysterious Book x1,4010130014;4010135014,11,100
+1013005,NONE,WEAPON,NONE,NONE,0,VIS,100000,3,Talt x25; Abrasive x70; Etretanium x10,SUCCESS 90% Elite Poignard x1; GREAT 10% Elite Poignard x1,4010130004;4010135004,7,100
+1014001,NONE,WEAPON,NONE,NONE,0,VIS,5000000,4,Refined Talt x35; Refined Abrasive x100; Refined Etretanium x30; Idge Weapon Blueprint x1,SUCCESS 90% Old Evil Staff x1; GREAT 10% Old Evil Staff x1,4010140003;4010145003,12,100
+1014002,NONE,WEAPON,NONE,NONE,0,VIS,10000000,5,Refined Talt x35; Refined Abrasive x250; Refined Etretanium x70; Relic Piece x30; Idge Weapon Blueprint x1,SUCCESS 90% Call of Unknown x1; GREAT 10% Call of Unknown x1,4010140005;4010145005,13,100
+1014003,NONE,WEAPON,NONE,NONE,0,VIS,15000000,6,Refined Talt x40; Refined Abrasive x300; Refined Etretanium x100; Relic Piece x60; Idge Weapon Blueprint x1; Orb of Fire x10,SUCCESS 90% Venom Side Greed x1; GREAT 10% Venom Side Greed x1,4010140007;4010145007,14,100
+1014004,NONE,WEAPON,NONE,NONE,0,VIS,15000000,6,Refined Talt x40; Refined Abrasive x300; Refined Etretanium x100; Relic Piece x60; Idge Weapon Blueprint x1; Orb of Ice x10,SUCCESS 90% Elite El Mago x1; GREAT 10% Elite El Mago x1,4010140008;4010145008,15,100
+1014005,NONE,WEAPON,NONE,NONE,0,VIS,15000000,6,Refined Talt x40; Refined Abrasive x300; Refined Etretanium x100; Relic Piece x60; Idge Weapon Blueprint x1; Orb of Lightning x10,SUCCESS 90% Spero Spera x1; GREAT 10% Spero Spera x1,4010140009;4010145009,16,100
+1014006,NONE,WEAPON,NONE,NONE,0,VIS,15000000,6,Refined Talt x40; Refined Abrasive x300; Refined Etretanium x100; Relic Piece x60; Idge Weapon Blueprint x1; Orb of Psychokinesis x10,SUCCESS 90% Dragonic Bracelet x1; GREAT 10% Dragonic Bracelet x1,4010140010;4010145010,17,100
+1015001,NONE,WEAPON,NONE,NONE,0,VIS,30000000,5,Shiny Talt x30; Shiny Abrasive x100; Shiny Etretanium x50; Claude Weapon Blueprint x1; Soul Stone x40,SUCCESS 90% Orden's Demise x1; GREAT 10% Orden's Demise x1,4010150002;4010155002,18,100
+1021001,NONE,DEFENSE,ARMOR,NONE,0,VIS,800,2,Wood x4; Piece of Leather x2,SUCCESS 90% Mass-produced Metal Armor x1; GREAT 10% Mass-produced Metal Armor x1,4010210010;4010215010,1,100
+1022001,NONE,DEFENSE,ARMOR,NONE,0,VIS,4000,2,Wood x10; Piece of Leather x10,SUCCESS 90% Pioneer Long Coat x1; GREAT 10% Pioneer Long Coat x1,4010220005;4010225005,2,100
+1022002,NONE,DEFENSE,ARMOR,NONE,0,VIS,8000,3,Wood x10; Piece of Leather x10; Shiny Verdant Shard x1,SUCCESS 90% Consolidar Long Coat x1; GREAT 10% Consolidar Long Coat x1,4010220009;4010225009,3,100
+1022003,NONE,DEFENSE,ARMOR,NONE,0,VIS,20000,2,Wood x10; Piece of Leather x15,SUCCESS 90% Pioneer Thick Coat x1; GREAT 10% Pioneer Thick Coat x1,4010220015;4010225015,4,100
+1023001,NONE,DEFENSE,ARMOR,NONE,0,VIS,120000,3,Wood x20; Piece of Leather x55; Satin x10,SUCCESS 90% Arcanero Leather Armor x1; GREAT 10% Arcanero Leather Armor x1,4010230004;4010235004,6,100
+1023002,NONE,DEFENSE,ARMOR,NONE,0,VIS,200000,4,Wood x20; Piece of Leather x55; Satin x10; Shiny Verdant Shard x2,SUCCESS 90% Le Blanc of Cinderella x1; GREAT 10% Le Blanc of Cinderella x1,4010230008;4010235008,7,100
+1023003,NONE,DEFENSE,ARMOR,NONE,0,VIS,280000,4,Wood x20; Piece of Leather x120; Satin x25; Relic Piece x1,SUCCESS 90% Full-plate Mail x1; GREAT 10% Full-plate Mail x1,4010230012;4010235012,8,100
+1023004,NONE,DEFENSE,ARMOR,NONE,0,VIS,520000,5,Wood x20; Piece of Leather x240; Satin x55; Relic Piece x1; Aidanium Piece x5,SUCCESS 90% Justo Leather Armor x1; GREAT 10% Justo Leather Armor x1,4010230015;4010235015,9,100
+1024001,NONE,DEFENSE,ARMOR,NONE,0,VIS,4000000,4,Refined Wood x30; Refined Piece of Leather x80; Refined Satin x25; Idge Armor Blueprint x1,SUCCESS 90% White Serpent Robe x1; GREAT 10% White Serpent Robe x1,4010240003;4010245003,10,100
+1024002,NONE,DEFENSE,ARMOR,NONE,0,VIS,8000000,5,Refined Wood x30; Refined Piece of Leather x200; Refined Satin x55; Relic Piece x25; Idge Armor Blueprint x1,SUCCESS 90% Le Blanc Plate x1; GREAT 10% Le Blanc Plate x1,4010240005;4010245005,11,100
+1024003,NONE,DEFENSE,ARMOR,NONE,0,VIS,12000000,6,Refined Wood x35; Refined Piece of Leather x240; Refined Satin x80; Relic Piece x50; Aidanium x2; Idge Armor Blueprint x2,SUCCESS 90% Elite Ruidestencia x1; GREAT 10% Elite Ruidestencia x1,4010240007;4010245007,12,100
+1025001,NONE,DEFENSE,ARMOR,NONE,0,VIS,64000000,5,Shiny Wood x35; Shiny Piece of Leather x240; Shiny Satin x40; Claude Armor Blueprint x1; Soul Stone x30,SUCCESS 90% Strata Devil Robe x1; GREAT 10% Strata Devil Robe x1,4010250002;4010255002,13,100
+1031001,NONE,DEFENSE,BELT,NONE,0,VIS,650,2,Wood x4; Piece of Leather x2,SUCCESS 90% Training Belt x1; GREAT 10% Training Belt x1,4010310010;4010315010,1,100
+1032001,NONE,DEFENSE,BELT,NONE,0,VIS,3200,2,Wood x10; Piece of Leather x10,SUCCESS 90% Victoria Belt x1; GREAT 10% Victoria Belt x1,4010320005;4010325005,2,100
+1032002,NONE,DEFENSE,BELT,NONE,0,VIS,6500,3,Wood x10; Piece of Leather x10; Shiny Verdant Shard x1,SUCCESS 90% Refined Leather Belt x1; GREAT 10% Refined Leather Belt x1,4010320008;4010325008,3,100
+1032003,NONE,DEFENSE,BELT,NONE,0,VIS,15000,2,Wood x10; Piece of Leather x15,SUCCESS 90% Pioneer Leather Belt x1; GREAT 10% Pioneer Leather Belt x1,4010320013;4010325013,4,100
+1033001,NONE,DEFENSE,BELT,NONE,0,VIS,100000,3,Wood x15; Piece of Leather x45; Satin x10,SUCCESS 90% Belt of Sealed Magic x1; GREAT 10% Belt of Sealed Magic x1,4010330004;4010335004,5,100
+1033002,NONE,DEFENSE,BELT,NONE,0,VIS,150000,4,Wood x15; Piece of Leather x45; Satin x10; Shiny Verdant Shard x2,SUCCESS 90% Divine Metal Belt x1; GREAT 10% Divine Metal Belt x1,4010330008;4010335008,6,100
+1033003,NONE,DEFENSE,BELT,NONE,0,VIS,250000,4,Wood x15; Piece of Leather x100; Satin x20; Relic Piece x1,SUCCESS 90% Leather Belt of Artisan x1; GREAT 10% Leather Belt of Artisan x1,4010330012;4010335012,7,100
+1033004,NONE,DEFENSE,BELT,NONE,0,VIS,400000,5,Wood x15; Piece of Leather x200; Satin x45; Relic Piece x1; Aidanium Piece x4,SUCCESS 90% Violet's Belt x1; GREAT 10% Violet's Belt x1,4010330016;4010335016,8,100
+1034001,NONE,DEFENSE,BELT,NONE,0,VIS,3200000,4,Refined Wood x25; Refined Piece of Leather x65; Refined Satin x25; Idge Armor Blueprint x1,SUCCESS 90% Bellator Belt x1; GREAT 10% Bellator Belt x1,4010340003;4010345003,9,100
+1034002,NONE,DEFENSE,BELT,NONE,0,VIS,6400000,5,Refined Wood x25; Refined Piece of Leather x150; Refined Satin x45; Relic Piece x25; Idge Armor Blueprint x1,SUCCESS 90% Crescendo Leather Belt x1; GREAT 10% Crescendo Leather Belt x1,4010340005;4010345005,10,100
+1034003,NONE,DEFENSE,BELT,NONE,0,VIS,9500000,6,Refined Wood x30; Refined Piece of Leather x200; Refined Satin x65; Relic Piece x50; Aidanium x2; Idge Armor Blueprint x2,SUCCESS 90% Dolores Belt x1; GREAT 10% Dolores Belt x1,4010340007;4010345007,11,100
+1035001,NONE,DEFENSE,BELT,NONE,0,VIS,50000000,5,Shiny Wood x30; Shiny Piece of Leather x200; Shiny Satin x35; Claude Armor Blueprint x1; Soul Stone x25,SUCCESS 90% Croix Schvarlier Belt x1; GREAT 10% Croix Schvarlier Belt x1,4010350002;4010355002,12,100
+1041001,NONE,DEFENSE,GLOVE,NONE,0,VIS,650,2,Wood x4; Piece of Leather x2,SUCCESS 90% Training Gloves x1; GREAT 10% Training Gloves x1,4010410010;4010415010,1,100
+1042001,NONE,DEFENSE,GLOVE,NONE,0,VIS,3200,2,Wood x10; Piece of Leather x10,SUCCESS 90% High-quality Leather Gloves x1; GREAT 10% High-quality Leather Gloves x1,4010420005;4010425005,2,100
+1042002,NONE,DEFENSE,GLOVE,NONE,0,VIS,6500,3,Wood x10; Piece of Leather x10; Shiny Verdant Shard x1,SUCCESS 90% Pioneer Support Magic Gloves x1; GREAT 10% Pioneer Support Magic Gloves x1,4010420009;4010425009,3,100
+1042003,NONE,DEFENSE,GLOVE,NONE,0,VIS,15000,2,Wood x10; Piece of Leather x15,SUCCESS 90% Gloria Gloves x1; GREAT 10% Gloria Gloves x1,4010420015;4010425015,4,100
+1043001,NONE,DEFENSE,GLOVE,NONE,0,VIS,100000,3,Wood x15; Piece of Leather x45; Satin x10,SUCCESS 90% Leather Gloves of Artisan x1; GREAT 10% Leather Gloves of Artisan x1,4010430004;4010435004,5,100
+1043002,NONE,DEFENSE,GLOVE,NONE,0,VIS,150000,4,Wood x15; Piece of Leather x45; Satin x10; Shiny Verdant Shard x2,SUCCESS 90% Zodiac Gloves x1; GREAT 10% Zodiac Gloves x1,4010430008;4010435008,6,100
+1043003,NONE,DEFENSE,GLOVE,NONE,0,VIS,250000,4,Wood x15; Piece of Leather x100; Satin x20; Relic Piece x1,SUCCESS 90% Desapio Gloves x1; GREAT 10% Desapio Gloves x1,4010430013;4010435013,7,100
+1043004,NONE,DEFENSE,GLOVE,NONE,0,VIS,400000,5,Wood x15; Piece of Leather x200; Satin x45; Relic Piece x1; Aidanium Piece x4,SUCCESS 90% Divine Gloves x1; GREAT 10% Divine Gloves x1,4010430015;4010435015,8,100
+1044001,NONE,DEFENSE,GLOVE,NONE,0,VIS,3200000,4,Refined Wood x25; Refined Piece of Leather x65; Refined Satin x25; Idge Armor Blueprint x1,SUCCESS 90% Angelus Gloves x1; GREAT 10% Angelus Gloves x1,4010440003;4010445003,9,100
+1044002,NONE,DEFENSE,GLOVE,NONE,0,VIS,6400000,5,Refined Wood x25; Refined Piece of Leather x150; Refined Satin x45; Relic Piece x25; Idge Armor Blueprint x1,SUCCESS 90% Marina Chaos Gloves x1; GREAT 10% Marina Chaos Gloves x1,4010440005;4010445005,10,100
+1044003,NONE,DEFENSE,GLOVE,NONE,0,VIS,9500000,6,Refined Wood x30; Refined Piece of Leather x200; Refined Satin x65; Relic Piece x50; Aidanium x2; Idge Armor Blueprint x2,SUCCESS 90% Fantasia Gloves x1; GREAT 10% Fantasia Gloves x1,4010440007;4010445007,11,100
+1045001,NONE,DEFENSE,GLOVE,NONE,0,VIS,50000000,5,Shiny Wood x30; Shiny Piece of Leather x200; Shiny Satin x35; Claude Armor Blueprint x1; Soul Stone x25,SUCCESS 90% Gerero's Power Gloves x1; GREAT 10% Gerero's Power Gloves x1,4010450002;4010455002,12,100
+1051001,NONE,DEFENSE,SHOES,NONE,0,VIS,650,2,Wood x4; Piece of Leather x2,SUCCESS 90% Low-end Boots x1; GREAT 10% Low-end Boots x1,4010510010;4010515010,1,100
+1052001,NONE,DEFENSE,SHOES,NONE,0,VIS,3200,2,Wood x10; Piece of Leather x10,SUCCESS 90% Strange Boots of Nomadic Merchant x1; GREAT 10% Strange Boots of Nomadic Merchant x1,4010520005;4010525005,2,100
+1052002,NONE,DEFENSE,SHOES,NONE,0,VIS,6500,3,Wood x10; Piece of Leather x10; Shiny Verdant Shard x1,SUCCESS 90% Elite Hard Boots x1; GREAT 10% Elite Hard Boots x1,4010520008;4010525008,3,100
+1052003,NONE,DEFENSE,SHOES,NONE,0,VIS,15000,2,Wood x10; Piece of Leather x15,SUCCESS 90% Luxurious Boots of Nomadic Merchant x1; GREAT 10% Luxurious Boots of Nomadic Merchant x1,4010520014;4010525014,4,100
+1053001,NONE,DEFENSE,SHOES,NONE,0,VIS,100000,3,Wood x15; Piece of Leather x45; Satin x10,SUCCESS 90% Elite Bristia Boots x1; GREAT 10% Elite Bristia Boots x1,4010530004;4010535004,5,100
+1053002,NONE,DEFENSE,SHOES,NONE,0,VIS,150000,4,Wood x15; Piece of Leather x45; Satin x10; Shiny Verdant Shard x2,SUCCESS 90% Violet's Boots x1; GREAT 10% Violet's Boots x1,4010530008;4010535008,6,100
+1053003,NONE,DEFENSE,SHOES,NONE,0,VIS,250000,4,Wood x15; Piece of Leather x100; Satin x20; Relic Piece x1,SUCCESS 90% Boots of Ancient Mercenary x1; GREAT 10% Boots of Ancient Mercenary x1,4010530013;4010535013,7,100
+1053004,NONE,DEFENSE,SHOES,NONE,0,VIS,400000,5,Wood x15; Piece of Leather x200; Satin x45; Relic Piece x1; Aidanium Piece x4,SUCCESS 90% Bounty Hunter Boots x1; GREAT 10% Bounty Hunter Boots x1,4010530015;4010535015,8,100
+1054001,NONE,DEFENSE,SHOES,NONE,0,VIS,3200000,4,Refined Wood x25; Refined Piece of Leather x65; Refined Satin x25; Idge Armor Blueprint x1,SUCCESS 90% Angelus Boots x1; GREAT 10% Angelus Boots x1,4010540003;4010545003,9,100
+1054002,NONE,DEFENSE,SHOES,NONE,0,VIS,6400000,5,Refined Wood x25; Refined Piece of Leather x150; Refined Satin x45; Relic Piece x25; Idge Armor Blueprint x1,SUCCESS 90% Blanc Soldato Boots x1; GREAT 10% Blanc Soldato Boots x1,4010540005;4010545005,10,100
+1054003,NONE,DEFENSE,SHOES,NONE,0,VIS,9500000,6,Refined Wood x30; Refined Piece of Leather x200; Refined Satin x65; Relic Piece x50; Aidanium x2; Idge Armor Blueprint x2,SUCCESS 90% Black Serpent Boots x1; GREAT 10% Black Serpent Boots x1,4010540007;4010545007,11,100
+1055001,NONE,DEFENSE,SHOES,NONE,0,VIS,50000000,5,Shiny Wood x30; Shiny Piece of Leather x200; Shiny Satin x35; Claude Armor Blueprint x1; Soul Stone x25,SUCCESS 90% Claude Metal Boots x1; GREAT 10% Claude Metal Boots x1,4010550002;4010555002,12,100
+1061001,NONE,ACCESSARY,EARRING,NONE,0,VIS,650,2,Gemstone x4; Crystal x2,SUCCESS 90% Colorless Earring x1; GREAT 10% Colorless Earring x1,4010610010;4010615010,1,100
+1062001,NONE,ACCESSARY,EARRING,NONE,0,VIS,3200,2,Gemstone x10; Crystal x10,SUCCESS 90% Icy Pick Earrings of Nomadic Merchant x1; GREAT 10% Icy Pick Earrings of Nomadic Merchant x1,4010620005;4010625005,2,100
+1062002,NONE,ACCESSARY,EARRING,NONE,0,VIS,6500,3,Gemstone x10; Crystal x10; Shiny Verdant Shard x1,SUCCESS 90% Flaming Sunset Earrings of Nomadic Merchant x1; GREAT 10% Flaming Sunset Earrings of Nomadic Merchant x1,4010620008;4010625008,3,100
+1062003,NONE,ACCESSARY,EARRING,NONE,0,VIS,15000,2,Gemstone x10; Crystal x15,SUCCESS 90% Golden Wave Earrings of Nomadic Merchant x1; GREAT 10% Golden Wave Earrings of Nomadic Merchant x1,4010620014;4010625014,4,100
+1063001,NONE,ACCESSARY,EARRING,NONE,0,VIS,100000,3,Gemstone x20; Crystal x35; Ingot x10,SUCCESS 90% Revelation of Abyss x1; GREAT 10% Revelation of Abyss x1,4010630004;4010635004,5,100
+1063002,NONE,ACCESSARY,EARRING,NONE,0,VIS,150000,4,Gemstone x20; Crystal x35; Ingot x10; Shiny Verdant Shard x2,SUCCESS 90% Violet's Earring x1; GREAT 10% Violet's Earring x1,4010630007;4010635007,6,100
+1063003,NONE,ACCESSARY,EARRING,NONE,0,VIS,250000,4,Gemstone x20; Crystal x80; Ingot x15; Chalcedony x1,SUCCESS 90% Hope of Argus x1; GREAT 10% Hope of Argus x1,4010630012;4010635012,7,100
+1063004,NONE,ACCESSARY,EARRING,NONE,0,VIS,400000,5,Gemstone x20; Crystal x150; Ingot x35; Chalcedony x1; Aidanium Piece x4,SUCCESS 90% Priest's Earring x1; GREAT 10% Priest's Earring x1,4010630015;4010635015,8,100
+1064001,NONE,ACCESSARY,EARRING,NONE,0,VIS,3200000,4,Refined Gemstone x30; Refined Crystal x50; Refined Ingot x20; Idge Accessory Blueprint x1,SUCCESS 90% Checkmate Earring x1; GREAT 10% Checkmate Earring x1,4010640003;4010645003,9,100
+1064002,NONE,ACCESSARY,EARRING,NONE,0,VIS,6400000,5,Refined Gemstone x30; Refined Crystal x120; Refined Ingot x35; Chalcedony x20; Idge Accessory Blueprint x1,SUCCESS 90% Angelus Earring x1; GREAT 10% Angelus Earring x1,4010640005;4010645005,10,100
+1064003,NONE,ACCESSARY,EARRING,NONE,0,VIS,9500000,6,Refined Gemstone x35; Refined Crystal x160; Refined Ingot x50; Chalcedony x40; Aidanium x2; Idge Accessory Blueprint x2,SUCCESS 90% Bellator Earring x1; GREAT 10% Bellator Earring x1,4010640007;4010645007,11,100
+1065001,NONE,ACCESSARY,EARRING,NONE,0,VIS,10000000,6,Shiny Gemstone x35; Shiny Crystal x160; Shiny Ingot x30; Claude Accessory Blueprint x1; Soul Stone x25; Orb of Fire x10,SUCCESS 90% Yellow Iskra Earring x1; GREAT 10% Yellow Iskra Earring x1,4010650002;4010655002,13,100
+1071001,NONE,ACCESSARY,NECKLACE,NONE,0,VIS,650,2,Gemstone x4; Crystal x2,SUCCESS 90% Amethyst Necklace x1; GREAT 10% Amethyst Necklace x1,4010710010;4010715010,1,100
+1072001,NONE,ACCESSARY,NECKLACE,NONE,0,VIS,3200,2,Gemstone x10; Crystal x10,SUCCESS 90% Refined Crystal Necklace x1; GREAT 10% Refined Crystal Necklace x1,4010720005;4010725005,2,100
+1072002,NONE,ACCESSARY,NECKLACE,NONE,0,VIS,6500,3,Gemstone x10; Crystal x10; Shiny Verdant Shard x1,SUCCESS 90% Rippling Necklace of Nomadic Merchant x1; GREAT 10% Rippling Necklace of Nomadic Merchant x1,4010720008;4010725008,3,100
+1072003,NONE,ACCESSARY,NECKLACE,NONE,0,VIS,15000,2,Gemstone x10; Crystal x15,SUCCESS 90% Mysterious Crystal Necklace x1; GREAT 10% Mysterious Crystal Necklace x1,4010720014;4010725014,4,100
+1073001,NONE,ACCESSARY,NECKLACE,NONE,0,VIS,100000,3,Gemstone x20; Crystal x35; Ingot x10,SUCCESS 90% Shabbier Bounty Hunter Necklace x1; GREAT 10% Shabbier Bounty Hunter Necklace x1,4010730004;4010735004,5,100
+1073002,NONE,ACCESSARY,NECKLACE,NONE,0,VIS,150000,4,Gemstone x20; Crystal x35; Ingot x10; Shiny Verdant Shard x2,SUCCESS 90% Fighting Spirit of Desapio x1; GREAT 10% Fighting Spirit of Desapio x1,4010730007;4010735007,6,100
+1073003,NONE,ACCESSARY,NECKLACE,NONE,0,VIS,250000,4,Gemstone x20; Crystal x80; Ingot x15; Chalcedony x1,SUCCESS 90% High Quality Necklace of Artisan x1; GREAT 10% High Quality Necklace of Artisan x1,4010730011;4010735011,7,100
+1073004,NONE,ACCESSARY,NECKLACE,NONE,0,VIS,400000,5,Gemstone x20; Crystal x150; Ingot x35; Chalcedony x1; Aidanium Piece x4,SUCCESS 90% Elite Bristia Necklace x1; GREAT 10% Elite Bristia Necklace x1,4010730014;4010735014,8,100
+1074001,NONE,ACCESSARY,NECKLACE,NONE,0,VIS,3200000,4,Refined Gemstone x30; Refined Crystal x50; Refined Ingot x20; Idge Accessory Blueprint x1,SUCCESS 90% Shabby Evil Necklace x1; GREAT 10% Shabby Evil Necklace x1,4010740003;4010745003,9,100
+1074002,NONE,ACCESSARY,NECKLACE,NONE,0,VIS,6400000,5,Refined Gemstone x30; Refined Crystal x120; Refined Ingot x35; Chalcedony x20; Idge Accessory Blueprint x1,SUCCESS 90% Angelus Necklace x1; GREAT 10% Angelus Necklace x1,4010740005;4010745005,10,100
+1074003,NONE,ACCESSARY,NECKLACE,NONE,0,VIS,9500000,6,Refined Gemstone x35; Refined Crystal x160; Refined Ingot x50; Chalcedony x40; Aidanium x2; Idge Accessory Blueprint x2,SUCCESS 90% Crescendo Necklace x1; GREAT 10% Crescendo Necklace x1,4010740007;4010745007,11,100
+1075001,NONE,ACCESSARY,NECKLACE,NONE,0,VIS,10000000,5,Shiny Gemstone x35; Shiny Crystal x160; Shiny Ingot x30; Claude Accessory Blueprint x1; Soul Stone x25,SUCCESS 90% Sheol's Mixed Necklace x1; GREAT 10% Sheol's Mixed Necklace x1,4010750002;4010755002,13,100
+1081001,NONE,ACCESSARY,RING,NONE,0,VIS,650,2,Gemstone x4; Crystal x2,SUCCESS 90% Golden Ring x1; GREAT 10% Golden Ring x1,4010810010;4010815010,1,100
+1082001,NONE,ACCESSARY,RING,NONE,0,VIS,3200,2,Gemstone x10; Crystal x10,SUCCESS 90% Unique Crystal Ring x1; GREAT 10% Unique Crystal Ring x1,4010820005;4010825005,2,100
+1082002,NONE,ACCESSARY,RING,NONE,0,VIS,6500,3,Gemstone x10; Crystal x10; Shiny Verdant Shard x1,SUCCESS 90% Tidal Ring of Nomadic Merchant x1; GREAT 10% Tidal Ring of Nomadic Merchant x1,4010820008;4010825008,3,100
+1082003,NONE,ACCESSARY,RING,NONE,0,VIS,15000,2,Gemstone x10; Crystal x15,SUCCESS 90% Wallon Ring x1; GREAT 10% Wallon Ring x1,4010820014;4010825014,4,100
+1083001,NONE,ACCESSARY,RING,NONE,0,VIS,100000,3,Gemstone x20; Crystal x35; Ingot x10,SUCCESS 90% Bounty Hunter Ring x1; GREAT 10% Bounty Hunter Ring x1,4010830004;4010835004,6,100
+1083002,NONE,ACCESSARY,RING,NONE,0,VIS,150000,4,Gemstone x20; Crystal x35; Ingot x10; Shiny Verdant Shard x2,SUCCESS 90% Bristia Ring x1; GREAT 10% Bristia Ring x1,4010830007;4010835007,7,100
+1083003,NONE,ACCESSARY,RING,NONE,0,VIS,250000,4,Gemstone x20; Crystal x80; Ingot x15; Chalcedony x1,SUCCESS 90% Cut Bounty Hunter Ring x1; GREAT 10% Cut Bounty Hunter Ring x1,4010830011;4010835011,8,100
+1083004,NONE,ACCESSARY,RING,NONE,0,VIS,400000,5,Gemstone x20; Crystal x150; Ingot x35; Chalcedony x1; Aidanium Piece x4,SUCCESS 90% High Quality Ring of Artisan x1; GREAT 10% High Quality Ring of Artisan x1,4010830013;4010835013,9,100
+1084001,NONE,ACCESSARY,RING,NONE,0,VIS,3200000,4,Refined Gemstone x30; Refined Crystal x50; Refined Ingot x20; Idge Accessory Blueprint x1,SUCCESS 90% Angelus Ring x1; GREAT 10% Angelus Ring x1,4010840003;4010845003,10,100
+1084002,NONE,ACCESSARY,RING,NONE,0,VIS,6400000,5,Refined Gemstone x30; Refined Crystal x120; Refined Ingot x35; Chalcedony x20; Idge Accessory Blueprint x1,SUCCESS 90% Stalemate Ring x1; GREAT 10% Stalemate Ring x1,4010840005;4010845005,11,100
+1084003,NONE,ACCESSARY,RING,NONE,0,VIS,9500000,6,Refined Gemstone x35; Refined Crystal x160; Refined Ingot x50; Chalcedony x40; Aidanium x2; Idge Accessory Blueprint x2,SUCCESS 90% Noir Soldato Ring x1; GREAT 10% Noir Soldato Ring x1,4010840007;4010845007,12,100
+1085001,NONE,ACCESSARY,RING,NONE,0,VIS,10000000,5,Shiny Gemstone x35; Shiny Crystal x160; Shiny Ingot x30; Claude Accessory Blueprint x1; Soul Stone x25,SUCCESS 90% Viscount Montoro Ring x1; GREAT 10% Viscount Montoro Ring x1,4010850002;4010855002,14,100
+1101001,NONE,BACK,BACK,NONE,0,VIS,3200,1,Piece of Silk x60,SUCCESS 100% Andre's Chest x1,4020710281,1,-1
+1102001,NONE,BACK,BACK,NONE,0,VIS,15000,1,Shiny Piece of Silk x35,SUCCESS 100% Shiny Andre's Chest x1,4020710291,2,-1
+1103001,NONE,BACK,BACK,NONE,0,VIS,400000,1,Colorful Piece of Silk x25,SUCCESS 100% Ornate Andre's Chest x1,4020710301,3,-1
+1104001,NONE,BACK,BACK,NONE,0,VIS,3200000,1,Brilliant Piece of Silk x15,SUCCESS 100% Brilliant Andre's Chest x1,4020710311,4,-1
+1105001,NONE,BACK,BACK,NONE,0,VIS,10000000,1,Legendary Piece of Silk x10,SUCCESS 100% Legendary Andre's Chest x1,4020710321,5,-1
+7011001,NONE,ETC,MATERIAL,NONE,0,VIS,5000,1,Abrasive x20,SUCCESS 100% Refined Abrasive x1,4070110007,2,-1
+7011002,NONE,ETC,MATERIAL,NONE,0,VIS,5000,1,Piece of Leather x20,SUCCESS 100% Refined Piece of Leather x1,4070110008,2,-1
+7011003,NONE,ETC,MATERIAL,NONE,0,VIS,5000,1,Crystal x20,SUCCESS 100% Refined Crystal x1,4070110009,2,-1
+7011004,NONE,ETC,MATERIAL,NONE,0,VIS,50000,1,Refined Abrasive x10,SUCCESS 100% Shiny Abrasive x1,4070110013,3,-1
+7011005,NONE,ETC,MATERIAL,NONE,0,VIS,50000,1,Refined Piece of Leather x10,SUCCESS 100% Shiny Piece of Leather x1,4070110014,3,-1
+7011006,NONE,ETC,MATERIAL,NONE,0,VIS,50000,1,Refined Crystal x10,SUCCESS 100% Shiny Crystal x1,4070110015,3,-1
+7011007,NONE,ETC,MATERIAL,NONE,0,VIS,100000,1,Aidanium Piece x40,SUCCESS 100% Aidanium x1,4070130002,8,-1
+7011008,NONE,ETC,MATERIAL,NONE,0,VIS,10000,1,Talt x20,SUCCESS 85% Refined Talt x1; GREAT 15% Refined Talt x2,4070110010;4070110010,2,-1
+7011009,NONE,ETC,MATERIAL,NONE,0,VIS,10000,1,Wood x20,SUCCESS 85% Refined Wood x1; GREAT 15% Refined Wood x2,4070110011;4070110011,2,-1
+7011010,NONE,ETC,MATERIAL,NONE,0,VIS,10000,1,Gemstone x20,SUCCESS 85% Refined Gemstone x1; GREAT 15% Refined Gemstone x2,4070110012;4070110012,2,-1
+7011011,NONE,ETC,MATERIAL,NONE,0,VIS,100000,1,Refined Talt x10,SUCCESS 85% Shiny Talt x1; GREAT 15% Shiny Talt x2,4070110016;4070110016,3,-1
+7011012,NONE,ETC,MATERIAL,NONE,0,VIS,100000,1,Refined Wood x10,SUCCESS 85% Shiny Wood x1; GREAT 15% Shiny Wood x2,4070110017;4070110017,3,-1
+7011013,NONE,ETC,MATERIAL,NONE,0,VIS,100000,1,Refined Gemstone x10,SUCCESS 85% Shiny Gemstone x1; GREAT 15% Shiny Gemstone x2,4070110018;4070110018,3,-1
+7011014,NONE,ETC,MATERIAL,NONE,0,VIS,10000,1,Etretanium x20,SUCCESS 100% Refined Etretanium x1,4070120004,6,-1
+7011015,NONE,ETC,MATERIAL,NONE,0,VIS,10000,1,Satin x20,SUCCESS 100% Refined Satin x1,4070120005,6,-1
+7011016,NONE,ETC,MATERIAL,NONE,0,VIS,10000,1,Ingot x20,SUCCESS 100% Refined Ingot x1,4070120006,6,-1
+7011017,NONE,ETC,MATERIAL,NONE,0,VIS,100000,1,Refined Etretanium x10,SUCCESS 100% Shiny Etretanium x1,4070120007,7,-1
+7011018,NONE,ETC,MATERIAL,NONE,0,VIS,100000,1,Refined Satin x10,SUCCESS 100% Shiny Satin x1,4070120008,7,-1
+7011019,NONE,ETC,MATERIAL,NONE,0,VIS,100000,1,Refined Ingot x10,SUCCESS 100% Shiny Ingot x1,4070120009,7,-1
+7011029,NONE,ETC,MATERIAL,NONE,0,VIS,100000,1,Orb of Fire Piece x20,FAIL 60% Orb of Fire Piece x4-6; SUCCESS 40% Orb of Fire x1,4070140011;4070140007,11,-1
+7011030,NONE,ETC,MATERIAL,NONE,0,VIS,100000,1,Orb of Ice Piece x20,FAIL 60% Orb of Ice Piece x4-6; SUCCESS 40% Orb of Ice x1,4070140012;4070140008,11,-1
+7011031,NONE,ETC,MATERIAL,NONE,0,VIS,100000,1,Orb of Lightning Piece x20,FAIL 60% Orb of Lightning Piece x4-6; SUCCESS 40% Orb of Lightning x1,4070140013;4070140009,11,-1
+7011032,NONE,ETC,MATERIAL,NONE,0,VIS,100000,1,Orb of Psychokinesis Piece x20,FAIL 60% Orb of Psychokinesis Piece x4-6; SUCCESS 40% Orb of Psychokinesis x1,4070140014;4070140010,11,-1
+7011037,NONE,ETC,MATERIAL,NONE,0,VIS,500000,2,Normal Costume Ticket x2; Sewing Box x1,SUCCESS 100% Special Costume Ticket x1,4022410001,4,-1
+7011038,NONE,ETC,MATERIAL,NONE,0,VIS,150000,1,Hatching Catalyst x10,SUCCESS 100% Hatching Tonic x1,4070111002,1,-1
+7011020,NONE,ETC,BLUEPRINT,NONE,0,VIS,100000,1,Idge Weapon Blueprint Piece x50,SUCCESS 100% Idge Weapon Blueprint x1,4070140001,1,-1
+7011021,NONE,ETC,BLUEPRINT,NONE,0,VIS,100000,1,Idge Armor Blueprint Piece x50,SUCCESS 100% Idge Armor Blueprint x1,4070140002,1,-1
+7011022,NONE,ETC,BLUEPRINT,NONE,0,VIS,100000,1,Idge Accessory Blueprint Piece x50,SUCCESS 100% Idge Accessory Blueprint x1,4070140003,1,-1
+7011023,NONE,ETC,BLUEPRINT,NONE,0,VIS,100000,1,Claude Weapon Blueprint Piece x50,SUCCESS 100% Claude Weapon Blueprint x1,4070150001,2,-1
+7011024,NONE,ETC,BLUEPRINT,NONE,0,VIS,100000,1,Claude Armor Blueprint Piece x50,SUCCESS 100% Claude Armor Blueprint x1,4070150002,2,-1
+7011025,NONE,ETC,BLUEPRINT,NONE,0,VIS,100000,1,Claude Accessory Blueprint Piece x50,SUCCESS 100% Claude Accessory Blueprint x1,4070150003,2,-1
+7011033,NONE,ETC,PIONEER,NONE,0,VIS,1000000,2,Constellation Map (Cite de Reboldoeux) x500; Constellation Sphere (Cite de Reboldoeux) x50,FAIL 70% Constellation Map (Cite de Reboldoeux) x50; SUCCESS 30% Milky Way's Blessing (Cite de Reboldoeux) x1,4070110501;4070140015,1,-1
+7011034,NONE,ETC,PIONEER,NONE,0,VIS,1000000,2,Constellation Chart (The Port of Coimbra) x500; Constellation Compass (The Port of Coimbra) x50,FAIL 70% Constellation Chart (The Port of Coimbra) x50; SUCCESS 30% Milky Way's Blessing (The Port of Coimbra) x1,4070110502;4070140016,2,-1
+7011035,NONE,ETC,PIONEER,NONE,0,VIS,1000000,2,Constellation Dice (City of Auch) x500; Constellation Pendulum (City of Auch) x50,FAIL 70% Constellation Dice (City of Auch) x50; SUCCESS 30% Milky Way's Blessing (Auch) x1,4070110503;4070140017,3,-1
+7022001,NONE,ETC,ENCHANT_STONE,NONE,0,VIS,50000,1,Fortification Chip x20,SUCCESS 100% Fortification Chip (High Level) x1,4050710002,1,-1
+7024001,NONE,ETC,PET_INCUBATION_EGG,NONE,0,VIS,2000,2,Lupino's Egg x2; Hatching Tonic x2,SUCCESS 100% Shiny Lupino's Egg x1,4051820001,1,-1
+7024002,NONE,ETC,PET_INCUBATION_EGG,NONE,0,VIS,20000,2,Shiny Lupino's Egg x2; Hatching Tonic x4,SUCCESS 100% Gorgeous Lupino's Egg x1,4051830001,2,-1
+7024003,NONE,ETC,PET_INCUBATION_EGG,NONE,0,VIS,60000,3,Gorgeous Lupino's Egg x2; Hatching Tonic x6; Hatching Catalyst x2,SUCCESS 100% Brilliant Lupino's Egg x1,4051840001,3,-1
+7020064,NONE,ETC,EXP_ITEM,NONE,0,VIS,5000000,1,Seal of Honor x20,SUCCESS 100% Hero Piece RandomBox of Ages x1,4020714001,1,-1
+7020065,NONE,ETC,EXP_ITEM,NONE,0,VIS,5000000,1,Seal of Honor x20,SUCCESS 100% Hero Piece RandomBox of Hellfire x1,4020714011,1,-1
+7020066,NONE,ETC,EXP_ITEM,NONE,0,VIS,5000000,1,Seal of Honor x20,SUCCESS 100% Hero Piece RandomBox of Floods x1,4020714021,1,-1
+7020067,NONE,ETC,EXP_ITEM,NONE,0,VIS,5000000,1,Seal of Honor x20,SUCCESS 100% Hero Piece RandomBox of Forests x1,4020714031,1,-1
+7020068,NONE,ETC,EXP_ITEM,NONE,0,VIS,5000000,1,Seal of Honor x20,SUCCESS 100% Hero Piece RandomBox of Hearts x1,4020714041,1,-1
+7020069,NONE,ETC,EXP_ITEM,NONE,0,VIS,5000000,1,Seal of Honor x20,SUCCESS 100% Hero Piece RandomBox of Earth x1,4020714051,1,-1
+7020070,NONE,ETC,EXP_ITEM,NONE,0,VIS,5000000,1,Seal of Honor x20,SUCCESS 100% Hero Piece RandomBox of Solitude x1,4020714061,1,-1
+7050001,NONE,ETC,PET_COMPLETION,NONE,0,VIS,30000000,1,Bond of Fate x2700,SUCCESS 100% Token of Glory Hero Pet Summon Ticket x1,4020746001,1,-1
+7050002,NONE,ETC,PET_COMPLETION,NONE,0,VIS,300000000,2,Bond of Fate x9000; Flame of Life x9000,SUCCESS 100% item 4020756001 x1,4020756001,2,-1
+200000009,GUILD,GUILD,NORMAL,NONE,0,NONE,0,5,Refined Abrasive x100; Refined Piece of Leather x100; Refined Crystal x100; Refined Talt x100; Refined Wood x100,SUCCESS 100% Faction Dungeon Opening Ticket x1,4050911001,0,-1
+200000011,GUILD,GUILD,NORMAL,GUILD_LEVEL,5,NONE,0,5,Refined Etretanium x100; Refined Satin x100; Refined Ingot x100; Chalcedony x100; Shiny Verdant Shard x50,SUCCESS 100% Declare Hostility Ticket x1,4051811001,0,-1

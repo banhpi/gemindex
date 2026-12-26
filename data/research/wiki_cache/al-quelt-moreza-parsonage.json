@@ -1,0 +1,554 @@
+{
+  "id": "m8",
+  "name": "Al Quelt Moreza Parsonage",
+  "kind": "dungeon",
+  "area": "Cite de Reboldoeux",
+  "slug": "al-quelt-moreza-parsonage",
+  "level_range": "24 ~ LV.26",
+  "region": "Cite de Reboldoeux",
+  "zone_images": [
+    "/img/mapzones/alqueltmorezadungeon3_01.webp"
+  ],
+  "art": "/img/maps/alqueltmorezadungeon3_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_VedanobahKnight_Normal.webp",
+      "grade": "Normal",
+      "level": 24,
+      "internal_name": "MONSTER_NAME_46"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_HereticRusty_Normal.webp",
+      "grade": "Normal",
+      "level": 24,
+      "internal_name": "MONSTER_NAME_57"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Zealot_Normal.webp",
+      "grade": "Normal",
+      "level": 24,
+      "internal_name": "MONSTER_NAME_50"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Heretic_Normal.webp",
+      "grade": "Normal",
+      "level": 24,
+      "internal_name": "MONSTER_NAME_55"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_FanaticRusty_Normal.webp",
+      "grade": "Normal",
+      "level": 25,
+      "internal_name": "MONSTER_NAME_60"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Zealot_Normal.webp",
+      "grade": "Elite",
+      "level": 26,
+      "internal_name": "MONSTER_NAME_51"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Heretic_Normal.webp",
+      "grade": "Elite",
+      "level": 26,
+      "internal_name": "MONSTER_NAME_56"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_HuganoidNesthair_FieldBoss.webp",
+      "grade": "Field Boss",
+      "level": 28,
+      "internal_name": "MONSTER_NAME_64"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Al Quelt Moreza Parsonage C Zone",
+      "level_range": "25 ~ 26",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_60",
+          "name": "Rusty Fanatic",
+          "image": "/img/monsters/SPR_Icon_MON_FanaticRusty_Normal.webp",
+          "level": 25,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010510005",
+            "4010220004",
+            "4010330003",
+            "4010430005",
+            "4020110001",
+            "4050210001",
+            "4070110005",
+            "4070110006",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_66",
+          "name": "Mask Raider",
+          "image": "/img/monsters/SPR_Icon_MON_Masquerader_Normal.webp",
+          "level": 25,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010810005",
+            "4010320004",
+            "4010330003",
+            "4010830002",
+            "4020510001",
+            "4020510004",
+            "4050710001",
+            "4070110004",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_51",
+          "name": "Elite Zealot",
+          "image": "/img/monsters/SPR_Icon_MON_Zealot_Normal.webp",
+          "level": 26,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010130002",
+            "4010220004",
+            "4010610005",
+            "4010520002",
+            "4010630003",
+            "4020510002",
+            "4020510003",
+            "4050310001",
+            "4070110004",
+            "4070110005"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Al Quelt Moreza Parsonage Zone A",
+      "level_range": "24 ~ 24",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_35",
+          "name": "Hell Hound",
+          "image": "/img/monsters/SPR_Icon_MON_Hound_Normal.webp",
+          "level": 24,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010510005",
+            "4010810005",
+            "4010730003",
+            "4010140002",
+            "4010370001",
+            "4050210001",
+            "4070120002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_46",
+          "name": "Vedanova Warrior",
+          "image": "/img/monsters/SPR_Icon_MON_VedanobahKnight_Normal.webp",
+          "level": 24,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010810005",
+            "4051820001",
+            "4010910007",
+            "4010430005",
+            "4010730003",
+            "4010830002",
+            "4020510001",
+            "4020510004",
+            "4050210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_57",
+          "name": "Rusty Heretic",
+          "image": "/img/monsters/SPR_Icon_MON_HereticRusty_Normal.webp",
+          "level": 24,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010610005",
+            "4010320004",
+            "4010230005",
+            "4010530003",
+            "4010470001",
+            "4050310001",
+            "4070110005",
+            "4070110006",
+            "4021210001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Al Quelt Moreza Parsonage Zone B",
+      "level_range": "24 ~ 24",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_35",
+          "name": "Hell Hound",
+          "image": "/img/monsters/SPR_Icon_MON_Hound_Normal.webp",
+          "level": 24,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010810005",
+            "4010510005",
+            "4010730003",
+            "4010140002",
+            "4010370001",
+            "4050210001",
+            "4070120002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_50",
+          "name": "Zealot",
+          "image": "/img/monsters/SPR_Icon_MON_Zealot_Normal.webp",
+          "level": 24,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010130002",
+            "4010510005",
+            "4010910007",
+            "4010630003",
+            "4020110001",
+            "4050710001",
+            "4070110004",
+            "4070110005"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_55",
+          "name": "Heretic",
+          "image": "/img/monsters/SPR_Icon_MON_Heretic_Normal.webp",
+          "level": 24,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010610005",
+            "4010520002",
+            "4010130002",
+            "4020110001",
+            "4020510002",
+            "4020510003",
+            "4050310001",
+            "4070110004",
+            "4070110005"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Al Quelt Moreza Parsonage Zone D",
+      "level_range": "25 ~ 26",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_60",
+          "name": "Rusty Fanatic",
+          "image": "/img/monsters/SPR_Icon_MON_FanaticRusty_Normal.webp",
+          "level": 25,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010510005",
+            "4010220004",
+            "4010330003",
+            "4010430005",
+            "4020110001",
+            "4050210001",
+            "4070110005",
+            "4070110006",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_66",
+          "name": "Mask Raider",
+          "image": "/img/monsters/SPR_Icon_MON_Masquerader_Normal.webp",
+          "level": 25,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010810005",
+            "4010320004",
+            "4010330003",
+            "4010830002",
+            "4020510001",
+            "4020510004",
+            "4050710001",
+            "4070110004",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_56",
+          "name": "Elite Heretic",
+          "image": "/img/monsters/SPR_Icon_MON_Heretic_Normal.webp",
+          "level": 26,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010220004",
+            "4010510005",
+            "4010230005",
+            "4010530003",
+            "4020110001",
+            "4020510001",
+            "4020510004",
+            "4070110005",
+            "4070110006",
+            "4021210001"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "internal_name": "MONSTER_NAME_64",
+      "name": "Bird's Nest Head Giant",
+      "image": "/img/monsters/SPR_Icon_MON_HuganoidNesthair_FieldBoss.webp",
+      "level": 28,
+      "type": "Field Boss",
+      "role": "boss"
+    }
+  ],
+  "drops": [
+    {
+      "item_id": "4010140002",
+      "item_name": "Tyrant Crossbow",
+      "image": "/img/items/4010140002.webp",
+      "zones": "Al Quelt Moreza Parsonage Zone A, Al Quelt Moreza Parsonage Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010370001",
+      "item_name": "Archbishop’s Will",
+      "image": "/img/items/4010370001.webp",
+      "zones": "Al Quelt Moreza Parsonage Zone A, Al Quelt Moreza Parsonage Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010470001",
+      "item_name": "Archbishop’s Wish",
+      "image": "/img/items/4010470001.webp",
+      "zones": "Al Quelt Moreza Parsonage Zone A",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010130002",
+      "item_name": "Barkir Shotgun",
+      "image": "/img/items/4010130002.webp",
+      "zones": "Al Quelt Moreza Parsonage Zone B, Al Quelt Moreza Parsonage C Zone",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010330003",
+      "item_name": "Violet’s Shabby Belt",
+      "image": "/img/items/4010330003.webp",
+      "zones": "Al Quelt Moreza Parsonage C Zone, Al Quelt Moreza Parsonage Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010430005",
+      "item_name": "Hard Bristia Gloves",
+      "image": "/img/items/4010430005.webp",
+      "zones": "Al Quelt Moreza Parsonage C Zone, Al Quelt Moreza Parsonage Zone A, Al Quelt Moreza Parsonage Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010830002",
+      "item_name": "Violet’s Shabby Ring",
+      "image": "/img/items/4010830002.webp",
+      "zones": "Al Quelt Moreza Parsonage C Zone, Al Quelt Moreza Parsonage Zone A, Al Quelt Moreza Parsonage Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010630003",
+      "item_name": "Luck of Reydeavaricia",
+      "image": "/img/items/4010630003.webp",
+      "zones": "Al Quelt Moreza Parsonage C Zone, Al Quelt Moreza Parsonage Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730003",
+      "item_name": "Crafted Bounty Hunter Necklace",
+      "image": "/img/items/4010730003.webp",
+      "zones": "Al Quelt Moreza Parsonage Zone A, Al Quelt Moreza Parsonage Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010230005",
+      "item_name": "Ignis Leather Armor",
+      "image": "/img/items/4010230005.webp",
+      "zones": "Al Quelt Moreza Parsonage Zone A, Al Quelt Moreza Parsonage Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010530003",
+      "item_name": "Boots of Sealed Magic",
+      "image": "/img/items/4010530003.webp",
+      "zones": "Al Quelt Moreza Parsonage Zone A, Al Quelt Moreza Parsonage Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010220004",
+      "item_name": "Amoladera Long Coat",
+      "image": "/img/items/4010220004.webp",
+      "zones": "Al Quelt Moreza Parsonage C Zone, Al Quelt Moreza Parsonage Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4051820001",
+      "item_name": "Shiny Lupino's Egg",
+      "image": "/img/items/4051820001.webp",
+      "zones": "Al Quelt Moreza Parsonage Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320004",
+      "item_name": "Simple Belt of Nomadic Merchant",
+      "image": "/img/items/4010320004.webp",
+      "zones": "Al Quelt Moreza Parsonage C Zone, Al Quelt Moreza Parsonage Zone A, Al Quelt Moreza Parsonage Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520002",
+      "item_name": "Pioneer Leather Boots",
+      "image": "/img/items/4010520002.webp",
+      "zones": "Al Quelt Moreza Parsonage C Zone, Al Quelt Moreza Parsonage Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120002",
+      "item_name": "Satin",
+      "image": "/img/items/4070120002.webp",
+      "zones": "Al Quelt Moreza Parsonage Zone A, Al Quelt Moreza Parsonage Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010910007",
+      "item_name": "Black Ribbon Veil",
+      "image": "/img/items/4010910007.webp",
+      "zones": "Al Quelt Moreza Parsonage Zone A, Al Quelt Moreza Parsonage Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010810005",
+      "item_name": "Beautiful Ring",
+      "image": "/img/items/4010810005.webp",
+      "zones": "Al Quelt Moreza Parsonage Zone A, Al Quelt Moreza Parsonage Zone B, Al Quelt Moreza Parsonage C Zone, Al Quelt Moreza Parsonage Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510005",
+      "item_name": "Tough Boots",
+      "image": "/img/items/4010510005.webp",
+      "zones": "Al Quelt Moreza Parsonage C Zone, Al Quelt Moreza Parsonage Zone A, Al Quelt Moreza Parsonage Zone B, Al Quelt Moreza Parsonage Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110001",
+      "item_name": "Small HP Potion",
+      "image": "/img/items/4020110001.webp",
+      "zones": "Al Quelt Moreza Parsonage C Zone, Al Quelt Moreza Parsonage Zone B, Al Quelt Moreza Parsonage Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "Al Quelt Moreza Parsonage C Zone, Al Quelt Moreza Parsonage Zone A, Al Quelt Moreza Parsonage Zone B, Al Quelt Moreza Parsonage Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Al Quelt Moreza Parsonage C Zone, Al Quelt Moreza Parsonage Zone A, Al Quelt Moreza Parsonage Zone B, Al Quelt Moreza Parsonage Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Al Quelt Moreza Parsonage C Zone, Al Quelt Moreza Parsonage Zone A, Al Quelt Moreza Parsonage Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4021210001",
+      "item_name": "Page EXP Card",
+      "image": "/img/items/4021210001.webp",
+      "zones": "Al Quelt Moreza Parsonage C Zone, Al Quelt Moreza Parsonage Zone A, Al Quelt Moreza Parsonage Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020510001",
+      "item_name": "Pineapple",
+      "image": "/img/items/4020510001.webp",
+      "zones": "Al Quelt Moreza Parsonage C Zone, Al Quelt Moreza Parsonage Zone A, Al Quelt Moreza Parsonage Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020510004",
+      "item_name": "Grilled Food",
+      "image": "/img/items/4020510004.webp",
+      "zones": "Al Quelt Moreza Parsonage C Zone, Al Quelt Moreza Parsonage Zone A, Al Quelt Moreza Parsonage Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "Al Quelt Moreza Parsonage C Zone, Al Quelt Moreza Parsonage Zone B, Al Quelt Moreza Parsonage Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Al Quelt Moreza Parsonage C Zone, Al Quelt Moreza Parsonage Zone B, Al Quelt Moreza Parsonage Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610005",
+      "item_name": "Skull Stud Earring",
+      "image": "/img/items/4010610005.webp",
+      "zones": "Al Quelt Moreza Parsonage C Zone, Al Quelt Moreza Parsonage Zone A, Al Quelt Moreza Parsonage Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020510002",
+      "item_name": "Rib Rack",
+      "image": "/img/items/4020510002.webp",
+      "zones": "Al Quelt Moreza Parsonage C Zone, Al Quelt Moreza Parsonage Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020510003",
+      "item_name": "Rootbeer",
+      "image": "/img/items/4020510003.webp",
+      "zones": "Al Quelt Moreza Parsonage C Zone, Al Quelt Moreza Parsonage Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050310001",
+      "item_name": "Shiny Armor Enhance Stone",
+      "image": "/img/items/4050310001.webp",
+      "zones": "Al Quelt Moreza Parsonage C Zone, Al Quelt Moreza Parsonage Zone A, Al Quelt Moreza Parsonage Zone B",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/al-quelt-moreza-parsonage/",
+  "fetched_at": "2026-12-21T23:35:03.644250+00:00",
+  "world_key": "WORLD_ALQUELTMOREZADUNGEON3_01",
+  "fetch_status": "ok"
+}

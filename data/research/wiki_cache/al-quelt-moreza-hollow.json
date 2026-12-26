@@ -1,0 +1,37 @@
+{
+  "id": "m9",
+  "name": "Al Quelt Moreza Hollow",
+  "kind": "boss",
+  "area": "Cite de Reboldoeux",
+  "slug": "al-quelt-moreza-hollow",
+  "level_range": "30 ~ LV.30",
+  "region": "Cite de Reboldoeux",
+  "zone_images": [
+    "/img/mapzones/alqueltmorezaboss_01.webp"
+  ],
+  "art": "/img/maps/alqueltmorezaboss_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_DilosLatemn_MainBoss.webp",
+      "grade": "Dungeon boss",
+      "level": 30,
+      "internal_name": "MONSTER_NAME_68"
+    }
+  ],
+  "zones": [],
+  "bosses": [
+    {
+      "internal_name": "MONSTER_NAME_68",
+      "name": "Dilos Latem",
+      "image": "/img/monsters/SPR_Icon_MON_DilosLatemn_MainBoss.webp",
+      "level": 30,
+      "type": "Dungeon boss",
+      "role": "boss"
+    }
+  ],
+  "drops": [],
+  "wiki_url": "https://gemobile.wiki/en/maps/al-quelt-moreza-hollow/",
+  "fetched_at": "2026-12-21T23:35:05.444133+00:00",
+  "world_key": "WORLD_ALQUELTMOREZABOSS_01",
+  "fetch_status": "ok"
+}

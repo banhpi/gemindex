@@ -1,0 +1,628 @@
+{
+  "id": "cPortoBelloHold",
+  "name": "Porto Bello Hold",
+  "kind": "field",
+  "area": "",
+  "slug": "porto-bello-hold",
+  "level_range": "64 ~ LV.67",
+  "region": "The Port of Coimbra",
+  "zone_images": [
+    "/img/mapzones/portobellodungeon3_01.webp"
+  ],
+  "art": "/img/maps/portobellodungeon3_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_AbyssalClaw_Elite.webp",
+      "grade": "Elite",
+      "level": 64,
+      "internal_name": "MONSTER_NAME_106"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_ZaviDiGavi_Elite.webp",
+      "grade": "Elite",
+      "level": 65,
+      "internal_name": "MONSTER_NAME_125"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Dumanon_Elite.webp",
+      "grade": "Elite",
+      "level": 66,
+      "internal_name": "MONSTER_NAME_118"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Pasiar_Normal.webp",
+      "grade": "Elite",
+      "level": 67,
+      "internal_name": "MONSTER_NAME_127"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Pasiar_FieldBoss.webp",
+      "grade": "Field Boss",
+      "level": 69,
+      "internal_name": "MONSTER_NAME_128"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Porto Bello Hold Zone A",
+      "level_range": "64 ~ 65",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_106",
+          "name": "Elite Abyss Claw",
+          "image": "/img/monsters/SPR_Icon_MON_AbyssalClaw_Elite.webp",
+          "level": 64,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010330001",
+            "4070110012",
+            "4010320004",
+            "4010110009",
+            "4010210007",
+            "4010210008",
+            "4010840004",
+            "4010910003",
+            "4050210001",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_130",
+          "name": "Elite Nojiyar",
+          "image": "/img/monsters/SPR_Icon_MON_Nosiar_Normal.webp",
+          "level": 64,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010120002",
+            "4010810004",
+            "4010810005",
+            "4070110010",
+            "4051820001",
+            "4010330001",
+            "4010320002",
+            "4010540004",
+            "4010310005",
+            "4010310007",
+            "4010670004",
+            "4050210001",
+            "4051810001",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_125",
+          "name": "Elite Zabi Di Gabi",
+          "image": "/img/monsters/SPR_Icon_MON_ZaviDiGavi_Elite.webp",
+          "level": 65,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010330001",
+            "4010320004",
+            "4010110009",
+            "4010210007",
+            "4010210008",
+            "4010840004",
+            "4010910003",
+            "4050210001",
+            "4070110012",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Porto Bello Hold Zone B",
+      "level_range": "64 ~ 66",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_130",
+          "name": "Elite Nojiyar",
+          "image": "/img/monsters/SPR_Icon_MON_Nosiar_Normal.webp",
+          "level": 64,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010120002",
+            "4010810004",
+            "4010810005",
+            "4070110010",
+            "4051820001",
+            "4010330001",
+            "4010320002",
+            "4010540004",
+            "4010310005",
+            "4010310007",
+            "4010670004",
+            "4050210001",
+            "4051810001",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_125",
+          "name": "Elite Zabi Di Gabi",
+          "image": "/img/monsters/SPR_Icon_MON_ZaviDiGavi_Elite.webp",
+          "level": 65,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010330001",
+            "4070110012",
+            "4010320004",
+            "4010110009",
+            "4010210007",
+            "4010210008",
+            "4010840004",
+            "4010910003",
+            "4050210001",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_118",
+          "name": "Elite Dumagnon",
+          "image": "/img/monsters/SPR_Icon_MON_Dumanon_Elite.webp",
+          "level": 66,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010210003",
+            "4010710003",
+            "4010220004",
+            "4010330001",
+            "4010440002",
+            "4010210002",
+            "4010710006",
+            "4010670004",
+            "4050210001",
+            "4070110012",
+            "4070120016",
+            "4070130003",
+            "4070130004",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Porto Bello Hold Zone C",
+      "level_range": "66 ~ 67",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_114",
+          "name": "Elite Corpse Half Fish Man",
+          "image": "/img/monsters/SPR_Icon_MON_MermanZombie_Elite.webp",
+          "level": 66,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010120002",
+            "4010810004",
+            "4010810005",
+            "4070110010",
+            "4051820001",
+            "4010330001",
+            "4010320002",
+            "4010540004",
+            "4010310005",
+            "4010310007",
+            "4010670004",
+            "4050210001",
+            "4051810001",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_118",
+          "name": "Elite Dumagnon",
+          "image": "/img/monsters/SPR_Icon_MON_Dumanon_Elite.webp",
+          "level": 66,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010210003",
+            "4010330001",
+            "4010710003",
+            "4010220004",
+            "4070110012",
+            "4010440002",
+            "4010210002",
+            "4010710006",
+            "4010670004",
+            "4050210001",
+            "4070120016",
+            "4070130003",
+            "4070130004",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_127",
+          "name": "Elite Fajiyar",
+          "image": "/img/monsters/SPR_Icon_MON_Pasiar_Normal.webp",
+          "level": 67,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010210004",
+            "4010330001",
+            "4010220004",
+            "4010440002",
+            "4010210002",
+            "4010710003",
+            "4010710006",
+            "4010670004",
+            "4050210001",
+            "4070110012",
+            "4070120016",
+            "4070130003",
+            "4070130004",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "internal_name": "MONSTER_NAME_128",
+      "name": "Fajiyar Captain",
+      "image": "/img/monsters/SPR_Icon_MON_Pasiar_FieldBoss.webp",
+      "level": 69,
+      "type": "Field Boss",
+      "role": "boss"
+    }
+  ],
+  "drops": [
+    {
+      "item_id": "4010840004",
+      "item_name": "Vivace Ring",
+      "image": "/img/items/4010840004.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010540004",
+      "item_name": "Nymph Windia Boots",
+      "image": "/img/items/4010540004.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010670004",
+      "item_name": "Chimera's Charge",
+      "image": "/img/items/4010670004.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010440002",
+      "item_name": "Le Noir Gloves",
+      "image": "/img/items/4010440002.webp",
+      "zones": "Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010330001",
+      "item_name": "Belt of Strong Contract",
+      "image": "/img/items/4010330001.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010910003",
+      "item_name": "Glass Brooch",
+      "image": "/img/items/4010910003.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130003",
+      "item_name": "Shiny Verdant Shard",
+      "image": "/img/items/4070130003.webp",
+      "zones": "Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130004",
+      "item_name": "Relic Piece",
+      "image": "/img/items/4070130004.webp",
+      "zones": "Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010120002",
+      "item_name": "Hunting Crossbow",
+      "image": "/img/items/4010120002.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220004",
+      "item_name": "Amoladera Long Coat",
+      "image": "/img/items/4010220004.webp",
+      "zones": "Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4051820001",
+      "item_name": "Shiny Lupino's Egg",
+      "image": "/img/items/4051820001.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320004",
+      "item_name": "Simple Belt of Nomadic Merchant",
+      "image": "/img/items/4010320004.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010110009",
+      "item_name": "Parrying Dagger",
+      "image": "/img/items/4010110009.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120001",
+      "item_name": "Etretanium",
+      "image": "/img/items/4070120001.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120002",
+      "item_name": "Satin",
+      "image": "/img/items/4070120002.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120003",
+      "item_name": "Ingot",
+      "image": "/img/items/4070120003.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320002",
+      "item_name": "Unique Belt of Nomadic Merchant",
+      "image": "/img/items/4010320002.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120016",
+      "item_name": "Chalcedony",
+      "image": "/img/items/4070120016.webp",
+      "zones": "Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010210003",
+      "item_name": "Novice Shirt",
+      "image": "/img/items/4010210003.webp",
+      "zones": "Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210004",
+      "item_name": "Light Leather Armor",
+      "image": "/img/items/4010210004.webp",
+      "zones": "Porto Bello Hold Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810004",
+      "item_name": "Plain Ring",
+      "image": "/img/items/4010810004.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810005",
+      "item_name": "Beautiful Ring",
+      "image": "/img/items/4010810005.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710003",
+      "item_name": "Angled Necklace",
+      "image": "/img/items/4010710003.webp",
+      "zones": "Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110010",
+      "item_name": "Refined Talt",
+      "image": "/img/items/4070110010.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110012",
+      "item_name": "Refined Gemstone",
+      "image": "/img/items/4070110012.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210007",
+      "item_name": "Novice Leather Clothes",
+      "image": "/img/items/4010210007.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210008",
+      "item_name": "Training Metal Vest",
+      "image": "/img/items/4010210008.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110002",
+      "item_name": "Medium HP Potion",
+      "image": "/img/items/4020110002.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050310001",
+      "item_name": "Shiny Armor Enhance Stone",
+      "image": "/img/items/4050310001.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310005",
+      "item_name": "Low-end Belt",
+      "image": "/img/items/4010310005.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310007",
+      "item_name": "Legion Belt",
+      "image": "/img/items/4010310007.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051810001",
+      "item_name": "Lupino's Egg",
+      "image": "/img/items/4051810001.webp",
+      "zones": "Porto Bello Hold Zone A, Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210002",
+      "item_name": "Practice Leather Armor",
+      "image": "/img/items/4010210002.webp",
+      "zones": "Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710006",
+      "item_name": "Gorgeous Necklace",
+      "image": "/img/items/4010710006.webp",
+      "zones": "Porto Bello Hold Zone B, Porto Bello Hold Zone C",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/porto-bello-hold/",
+  "fetched_at": "2026-12-21T23:35:22.616804+00:00",
+  "world_key": "WORLD_PORTOBELLODUNGEON3_01",
+  "fetch_status": "ok"
+}

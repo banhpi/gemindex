@@ -1,0 +1,1059 @@
+{
+  "id": "w34",
+  "name": "El Lago de Tres Hermanas",
+  "kind": "field",
+  "area": "",
+  "slug": "el-lago-de-tres-hermanas",
+  "level_range": "71 ~ LV.75",
+  "region": "City of Auch",
+  "zone_images": [
+    "/img/mapzones/auchbattle2_01.webp"
+  ],
+  "art": "/img/maps/auchbattle2_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_SwampMonkeyDand_Normal.webp",
+      "grade": "Normal",
+      "level": 71,
+      "internal_name": "MONSTER_NAME_191"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_RogueBombAgent_Normal.webp",
+      "grade": "Normal",
+      "level": 71,
+      "internal_name": "MONSTER_NAME_34"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_RogueSlashAgent_Normal.webp",
+      "grade": "Normal",
+      "level": 72,
+      "internal_name": "MONSTER_NAME_205"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_RogueHammerAgent_Normal.webp",
+      "grade": "Normal",
+      "level": 72,
+      "internal_name": "MONSTER_NAME_207"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_SwampMonkeyDand_Normal.webp",
+      "grade": "Elite",
+      "level": 72,
+      "internal_name": "MONSTER_NAME_196"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_RogueBombAgent_Normal.webp",
+      "grade": "Elite",
+      "level": 72,
+      "internal_name": "MONSTER_NAME_197"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_RogueSlashAgent_Normal.webp",
+      "grade": "Elite",
+      "level": 73,
+      "internal_name": "MONSTER_NAME_206"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_RogueHammerAgent_Normal.webp",
+      "grade": "Elite",
+      "level": 73,
+      "internal_name": "MONSTER_NAME_208"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_SwampMonkeySunfla_FieldBoss.webp",
+      "grade": "Field Boss",
+      "level": 75,
+      "internal_name": "MONSTER_NAME_209"
+    }
+  ],
+  "zones": [
+    {
+      "name": "El Lago de Tres Hermanas Zone A",
+      "level_range": "71 ~ 71",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_191",
+          "name": "Dandelion Pond Monkey",
+          "image": "/img/monsters/SPR_Icon_MON_SwampMonkeyDand_Normal.webp",
+          "level": 71,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010120004",
+            "4070111002",
+            "4070131002",
+            "4010830001",
+            "4010120013",
+            "4010440002",
+            "4010310013",
+            "4010410011",
+            "4010720013",
+            "4010820015",
+            "4070120003",
+            "4070120016",
+            "4051410002",
+            "4070210211",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_33",
+          "name": "Republican",
+          "image": "/img/monsters/SPR_Icon_MON_Republican_Normal.webp",
+          "level": 71,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010730001",
+            "4010720015",
+            "4010820013",
+            "4010610012",
+            "4010810012",
+            "4010110009",
+            "4010110015",
+            "4010740002",
+            "4010910007",
+            "4050710001",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4021230001",
+            "4051410001",
+            "4051410002",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_34",
+          "name": "Dynamiter",
+          "image": "/img/monsters/SPR_Icon_MON_RogueBombAgent_Normal.webp",
+          "level": 71,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010110004",
+            "4070110010",
+            "4010220004",
+            "4070110011",
+            "4070110012",
+            "4070140012",
+            "4051820001",
+            "4010730001",
+            "4010520003",
+            "4010520013",
+            "4010220014",
+            "4010310003",
+            "4010310011",
+            "4010120015",
+            "4010140015",
+            "4050210001",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4070140004",
+            "4070111001",
+            "4070111002",
+            "4070111003",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "El Lago de Tres Hermanas Zone B",
+      "level_range": "71 ~ 72",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_33",
+          "name": "Republican",
+          "image": "/img/monsters/SPR_Icon_MON_Republican_Normal.webp",
+          "level": 71,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010730001",
+            "4010720015",
+            "4010820013",
+            "4010610012",
+            "4010810012",
+            "4010110009",
+            "4010110015",
+            "4010740002",
+            "4010910007",
+            "4050710001",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4021230001",
+            "4051410001",
+            "4051410002",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_205",
+          "name": "Smashshipper",
+          "image": "/img/monsters/SPR_Icon_MON_RogueSlashAgent_Normal.webp",
+          "level": 72,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4010830001",
+            "4010210013",
+            "4010310006",
+            "4010230014",
+            "4010620013",
+            "4010820015",
+            "4010670005",
+            "4070120002",
+            "4070130003",
+            "4021220001",
+            "4021230001",
+            "4070111003",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_207",
+          "name": "Hammer Picker",
+          "image": "/img/monsters/SPR_Icon_MON_RogueHammerAgent_Normal.webp",
+          "level": 72,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010830001",
+            "4010210013",
+            "4010310006",
+            "4010230014",
+            "4010620013",
+            "4010820015",
+            "4010670005",
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070120002",
+            "4070130003",
+            "4021220001",
+            "4021230001",
+            "4070111003",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "El Lago de Tres Hermanas Zone C",
+      "level_range": "72 ~ 72",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_196",
+          "name": "Elite Dandelion Pond Monkey",
+          "image": "/img/monsters/SPR_Icon_MON_SwampMonkeyDand_Normal.webp",
+          "level": 72,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010120004",
+            "4070111002",
+            "4070131002",
+            "4010830001",
+            "4010120013",
+            "4010540004",
+            "4010310013",
+            "4010410011",
+            "4010720013",
+            "4010820015",
+            "4070120003",
+            "4070120016",
+            "4051410002",
+            "4070210211",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_197",
+          "name": "Elite Dynamiter",
+          "image": "/img/monsters/SPR_Icon_MON_RogueBombAgent_Normal.webp",
+          "level": 72,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010110004",
+            "4070110010",
+            "4010220004",
+            "4070110011",
+            "4070110012",
+            "4070140012",
+            "4051820001",
+            "4010730008",
+            "4010110011",
+            "4010140011",
+            "4010220014",
+            "4010430014",
+            "4070120001",
+            "4070140006",
+            "4051830001",
+            "4020110002",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_210",
+          "name": "Gehcos",
+          "image": "/img/monsters/SPR_Icon_MON_Gehcos_Normal.webp",
+          "level": 72,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010830012",
+            "4010140006",
+            "4010320014",
+            "4010520015",
+            "4010430012",
+            "4010310009",
+            "4010510013",
+            "4070130004",
+            "4070140005",
+            "4051410001",
+            "4070141002",
+            "4070111001",
+            "4070210212",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "El Lago de Tres Hermanas Zone D",
+      "level_range": "72 ~ 73",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_210",
+          "name": "Gehcos",
+          "image": "/img/monsters/SPR_Icon_MON_Gehcos_Normal.webp",
+          "level": 72,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010830012",
+            "4010140006",
+            "4010320014",
+            "4010520015",
+            "4010430012",
+            "4010310009",
+            "4010510013",
+            "4070130004",
+            "4070140005",
+            "4051410001",
+            "4070141002",
+            "4070111001",
+            "4070210212",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_206",
+          "name": "Elite Smashshipper",
+          "image": "/img/monsters/SPR_Icon_MON_RogueSlashAgent_Normal.webp",
+          "level": 73,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4010830001",
+            "4010210013",
+            "4010310006",
+            "4010230014",
+            "4010620013",
+            "4010820015",
+            "4010670005",
+            "4070120002",
+            "4070130003",
+            "4021220001",
+            "4021230001",
+            "4070111003",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_208",
+          "name": "Elite Hammer Picker",
+          "image": "/img/monsters/SPR_Icon_MON_RogueHammerAgent_Normal.webp",
+          "level": 73,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010120004",
+            "4070111002",
+            "4070131002",
+            "4010830001",
+            "4010120013",
+            "4010240002",
+            "4010310013",
+            "4010410011",
+            "4010720013",
+            "4010820015",
+            "4070120003",
+            "4070120016",
+            "4051410002",
+            "4070210211",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "internal_name": "MONSTER_NAME_209",
+      "name": "Sunflower Pond Monkey",
+      "image": "/img/monsters/SPR_Icon_MON_SwampMonkeySunfla_FieldBoss.webp",
+      "level": 75,
+      "type": "Field Boss",
+      "role": "boss"
+    }
+  ],
+  "drops": [
+    {
+      "item_id": "4070140012",
+      "item_name": "Orb of Ice Piece",
+      "image": "/img/items/4070140012.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010440002",
+      "item_name": "Le Noir Gloves",
+      "image": "/img/items/4010440002.webp",
+      "zones": "El Lago de Tres Hermanas Zone A",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010740002",
+      "item_name": "Stalemate Necklace",
+      "image": "/img/items/4010740002.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010140015",
+      "item_name": "Call of Chaos",
+      "image": "/img/items/4010140015.webp",
+      "zones": "El Lago de Tres Hermanas Zone A",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140004",
+      "item_name": "Idge Weapon Blueprint Piece",
+      "image": "/img/items/4070140004.webp",
+      "zones": "El Lago de Tres Hermanas Zone A",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010670005",
+      "item_name": "Rampaging Illusion",
+      "image": "/img/items/4010670005.webp",
+      "zones": "El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010540004",
+      "item_name": "Nymph Windia Boots",
+      "image": "/img/items/4010540004.webp",
+      "zones": "El Lago de Tres Hermanas Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010140011",
+      "item_name": "Dullahan Claymore",
+      "image": "/img/items/4010140011.webp",
+      "zones": "El Lago de Tres Hermanas Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140006",
+      "item_name": "Idge Accessory Blueprint Piece",
+      "image": "/img/items/4070140006.webp",
+      "zones": "El Lago de Tres Hermanas Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010140006",
+      "item_name": "Atlas' Strength",
+      "image": "/img/items/4010140006.webp",
+      "zones": "El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140005",
+      "item_name": "Idge Armor Blueprint Piece",
+      "image": "/img/items/4070140005.webp",
+      "zones": "El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070141002",
+      "item_name": "Stance Book Piece (Scout)",
+      "image": "/img/items/4070141002.webp",
+      "zones": "El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010240002",
+      "item_name": "Di Pericolo Plate",
+      "image": "/img/items/4010240002.webp",
+      "zones": "El Lago de Tres Hermanas Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070131002",
+      "item_name": "Stance Book Piece",
+      "image": "/img/items/4070131002.webp",
+      "zones": "El Lago de Tres Hermanas Zone D, El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010830001",
+      "item_name": "Shabby Bounty Hunter Ring",
+      "image": "/img/items/4010830001.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730001",
+      "item_name": "Bounty Hunter Necklace",
+      "image": "/img/items/4010730001.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4021230001",
+      "item_name": "Expert EXP Card",
+      "image": "/img/items/4021230001.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010230014",
+      "item_name": "White Croma Coat",
+      "image": "/img/items/4010230014.webp",
+      "zones": "El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130003",
+      "item_name": "Shiny Verdant Shard",
+      "image": "/img/items/4070130003.webp",
+      "zones": "El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730008",
+      "item_name": "Faith of Desapio",
+      "image": "/img/items/4010730008.webp",
+      "zones": "El Lago de Tres Hermanas Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010430014",
+      "item_name": "Bounty Hunter Gloves",
+      "image": "/img/items/4010430014.webp",
+      "zones": "El Lago de Tres Hermanas Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051830001",
+      "item_name": "Gorgeous Lupino's Egg",
+      "image": "/img/items/4051830001.webp",
+      "zones": "El Lago de Tres Hermanas Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010830012",
+      "item_name": "Violet’s Cut Ring",
+      "image": "/img/items/4010830012.webp",
+      "zones": "El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010430012",
+      "item_name": "Gloves of Pledge",
+      "image": "/img/items/4010430012.webp",
+      "zones": "El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130004",
+      "item_name": "Relic Piece",
+      "image": "/img/items/4070130004.webp",
+      "zones": "El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010120004",
+      "item_name": "Pioneer Main-Gauche",
+      "image": "/img/items/4010120004.webp",
+      "zones": "El Lago de Tres Hermanas Zone D, El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220004",
+      "item_name": "Amoladera Long Coat",
+      "image": "/img/items/4010220004.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4051820001",
+      "item_name": "Shiny Lupino's Egg",
+      "image": "/img/items/4051820001.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010120013",
+      "item_name": "Staff De Savio",
+      "image": "/img/items/4010120013.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010720013",
+      "item_name": "Exquisite Necklace of Nomadic Merchant",
+      "image": "/img/items/4010720013.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820015",
+      "item_name": "Experimental Magic Ring",
+      "image": "/img/items/4010820015.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120003",
+      "item_name": "Ingot",
+      "image": "/img/items/4070120003.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120016",
+      "item_name": "Chalcedony",
+      "image": "/img/items/4070120016.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010720015",
+      "item_name": "Elite Magic Necklace",
+      "image": "/img/items/4010720015.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820013",
+      "item_name": "Victoria Ring",
+      "image": "/img/items/4010820013.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010110009",
+      "item_name": "Parrying Dagger",
+      "image": "/img/items/4010110009.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010910007",
+      "item_name": "Black Ribbon Veil",
+      "image": "/img/items/4010910007.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120001",
+      "item_name": "Etretanium",
+      "image": "/img/items/4070120001.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120002",
+      "item_name": "Satin",
+      "image": "/img/items/4070120002.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520003",
+      "item_name": "Deep Down Boots",
+      "image": "/img/items/4010520003.webp",
+      "zones": "El Lago de Tres Hermanas Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520013",
+      "item_name": "Pioneer Support Magic Boots",
+      "image": "/img/items/4010520013.webp",
+      "zones": "El Lago de Tres Hermanas Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220014",
+      "item_name": "Elite Long Coat",
+      "image": "/img/items/4010220014.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010120015",
+      "item_name": "Orb of Fighting Spirit",
+      "image": "/img/items/4010120015.webp",
+      "zones": "El Lago de Tres Hermanas Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620013",
+      "item_name": "Pioneer Magic Earring",
+      "image": "/img/items/4010620013.webp",
+      "zones": "El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4021220001",
+      "item_name": "Squire EXP Card",
+      "image": "/img/items/4021220001.webp",
+      "zones": "El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320014",
+      "item_name": "Belt of Magician",
+      "image": "/img/items/4010320014.webp",
+      "zones": "El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520015",
+      "item_name": "Eccentric Boots of Nomadic Merchant",
+      "image": "/img/items/4010520015.webp",
+      "zones": "El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010110004",
+      "item_name": "Practice Lute",
+      "image": "/img/items/4010110004.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110010",
+      "item_name": "Refined Talt",
+      "image": "/img/items/4070110010.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110011",
+      "item_name": "Refined Wood",
+      "image": "/img/items/4070110011.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110012",
+      "item_name": "Refined Gemstone",
+      "image": "/img/items/4070110012.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111002",
+      "item_name": "Hatching Tonic",
+      "image": "/img/items/4070111002.webp",
+      "zones": "El Lago de Tres Hermanas Zone D, El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310013",
+      "item_name": "Sturdy Belt",
+      "image": "/img/items/4010310013.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410011",
+      "item_name": "Sturdy Gloves",
+      "image": "/img/items/4010410011.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410002",
+      "item_name": "Book of Ancient Era",
+      "image": "/img/items/4051410002.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070210211",
+      "item_name": "Silver Bar",
+      "image": "/img/items/4070210211.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110003",
+      "item_name": "Large HP Potion",
+      "image": "/img/items/4020110003.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050310001",
+      "item_name": "Shiny Armor Enhance Stone",
+      "image": "/img/items/4050310001.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610012",
+      "item_name": "Yellow Square Earring",
+      "image": "/img/items/4010610012.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810012",
+      "item_name": "Brass Ring",
+      "image": "/img/items/4010810012.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110015",
+      "item_name": "Plain Bracelet",
+      "image": "/img/items/4010110015.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410001",
+      "item_name": "Combat Book",
+      "image": "/img/items/4051410001.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310003",
+      "item_name": "Firm Belt",
+      "image": "/img/items/4010310003.webp",
+      "zones": "El Lago de Tres Hermanas Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310011",
+      "item_name": "Old Belt",
+      "image": "/img/items/4010310011.webp",
+      "zones": "El Lago de Tres Hermanas Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "El Lago de Tres Hermanas Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111003",
+      "item_name": "Red Fluorite",
+      "image": "/img/items/4070111003.webp",
+      "zones": "El Lago de Tres Hermanas Zone A, El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210013",
+      "item_name": "Shabby Leather Armor",
+      "image": "/img/items/4010210013.webp",
+      "zones": "El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310006",
+      "item_name": "Practice Belt",
+      "image": "/img/items/4010310006.webp",
+      "zones": "El Lago de Tres Hermanas Zone B, El Lago de Tres Hermanas Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110011",
+      "item_name": "Light Polearm",
+      "image": "/img/items/4010110011.webp",
+      "zones": "El Lago de Tres Hermanas Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110002",
+      "item_name": "Medium HP Potion",
+      "image": "/img/items/4020110002.webp",
+      "zones": "El Lago de Tres Hermanas Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310009",
+      "item_name": "Light Belt",
+      "image": "/img/items/4010310009.webp",
+      "zones": "El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510013",
+      "item_name": "Sturdy Boots",
+      "image": "/img/items/4010510013.webp",
+      "zones": "El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070210212",
+      "item_name": "Gold Bar",
+      "image": "/img/items/4070210212.webp",
+      "zones": "El Lago de Tres Hermanas Zone C, El Lago de Tres Hermanas Zone D",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/el-lago-de-tres-hermanas/",
+  "fetched_at": "2026-12-21T23:35:28.889053+00:00",
+  "world_key": "WORLD_AUCHBATTLE2_01",
+  "fetch_status": "ok"
+}

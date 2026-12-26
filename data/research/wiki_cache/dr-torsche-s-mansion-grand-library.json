@@ -1,0 +1,1256 @@
+{
+  "id": "cDrTorschesMansionGrandLibrary",
+  "name": "Dr. Torsche's Mansion, Grand Library",
+  "kind": "field",
+  "area": "",
+  "slug": "dr-torsche-s-mansion-grand-library",
+  "level_range": "76 ~ LV.83",
+  "region": "City of Auch",
+  "zone_images": [
+    "/img/mapzones/torschedungeon2_01.webp"
+  ],
+  "art": "/img/maps/torschedungeon2_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Sasha_Normal.webp",
+      "grade": "Normal",
+      "level": 79,
+      "internal_name": "MONSTER_NAME_221"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Helena_Normal.webp",
+      "grade": "Normal",
+      "level": 82,
+      "internal_name": "MONSTER_NAME_226"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_HauntedBook_FieldBoss.webp",
+      "grade": "Normal",
+      "level": 79,
+      "internal_name": "MONSTER_NAME_232"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_HelenaFire_Normal.webp",
+      "grade": "Normal",
+      "level": 79,
+      "internal_name": "MONSTER_NAME_234"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_HauntedDesk_Normal.webp",
+      "grade": "Normal",
+      "level": 80,
+      "internal_name": "MONSTER_NAME_233"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_HollowFootman_Normal.webp",
+      "grade": "Normal",
+      "level": 81,
+      "internal_name": "MONSTER_NAME_222"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_HelenaIce_Normal.webp",
+      "grade": "Normal",
+      "level": 81,
+      "internal_name": "MONSTER_NAME_235"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Sasha_Normal.webp",
+      "grade": "Elite",
+      "level": 82,
+      "internal_name": "MONSTER_NAME_237"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_HelenaLightning_Normal.webp",
+      "grade": "Normal",
+      "level": 81,
+      "internal_name": "MONSTER_NAME_236"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_HollowFootman_Normal.webp",
+      "grade": "Elite",
+      "level": 83,
+      "internal_name": "MONSTER_NAME_224"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Helena_Normal.webp",
+      "grade": "Elite",
+      "level": 83,
+      "internal_name": "MONSTER_NAME_238"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Mansion of Dr. Torsche, Grand Library Zone A",
+      "level_range": "76 ~ 82",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_211",
+          "name": "Haunted Candle",
+          "image": "/img/monsters/SPR_Icon_MON_HauntedCandle_Normal.webp",
+          "level": 76,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110012",
+            "4070111002",
+            "4070140013",
+            "4070140014",
+            "4010740006",
+            "4010730010",
+            "4010620002",
+            "4010620015",
+            "4010320010",
+            "4010320012",
+            "4010210006",
+            "4010310011",
+            "4050710001",
+            "4070120016",
+            "4070130003",
+            "4070130004",
+            "4051830001",
+            "4020110003",
+            "4051840001",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_221",
+          "name": "Sasha",
+          "image": "/img/monsters/SPR_Icon_MON_Sasha_Normal.webp",
+          "level": 79,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010820003",
+            "4070110010",
+            "4070110011",
+            "4051820001",
+            "4010240001",
+            "4010730013",
+            "4010320014",
+            "4010420016",
+            "4010410013",
+            "4010510011",
+            "4050710001",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4070140005",
+            "4070140006",
+            "4051410001",
+            "4070141002",
+            "4070111003",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_226",
+          "name": "Elena",
+          "image": "/img/monsters/SPR_Icon_MON_Helena_Normal.webp",
+          "level": 82,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010640002",
+            "4010110011",
+            "4010110015",
+            "4010620012",
+            "4010820003",
+            "4010330014",
+            "4010910008",
+            "4070110010",
+            "4070110011",
+            "4051810001",
+            "4051820001",
+            "4070140005",
+            "4070141002",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mansion of Dr. Torsche, Grand Library Zone B",
+      "level_range": "76 ~ 79",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_211",
+          "name": "Haunted Candle",
+          "image": "/img/monsters/SPR_Icon_MON_HauntedCandle_Normal.webp",
+          "level": 76,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070111002",
+            "4070140013",
+            "4070140014",
+            "4010740006",
+            "4010730010",
+            "4010620002",
+            "4010620015",
+            "4010320010",
+            "4010320012",
+            "4010210006",
+            "4010310011",
+            "4050710001",
+            "4070120016",
+            "4070130003",
+            "4070130004",
+            "4051830001",
+            "4020110003",
+            "4051840001",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_232",
+          "name": "Haunted Book",
+          "image": "/img/monsters/SPR_Icon_MON_HauntedBook_FieldBoss.webp",
+          "level": 79,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110012",
+            "4010350001",
+            "4020110003",
+            "4010710012",
+            "4010810011",
+            "4010220011",
+            "4010520012",
+            "4010430011",
+            "4051830001",
+            "4021220001",
+            "4021230001",
+            "4070140006",
+            "4050710001",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_234",
+          "name": "Burning Elena",
+          "image": "/img/monsters/SPR_Icon_MON_HelenaFire_Normal.webp",
+          "level": 79,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010140014",
+            "4010710012",
+            "4010810011",
+            "4010220011",
+            "4010520012",
+            "4010430011",
+            "4070110012",
+            "4051830001",
+            "4020110003",
+            "4021220001",
+            "4021230001",
+            "4070140006",
+            "4050710001",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mansion of Dr. Torsche, Grand Library Zone C",
+      "level_range": "76 ~ 81",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_211",
+          "name": "Haunted Candle",
+          "image": "/img/monsters/SPR_Icon_MON_HauntedCandle_Normal.webp",
+          "level": 76,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070111002",
+            "4070140013",
+            "4070140014",
+            "4010740006",
+            "4010730010",
+            "4010620002",
+            "4010620015",
+            "4010320010",
+            "4010320012",
+            "4010210006",
+            "4010310011",
+            "4050710001",
+            "4070120016",
+            "4070130003",
+            "4070130004",
+            "4051830001",
+            "4020110003",
+            "4051840001",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_233",
+          "name": "Haunted Desk",
+          "image": "/img/monsters/SPR_Icon_MON_HauntedDesk_Normal.webp",
+          "level": 80,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110012",
+            "4010140014",
+            "4010710012",
+            "4010810011",
+            "4010220011",
+            "4010520012",
+            "4010430011",
+            "4051830001",
+            "4020110003",
+            "4021220001",
+            "4021230001",
+            "4070140006",
+            "4050710001",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_222",
+          "name": "Hollow Footman",
+          "image": "/img/monsters/SPR_Icon_MON_HollowFootman_Normal.webp",
+          "level": 81,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010820003",
+            "4070110010",
+            "4070110011",
+            "4051820001",
+            "4010640002",
+            "4010110011",
+            "4010110015",
+            "4010620012",
+            "4010330014",
+            "4010910008",
+            "4051810001",
+            "4070140005",
+            "4070141002",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_235",
+          "name": "Freezing Elena",
+          "image": "/img/monsters/SPR_Icon_MON_HelenaIce_Normal.webp",
+          "level": 81,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140011",
+            "4070140012",
+            "4010140002",
+            "4010610009",
+            "4010710011",
+            "4010320012",
+            "4010420013",
+            "4010330014",
+            "4070210211",
+            "4070210212",
+            "4070140005",
+            "4051410001",
+            "4070120001",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mansion of Dr. Torsche, Grand Library Zone D",
+      "level_range": "81 ~ 82",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_236",
+          "name": "Electric Elena",
+          "image": "/img/monsters/SPR_Icon_MON_HelenaLightning_Normal.webp",
+          "level": 81,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140011",
+            "4070140012",
+            "4010140002",
+            "4010610009",
+            "4010710011",
+            "4010320012",
+            "4010420013",
+            "4010330014",
+            "4070210211",
+            "4070210212",
+            "4070140005",
+            "4051410001",
+            "4070120001",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_230",
+          "name": "Crown Lloyd",
+          "image": "/img/monsters/SPR_Icon_MON_LloydCrwon_Normal.webp",
+          "level": 82,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070111002",
+            "4070140013",
+            "4070140014",
+            "4010440001",
+            "4010130012",
+            "4010220008",
+            "4010220013",
+            "4010710009",
+            "4010810003",
+            "4070120016",
+            "4070130003",
+            "4051830001",
+            "4020110003",
+            "4051410001",
+            "4070131002",
+            "4070111001",
+            "4070140004",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_237",
+          "name": "Elite Sasha",
+          "image": "/img/monsters/SPR_Icon_MON_Sasha_Normal.webp",
+          "level": 82,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010120003",
+            "4070131002",
+            "4010150001",
+            "4020110003",
+            "4010410005",
+            "4010510013",
+            "4010120013",
+            "4010530011",
+            "4070120001",
+            "4070120002",
+            "4051410001",
+            "4051410002",
+            "4070141002",
+            "4070210212",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mansion of Dr. Torsche, Grand Library Zone E",
+      "level_range": "82 ~ 83",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_230",
+          "name": "Crown Lloyd",
+          "image": "/img/monsters/SPR_Icon_MON_LloydCrwon_Normal.webp",
+          "level": 82,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010440001",
+            "4010130012",
+            "4010220008",
+            "4010220013",
+            "4010710009",
+            "4010810003",
+            "4070120016",
+            "4070130003",
+            "4051830001",
+            "4020110003",
+            "4051410001",
+            "4070131002",
+            "4070111001",
+            "4070140004",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_224",
+          "name": "Elite Hollow Footman",
+          "image": "/img/monsters/SPR_Icon_MON_HollowFootman_Normal.webp",
+          "level": 83,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070111002",
+            "4070140013",
+            "4070140014",
+            "4010670005",
+            "4010410008",
+            "4010510002",
+            "4010530012",
+            "4010220011",
+            "4010220016",
+            "4070111001",
+            "4070111003",
+            "4070140004",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_238",
+          "name": "Elite Elena",
+          "image": "/img/monsters/SPR_Icon_MON_Helena_Normal.webp",
+          "level": 83,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010120003",
+            "4010410004",
+            "4070131002",
+            "4010340001",
+            "4010510013",
+            "4010120013",
+            "4010530011",
+            "4070120001",
+            "4070120002",
+            "4051410001",
+            "4051410002",
+            "4070141002",
+            "4070210212",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [],
+  "drops": [
+    {
+      "item_id": "4010350001",
+      "item_name": "Claude Leather Belt",
+      "image": "/img/items/4010350001.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone B",
+      "rarity": "legendary"
+    },
+    {
+      "item_id": "4010150001",
+      "item_name": "Vernier Le Noir Shield",
+      "image": "/img/items/4010150001.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone D",
+      "rarity": "legendary"
+    },
+    {
+      "item_id": "4070140011",
+      "item_name": "Orb of Fire Piece",
+      "image": "/img/items/4070140011.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone C, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140012",
+      "item_name": "Orb of Ice Piece",
+      "image": "/img/items/4070140012.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone C, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140013",
+      "item_name": "Orb of Lightning Piece",
+      "image": "/img/items/4070140013.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone E, Grand Library Zone A, Grand Library Zone B, Grand Library Zone C, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140014",
+      "item_name": "Orb of Psychokinesis Piece",
+      "image": "/img/items/4070140014.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone E, Grand Library Zone A, Grand Library Zone B, Grand Library Zone C, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010740006",
+      "item_name": "Checkmate Necklace",
+      "image": "/img/items/4010740006.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4051840001",
+      "item_name": "Brilliant Lupino's Egg",
+      "image": "/img/items/4051840001.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010240001",
+      "item_name": "Camisa De Soldado",
+      "image": "/img/items/4010240001.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140005",
+      "item_name": "Idge Armor Blueprint Piece",
+      "image": "/img/items/4070140005.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140006",
+      "item_name": "Idge Accessory Blueprint Piece",
+      "image": "/img/items/4070140006.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070141002",
+      "item_name": "Stance Book Piece (Scout)",
+      "image": "/img/items/4070141002.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010640002",
+      "item_name": "Le Blanc Earring",
+      "image": "/img/items/4010640002.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010140014",
+      "item_name": "Ghost Supporter Book",
+      "image": "/img/items/4010140014.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010140002",
+      "item_name": "Tyrant Crossbow",
+      "image": "/img/items/4010140002.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010440001",
+      "item_name": "Decrescendo Gloves",
+      "image": "/img/items/4010440001.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140004",
+      "item_name": "Idge Weapon Blueprint Piece",
+      "image": "/img/items/4070140004.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010670005",
+      "item_name": "Rampaging Illusion",
+      "image": "/img/items/4010670005.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010340001",
+      "item_name": "Ruincruger’s Strong Belt",
+      "image": "/img/items/4010340001.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070131002",
+      "item_name": "Stance Book Piece",
+      "image": "/img/items/4070131002.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone D, Grand Library Zone E, Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730010",
+      "item_name": "Cut Bounty Hunter Necklace",
+      "image": "/img/items/4010730010.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130003",
+      "item_name": "Shiny Verdant Shard",
+      "image": "/img/items/4070130003.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130004",
+      "item_name": "Relic Piece",
+      "image": "/img/items/4070130004.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051830001",
+      "item_name": "Gorgeous Lupino's Egg",
+      "image": "/img/items/4051830001.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730013",
+      "item_name": "Violet’s Cut Necklace",
+      "image": "/img/items/4010730013.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010330014",
+      "item_name": "Hard-leather Belt",
+      "image": "/img/items/4010330014.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010430011",
+      "item_name": "Gloves of Ancient Magician",
+      "image": "/img/items/4010430011.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4021230001",
+      "item_name": "Expert EXP Card",
+      "image": "/img/items/4021230001.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010130012",
+      "item_name": "Elite El Loco",
+      "image": "/img/items/4010130012.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010530011",
+      "item_name": "Mystic Boots",
+      "image": "/img/items/4010530011.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010530012",
+      "item_name": "Shabby Boots of Ancient Mercenary",
+      "image": "/img/items/4010530012.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010120003",
+      "item_name": "Spiritual Staff",
+      "image": "/img/items/4010120003.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone D, Grand Library Zone E, Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820003",
+      "item_name": "Yellow Morningstar Ring of Nomadic Merchant",
+      "image": "/img/items/4010820003.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4051820001",
+      "item_name": "Shiny Lupino's Egg",
+      "image": "/img/items/4051820001.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620002",
+      "item_name": "Experimental Magic Earring",
+      "image": "/img/items/4010620002.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620015",
+      "item_name": "Victoria Earring",
+      "image": "/img/items/4010620015.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320010",
+      "item_name": "Beginner Course Complete Belt",
+      "image": "/img/items/4010320010.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320012",
+      "item_name": "Experimental Magic Belt",
+      "image": "/img/items/4010320012.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120016",
+      "item_name": "Chalcedony",
+      "image": "/img/items/4070120016.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320014",
+      "item_name": "Belt of Magician",
+      "image": "/img/items/4010320014.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420016",
+      "item_name": "Elite Hard Gloves",
+      "image": "/img/items/4010420016.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120001",
+      "item_name": "Etretanium",
+      "image": "/img/items/4070120001.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120002",
+      "item_name": "Satin",
+      "image": "/img/items/4070120002.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120003",
+      "item_name": "Ingot",
+      "image": "/img/items/4070120003.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620012",
+      "item_name": "High Quality Crystal Earring",
+      "image": "/img/items/4010620012.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010910008",
+      "item_name": "Exquisite Half-Mask",
+      "image": "/img/items/4010910008.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220011",
+      "item_name": "Amoladera Leather Armor",
+      "image": "/img/items/4010220011.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520012",
+      "item_name": "Gloria Boots",
+      "image": "/img/items/4010520012.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4021220001",
+      "item_name": "Squire EXP Card",
+      "image": "/img/items/4021220001.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420013",
+      "item_name": "Sturdy Gloves of Nomadic Merchant",
+      "image": "/img/items/4010420013.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220008",
+      "item_name": "Hard-leather Armor",
+      "image": "/img/items/4010220008.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220013",
+      "item_name": "Alegrias",
+      "image": "/img/items/4010220013.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010120013",
+      "item_name": "Staff De Savio",
+      "image": "/img/items/4010120013.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220016",
+      "item_name": "Amoladera Scale Armor",
+      "image": "/img/items/4010220016.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010410004",
+      "item_name": "Plain Gloves",
+      "image": "/img/items/4010410004.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110010",
+      "item_name": "Refined Talt",
+      "image": "/img/items/4070110010.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Grand Library Zone C, Grand Library Zone E, Grand Library Zone B, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110011",
+      "item_name": "Refined Wood",
+      "image": "/img/items/4070110011.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Grand Library Zone C, Grand Library Zone E, Grand Library Zone B, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110012",
+      "item_name": "Refined Gemstone",
+      "image": "/img/items/4070110012.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone B, Grand Library Zone C, Grand Library Zone E, Grand Library Zone A, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111002",
+      "item_name": "Hatching Tonic",
+      "image": "/img/items/4070111002.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone E, Grand Library Zone A, Grand Library Zone B, Grand Library Zone C, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210006",
+      "item_name": "Plain Leather Armor",
+      "image": "/img/items/4010210006.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310011",
+      "item_name": "Old Belt",
+      "image": "/img/items/4010310011.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110003",
+      "item_name": "Large HP Potion",
+      "image": "/img/items/4020110003.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050310001",
+      "item_name": "Shiny Armor Enhance Stone",
+      "image": "/img/items/4050310001.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410013",
+      "item_name": "Shabby Gloves",
+      "image": "/img/items/4010410013.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510011",
+      "item_name": "Shabby Boots",
+      "image": "/img/items/4010510011.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410001",
+      "item_name": "Combat Book",
+      "image": "/img/items/4051410001.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111003",
+      "item_name": "Red Fluorite",
+      "image": "/img/items/4070111003.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110011",
+      "item_name": "Light Polearm",
+      "image": "/img/items/4010110011.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110015",
+      "item_name": "Plain Bracelet",
+      "image": "/img/items/4010110015.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051810001",
+      "item_name": "Lupino's Egg",
+      "image": "/img/items/4051810001.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone A, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710012",
+      "item_name": "Diamond Necklace",
+      "image": "/img/items/4010710012.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810011",
+      "item_name": "Circular Silver Ring",
+      "image": "/img/items/4010810011.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone B, Mansion of Dr. Torsche, Grand Library Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610009",
+      "item_name": "White Pearl Earring",
+      "image": "/img/items/4010610009.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710011",
+      "item_name": "Golden Necklace",
+      "image": "/img/items/4010710011.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070210211",
+      "item_name": "Silver Bar",
+      "image": "/img/items/4070210211.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070210212",
+      "item_name": "Gold Bar",
+      "image": "/img/items/4070210212.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone C, Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710009",
+      "item_name": "Gold Necklace",
+      "image": "/img/items/4010710009.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810003",
+      "item_name": "Shiny Ring",
+      "image": "/img/items/4010810003.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410005",
+      "item_name": "Tough Gloves",
+      "image": "/img/items/4010410005.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510013",
+      "item_name": "Sturdy Boots",
+      "image": "/img/items/4010510013.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410002",
+      "item_name": "Book of Ancient Era",
+      "image": "/img/items/4051410002.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone D, Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410008",
+      "item_name": "Light Gloves",
+      "image": "/img/items/4010410008.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510002",
+      "item_name": "Legion Boots",
+      "image": "/img/items/4010510002.webp",
+      "zones": "Mansion of Dr. Torsche, Grand Library Zone E",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/dr-torsche-s-mansion-grand-library/",
+  "fetched_at": "2026-12-21T23:35:32.450212+00:00",
+  "world_key": "WORLD_TORSCHEDUNGEON2_01",
+  "fetch_status": "ok"
+}

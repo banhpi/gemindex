@@ -1,0 +1,867 @@
+{
+  "id": "m6",
+  "name": "Al Quelt Moreza Nartex",
+  "kind": "dungeon",
+  "area": "Cite de Reboldoeux",
+  "slug": "al-quelt-moreza-nartex",
+  "level_range": "20 ~ LV.23",
+  "region": "Cite de Reboldoeux",
+  "zone_images": [
+    "/img/mapzones/alqueltmorezadungeon_01.webp"
+  ],
+  "art": "/img/maps/alqueltmorezadungeon_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Hound_Normal.webp",
+      "grade": "Normal",
+      "level": 20,
+      "internal_name": "MONSTER_NAME_35"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_ZebraEater_Normal.webp",
+      "grade": "Normal",
+      "level": 20,
+      "internal_name": "MONSTER_NAME_40"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Marcurse_Normal.webp",
+      "grade": "Normal",
+      "level": 21,
+      "internal_name": "MONSTER_NAME_8"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Vedanobah_Normal.webp",
+      "grade": "Normal",
+      "level": 21,
+      "internal_name": "MONSTER_NAME_44"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_VedanobahRogue_Normal.webp",
+      "grade": "Normal",
+      "level": 22,
+      "internal_name": "MONSTER_NAME_48"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_VedanobahKnight_Normal.webp",
+      "grade": "Normal",
+      "level": 22,
+      "internal_name": "MONSTER_NAME_46"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_ZealotRusty_Normal.webp",
+      "grade": "Normal",
+      "level": 22,
+      "internal_name": "MONSTER_NAME_52"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_ZebraEater_Normal.webp",
+      "grade": "Elite",
+      "level": 23,
+      "internal_name": "MONSTER_NAME_41"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Vedanobah_Normal.webp",
+      "grade": "Elite",
+      "level": 23,
+      "internal_name": "MONSTER_NAME_45"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_VedanobahRogue_Normal.webp",
+      "grade": "Elite",
+      "level": 23,
+      "internal_name": "MONSTER_NAME_49"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Marcurse_Normal.webp",
+      "grade": "Elite",
+      "level": 23,
+      "internal_name": "MONSTER_NAME_38"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Cerbera_FieldBoss.webp",
+      "grade": "Field Boss",
+      "level": 25,
+      "internal_name": "MONSTER_NAME_39"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Al Quelt Moreza Nartex Zone A",
+      "level_range": "20 ~ 20",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_35",
+          "name": "Hell Hound",
+          "image": "/img/monsters/SPR_Icon_MON_Hound_Normal.webp",
+          "level": 20,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010120003",
+            "4010820004",
+            "4010720004",
+            "4010420004",
+            "4010330002",
+            "4020110001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4010910010"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_40",
+          "name": "Zebra Eater",
+          "image": "/img/monsters/SPR_Icon_MON_ZebraEater_Normal.webp",
+          "level": 20,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010510001",
+            "4010620004",
+            "4010720004",
+            "4010430003",
+            "4010270001",
+            "4050310001",
+            "4070110004",
+            "4070110006",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4010910010"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_57",
+          "name": "Rusty Heretic",
+          "image": "/img/monsters/SPR_Icon_MON_HereticRusty_Normal.webp",
+          "level": 20,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010320003",
+            "4010630002",
+            "4010120003",
+            "4010710005",
+            "4020110001",
+            "4020510001",
+            "4020510004",
+            "4050210001",
+            "4021210001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Al Quelt Moreza Nartex Zone B",
+      "level_range": "20 ~ 21",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_57",
+          "name": "Rusty Heretic",
+          "image": "/img/monsters/SPR_Icon_MON_HereticRusty_Normal.webp",
+          "level": 20,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010120003",
+            "4010320003",
+            "4010630002",
+            "4010710005",
+            "4020110001",
+            "4020510001",
+            "4020510004",
+            "4050210001",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_8",
+          "name": "Marcus",
+          "image": "/img/monsters/SPR_Icon_MON_Marcurse_Normal.webp",
+          "level": 21,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010220003",
+            "4010720004",
+            "4010420004",
+            "4010110005",
+            "4010910005",
+            "4070110004",
+            "4070110006",
+            "4021210001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4010910010"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Al Quelt Moreza Nartex Zone C",
+      "level_range": "20 ~ 22",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_57",
+          "name": "Rusty Heretic",
+          "image": "/img/monsters/SPR_Icon_MON_HereticRusty_Normal.webp",
+          "level": 20,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010120003",
+            "4010320003",
+            "4010630002",
+            "4010710005",
+            "4020110001",
+            "4020510001",
+            "4020510004",
+            "4050210001",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_44",
+          "name": "Vedanova",
+          "image": "/img/monsters/SPR_Icon_MON_Vedanobah_Normal.webp",
+          "level": 21,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010410004",
+            "4010510001",
+            "4010620004",
+            "4010910005",
+            "4010430003",
+            "4010370001",
+            "4020110001",
+            "4070110004",
+            "4070110006",
+            "4051810001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_48",
+          "name": "Vedanova Rog",
+          "image": "/img/monsters/SPR_Icon_MON_VedanobahRogue_Normal.webp",
+          "level": 22,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010810004",
+            "4010820004",
+            "4010210005",
+            "4010510001",
+            "4010610004",
+            "4050710001",
+            "4050410001",
+            "4070110005",
+            "4070110006",
+            "4021210001",
+            "4010910010"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Al Quelt Moreza Nartex Zone D",
+      "level_range": "20 ~ 22",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_57",
+          "name": "Rusty Heretic",
+          "image": "/img/monsters/SPR_Icon_MON_HereticRusty_Normal.webp",
+          "level": 20,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010320003",
+            "4010630002",
+            "4010120003",
+            "4010710005",
+            "4020110001",
+            "4020510001",
+            "4020510004",
+            "4050210001",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_46",
+          "name": "Vedanova Warrior",
+          "image": "/img/monsters/SPR_Icon_MON_VedanobahKnight_Normal.webp",
+          "level": 22,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010120003",
+            "4010130001",
+            "4020110001",
+            "4050710001",
+            "4050410001",
+            "4021210001",
+            "4070111001",
+            "4051410001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_48",
+          "name": "Vedanova Rog",
+          "image": "/img/monsters/SPR_Icon_MON_VedanobahRogue_Normal.webp",
+          "level": 22,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010810004",
+            "4010820004",
+            "4010210005",
+            "4010510001",
+            "4010610004",
+            "4050710001",
+            "4050410001",
+            "4070110005",
+            "4070110006",
+            "4021210001",
+            "4010910010"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Al Quelt Moreza Nartex Zone E",
+      "level_range": "22 ~ 23",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_50",
+          "name": "Zealot",
+          "image": "/img/monsters/SPR_Icon_MON_Zealot_Normal.webp",
+          "level": 22,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010220003",
+            "4010510001",
+            "4010730002",
+            "4020110001",
+            "4020510001",
+            "4020510004",
+            "4050210001",
+            "4070120001",
+            "4070120002",
+            "4070120003"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_52",
+          "name": "Rusty Zealot",
+          "image": "/img/monsters/SPR_Icon_MON_ZealotRusty_Normal.webp",
+          "level": 22,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010510003",
+            "4010820004",
+            "4010210005",
+            "4070111002",
+            "4010510001",
+            "4010620004",
+            "4010230003",
+            "4010270001",
+            "4020510002",
+            "4020510003",
+            "4050310001",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_41",
+          "name": "Elite Zebra Eater",
+          "image": "/img/monsters/SPR_Icon_MON_ZebraEater_Normal.webp",
+          "level": 23,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010410004",
+            "4010320003",
+            "4010530002",
+            "4010210005",
+            "4010710005",
+            "4050710001",
+            "4050210001",
+            "4021210001",
+            "4051810001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Al Quelt Moreza Nartex Zone F",
+      "level_range": "22 ~ 23",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_50",
+          "name": "Zealot",
+          "image": "/img/monsters/SPR_Icon_MON_Zealot_Normal.webp",
+          "level": 22,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010410004",
+            "4010220003",
+            "4010510001",
+            "4010730002",
+            "4020110001",
+            "4020510001",
+            "4020510004",
+            "4050210001",
+            "4070120001",
+            "4070120002",
+            "4070120003"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_45",
+          "name": "Elite Vedanova",
+          "image": "/img/monsters/SPR_Icon_MON_Vedanobah_Normal.webp",
+          "level": 23,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010510003",
+            "4010810004",
+            "4010510001",
+            "4010610004",
+            "4020110001",
+            "4020510001",
+            "4020510004",
+            "4020510002",
+            "4020510003",
+            "4050410001",
+            "4070110004",
+            "4070110005",
+            "4051410001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_49",
+          "name": "Elite Vedanova Rog",
+          "image": "/img/monsters/SPR_Icon_MON_VedanobahRogue_Normal.webp",
+          "level": 23,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070111002",
+            "4010110005",
+            "4010510003",
+            "4010520003",
+            "4020110001",
+            "4020510002",
+            "4020510003",
+            "4050710001",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Al Quelt Moreza Nartex Zone G",
+      "level_range": "22 ~ 23",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_50",
+          "name": "Zealot",
+          "image": "/img/monsters/SPR_Icon_MON_Zealot_Normal.webp",
+          "level": 22,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010410004",
+            "4010510001",
+            "4010220003",
+            "4010730002",
+            "4020110001",
+            "4020510001",
+            "4020510004",
+            "4050210001",
+            "4070120001",
+            "4070120002",
+            "4070120003"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_38",
+          "name": "Elite Marcus",
+          "image": "/img/monsters/SPR_Icon_MON_Marcurse_Normal.webp",
+          "level": 23,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010220003",
+            "4010110005",
+            "4010520003",
+            "4020110001",
+            "4020510001",
+            "4020510004",
+            "4020510002",
+            "4020510003",
+            "4070110004",
+            "4070110005",
+            "4021210001",
+            "4070111001"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "internal_name": "MONSTER_NAME_39",
+      "name": "Cerbera",
+      "image": "/img/monsters/SPR_Icon_MON_Cerbera_FieldBoss.webp",
+      "level": 25,
+      "type": "Field Boss",
+      "role": "boss"
+    }
+  ],
+  "drops": [
+    {
+      "item_id": "4010270001",
+      "item_name": "Archbishop’s Dignity",
+      "image": "/img/items/4010270001.webp",
+      "zones": "Al Quelt Moreza Nartex Zone A, Al Quelt Moreza Nartex Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010370001",
+      "item_name": "Archbishop’s Will",
+      "image": "/img/items/4010370001.webp",
+      "zones": "Al Quelt Moreza Nartex Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010630002",
+      "item_name": "Violet’s Shabby Earring",
+      "image": "/img/items/4010630002.webp",
+      "zones": "Al Quelt Moreza Nartex Zone A, Al Quelt Moreza Nartex Zone B, Al Quelt Moreza Nartex Zone C, Al Quelt Moreza Nartex Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010530002",
+      "item_name": "Boots of Contract",
+      "image": "/img/items/4010530002.webp",
+      "zones": "Al Quelt Moreza Nartex Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010330002",
+      "item_name": "Belt of Skillful Contract",
+      "image": "/img/items/4010330002.webp",
+      "zones": "Al Quelt Moreza Nartex Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010430003",
+      "item_name": "Gloves of Contract",
+      "image": "/img/items/4010430003.webp",
+      "zones": "Al Quelt Moreza Nartex Zone A, Al Quelt Moreza Nartex Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010910005",
+      "item_name": "Peridot Crown",
+      "image": "/img/items/4010910005.webp",
+      "zones": "Al Quelt Moreza Nartex Zone B, Al Quelt Moreza Nartex Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010130001",
+      "item_name": "Pole-axe",
+      "image": "/img/items/4010130001.webp",
+      "zones": "Al Quelt Moreza Nartex Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730002",
+      "item_name": "Violet’s Shabby Necklace",
+      "image": "/img/items/4010730002.webp",
+      "zones": "Al Quelt Moreza Nartex Zone E, Al Quelt Moreza Nartex Zone F, Al Quelt Moreza Nartex Zone G",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010230003",
+      "item_name": "Schvarlier Armor",
+      "image": "/img/items/4010230003.webp",
+      "zones": "Al Quelt Moreza Nartex Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010120003",
+      "item_name": "Spiritual Staff",
+      "image": "/img/items/4010120003.webp",
+      "zones": "Al Quelt Moreza Nartex Zone D, Al Quelt Moreza Nartex Zone A, Al Quelt Moreza Nartex Zone B, Al Quelt Moreza Nartex Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320003",
+      "item_name": "Tough Belt of Nomadic Merchant",
+      "image": "/img/items/4010320003.webp",
+      "zones": "Al Quelt Moreza Nartex Zone E, Al Quelt Moreza Nartex Zone A, Al Quelt Moreza Nartex Zone B, Al Quelt Moreza Nartex Zone C, Al Quelt Moreza Nartex Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220003",
+      "item_name": "Pioneer Support Coat",
+      "image": "/img/items/4010220003.webp",
+      "zones": "Al Quelt Moreza Nartex Zone G, Al Quelt Moreza Nartex Zone B, Al Quelt Moreza Nartex Zone E, Al Quelt Moreza Nartex Zone F",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820004",
+      "item_name": "Beginner Course Complete Ring",
+      "image": "/img/items/4010820004.webp",
+      "zones": "Al Quelt Moreza Nartex Zone C, Al Quelt Moreza Nartex Zone D, Al Quelt Moreza Nartex Zone E, Al Quelt Moreza Nartex Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010720004",
+      "item_name": "Pioneer Magic Necklace",
+      "image": "/img/items/4010720004.webp",
+      "zones": "Al Quelt Moreza Nartex Zone A, Al Quelt Moreza Nartex Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420004",
+      "item_name": "Hard-leather Gloves",
+      "image": "/img/items/4010420004.webp",
+      "zones": "Al Quelt Moreza Nartex Zone A, Al Quelt Moreza Nartex Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010910010",
+      "item_name": "Orb With Constellations Within",
+      "image": "/img/items/4010910010.webp",
+      "zones": "Al Quelt Moreza Nartex Zone A, Al Quelt Moreza Nartex Zone B, Al Quelt Moreza Nartex Zone C, Al Quelt Moreza Nartex Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620004",
+      "item_name": "Elite Magic Earring",
+      "image": "/img/items/4010620004.webp",
+      "zones": "Al Quelt Moreza Nartex Zone A, Al Quelt Moreza Nartex Zone C, Al Quelt Moreza Nartex Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120001",
+      "item_name": "Etretanium",
+      "image": "/img/items/4070120001.webp",
+      "zones": "Al Quelt Moreza Nartex Zone E, Al Quelt Moreza Nartex Zone F, Al Quelt Moreza Nartex Zone G",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120002",
+      "item_name": "Satin",
+      "image": "/img/items/4070120002.webp",
+      "zones": "Al Quelt Moreza Nartex Zone E, Al Quelt Moreza Nartex Zone F, Al Quelt Moreza Nartex Zone G",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120003",
+      "item_name": "Ingot",
+      "image": "/img/items/4070120003.webp",
+      "zones": "Al Quelt Moreza Nartex Zone E, Al Quelt Moreza Nartex Zone F, Al Quelt Moreza Nartex Zone G",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520003",
+      "item_name": "Deep Down Boots",
+      "image": "/img/items/4010520003.webp",
+      "zones": "Al Quelt Moreza Nartex Zone F, Al Quelt Moreza Nartex Zone G",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010510003",
+      "item_name": "Firm Boots",
+      "image": "/img/items/4010510003.webp",
+      "zones": "Al Quelt Moreza Nartex Zone F, Al Quelt Moreza Nartex Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410004",
+      "item_name": "Plain Gloves",
+      "image": "/img/items/4010410004.webp",
+      "zones": "Al Quelt Moreza Nartex Zone C, Al Quelt Moreza Nartex Zone E, Al Quelt Moreza Nartex Zone F, Al Quelt Moreza Nartex Zone G",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810004",
+      "item_name": "Plain Ring",
+      "image": "/img/items/4010810004.webp",
+      "zones": "Al Quelt Moreza Nartex Zone F, Al Quelt Moreza Nartex Zone C, Al Quelt Moreza Nartex Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210005",
+      "item_name": "Light Leather Tunic",
+      "image": "/img/items/4010210005.webp",
+      "zones": "Al Quelt Moreza Nartex Zone C, Al Quelt Moreza Nartex Zone D, Al Quelt Moreza Nartex Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111002",
+      "item_name": "Hatching Tonic",
+      "image": "/img/items/4070111002.webp",
+      "zones": "Al Quelt Moreza Nartex Zone F, Al Quelt Moreza Nartex Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110001",
+      "item_name": "Small HP Potion",
+      "image": "/img/items/4020110001.webp",
+      "zones": "Al Quelt Moreza Nartex Zone A, Al Quelt Moreza Nartex Zone B, Al Quelt Moreza Nartex Zone C, Al Quelt Moreza Nartex Zone D, Al Quelt Moreza Nartex Zone E, Al Quelt Moreza Nartex Zone F, Al Quelt Moreza Nartex Zone G",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050310001",
+      "item_name": "Shiny Armor Enhance Stone",
+      "image": "/img/items/4050310001.webp",
+      "zones": "Al Quelt Moreza Nartex Zone A, Al Quelt Moreza Nartex Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Al Quelt Moreza Nartex Zone A, Al Quelt Moreza Nartex Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510001",
+      "item_name": "Novice Boots",
+      "image": "/img/items/4010510001.webp",
+      "zones": "Al Quelt Moreza Nartex Zone A, Al Quelt Moreza Nartex Zone C, Al Quelt Moreza Nartex Zone D, Al Quelt Moreza Nartex Zone E, Al Quelt Moreza Nartex Zone F, Al Quelt Moreza Nartex Zone G",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Al Quelt Moreza Nartex Zone A, Al Quelt Moreza Nartex Zone B, Al Quelt Moreza Nartex Zone C, Al Quelt Moreza Nartex Zone F, Al Quelt Moreza Nartex Zone G",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Al Quelt Moreza Nartex Zone A, Al Quelt Moreza Nartex Zone B, Al Quelt Moreza Nartex Zone C, Al Quelt Moreza Nartex Zone D, Al Quelt Moreza Nartex Zone E, Al Quelt Moreza Nartex Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710005",
+      "item_name": "Mysterious Necklace",
+      "image": "/img/items/4010710005.webp",
+      "zones": "Al Quelt Moreza Nartex Zone A, Al Quelt Moreza Nartex Zone B, Al Quelt Moreza Nartex Zone C, Al Quelt Moreza Nartex Zone D, Al Quelt Moreza Nartex Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020510001",
+      "item_name": "Pineapple",
+      "image": "/img/items/4020510001.webp",
+      "zones": "Al Quelt Moreza Nartex Zone A, Al Quelt Moreza Nartex Zone B, Al Quelt Moreza Nartex Zone C, Al Quelt Moreza Nartex Zone D, Al Quelt Moreza Nartex Zone E, Al Quelt Moreza Nartex Zone F, Al Quelt Moreza Nartex Zone G",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020510004",
+      "item_name": "Grilled Food",
+      "image": "/img/items/4020510004.webp",
+      "zones": "Al Quelt Moreza Nartex Zone A, Al Quelt Moreza Nartex Zone B, Al Quelt Moreza Nartex Zone C, Al Quelt Moreza Nartex Zone D, Al Quelt Moreza Nartex Zone E, Al Quelt Moreza Nartex Zone F, Al Quelt Moreza Nartex Zone G",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "Al Quelt Moreza Nartex Zone A, Al Quelt Moreza Nartex Zone B, Al Quelt Moreza Nartex Zone C, Al Quelt Moreza Nartex Zone D, Al Quelt Moreza Nartex Zone E, Al Quelt Moreza Nartex Zone F, Al Quelt Moreza Nartex Zone G",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4021210001",
+      "item_name": "Page EXP Card",
+      "image": "/img/items/4021210001.webp",
+      "zones": "Al Quelt Moreza Nartex Zone A, Al Quelt Moreza Nartex Zone B, Al Quelt Moreza Nartex Zone C, Al Quelt Moreza Nartex Zone D, Al Quelt Moreza Nartex Zone E, Al Quelt Moreza Nartex Zone G",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110005",
+      "item_name": "Low-level Bracelet",
+      "image": "/img/items/4010110005.webp",
+      "zones": "Al Quelt Moreza Nartex Zone B, Al Quelt Moreza Nartex Zone F, Al Quelt Moreza Nartex Zone G",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051810001",
+      "item_name": "Lupino's Egg",
+      "image": "/img/items/4051810001.webp",
+      "zones": "Al Quelt Moreza Nartex Zone C, Al Quelt Moreza Nartex Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610004",
+      "item_name": "Wolf Stud Earring",
+      "image": "/img/items/4010610004.webp",
+      "zones": "Al Quelt Moreza Nartex Zone C, Al Quelt Moreza Nartex Zone D, Al Quelt Moreza Nartex Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "Al Quelt Moreza Nartex Zone C, Al Quelt Moreza Nartex Zone D, Al Quelt Moreza Nartex Zone E, Al Quelt Moreza Nartex Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Al Quelt Moreza Nartex Zone C, Al Quelt Moreza Nartex Zone D, Al Quelt Moreza Nartex Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Al Quelt Moreza Nartex Zone C, Al Quelt Moreza Nartex Zone D, Al Quelt Moreza Nartex Zone E, Al Quelt Moreza Nartex Zone F, Al Quelt Moreza Nartex Zone G",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "Al Quelt Moreza Nartex Zone D, Al Quelt Moreza Nartex Zone G",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410001",
+      "item_name": "Combat Book",
+      "image": "/img/items/4051410001.webp",
+      "zones": "Al Quelt Moreza Nartex Zone D, Al Quelt Moreza Nartex Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020510002",
+      "item_name": "Rib Rack",
+      "image": "/img/items/4020510002.webp",
+      "zones": "Al Quelt Moreza Nartex Zone E, Al Quelt Moreza Nartex Zone F, Al Quelt Moreza Nartex Zone G",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020510003",
+      "item_name": "Rootbeer",
+      "image": "/img/items/4020510003.webp",
+      "zones": "Al Quelt Moreza Nartex Zone E, Al Quelt Moreza Nartex Zone F, Al Quelt Moreza Nartex Zone G",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/al-quelt-moreza-nartex/",
+  "fetched_at": "2026-12-21T23:35:02.744137+00:00",
+  "world_key": "WORLD_ALQUELTMOREZADUNGEON_01",
+  "fetch_status": "ok"
+}

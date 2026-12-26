@@ -1,0 +1,2757 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-25T05:19:24.700467+00:00",
+  "historical_csv": "GEM_monster_drops(Monster drops).csv",
+  "native_records": "data\\research\\native_drop_pipeline\\native_drop_records.json",
+  "full_csv": "GEM_monster_drops_full.csv",
+  "historical_rows": 9953,
+  "full_rows": 21777,
+  "historical_unique_monster_ids": 410,
+  "full_unique_monster_ids": 643,
+  "method": "Exact native_mid -> codex Monster_ID mapping from local native_drop_pipeline codex_monster_block_mappings; copied recorded rows only, with same name/level/grade. No drop_group inheritance, no level-drop guesses, no wiki promotion.",
+  "alias_summary": {
+    "native_direct_records": 485,
+    "native_direct_missing_from_historical_csv": 233,
+    "alias_monster_ids": 233,
+    "alias_rows": 11824,
+    "unmapped_native_direct_ids": [],
+    "alias_details": [
+      {
+        "native_monster_id": 10001,
+        "codex_monster_id": "m250038",
+        "name": "Cockatrice",
+        "level": 2,
+        "grade": "Normal",
+        "rows_copied": 90
+      },
+      {
+        "native_monster_id": 10002,
+        "codex_monster_id": "m10117",
+        "name": "Hornet",
+        "level": 3,
+        "grade": "Normal",
+        "rows_copied": 93
+      },
+      {
+        "native_monster_id": 10006,
+        "codex_monster_id": "m10118",
+        "name": "Wild Boar",
+        "level": 5,
+        "grade": "Normal",
+        "rows_copied": 97
+      },
+      {
+        "native_monster_id": 10018,
+        "codex_monster_id": "m250065",
+        "name": "Leaping Croc",
+        "level": 9,
+        "grade": "Normal",
+        "rows_copied": 88
+      },
+      {
+        "native_monster_id": 10020,
+        "codex_monster_id": "m250072",
+        "name": "Elite Striped Sabre Boar",
+        "level": 10,
+        "grade": "Elite",
+        "rows_copied": 4
+      },
+      {
+        "native_monster_id": 10022,
+        "codex_monster_id": "m250066",
+        "name": "Scythe Dragonfly",
+        "level": 7,
+        "grade": "Normal",
+        "rows_copied": 5
+      },
+      {
+        "native_monster_id": 10024,
+        "codex_monster_id": "m250067",
+        "name": "Green Dragonfly",
+        "level": 8,
+        "grade": "Normal",
+        "rows_copied": 15
+      },
+      {
+        "native_monster_id": 10026,
+        "codex_monster_id": "m250068",
+        "name": "Gray Fur Wolf",
+        "level": 8,
+        "grade": "Normal",
+        "rows_copied": 87
+      },
+      {
+        "native_monster_id": 10028,
+        "codex_monster_id": "m250069",
+        "name": "Red Fur Wolf",
+        "level": 16,
+        "grade": "Normal",
+        "rows_copied": 23
+      },
+      {
+        "native_monster_id": 10030,
+        "codex_monster_id": "m250070",
+        "name": "White Fur Wolf",
+        "level": 16,
+        "grade": "Normal",
+        "rows_copied": 5
+      },
+      {
+        "native_monster_id": 10038,
+        "codex_monster_id": "m250103",
+        "name": "Elite Marcus",
+        "level": 23,
+        "grade": "Elite",
+        "rows_copied": 10
+      },
+      {
+        "native_monster_id": 10040,
+        "codex_monster_id": "m10289",
+        "name": "Zebra Eater",
+        "level": 13,
+        "grade": "Normal",
+        "rows_copied": 103
+      },
+      {
+        "native_monster_id": 10045,
+        "codex_monster_id": "m250104",
+        "name": "Elite Vedanova",
+        "level": 23,
+        "grade": "Elite",
+        "rows_copied": 11
+      },
+      {
+        "native_monster_id": 10048,
+        "codex_monster_id": "m250030",
+        "name": "Vedanova Rog",
+        "level": 22,
+        "grade": "Normal",
+        "rows_copied": 9
+      },
+      {
+        "native_monster_id": 10049,
+        "codex_monster_id": "m250105",
+        "name": "Elite Vedanova Rog",
+        "level": 23,
+        "grade": "Elite",
+        "rows_copied": 8
+      },
+      {
+        "native_monster_id": 10050,
+        "codex_monster_id": "m10295",
+        "name": "Zealot",
+        "level": 24,
+        "grade": "Normal",
+        "rows_copied": 13
+      },
+      {
+        "native_monster_id": 10051,
+        "codex_monster_id": "m250091",
+        "name": "Elite Zealot",
+        "level": 26,
+        "grade": "Elite",
+        "rows_copied": 14
+      },
+      {
+        "native_monster_id": 10052,
+        "codex_monster_id": "m250106",
+        "name": "Rusty Zealot",
+        "level": 22,
+        "grade": "Normal",
+        "rows_copied": 93
+      },
+      {
+        "native_monster_id": 10056,
+        "codex_monster_id": "m250092",
+        "name": "Elite Heretic",
+        "level": 26,
+        "grade": "Elite",
+        "rows_copied": 13
+      },
+      {
+        "native_monster_id": 10057,
+        "codex_monster_id": "m10294",
+        "name": "Rusty Heretic",
+        "level": 24,
+        "grade": "Normal",
+        "rows_copied": 30
+      },
+      {
+        "native_monster_id": 10058,
+        "codex_monster_id": "m250079",
+        "name": "Fanatic",
+        "level": 25,
+        "grade": "Normal",
+        "rows_copied": 86
+      },
+      {
+        "native_monster_id": 10059,
+        "codex_monster_id": "m250083",
+        "name": "Elite Fanatic",
+        "level": 27,
+        "grade": "Elite",
+        "rows_copied": 5
+      },
+      {
+        "native_monster_id": 10060,
+        "codex_monster_id": "m250108",
+        "name": "Rusty Fanatic",
+        "level": 25,
+        "grade": "Normal",
+        "rows_copied": 11
+      },
+      {
+        "native_monster_id": 10061,
+        "codex_monster_id": "m250084",
+        "name": "Frenzy",
+        "level": 26,
+        "grade": "Normal",
+        "rows_copied": 12
+      },
+      {
+        "native_monster_id": 10063,
+        "codex_monster_id": "m250085",
+        "name": "Rusty Frenzy",
+        "level": 25,
+        "grade": "Normal",
+        "rows_copied": 87
+      },
+      {
+        "native_monster_id": 10066,
+        "codex_monster_id": "m250109",
+        "name": "Mask Raider",
+        "level": 27,
+        "grade": "Normal",
+        "rows_copied": 12
+      },
+      {
+        "native_monster_id": 10067,
+        "codex_monster_id": "m250110",
+        "name": "Elite Mask Raider",
+        "level": 28,
+        "grade": "Elite",
+        "rows_copied": 7
+      },
+      {
+        "native_monster_id": 10079,
+        "codex_monster_id": "m10291",
+        "name": "Skeleton",
+        "level": 17,
+        "grade": "Normal",
+        "rows_copied": 37
+      },
+      {
+        "native_monster_id": 10085,
+        "codex_monster_id": "m10293",
+        "name": "Little Bear",
+        "level": 29,
+        "grade": "Normal",
+        "rows_copied": 107
+      },
+      {
+        "native_monster_id": 10091,
+        "codex_monster_id": "m10016",
+        "name": "Grassland Crocodile",
+        "level": 7,
+        "grade": "Normal",
+        "rows_copied": 100
+      },
+      {
+        "native_monster_id": 10092,
+        "codex_monster_id": "m10118",
+        "name": "Wild Boar",
+        "level": 7,
+        "grade": "Normal",
+        "rows_copied": 97
+      },
+      {
+        "native_monster_id": 10093,
+        "codex_monster_id": "m10003",
+        "name": "Tiger Hornet",
+        "level": 12,
+        "grade": "Normal",
+        "rows_copied": 37
+      },
+      {
+        "native_monster_id": 10094,
+        "codex_monster_id": "m10014",
+        "name": "Elite Tiger Hornet",
+        "level": 13,
+        "grade": "Elite",
+        "rows_copied": 13
+      },
+      {
+        "native_monster_id": 10095,
+        "codex_monster_id": "m10035",
+        "name": "Hell Hound",
+        "level": 20,
+        "grade": "Normal",
+        "rows_copied": 21
+      },
+      {
+        "native_monster_id": 10096,
+        "codex_monster_id": "m10289",
+        "name": "Zebra Eater",
+        "level": 20,
+        "grade": "Normal",
+        "rows_copied": 103
+      },
+      {
+        "native_monster_id": 10097,
+        "codex_monster_id": "m10008",
+        "name": "Marcus",
+        "level": 21,
+        "grade": "Normal",
+        "rows_copied": 27
+      },
+      {
+        "native_monster_id": 10098,
+        "codex_monster_id": "m10044",
+        "name": "Vedanova",
+        "level": 21,
+        "grade": "Normal",
+        "rows_copied": 100
+      },
+      {
+        "native_monster_id": 10099,
+        "codex_monster_id": "m10041",
+        "name": "Elite Zebra Eater",
+        "level": 23,
+        "grade": "Elite",
+        "rows_copied": 14
+      },
+      {
+        "native_monster_id": 10100,
+        "codex_monster_id": "m10046",
+        "name": "Vedanova Warrior",
+        "level": 24,
+        "grade": "Normal",
+        "rows_copied": 29
+      },
+      {
+        "native_monster_id": 10101,
+        "codex_monster_id": "m10294",
+        "name": "Rusty Heretic",
+        "level": 25,
+        "grade": "Normal",
+        "rows_copied": 30
+      },
+      {
+        "native_monster_id": 10102,
+        "codex_monster_id": "m250108",
+        "name": "Rusty Fanatic",
+        "level": 25,
+        "grade": "Normal",
+        "rows_copied": 11
+      },
+      {
+        "native_monster_id": 10103,
+        "codex_monster_id": "m10055",
+        "name": "Heretic",
+        "level": 25,
+        "grade": "Normal",
+        "rows_copied": 13
+      },
+      {
+        "native_monster_id": 10104,
+        "codex_monster_id": "m10042",
+        "name": "Hound Eater",
+        "level": 27,
+        "grade": "Normal",
+        "rows_copied": 42
+      },
+      {
+        "native_monster_id": 10105,
+        "codex_monster_id": "m250092",
+        "name": "Elite Heretic",
+        "level": 27,
+        "grade": "Elite",
+        "rows_copied": 13
+      },
+      {
+        "native_monster_id": 10106,
+        "codex_monster_id": "m10043",
+        "name": "Elite Hound Eater",
+        "level": 28,
+        "grade": "Elite",
+        "rows_copied": 13
+      },
+      {
+        "native_monster_id": 10107,
+        "codex_monster_id": "m10083",
+        "name": "Little Komodo",
+        "level": 29,
+        "grade": "Normal",
+        "rows_copied": 36
+      },
+      {
+        "native_monster_id": 10108,
+        "codex_monster_id": "m10291",
+        "name": "Skeleton",
+        "level": 30,
+        "grade": "Normal",
+        "rows_copied": 37
+      },
+      {
+        "native_monster_id": 10109,
+        "codex_monster_id": "m10080",
+        "name": "Elite Skeleton",
+        "level": 32,
+        "grade": "Elite",
+        "rows_copied": 22
+      },
+      {
+        "native_monster_id": 10110,
+        "codex_monster_id": "m10083",
+        "name": "Little Komodo",
+        "level": 30,
+        "grade": "Normal",
+        "rows_copied": 36
+      },
+      {
+        "native_monster_id": 10111,
+        "codex_monster_id": "m10293",
+        "name": "Little Bear",
+        "level": 30,
+        "grade": "Normal",
+        "rows_copied": 107
+      },
+      {
+        "native_monster_id": 10112,
+        "codex_monster_id": "m10069",
+        "name": "Brown Buffalo",
+        "level": 31,
+        "grade": "Normal",
+        "rows_copied": 28
+      },
+      {
+        "native_monster_id": 10113,
+        "codex_monster_id": "m10291",
+        "name": "Skeleton",
+        "level": 31,
+        "grade": "Normal",
+        "rows_copied": 37
+      },
+      {
+        "native_monster_id": 10114,
+        "codex_monster_id": "m10080",
+        "name": "Elite Skeleton",
+        "level": 32,
+        "grade": "Elite",
+        "rows_copied": 22
+      },
+      {
+        "native_monster_id": 10120,
+        "codex_monster_id": "m10071",
+        "name": "Rajim Lam",
+        "level": 34,
+        "grade": "Normal",
+        "rows_copied": 97
+      },
+      {
+        "native_monster_id": 10123,
+        "codex_monster_id": "m10072",
+        "name": "Elite Rajim Lam",
+        "level": 35,
+        "grade": "Elite",
+        "rows_copied": 13
+      },
+      {
+        "native_monster_id": 10126,
+        "codex_monster_id": "m10119",
+        "name": "Phobitan",
+        "level": 36,
+        "grade": "Normal",
+        "rows_copied": 186
+      },
+      {
+        "native_monster_id": 10127,
+        "codex_monster_id": "m250164",
+        "name": "Phobitan Rogue",
+        "level": 36,
+        "grade": "Normal",
+        "rows_copied": 92
+      },
+      {
+        "native_monster_id": 10128,
+        "codex_monster_id": "m250165",
+        "name": "Phobitan Knight",
+        "level": 37,
+        "grade": "Normal",
+        "rows_copied": 19
+      },
+      {
+        "native_monster_id": 10129,
+        "codex_monster_id": "m10122",
+        "name": "Little Jumeau Plaque Rouge",
+        "level": 37,
+        "grade": "Normal",
+        "rows_copied": 85
+      },
+      {
+        "native_monster_id": 10130,
+        "codex_monster_id": "m10121",
+        "name": "Elite Phobitan",
+        "level": 37,
+        "grade": "Elite",
+        "rows_copied": 12
+      },
+      {
+        "native_monster_id": 10131,
+        "codex_monster_id": "m10124",
+        "name": "Little Jumeau Plaque Eton",
+        "level": 37,
+        "grade": "Normal",
+        "rows_copied": 87
+      },
+      {
+        "native_monster_id": 10133,
+        "codex_monster_id": "m10125",
+        "name": "Little Jumeau Plaque Noir",
+        "level": 38,
+        "grade": "Normal",
+        "rows_copied": 21
+      },
+      {
+        "native_monster_id": 10134,
+        "codex_monster_id": "m250164",
+        "name": "Phobitan Rogue",
+        "level": 40,
+        "grade": "Normal",
+        "rows_copied": 92
+      },
+      {
+        "native_monster_id": 10135,
+        "codex_monster_id": "m250165",
+        "name": "Phobitan Knight",
+        "level": 40,
+        "grade": "Normal",
+        "rows_copied": 19
+      },
+      {
+        "native_monster_id": 10136,
+        "codex_monster_id": "m10132",
+        "name": "Elite Phobitan Rogue",
+        "level": 40,
+        "grade": "Elite",
+        "rows_copied": 19
+      },
+      {
+        "native_monster_id": 10137,
+        "codex_monster_id": "m250162",
+        "name": "Fire Komodo",
+        "level": 40,
+        "grade": "Normal",
+        "rows_copied": 80
+      },
+      {
+        "native_monster_id": 10138,
+        "codex_monster_id": "m10305",
+        "name": "Stone Gargoyle",
+        "level": 40,
+        "grade": "Normal",
+        "rows_copied": 97
+      },
+      {
+        "native_monster_id": 10144,
+        "codex_monster_id": "m10139",
+        "name": "Lesser Gargoyle",
+        "level": 42,
+        "grade": "Normal",
+        "rows_copied": 104
+      },
+      {
+        "native_monster_id": 10145,
+        "codex_monster_id": "m250154",
+        "name": "Demon",
+        "level": 44,
+        "grade": "Normal",
+        "rows_copied": 85
+      },
+      {
+        "native_monster_id": 10146,
+        "codex_monster_id": "m10143",
+        "name": "Elite Lesser Gargoyle",
+        "level": 43,
+        "grade": "Elite",
+        "rows_copied": 21
+      },
+      {
+        "native_monster_id": 10147,
+        "codex_monster_id": "m10308",
+        "name": "Novar",
+        "level": 44,
+        "grade": "Normal",
+        "rows_copied": 102
+      },
+      {
+        "native_monster_id": 10150,
+        "codex_monster_id": "m10308",
+        "name": "Novar",
+        "level": 46,
+        "grade": "Normal",
+        "rows_copied": 102
+      },
+      {
+        "native_monster_id": 10151,
+        "codex_monster_id": "m10310",
+        "name": "Rufus Faux",
+        "level": 46,
+        "grade": "Normal",
+        "rows_copied": 18
+      },
+      {
+        "native_monster_id": 10152,
+        "codex_monster_id": "m10149",
+        "name": "Elite Novar",
+        "level": 47,
+        "grade": "Elite",
+        "rows_copied": 20
+      },
+      {
+        "native_monster_id": 10165,
+        "codex_monster_id": "m250136",
+        "name": "Elite Kegged Octopus",
+        "level": 53,
+        "grade": "Elite",
+        "rows_copied": 24
+      },
+      {
+        "native_monster_id": 10166,
+        "codex_monster_id": "m250137",
+        "name": "Elite Boxed Octopus",
+        "level": 53,
+        "grade": "Elite",
+        "rows_copied": 17
+      },
+      {
+        "native_monster_id": 10167,
+        "codex_monster_id": "m10313",
+        "name": "Elite Merman",
+        "level": 54,
+        "grade": "Elite",
+        "rows_copied": 24
+      },
+      {
+        "native_monster_id": 10168,
+        "codex_monster_id": "m250136",
+        "name": "Elite Kegged Octopus",
+        "level": 54,
+        "grade": "Elite",
+        "rows_copied": 24
+      },
+      {
+        "native_monster_id": 10169,
+        "codex_monster_id": "m250139",
+        "name": "Elite Imagnon",
+        "level": 55,
+        "grade": "Elite",
+        "rows_copied": 32
+      },
+      {
+        "native_monster_id": 10170,
+        "codex_monster_id": "m250137",
+        "name": "Elite Boxed Octopus",
+        "level": 55,
+        "grade": "Elite",
+        "rows_copied": 17
+      },
+      {
+        "native_monster_id": 10171,
+        "codex_monster_id": "m250140",
+        "name": "Elite Gabi Di Gabi",
+        "level": 56,
+        "grade": "Elite",
+        "rows_copied": 23
+      },
+      {
+        "native_monster_id": 10172,
+        "codex_monster_id": "m250141",
+        "name": "Elite King Octopus",
+        "level": 55,
+        "grade": "Elite",
+        "rows_copied": 16
+      },
+      {
+        "native_monster_id": 10174,
+        "codex_monster_id": "m250139",
+        "name": "Elite Imagnon",
+        "level": 58,
+        "grade": "Elite",
+        "rows_copied": 32
+      },
+      {
+        "native_monster_id": 10175,
+        "codex_monster_id": "m250140",
+        "name": "Elite Gabi Di Gabi",
+        "level": 59,
+        "grade": "Elite",
+        "rows_copied": 23
+      },
+      {
+        "native_monster_id": 10177,
+        "codex_monster_id": "m10313",
+        "name": "Elite Merman",
+        "level": 60,
+        "grade": "Elite",
+        "rows_copied": 24
+      },
+      {
+        "native_monster_id": 10180,
+        "codex_monster_id": "m10176",
+        "name": "Elite Corpse Half Fish Man",
+        "level": 61,
+        "grade": "Elite",
+        "rows_copied": 26
+      },
+      {
+        "native_monster_id": 10181,
+        "codex_monster_id": "m250170",
+        "name": "Elite Dread Anchor",
+        "level": 61,
+        "grade": "Elite",
+        "rows_copied": 9
+      },
+      {
+        "native_monster_id": 10182,
+        "codex_monster_id": "m250171",
+        "name": "Elite Abyss Claw",
+        "level": 63,
+        "grade": "Elite",
+        "rows_copied": 18
+      },
+      {
+        "native_monster_id": 10183,
+        "codex_monster_id": "m10179",
+        "name": "Elite Nojiyar",
+        "level": 62,
+        "grade": "Elite",
+        "rows_copied": 26
+      },
+      {
+        "native_monster_id": 10185,
+        "codex_monster_id": "m250171",
+        "name": "Elite Abyss Claw",
+        "level": 64,
+        "grade": "Elite",
+        "rows_copied": 18
+      },
+      {
+        "native_monster_id": 10187,
+        "codex_monster_id": "m10320",
+        "name": "Elite Dumagnon",
+        "level": 66,
+        "grade": "Elite",
+        "rows_copied": 14
+      },
+      {
+        "native_monster_id": 10188,
+        "codex_monster_id": "m10184",
+        "name": "Elite Fajiyar",
+        "level": 67,
+        "grade": "Elite",
+        "rows_copied": 15
+      },
+      {
+        "native_monster_id": 10189,
+        "codex_monster_id": "m10203",
+        "name": "Self-Propelled Turtle",
+        "level": 68,
+        "grade": "Normal",
+        "rows_copied": 21
+      },
+      {
+        "native_monster_id": 10190,
+        "codex_monster_id": "m10115",
+        "name": "Corrupted Stoneshell Turtle",
+        "level": 68,
+        "grade": "Normal",
+        "rows_copied": 6
+      },
+      {
+        "native_monster_id": 10192,
+        "codex_monster_id": "m10201",
+        "name": "Stoneshell Turtle",
+        "level": 70,
+        "grade": "Normal",
+        "rows_copied": 17
+      },
+      {
+        "native_monster_id": 10193,
+        "codex_monster_id": "m10162",
+        "name": "Elite Pirate Bandelier",
+        "level": 70,
+        "grade": "Elite",
+        "rows_copied": 25
+      },
+      {
+        "native_monster_id": 10194,
+        "codex_monster_id": "m10164",
+        "name": "Elite Pirate Milu",
+        "level": 70,
+        "grade": "Elite",
+        "rows_copied": 33
+      },
+      {
+        "native_monster_id": 10195,
+        "codex_monster_id": "m10033",
+        "name": "Republican",
+        "level": 71,
+        "grade": "Normal",
+        "rows_copied": 117
+      },
+      {
+        "native_monster_id": 10196,
+        "codex_monster_id": "m10034",
+        "name": "Dynamiter",
+        "level": 71,
+        "grade": "Normal",
+        "rows_copied": 29
+      },
+      {
+        "native_monster_id": 10197,
+        "codex_monster_id": "m10003",
+        "name": "Tiger Hornet",
+        "level": 71,
+        "grade": "Normal",
+        "rows_copied": 37
+      },
+      {
+        "native_monster_id": 10198,
+        "codex_monster_id": "m10031",
+        "name": "Elite White Fur Wolf",
+        "level": 71,
+        "grade": "Elite",
+        "rows_copied": 19
+      },
+      {
+        "native_monster_id": 10208,
+        "codex_monster_id": "m260008",
+        "name": "Skeleton Soldier",
+        "level": 68,
+        "grade": "Normal",
+        "rows_copied": 16
+      },
+      {
+        "native_monster_id": 10209,
+        "codex_monster_id": "m260005",
+        "name": "Skeleton Mage",
+        "level": 69,
+        "grade": "Normal",
+        "rows_copied": 90
+      },
+      {
+        "native_monster_id": 10210,
+        "codex_monster_id": "m260009",
+        "name": "Skeleton Defender",
+        "level": 70,
+        "grade": "Normal",
+        "rows_copied": 89
+      },
+      {
+        "native_monster_id": 10211,
+        "codex_monster_id": "m260004",
+        "name": "Skeleton Attacker",
+        "level": 71,
+        "grade": "Normal",
+        "rows_copied": 14
+      },
+      {
+        "native_monster_id": 10217,
+        "codex_monster_id": "m10330",
+        "name": "Violent Stoneshell Turtle",
+        "level": 85,
+        "grade": "Normal",
+        "rows_copied": 15
+      },
+      {
+        "native_monster_id": 10220,
+        "codex_monster_id": "m260033",
+        "name": "Dandelion Pond Monkey",
+        "level": 86,
+        "grade": "Normal",
+        "rows_copied": 17
+      },
+      {
+        "native_monster_id": 10221,
+        "codex_monster_id": "m260034",
+        "name": "Wild Chrysanthemum Pond Monkey",
+        "level": 86,
+        "grade": "Normal",
+        "rows_copied": 8
+      },
+      {
+        "native_monster_id": 10222,
+        "codex_monster_id": "m260035",
+        "name": "Geranium Pond Monkey",
+        "level": 86,
+        "grade": "Normal",
+        "rows_copied": 7
+      },
+      {
+        "native_monster_id": 10223,
+        "codex_monster_id": "m260036",
+        "name": "Hydrangea Pond Monkey",
+        "level": 86,
+        "grade": "Normal",
+        "rows_copied": 7
+      },
+      {
+        "native_monster_id": 10224,
+        "codex_monster_id": "m10034",
+        "name": "Dynamiter",
+        "level": 86,
+        "grade": "Normal",
+        "rows_copied": 29
+      },
+      {
+        "native_monster_id": 10226,
+        "codex_monster_id": "m10246",
+        "name": "Elite Dandelion Pond Monkey",
+        "level": 87,
+        "grade": "Elite",
+        "rows_copied": 16
+      },
+      {
+        "native_monster_id": 10227,
+        "codex_monster_id": "m10240",
+        "name": "Elite Dynamiter",
+        "level": 87,
+        "grade": "Elite",
+        "rows_copied": 15
+      },
+      {
+        "native_monster_id": 10230,
+        "codex_monster_id": "m10117",
+        "name": "Hornet",
+        "level": 1,
+        "grade": "Normal",
+        "rows_copied": 93
+      },
+      {
+        "native_monster_id": 10231,
+        "codex_monster_id": "m10118",
+        "name": "Wild Boar",
+        "level": 3,
+        "grade": "Normal",
+        "rows_copied": 97
+      },
+      {
+        "native_monster_id": 10236,
+        "codex_monster_id": "m260002",
+        "name": "Doggy Panzer",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 227
+      },
+      {
+        "native_monster_id": 10237,
+        "codex_monster_id": "m260003",
+        "name": "Doggy Bomber",
+        "level": 81,
+        "grade": "Normal",
+        "rows_copied": 35
+      },
+      {
+        "native_monster_id": 10239,
+        "codex_monster_id": "m10034",
+        "name": "Dynamiter",
+        "level": 71,
+        "grade": "Normal",
+        "rows_copied": 29
+      },
+      {
+        "native_monster_id": 10241,
+        "codex_monster_id": "m260030",
+        "name": "Smashshipper",
+        "level": 72,
+        "grade": "Normal",
+        "rows_copied": 9
+      },
+      {
+        "native_monster_id": 10243,
+        "codex_monster_id": "m260031",
+        "name": "Hammer Picker",
+        "level": 72,
+        "grade": "Normal",
+        "rows_copied": 17
+      },
+      {
+        "native_monster_id": 10245,
+        "codex_monster_id": "m260033",
+        "name": "Dandelion Pond Monkey",
+        "level": 71,
+        "grade": "Normal",
+        "rows_copied": 17
+      },
+      {
+        "native_monster_id": 10247,
+        "codex_monster_id": "m10336",
+        "name": "Gehcos",
+        "level": 73,
+        "grade": "Normal",
+        "rows_copied": 22
+      },
+      {
+        "native_monster_id": 10253,
+        "codex_monster_id": "m10248",
+        "name": "Haunted Candle",
+        "level": 76,
+        "grade": "Normal",
+        "rows_copied": 31
+      },
+      {
+        "native_monster_id": 10254,
+        "codex_monster_id": "m10338",
+        "name": "Walter",
+        "level": 77,
+        "grade": "Normal",
+        "rows_copied": 24
+      },
+      {
+        "native_monster_id": 10262,
+        "codex_monster_id": "m10341",
+        "name": "Elite Hollow Footman",
+        "level": 80,
+        "grade": "Elite",
+        "rows_copied": 21
+      },
+      {
+        "native_monster_id": 10264,
+        "codex_monster_id": "m10259",
+        "name": "Sasha",
+        "level": 79,
+        "grade": "Normal",
+        "rows_copied": 27
+      },
+      {
+        "native_monster_id": 10266,
+        "codex_monster_id": "m10338",
+        "name": "Walter",
+        "level": 79,
+        "grade": "Normal",
+        "rows_copied": 24
+      },
+      {
+        "native_monster_id": 10267,
+        "codex_monster_id": "m10258",
+        "name": "Lloyd",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 14
+      },
+      {
+        "native_monster_id": 10268,
+        "codex_monster_id": "m10340",
+        "name": "Paig",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 14
+      },
+      {
+        "native_monster_id": 10273,
+        "codex_monster_id": "m10259",
+        "name": "Sasha",
+        "level": 79,
+        "grade": "Normal",
+        "rows_copied": 27
+      },
+      {
+        "native_monster_id": 10274,
+        "codex_monster_id": "m10260",
+        "name": "Hollow Footman",
+        "level": 81,
+        "grade": "Normal",
+        "rows_copied": 17
+      },
+      {
+        "native_monster_id": 10275,
+        "codex_monster_id": "m10265",
+        "name": "Elena",
+        "level": 82,
+        "grade": "Normal",
+        "rows_copied": 14
+      },
+      {
+        "native_monster_id": 10280,
+        "codex_monster_id": "m280082",
+        "name": "Electric Elena",
+        "level": 81,
+        "grade": "Normal",
+        "rows_copied": 7
+      },
+      {
+        "native_monster_id": 10283,
+        "codex_monster_id": "m10341",
+        "name": "Elite Hollow Footman",
+        "level": 83,
+        "grade": "Elite",
+        "rows_copied": 21
+      },
+      {
+        "native_monster_id": 10287,
+        "codex_monster_id": "m250038",
+        "name": "Cockatrice",
+        "level": 7,
+        "grade": "Normal",
+        "rows_copied": 90
+      },
+      {
+        "native_monster_id": 10288,
+        "codex_monster_id": "m10117",
+        "name": "Hornet",
+        "level": 9,
+        "grade": "Normal",
+        "rows_copied": 93
+      },
+      {
+        "native_monster_id": 10290,
+        "codex_monster_id": "m10033",
+        "name": "Republican",
+        "level": 12,
+        "grade": "Normal",
+        "rows_copied": 117
+      },
+      {
+        "native_monster_id": 10292,
+        "codex_monster_id": "m10003",
+        "name": "Tiger Hornet",
+        "level": 16,
+        "grade": "Normal",
+        "rows_copied": 37
+      },
+      {
+        "native_monster_id": 10296,
+        "codex_monster_id": "m10035",
+        "name": "Hell Hound",
+        "level": 24,
+        "grade": "Normal",
+        "rows_copied": 21
+      },
+      {
+        "native_monster_id": 10297,
+        "codex_monster_id": "m250109",
+        "name": "Mask Raider",
+        "level": 25,
+        "grade": "Normal",
+        "rows_copied": 12
+      },
+      {
+        "native_monster_id": 10298,
+        "codex_monster_id": "m10046",
+        "name": "Vedanova Warrior",
+        "level": 25,
+        "grade": "Normal",
+        "rows_copied": 29
+      },
+      {
+        "native_monster_id": 10299,
+        "codex_monster_id": "m250091",
+        "name": "Elite Zealot",
+        "level": 27,
+        "grade": "Elite",
+        "rows_copied": 14
+      },
+      {
+        "native_monster_id": 10300,
+        "codex_monster_id": "m10004",
+        "name": "Sabre Boar",
+        "level": 29,
+        "grade": "Normal",
+        "rows_copied": 102
+      },
+      {
+        "native_monster_id": 10301,
+        "codex_monster_id": "m250069",
+        "name": "Red Fur Wolf",
+        "level": 30,
+        "grade": "Normal",
+        "rows_copied": 23
+      },
+      {
+        "native_monster_id": 10302,
+        "codex_monster_id": "m10003",
+        "name": "Tiger Hornet",
+        "level": 30,
+        "grade": "Normal",
+        "rows_copied": 37
+      },
+      {
+        "native_monster_id": 10303,
+        "codex_monster_id": "m10291",
+        "name": "Skeleton",
+        "level": 33,
+        "grade": "Normal",
+        "rows_copied": 37
+      },
+      {
+        "native_monster_id": 10304,
+        "codex_monster_id": "m10083",
+        "name": "Little Komodo",
+        "level": 35,
+        "grade": "Normal",
+        "rows_copied": 36
+      },
+      {
+        "native_monster_id": 10306,
+        "codex_monster_id": "m10071",
+        "name": "Rajim Lam",
+        "level": 37,
+        "grade": "Normal",
+        "rows_copied": 97
+      },
+      {
+        "native_monster_id": 10307,
+        "codex_monster_id": "m10125",
+        "name": "Little Jumeau Plaque Noir",
+        "level": 40,
+        "grade": "Normal",
+        "rows_copied": 21
+      },
+      {
+        "native_monster_id": 10309,
+        "codex_monster_id": "m10305",
+        "name": "Stone Gargoyle",
+        "level": 42,
+        "grade": "Normal",
+        "rows_copied": 97
+      },
+      {
+        "native_monster_id": 10311,
+        "codex_monster_id": "m10148",
+        "name": "Elite Demon",
+        "level": 46,
+        "grade": "Elite",
+        "rows_copied": 21
+      },
+      {
+        "native_monster_id": 10312,
+        "codex_monster_id": "m10139",
+        "name": "Lesser Gargoyle",
+        "level": 48,
+        "grade": "Normal",
+        "rows_copied": 104
+      },
+      {
+        "native_monster_id": 10314,
+        "codex_monster_id": "m250139",
+        "name": "Elite Imagnon",
+        "level": 52,
+        "grade": "Elite",
+        "rows_copied": 32
+      },
+      {
+        "native_monster_id": 10315,
+        "codex_monster_id": "m10163",
+        "name": "Elite Pirate Sepuilveda",
+        "level": 54,
+        "grade": "Elite",
+        "rows_copied": 17
+      },
+      {
+        "native_monster_id": 10316,
+        "codex_monster_id": "m10164",
+        "name": "Elite Pirate Milu",
+        "level": 56,
+        "grade": "Elite",
+        "rows_copied": 33
+      },
+      {
+        "native_monster_id": 10317,
+        "codex_monster_id": "m250136",
+        "name": "Elite Kegged Octopus",
+        "level": 57,
+        "grade": "Elite",
+        "rows_copied": 24
+      },
+      {
+        "native_monster_id": 10318,
+        "codex_monster_id": "m250141",
+        "name": "Elite King Octopus",
+        "level": 60,
+        "grade": "Elite",
+        "rows_copied": 16
+      },
+      {
+        "native_monster_id": 10319,
+        "codex_monster_id": "m250140",
+        "name": "Elite Gabi Di Gabi",
+        "level": 61,
+        "grade": "Elite",
+        "rows_copied": 23
+      },
+      {
+        "native_monster_id": 10321,
+        "codex_monster_id": "m10179",
+        "name": "Elite Nojiyar",
+        "level": 64,
+        "grade": "Elite",
+        "rows_copied": 26
+      },
+      {
+        "native_monster_id": 10322,
+        "codex_monster_id": "m10176",
+        "name": "Elite Corpse Half Fish Man",
+        "level": 66,
+        "grade": "Elite",
+        "rows_copied": 26
+      },
+      {
+        "native_monster_id": 10323,
+        "codex_monster_id": "m250139",
+        "name": "Elite Imagnon",
+        "level": 68,
+        "grade": "Elite",
+        "rows_copied": 32
+      },
+      {
+        "native_monster_id": 10324,
+        "codex_monster_id": "m10206",
+        "name": "Steel Anchor",
+        "level": 69,
+        "grade": "Normal",
+        "rows_copied": 24
+      },
+      {
+        "native_monster_id": 10325,
+        "codex_monster_id": "m260008",
+        "name": "Skeleton Soldier",
+        "level": 65,
+        "grade": "Normal",
+        "rows_copied": 16
+      },
+      {
+        "native_monster_id": 10326,
+        "codex_monster_id": "m260005",
+        "name": "Skeleton Mage",
+        "level": 66,
+        "grade": "Normal",
+        "rows_copied": 90
+      },
+      {
+        "native_monster_id": 10327,
+        "codex_monster_id": "m10206",
+        "name": "Steel Anchor",
+        "level": 68,
+        "grade": "Normal",
+        "rows_copied": 24
+      },
+      {
+        "native_monster_id": 10328,
+        "codex_monster_id": "m10164",
+        "name": "Elite Pirate Milu",
+        "level": 71,
+        "grade": "Elite",
+        "rows_copied": 33
+      },
+      {
+        "native_monster_id": 10329,
+        "codex_monster_id": "m10203",
+        "name": "Self-Propelled Turtle",
+        "level": 70,
+        "grade": "Normal",
+        "rows_copied": 21
+      },
+      {
+        "native_monster_id": 10331,
+        "codex_monster_id": "m10031",
+        "name": "Elite White Fur Wolf",
+        "level": 85,
+        "grade": "Elite",
+        "rows_copied": 19
+      },
+      {
+        "native_monster_id": 10332,
+        "codex_monster_id": "m10293",
+        "name": "Little Bear",
+        "level": 86,
+        "grade": "Normal",
+        "rows_copied": 107
+      },
+      {
+        "native_monster_id": 10333,
+        "codex_monster_id": "m10003",
+        "name": "Tiger Hornet",
+        "level": 79,
+        "grade": "Normal",
+        "rows_copied": 37
+      },
+      {
+        "native_monster_id": 10334,
+        "codex_monster_id": "m10162",
+        "name": "Elite Pirate Bandelier",
+        "level": 80,
+        "grade": "Elite",
+        "rows_copied": 25
+      },
+      {
+        "native_monster_id": 10335,
+        "codex_monster_id": "m10033",
+        "name": "Republican",
+        "level": 71,
+        "grade": "Normal",
+        "rows_copied": 117
+      },
+      {
+        "native_monster_id": 10337,
+        "codex_monster_id": "m10242",
+        "name": "Elite Smashshipper",
+        "level": 73,
+        "grade": "Elite",
+        "rows_copied": 16
+      },
+      {
+        "native_monster_id": 10339,
+        "codex_monster_id": "m10250",
+        "name": "Hermit",
+        "level": 76,
+        "grade": "Normal",
+        "rows_copied": 16
+      },
+      {
+        "native_monster_id": 10342,
+        "codex_monster_id": "m10276",
+        "name": "Haunted Book",
+        "level": 79,
+        "grade": "Normal",
+        "rows_copied": 14
+      },
+      {
+        "native_monster_id": 10343,
+        "codex_monster_id": "m10248",
+        "name": "Haunted Candle",
+        "level": 76,
+        "grade": "Normal",
+        "rows_copied": 31
+      },
+      {
+        "native_monster_id": 10344,
+        "codex_monster_id": "m10271",
+        "name": "Crown Lloyd",
+        "level": 82,
+        "grade": "Normal",
+        "rows_copied": 21
+      },
+      {
+        "native_monster_id": 10345,
+        "codex_monster_id": "m10083",
+        "name": "Little Komodo",
+        "level": 62,
+        "grade": "Normal",
+        "rows_copied": 36
+      },
+      {
+        "native_monster_id": 10346,
+        "codex_monster_id": "m10116",
+        "name": "Wolf",
+        "level": 62,
+        "grade": "Normal",
+        "rows_copied": 14
+      },
+      {
+        "native_monster_id": 10347,
+        "codex_monster_id": "m260002",
+        "name": "Doggy Panzer",
+        "level": 63,
+        "grade": "Normal",
+        "rows_copied": 227
+      },
+      {
+        "native_monster_id": 10350,
+        "codex_monster_id": "m260003",
+        "name": "Doggy Bomber",
+        "level": 64,
+        "grade": "Normal",
+        "rows_copied": 35
+      },
+      {
+        "native_monster_id": 10373,
+        "codex_monster_id": "m10116",
+        "name": "Wolf",
+        "level": 62,
+        "grade": "Normal",
+        "rows_copied": 14
+      },
+      {
+        "native_monster_id": 10374,
+        "codex_monster_id": "m10348",
+        "name": "Jacquin Komodo",
+        "level": 63,
+        "grade": "Normal",
+        "rows_copied": 15
+      },
+      {
+        "native_monster_id": 10375,
+        "codex_monster_id": "m10354",
+        "name": "Flame Cockatrice",
+        "level": 66,
+        "grade": "Normal",
+        "rows_copied": 140
+      },
+      {
+        "native_monster_id": 10376,
+        "codex_monster_id": "m10358",
+        "name": "Rhesus Gargoyle",
+        "level": 68,
+        "grade": "Normal",
+        "rows_copied": 82
+      },
+      {
+        "native_monster_id": 10377,
+        "codex_monster_id": "m260003",
+        "name": "Doggy Bomber",
+        "level": 64,
+        "grade": "Normal",
+        "rows_copied": 35
+      },
+      {
+        "native_monster_id": 10378,
+        "codex_monster_id": "m10352",
+        "name": "Turrydog",
+        "level": 65,
+        "grade": "Normal",
+        "rows_copied": 137
+      },
+      {
+        "native_monster_id": 10423,
+        "codex_monster_id": "m260009",
+        "name": "Skeleton Defender",
+        "level": 76,
+        "grade": "Normal",
+        "rows_copied": 89
+      },
+      {
+        "native_monster_id": 10424,
+        "codex_monster_id": "m260004",
+        "name": "Skeleton Attacker",
+        "level": 77,
+        "grade": "Normal",
+        "rows_copied": 14
+      },
+      {
+        "native_monster_id": 260073,
+        "codex_monster_id": "m260070",
+        "name": "Corridor Komodo",
+        "level": 50,
+        "grade": "Normal",
+        "rows_copied": 6
+      },
+      {
+        "native_monster_id": 260074,
+        "codex_monster_id": "m260072",
+        "name": "Corridor Czechos",
+        "level": 50,
+        "grade": "Normal",
+        "rows_copied": 5
+      },
+      {
+        "native_monster_id": 260075,
+        "codex_monster_id": "m260068",
+        "name": "Corridor Black Bear",
+        "level": 50,
+        "grade": "Normal",
+        "rows_copied": 6
+      },
+      {
+        "native_monster_id": 260076,
+        "codex_monster_id": "m260067",
+        "name": "Corridor Wolf",
+        "level": 50,
+        "grade": "Normal",
+        "rows_copied": 6
+      },
+      {
+        "native_monster_id": 280001,
+        "codex_monster_id": "m10010",
+        "name": "Mandradora",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 84
+      },
+      {
+        "native_monster_id": 280002,
+        "codex_monster_id": "m10117",
+        "name": "Hornet",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 93
+      },
+      {
+        "native_monster_id": 280003,
+        "codex_monster_id": "m250038",
+        "name": "Cockatrice",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 90
+      },
+      {
+        "native_monster_id": 280004,
+        "codex_monster_id": "m250065",
+        "name": "Leaping Croc",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 88
+      },
+      {
+        "native_monster_id": 280005,
+        "codex_monster_id": "m10118",
+        "name": "Wild Boar",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 97
+      },
+      {
+        "native_monster_id": 280006,
+        "codex_monster_id": "m10289",
+        "name": "Zebra Eater",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 103
+      },
+      {
+        "native_monster_id": 280007,
+        "codex_monster_id": "m250068",
+        "name": "Gray Fur Wolf",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 87
+      },
+      {
+        "native_monster_id": 280008,
+        "codex_monster_id": "m10293",
+        "name": "Little Bear",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 107
+      },
+      {
+        "native_monster_id": 280009,
+        "codex_monster_id": "m10044",
+        "name": "Vedanova",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 100
+      },
+      {
+        "native_monster_id": 280010,
+        "codex_monster_id": "m250106",
+        "name": "Rusty Zealot",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 93
+      },
+      {
+        "native_monster_id": 280011,
+        "codex_monster_id": "m250085",
+        "name": "Rusty Frenzy",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 87
+      },
+      {
+        "native_monster_id": 280012,
+        "codex_monster_id": "m250079",
+        "name": "Fanatic",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 86
+      },
+      {
+        "native_monster_id": 280037,
+        "codex_monster_id": "m10119",
+        "name": "Phobitan",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 186
+      },
+      {
+        "native_monster_id": 280038,
+        "codex_monster_id": "m10071",
+        "name": "Rajim Lam",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 97
+      },
+      {
+        "native_monster_id": 280039,
+        "codex_monster_id": "m250162",
+        "name": "Fire Komodo",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 80
+      },
+      {
+        "native_monster_id": 280040,
+        "codex_monster_id": "m10122",
+        "name": "Little Jumeau Plaque Rouge",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 85
+      },
+      {
+        "native_monster_id": 280041,
+        "codex_monster_id": "m10305",
+        "name": "Stone Gargoyle",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 97
+      },
+      {
+        "native_monster_id": 280042,
+        "codex_monster_id": "m250154",
+        "name": "Demon",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 85
+      },
+      {
+        "native_monster_id": 280055,
+        "codex_monster_id": "m260041",
+        "name": "Kegged Octopus",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 75
+      },
+      {
+        "native_monster_id": 280056,
+        "codex_monster_id": "m10173",
+        "name": "Merman",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 83
+      },
+      {
+        "native_monster_id": 280058,
+        "codex_monster_id": "m260020",
+        "name": "Gabi Di Gabi",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 76
+      },
+      {
+        "native_monster_id": 280060,
+        "codex_monster_id": "m260005",
+        "name": "Skeleton Mage",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 90
+      },
+      {
+        "native_monster_id": 280073,
+        "codex_monster_id": "m10233",
+        "name": "Lightning Skeleton",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 15
+      },
+      {
+        "native_monster_id": 280074,
+        "codex_monster_id": "m260002",
+        "name": "Doggy Panzer",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 227
+      },
+      {
+        "native_monster_id": 280075,
+        "codex_monster_id": "m10336",
+        "name": "Gehcos",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 22
+      },
+      {
+        "native_monster_id": 280076,
+        "codex_monster_id": "m260030",
+        "name": "Smashshipper",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 9
+      },
+      {
+        "native_monster_id": 280077,
+        "codex_monster_id": "m10338",
+        "name": "Walter",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 24
+      },
+      {
+        "native_monster_id": 280078,
+        "codex_monster_id": "m10265",
+        "name": "Elena",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 14
+      },
+      {
+        "native_monster_id": 280079,
+        "codex_monster_id": "m10276",
+        "name": "Haunted Book",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 14
+      },
+      {
+        "native_monster_id": 280080,
+        "codex_monster_id": "m10258",
+        "name": "Lloyd",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 14
+      },
+      {
+        "native_monster_id": 280081,
+        "codex_monster_id": "m10257",
+        "name": "Electric Walter",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 7
+      },
+      {
+        "native_monster_id": 280103,
+        "codex_monster_id": "m250046",
+        "name": "Jacquin Bear",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 65
+      },
+      {
+        "native_monster_id": 280128,
+        "codex_monster_id": "m10354",
+        "name": "Flame Cockatrice",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 140
+      },
+      {
+        "native_monster_id": 280129,
+        "codex_monster_id": "m280105",
+        "name": "Grassland Plain Phobitan",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 120
+      },
+      {
+        "native_monster_id": 280130,
+        "codex_monster_id": "m260002",
+        "name": "Doggy Panzer",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 227
+      },
+      {
+        "native_monster_id": 280151,
+        "codex_monster_id": "m10352",
+        "name": "Turrydog",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 137
+      },
+      {
+        "native_monster_id": 280152,
+        "codex_monster_id": "m280104",
+        "name": "Zehcos",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 133
+      },
+      {
+        "native_monster_id": 280153,
+        "codex_monster_id": "m280107",
+        "name": "Dupstia",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 132
+      },
+      {
+        "native_monster_id": 280154,
+        "codex_monster_id": "m260002",
+        "name": "Doggy Panzer",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 227
+      },
+      {
+        "native_monster_id": 280157,
+        "codex_monster_id": "m280134",
+        "name": "Jabberwock",
+        "level": 80,
+        "grade": "Normal",
+        "rows_copied": 209
+      }
+    ]
+  },
+  "map_audit": {
+    "maps_audited": 63,
+    "maps_with_monsters_without_drops": 13,
+    "gem_monsters_total": 1303,
+    "gem_monsters_with_drops": 640,
+    "gem_monsters_without_drops": 663,
+    "native_monster_records_drop_index_zero": 813,
+    "native_monster_records_custom_group_drop": 44,
+    "map_audit": [
+      {
+        "world_key": "WORLD_ALQUELTMOREZABATTLE_01",
+        "map_name_en": "Cathari Falls",
+        "area_name_en": "Cite de Reboldoeux",
+        "monster_count": 16,
+        "monsters_with_drops": 14,
+        "monsters_without_drops": 2,
+        "missing_monster_ids": [
+          210016,
+          210031
+        ],
+        "verified_spawn_records": 81
+      },
+      {
+        "world_key": "WORLD_ALQUELTMOREZABOSS_01",
+        "map_name_en": "Al Quelt Moreza Hollow",
+        "area_name_en": "Cite de Reboldoeux",
+        "monster_count": 5,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 5,
+        "missing_monster_ids": [
+          10087,
+          10088,
+          10089,
+          10090,
+          10161
+        ],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_ALQUELTMOREZADUNGEON2_01",
+        "map_name_en": "Al Quelt Moreza Arcade",
+        "area_name_en": "Cite de Reboldoeux",
+        "monster_count": 26,
+        "monsters_with_drops": 26,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 44
+      },
+      {
+        "world_key": "WORLD_ALQUELTMOREZADUNGEON3_01",
+        "map_name_en": "Al Quelt Moreza Parsonage",
+        "area_name_en": "Cite de Reboldoeux",
+        "monster_count": 15,
+        "monsters_with_drops": 14,
+        "monsters_without_drops": 1,
+        "missing_monster_ids": [
+          210018
+        ],
+        "verified_spawn_records": 42
+      },
+      {
+        "world_key": "WORLD_ALQUELTMOREZADUNGEON_01",
+        "map_name_en": "Al Quelt Moreza Nartex",
+        "area_name_en": "Cite de Reboldoeux",
+        "monster_count": 18,
+        "monsters_with_drops": 17,
+        "monsters_without_drops": 1,
+        "missing_monster_ids": [
+          210017
+        ],
+        "verified_spawn_records": 49
+      },
+      {
+        "world_key": "WORLD_ALQUELTMOREZAFIELD_01",
+        "map_name_en": "Al Quelt Moreza",
+        "area_name_en": "Cite de Reboldoeux",
+        "monster_count": 12,
+        "monsters_with_drops": 11,
+        "monsters_without_drops": 1,
+        "missing_monster_ids": [
+          210015
+        ],
+        "verified_spawn_records": 39
+      },
+      {
+        "world_key": "WORLD_ARENABATTLE_01",
+        "map_name_en": "The Port of Coimbra",
+        "area_name_en": "The Port of Coimbra",
+        "monster_count": 0,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_AUCHBATTLE2_01",
+        "map_name_en": "El Lago de Tres Hermanas",
+        "area_name_en": "City of Auch",
+        "monster_count": 7,
+        "monsters_with_drops": 7,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 43
+      },
+      {
+        "world_key": "WORLD_AUCHBATTLE3_01",
+        "map_name_en": "El Tejado Verde",
+        "area_name_en": "City of Auch",
+        "monster_count": 10,
+        "monsters_with_drops": 10,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 26
+      },
+      {
+        "world_key": "WORLD_AUCHBATTLE_01",
+        "map_name_en": "Thueringenwald",
+        "area_name_en": "City of Auch",
+        "monster_count": 8,
+        "monsters_with_drops": 8,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 55
+      },
+      {
+        "world_key": "WORLD_AUCHCITY_01",
+        "map_name_en": "City of Auch",
+        "area_name_en": "City of Auch",
+        "monster_count": 0,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_AUCHFIELD_01",
+        "map_name_en": "Thueringen Lakeside",
+        "area_name_en": "City of Auch",
+        "monster_count": 0,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 51
+      },
+      {
+        "world_key": "WORLD_COIMBRABATTLE2_01",
+        "map_name_en": "Old Port of Coimbra",
+        "area_name_en": "The Port of Coimbra",
+        "monster_count": 0,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 58
+      },
+      {
+        "world_key": "WORLD_COIMBRABATTLE_01",
+        "map_name_en": "Jezebel Glen",
+        "area_name_en": "The Port of Coimbra",
+        "monster_count": 0,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 52
+      },
+      {
+        "world_key": "WORLD_COIMBRACITY_01",
+        "map_name_en": "The Port of Coimbra",
+        "area_name_en": "The Port of Coimbra",
+        "monster_count": 0,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_COIMBRAFIELD_01",
+        "map_name_en": "Port of Coimbra Nimrod Bridge",
+        "area_name_en": "The Port of Coimbra",
+        "monster_count": 11,
+        "monsters_with_drops": 11,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_COLONYWAR_01",
+        "map_name_en": "콜로니전",
+        "area_name_en": "Cite de Reboldoeux",
+        "monster_count": 0,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_DEADMANGROUND_01",
+        "map_name_en": "Land of the Dead",
+        "area_name_en": "Dungeon",
+        "monster_count": 6,
+        "monsters_with_drops": 6,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_DEADMANGROUND_02",
+        "map_name_en": "Land of the Dead",
+        "area_name_en": "Dungeon",
+        "monster_count": 20,
+        "monsters_with_drops": 20,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_DEADMANGROUND_03",
+        "map_name_en": "Land of the Dead, Night",
+        "area_name_en": "Dungeon",
+        "monster_count": 20,
+        "monsters_with_drops": 20,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_DEADMANGROUND_04",
+        "map_name_en": "Land of the Dead, Night",
+        "area_name_en": "Dungeon",
+        "monster_count": 21,
+        "monsters_with_drops": 21,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_ICON_CITY_02",
+        "map_name_en": "Garden of Kings",
+        "area_name_en": "",
+        "monster_count": 0,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_ICON_CITY_03",
+        "map_name_en": "Old Port of Coimbra",
+        "area_name_en": "",
+        "monster_count": 0,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_ICON_DUNGEON",
+        "map_name_en": "Ferruccio Junction",
+        "area_name_en": "",
+        "monster_count": 0,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_ICON_STATUE",
+        "map_name_en": "Cite de Reboldoeux",
+        "area_name_en": "",
+        "monster_count": 0,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_KATOVICBATTLE2_01",
+        "map_name_en": "전면파벌전-오슈",
+        "area_name_en": "카토빅 설원",
+        "monster_count": 0,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_LOSTOLDOSBATTLE_01",
+        "map_name_en": "Land of the Dead",
+        "area_name_en": "Los Toldos",
+        "monster_count": 24,
+        "monsters_with_drops": 23,
+        "monsters_without_drops": 1,
+        "missing_monster_ids": [
+          210032
+        ],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_LOSTOLDOSCITY_01",
+        "map_name_en": "Los Toldos",
+        "area_name_en": "Los Toldos",
+        "monster_count": 0,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_PORTOBELLOBATTLE2_01",
+        "map_name_en": "Desolate Cliff of Porto Bello",
+        "area_name_en": "The Port of Coimbra",
+        "monster_count": 0,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 38
+      },
+      {
+        "world_key": "WORLD_PORTOBELLOBATTLE_01",
+        "map_name_en": "Porto Bello, Deserted Quay",
+        "area_name_en": "The Port of Coimbra",
+        "monster_count": 0,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 56
+      },
+      {
+        "world_key": "WORLD_PORTOBELLOBOSS_01",
+        "map_name_en": "Porto Bello, St. Catrina Ballroom",
+        "area_name_en": "The Port of Coimbra",
+        "monster_count": 0,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_PORTOBELLODUNGEON2_01",
+        "map_name_en": "Porto Bello Cabin",
+        "area_name_en": "The Port of Coimbra",
+        "monster_count": 55,
+        "monsters_with_drops": 51,
+        "monsters_without_drops": 4,
+        "missing_monster_ids": [
+          210012,
+          210028,
+          210029,
+          210030
+        ],
+        "verified_spawn_records": 36
+      },
+      {
+        "world_key": "WORLD_PORTOBELLODUNGEON3_01",
+        "map_name_en": "Porto Bello Hold",
+        "area_name_en": "The Port of Coimbra",
+        "monster_count": 0,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 28
+      },
+      {
+        "world_key": "WORLD_PORTOBELLODUNGEON_01",
+        "map_name_en": "Porto Bello Deck",
+        "area_name_en": "The Port of Coimbra",
+        "monster_count": 0,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 29
+      },
+      {
+        "world_key": "WORLD_PORTOBELLOFIELD_01",
+        "map_name_en": "Porto Bello",
+        "area_name_en": "The Port of Coimbra",
+        "monster_count": 0,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 24
+      },
+      {
+        "world_key": "WORLD_REBOLDOEUXBATTLE2_01",
+        "map_name_en": "Bonavista River",
+        "area_name_en": "Cite de Reboldoeux",
+        "monster_count": 7,
+        "monsters_with_drops": 7,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 18
+      },
+      {
+        "world_key": "WORLD_REBOLDOEUXBATTLE3_01",
+        "map_name_en": "Rion Plains",
+        "area_name_en": "Cite de Reboldoeux",
+        "monster_count": 10,
+        "monsters_with_drops": 10,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 44
+      },
+      {
+        "world_key": "WORLD_REBOLDOEUXBATTLE4_01",
+        "map_name_en": "Ferruccio Junction",
+        "area_name_en": "Cite de Reboldoeux",
+        "monster_count": 26,
+        "monsters_with_drops": 24,
+        "monsters_without_drops": 2,
+        "missing_monster_ids": [
+          210002,
+          210014
+        ],
+        "verified_spawn_records": 183
+      },
+      {
+        "world_key": "WORLD_REBOLDOEUXBATTLE6_01",
+        "map_name_en": "Vegas Javier",
+        "area_name_en": "Cite de Reboldoeux",
+        "monster_count": 5,
+        "monsters_with_drops": 5,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 19
+      },
+      {
+        "world_key": "WORLD_REBOLDOEUXBATTLE_01",
+        "map_name_en": "Reboldoeux Quarry",
+        "area_name_en": "Cite de Reboldoeux",
+        "monster_count": 11,
+        "monsters_with_drops": 10,
+        "monsters_without_drops": 1,
+        "missing_monster_ids": [
+          210001
+        ],
+        "verified_spawn_records": 25
+      },
+      {
+        "world_key": "WORLD_REBOLDOEUXCITY_01",
+        "map_name_en": "Cite de Reboldoeux",
+        "area_name_en": "Cite de Reboldoeux",
+        "monster_count": 0,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_REBOLDOEUXFIELD_01",
+        "map_name_en": "Cite de Reboldoeux Queen's Gate",
+        "area_name_en": "Cite de Reboldoeux",
+        "monster_count": 0,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_STARTONIABATTLE_01",
+        "map_name_en": "Startonia",
+        "area_name_en": "Cite de Reboldoeux",
+        "monster_count": 0,
+        "monsters_with_drops": 0,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_TETRABATTLE2_01",
+        "map_name_en": "Garden of Kings",
+        "area_name_en": "The Port of Coimbra",
+        "monster_count": 14,
+        "monsters_with_drops": 14,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 60
+      },
+      {
+        "world_key": "WORLD_TETRABATTLE_01",
+        "map_name_en": "Tetra Hill",
+        "area_name_en": "The Port of Coimbra",
+        "monster_count": 7,
+        "monsters_with_drops": 7,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 62
+      },
+      {
+        "world_key": "WORLD_TETRABOSS_01",
+        "map_name_en": "Tetra Ruins, Room of Relics",
+        "area_name_en": "The Port of Coimbra",
+        "monster_count": 11,
+        "monsters_with_drops": 10,
+        "monsters_without_drops": 1,
+        "missing_monster_ids": [
+          210023
+        ],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_TETRADUNGEON2_01",
+        "map_name_en": "Tetra Ruins, Catacomb",
+        "area_name_en": "The Port of Coimbra",
+        "monster_count": 9,
+        "monsters_with_drops": 9,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 51
+      },
+      {
+        "world_key": "WORLD_TETRADUNGEON3_01",
+        "map_name_en": "Tetra Ruins, Golden Road",
+        "area_name_en": "The Port of Coimbra",
+        "monster_count": 14,
+        "monsters_with_drops": 14,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 35
+      },
+      {
+        "world_key": "WORLD_TETRADUNGEON_01",
+        "map_name_en": "Tetra Ruins, Corridor",
+        "area_name_en": "The Port of Coimbra",
+        "monster_count": 14,
+        "monsters_with_drops": 13,
+        "monsters_without_drops": 1,
+        "missing_monster_ids": [
+          210024
+        ],
+        "verified_spawn_records": 39
+      },
+      {
+        "world_key": "WORLD_TETRAFIELD_01",
+        "map_name_en": "Tetra Ruins",
+        "area_name_en": "The Port of Coimbra",
+        "monster_count": 14,
+        "monsters_with_drops": 12,
+        "monsters_without_drops": 2,
+        "missing_monster_ids": [
+          210011,
+          210022
+        ],
+        "verified_spawn_records": 83
+      },
+      {
+        "world_key": "WORLD_TORSCHEBOSS_01",
+        "map_name_en": "Dr. Torsche's Mechanical Room",
+        "area_name_en": "City of Auch",
+        "monster_count": 18,
+        "monsters_with_drops": 13,
+        "monsters_without_drops": 5,
+        "missing_monster_ids": [
+          230016,
+          230017,
+          230018,
+          230019,
+          230020
+        ],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_TORSCHEDUNGEON2_01",
+        "map_name_en": "Dr. Torsche's Mansion, Grand Library",
+        "area_name_en": "City of Auch",
+        "monster_count": 8,
+        "monsters_with_drops": 8,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 35
+      },
+      {
+        "world_key": "WORLD_TORSCHEDUNGEON4_01",
+        "map_name_en": "Dr. Torsche's Mansion, Annex",
+        "area_name_en": "City of Auch",
+        "monster_count": 20,
+        "monsters_with_drops": 20,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 36
+      },
+      {
+        "world_key": "WORLD_TORSCHEDUNGEON_01",
+        "map_name_en": "Dr. Torsche's Mansion, Reception Hall",
+        "area_name_en": "City of Auch",
+        "monster_count": 11,
+        "monsters_with_drops": 11,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 37
+      },
+      {
+        "world_key": "WORLD_TORSCHEFIELD_01",
+        "map_name_en": "Dr. Torsche's Mansion, Savage Garden",
+        "area_name_en": "City of Auch",
+        "monster_count": 14,
+        "monsters_with_drops": 14,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 31
+      },
+      {
+        "world_key": "WORLD_TORSCHELAB_01",
+        "map_name_en": "Dr. Torsche's Lab",
+        "area_name_en": "City of Auch",
+        "monster_count": 11,
+        "monsters_with_drops": 11,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_WEEKLYDUNGEONFRI_01",
+        "map_name_en": "Gentle Hall of Hearts",
+        "area_name_en": "Dungeon",
+        "monster_count": 10,
+        "monsters_with_drops": 10,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_WEEKLYDUNGEONMON_01",
+        "map_name_en": "Old Hall of Ages",
+        "area_name_en": "Dungeon",
+        "monster_count": 21,
+        "monsters_with_drops": 21,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_WEEKLYDUNGEONSAT_01",
+        "map_name_en": "Thick Hall of Earth",
+        "area_name_en": "Dungeon",
+        "monster_count": 8,
+        "monsters_with_drops": 8,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_WEEKLYDUNGEONSUN_01",
+        "map_name_en": "Rugged Hall of Solitude",
+        "area_name_en": "Dungeon",
+        "monster_count": 8,
+        "monsters_with_drops": 8,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_WEEKLYDUNGEONTHU_01",
+        "map_name_en": "Kind Hall of Forests",
+        "area_name_en": "Dungeon",
+        "monster_count": 6,
+        "monsters_with_drops": 6,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_WEEKLYDUNGEONTUE_01",
+        "map_name_en": "Burning Hall of Hellfire",
+        "area_name_en": "Dungeon",
+        "monster_count": 12,
+        "monsters_with_drops": 12,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      },
+      {
+        "world_key": "WORLD_WEEKLYDUNGEONWED_01",
+        "map_name_en": "Deep Hall of Floods",
+        "area_name_en": "Dungeon",
+        "monster_count": 6,
+        "monsters_with_drops": 6,
+        "monsters_without_drops": 0,
+        "missing_monster_ids": [],
+        "verified_spawn_records": 0
+      }
+    ],
+    "remaining_without_drops_examples": [
+      {
+        "monster_id": 210016,
+        "name": "The Demon of Notorius",
+        "level": 23,
+        "grade": "Normal",
+        "map": "Cathari Falls"
+      },
+      {
+        "monster_id": 210031,
+        "name": "Angry Skeleton",
+        "level": 18,
+        "grade": "Normal",
+        "map": "Cathari Falls"
+      },
+      {
+        "monster_id": 10087,
+        "name": "Dilos Latem",
+        "level": 25,
+        "grade": "Normal",
+        "map": "Al Quelt Moreza Hollow"
+      },
+      {
+        "monster_id": 10088,
+        "name": "Dilos Latem",
+        "level": 30,
+        "grade": "Normal",
+        "map": "Al Quelt Moreza Hollow"
+      },
+      {
+        "monster_id": 10089,
+        "name": "Dilos Latem",
+        "level": 35,
+        "grade": "Normal",
+        "map": "Al Quelt Moreza Hollow"
+      },
+      {
+        "monster_id": 10090,
+        "name": "Dilos Latem",
+        "level": 40,
+        "grade": "Normal",
+        "map": "Al Quelt Moreza Hollow"
+      },
+      {
+        "monster_id": 10161,
+        "name": "Dilos Latem",
+        "level": 30,
+        "grade": "Normal",
+        "map": "Al Quelt Moreza Hollow"
+      },
+      {
+        "monster_id": 210018,
+        "name": "Zellus",
+        "level": 25,
+        "grade": "Normal",
+        "map": "Al Quelt Moreza Parsonage"
+      },
+      {
+        "monster_id": 210017,
+        "name": "Vedanuevo Warrior",
+        "level": 23,
+        "grade": "Normal",
+        "map": "Al Quelt Moreza Nartex"
+      },
+      {
+        "monster_id": 210015,
+        "name": "Inferno Hound",
+        "level": 18,
+        "grade": "Normal",
+        "map": "Al Quelt Moreza"
+      },
+      {
+        "monster_id": 210032,
+        "name": "Berserk Undead Warrior",
+        "level": 85,
+        "grade": "Normal",
+        "map": "Land of the Dead"
+      },
+      {
+        "monster_id": 210012,
+        "name": "Mamons",
+        "level": 54,
+        "grade": "Normal",
+        "map": "Porto Bello Cabin"
+      },
+      {
+        "monster_id": 210028,
+        "name": "Undead Imagnon",
+        "level": 59,
+        "grade": "Normal",
+        "map": "Porto Bello Cabin"
+      },
+      {
+        "monster_id": 210029,
+        "name": "Scarlet Nipper",
+        "level": 64,
+        "grade": "Normal",
+        "map": "Porto Bello Cabin"
+      },
+      {
+        "monster_id": 210030,
+        "name": "The Abyss's Corpse Half Fish Man",
+        "level": 65,
+        "grade": "Normal",
+        "map": "Porto Bello Cabin"
+      },
+      {
+        "monster_id": 210002,
+        "name": "Ferocious Honey Spider",
+        "level": 7,
+        "grade": "Normal",
+        "map": "Ferruccio Junction"
+      },
+      {
+        "monster_id": 210014,
+        "name": "Anger Wolf",
+        "level": 13,
+        "grade": "Normal",
+        "map": "Ferruccio Junction"
+      },
+      {
+        "monster_id": 210001,
+        "name": "Suspicious Man",
+        "level": 5,
+        "grade": "Normal",
+        "map": "Reboldoeux Quarry"
+      },
+      {
+        "monster_id": 210023,
+        "name": "Xeno Phobitan Knight",
+        "level": 41,
+        "grade": "Normal",
+        "map": "Tetra Ruins, Room of Relics"
+      },
+      {
+        "monster_id": 210024,
+        "name": "Giant Stone Gargoyle",
+        "level": 43,
+        "grade": "Normal",
+        "map": "Tetra Ruins, Corridor"
+      },
+      {
+        "monster_id": 210011,
+        "name": "Bardi",
+        "level": 35,
+        "grade": "Normal",
+        "map": "Tetra Ruins"
+      },
+      {
+        "monster_id": 210022,
+        "name": "Xeno Phobitan",
+        "level": 38,
+        "grade": "Normal",
+        "map": "Tetra Ruins"
+      },
+      {
+        "monster_id": 230016,
+        "name": "Dr. Torsche",
+        "level": 85,
+        "grade": "Normal",
+        "map": "Dr. Torsche's Mechanical Room"
+      },
+      {
+        "monster_id": 230017,
+        "name": "Dr. Torsche",
+        "level": 90,
+        "grade": "Normal",
+        "map": "Dr. Torsche's Mechanical Room"
+      },
+      {
+        "monster_id": 230018,
+        "name": "Dr. Torsche",
+        "level": 95,
+        "grade": "Normal",
+        "map": "Dr. Torsche's Mechanical Room"
+      },
+      {
+        "monster_id": 230019,
+        "name": "Dr. Torsche",
+        "level": 100,
+        "grade": "Normal",
+        "map": "Dr. Torsche's Mechanical Room"
+      },
+      {
+        "monster_id": 230020,
+        "name": "Dr. Torsche",
+        "level": 105,
+        "grade": "Normal",
+        "map": "Dr. Torsche's Mechanical Room"
+      }
+    ]
+  }
+}

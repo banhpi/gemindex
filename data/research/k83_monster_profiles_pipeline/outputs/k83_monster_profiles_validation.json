@@ -1,0 +1,572 @@
+{
+  "schema": "k83.monster_profiles.validation.v1",
+  "source": {
+    "file": "PatchTable_latest.bin",
+    "bytes": 53619518,
+    "sha256": "d37ebf8a3c9af1bc25e901eea70602a86b3f521faea891382b236ebed37a3959",
+    "matches_reference_sha256": true
+  },
+  "tables": {
+    "cMonsterBasicTable": {
+      "header_offset": 41748552,
+      "records_start": 41748556,
+      "header_count": 1298,
+      "rows": 1298,
+      "unique_monster_indexes": 1298,
+      "scan_range": [
+        41700000,
+        42250000
+      ],
+      "suffix_bytes_after_strings_end": 319
+    },
+    "cAICommonTable": {
+      "header_offset": 42528960,
+      "records_start": 42528964,
+      "record_stride": 20,
+      "header_count": 41,
+      "rows": 41,
+      "records_end": 42529784,
+      "used_ai_common_indexes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        26,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "unreferenced_ai_common_indexes": [
+        8,
+        10,
+        11,
+        12,
+        18,
+        21,
+        27,
+        28,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "all_monster_rows_linked": true,
+      "aggressive_type_enum": {
+        "0": "NONE",
+        "1": "NONAGGRESSIVE",
+        "2": "AGGRESSIVE"
+      }
+    },
+    "cItemBasicTable": {
+      "header_offset": 44375835,
+      "records_start": 44375839,
+      "header_count": 6583,
+      "rows": 6583,
+      "records_end": 45501714,
+      "unique_item_indexes": 6583
+    },
+    "tlv": {
+      "monster_name_keys": 1331,
+      "monster_desc_keys": 10,
+      "monster_desc_keys_with_english": 10,
+      "item_name_keys": 4831,
+      "item_desc_keys": 3193,
+      "item_desc_keys_with_english": 3142
+    },
+    "monster_description_links": {
+      "pairs_found": 4,
+      "pairs": [
+        {
+          "name_key": "MONSTER_NAME_177",
+          "desc_key": "MONSTER_DESC_INFINITO_TEMPEST",
+          "pair_offset": 50557544,
+          "description_en": "Swirling despair, The Tempest. The Assassin, who has long since lost his senses due to being consumed by darkness, is waiting for you.\nIf you do not want to meet a miserable end, run far away from the storm. There would be nothing more foolish than asking for mercy at the edge of hell."
+        },
+        {
+          "name_key": "MONSTER_NAME_178",
+          "desc_key": "MONSTER_DESC_INFINITO_GOLDGARAS",
+          "pair_offset": 50557685,
+          "description_en": "Goldgaras, judge of karma. Those who commit sins will never escape the abyss of Goldgaras.\nIt is already too late to repent. Will you be able to withstand the trajectory and whirling blows of the giant ax blade?"
+        },
+        {
+          "name_key": "MONSTER_NAME_184",
+          "desc_key": "MONSTER_DESC_INFINITO_ABYSSGLOOM",
+          "pair_offset": 50558519,
+          "description_en": "Abyss Gloom, the Marauder of Time Space. He controls everything in space and time using the psychic power he gained in return for numerous slaughters.\nA wave of space and time fluctuates violently with a single hand gesture. Will you be able to escape the clutches of the magician whose true form is hidden in the darkness?"
+        },
+        {
+          "name_key": "MONSTER_NAME_185",
+          "desc_key": "MONSTER_DESC_INFINITO_ABYSS",
+          "pair_offset": 50558666,
+          "description_en": "Abyss, the incarnation of hell. That evil energy erodes the human spirit and breaks the will to live.\nDo not listen to the whispers of the curse. You must never answer the call of hell. If you are seduced by the curse, you won't be able to escape even death."
+        }
+      ],
+      "linked_native_monster_rows": 20
+    }
+  },
+  "counts": {
+    "native_monster_rows": 1298,
+    "description_status": {
+      "linked_lore_description": 20,
+      "missing_text": 92,
+      "name_alias": 7,
+      "name_duplicate": 1179
+    },
+    "attack_types": {
+      "Magic": 232,
+      "Melee": 921,
+      "Range": 145
+    },
+    "grades": {
+      "Boss Instance": 72,
+      "Elite": 233,
+      "Field Boss": 18,
+      "Normal": 975
+    },
+    "behaviour_tags": {
+      "aggressive": 618,
+      "non_aggressive": 680
+    },
+    "aggressive_count": 618,
+    "non_aggressive_count": 680,
+    "unknown_behaviour_count": 0,
+    "dataset_monsters": 1303,
+    "dataset_monsters_with_profile": 1204,
+    "dataset_monsters_missing_profile": 99,
+    "dataset_missing_profile_ids_sample": [
+      10426,
+      10427,
+      10428,
+      10429,
+      10430,
+      10433,
+      10435,
+      10436,
+      10437,
+      10438,
+      10439,
+      10441,
+      10442,
+      10443,
+      10444,
+      10445,
+      10446,
+      10447,
+      10449,
+      10450
+    ],
+    "native_rows_not_in_dataset": 94,
+    "native_rows_not_in_dataset_sample": [
+      210003,
+      210004,
+      210005,
+      210006,
+      210007,
+      210008,
+      210009,
+      210010,
+      210043,
+      210044,
+      210045,
+      210046,
+      210047,
+      210048,
+      210049,
+      210050,
+      210051,
+      210052,
+      210053,
+      210054
+    ],
+    "dataset_level_mismatches": 0,
+    "dataset_grade_mismatches": 320,
+    "dataset_grade_mismatch_sample": [
+      {
+        "monster_index": 10005,
+        "dataset_grade": "Normal",
+        "native_grade": "Elite"
+      },
+      {
+        "monster_index": 10012,
+        "dataset_grade": "Normal",
+        "native_grade": "Elite"
+      },
+      {
+        "monster_index": 10013,
+        "dataset_grade": "Normal",
+        "native_grade": "Elite"
+      },
+      {
+        "monster_index": 10014,
+        "dataset_grade": "Normal",
+        "native_grade": "Elite"
+      },
+      {
+        "monster_index": 10015,
+        "dataset_grade": "Normal",
+        "native_grade": "Elite"
+      },
+      {
+        "monster_index": 10017,
+        "dataset_grade": "Normal",
+        "native_grade": "Elite"
+      },
+      {
+        "monster_index": 10020,
+        "dataset_grade": "Normal",
+        "native_grade": "Elite"
+      },
+      {
+        "monster_index": 10021,
+        "dataset_grade": "Normal",
+        "native_grade": "Elite"
+      },
+      {
+        "monster_index": 10027,
+        "dataset_grade": "Normal",
+        "native_grade": "Elite"
+      },
+      {
+        "monster_index": 10029,
+        "dataset_grade": "Normal",
+        "native_grade": "Elite"
+      }
+    ],
+    "item_audit": {
+      "dataset_items": 1105,
+      "in_item_basic_table": 760,
+      "missing_item_basic_table": 345,
+      "description_status": {
+        "description_en": 375,
+        "description_is_name_key": 300,
+        "description_key_no_english": 85,
+        "missing_item_table_row": 345
+      },
+      "by_type": {
+        "Consumable": {
+          "description_en": 15,
+          "description_key_no_english": 10,
+          "missing_item_table_row": 7
+        },
+        "Currency": {
+          "description_en": 1,
+          "description_key_no_english": 1
+        },
+        "Equipment": {
+          "description_en": 324,
+          "description_key_no_english": 52,
+          "missing_item_table_row": 126
+        },
+        "Etc": {
+          "description_en": 30,
+          "description_is_name_key": 300,
+          "description_key_no_english": 17,
+          "missing_item_table_row": 206
+        },
+        "Resource": {
+          "description_en": 5,
+          "description_key_no_english": 5,
+          "missing_item_table_row": 6
+        }
+      },
+      "items_with_placeholder_tokens": 2,
+      "all_item_table_rows": 6583,
+      "all_item_table_description_status": {
+        "description_en": 2655,
+        "description_is_name_key": 454,
+        "description_key_no_english": 2722,
+        "other_key_no_english": 752
+      }
+    },
+    "equipment_audit": {
+      "dataset_equipment_items": 502,
+      "with_k82_row": 376,
+      "without_k82_row": 126,
+      "without_k82_row_by_category": {
+        "Armor": 16,
+        "Artifact": 10,
+        "Belt": 16,
+        "Earring": 13,
+        "Glove": 15,
+        "Necklace": 14,
+        "Ring": 13,
+        "Shoes": 12,
+        "Weapon": 17
+      },
+      "description_status": {
+        "description_en": 324,
+        "description_key_no_english": 52,
+        "missing_item_table_row": 126
+      },
+      "legacy_stats_nonnull": {
+        "atk": 0,
+        "def": 0,
+        "ar": 0,
+        "dr": 0
+      },
+      "all_dataset_equipment_legacy_stats_null": true,
+      "k82_equip_rows": 1350,
+      "k82_named_equip_rows": 1328,
+      "k82_unnamed_equip_rows": 22,
+      "k82_rows_without_set": 1125,
+      "k82_rows_with_set": 225,
+      "k82_equip_rows_not_in_dataset": 974,
+      "k82_dataset_join": {
+        "dataset_file": "data/gem_loot_finder.json",
+        "dataset_item_count": 1105,
+        "matched_equip_rows": 376,
+        "matched_set_rows": 79,
+        "matched_non_set_rows": 297,
+        "matched_unique_names": 376,
+        "set_rows_not_in_dataset": 146,
+        "equip_rows_not_in_dataset": 974
+      },
+      "sets_count": 28,
+      "set_pieces_total": 113,
+      "set_pieces_with_dataset_item": 79,
+      "set_pieces_without_dataset_item": 34,
+      "set_effect_rows": 98,
+      "active_set_effect_rows": 59,
+      "unattached_set_effect_ids": 16,
+      "unattached_set_effect_rows": 39,
+      "rows_with_duplicate_minor_types": 10,
+      "rows_with_unusual_main_value": 4,
+      "rows_with_different_set_variant_stats": 5,
+      "rows_with_enchant_raw_link": 763,
+      "rows_with_exclusive_option_raw_link": 38
+    }
+  },
+  "checks": [
+    {
+      "name": "source_sha256_matches_reference",
+      "pass": true
+    },
+    {
+      "name": "source_bytes_match_reference",
+      "pass": true
+    },
+    {
+      "name": "monster_header_count_1298",
+      "pass": true
+    },
+    {
+      "name": "monster_rows_1298_unique",
+      "pass": true
+    },
+    {
+      "name": "monster_first_record_offset",
+      "pass": true
+    },
+    {
+      "name": "ai_header_count_41",
+      "pass": true
+    },
+    {
+      "name": "ai_row_keys_1_to_41",
+      "pass": true
+    },
+    {
+      "name": "ai_aggressive_types_in_domain",
+      "pass": true
+    },
+    {
+      "name": "all_monsters_link_to_ai_common_row",
+      "pass": true
+    },
+    {
+      "name": "item_header_count_6583",
+      "pass": true
+    },
+    {
+      "name": "item_rows_6583_unique_end_offset",
+      "pass": true
+    },
+    {
+      "name": "tlv_item_name_keys_4831",
+      "pass": true
+    },
+    {
+      "name": "tlv_item_desc_keys_3193",
+      "pass": true
+    },
+    {
+      "name": "tlv_item_desc_english_3142",
+      "pass": true
+    },
+    {
+      "name": "monster_desc_pair_links_4",
+      "pass": true
+    },
+    {
+      "name": "wolf_stats_match_reference_sheet",
+      "pass": true
+    },
+    {
+      "name": "muertos_chief_stats_match_reference_sheet",
+      "pass": true
+    },
+    {
+      "name": "inferno_hound_profile_present",
+      "pass": true
+    },
+    {
+      "name": "dataset_monster_coverage_counts",
+      "pass": true
+    },
+    {
+      "name": "dataset_levels_match_native",
+      "pass": true
+    },
+    {
+      "name": "item_dataset_coverage_counts",
+      "pass": true
+    },
+    {
+      "name": "equipment_audit_counts",
+      "pass": true
+    }
+  ],
+  "all_checks_pass": true,
+  "anomalies": {
+    "dataset_monsters_missing_native_row": {
+      "count": 99,
+      "note": "Dataset monster IDs have no cMonsterBasicTable row in local PatchTable_latest.bin; stats are unavailable, not zero.",
+      "sample": [
+        10426,
+        10427,
+        10428,
+        10429,
+        10430,
+        10433,
+        10435,
+        10436,
+        10437,
+        10438,
+        10439,
+        10441,
+        10442,
+        10443,
+        10444,
+        10445,
+        10446,
+        10447,
+        10449,
+        10450
+      ]
+    },
+    "native_rows_not_in_dataset": {
+      "count": 94,
+      "note": "Native rows are exported for completeness but have no dataset monster page.",
+      "sample": [
+        210003,
+        210004,
+        210005,
+        210006,
+        210007,
+        210008,
+        210009,
+        210010,
+        210043,
+        210044,
+        210045,
+        210046,
+        210047,
+        210048,
+        210049,
+        210050,
+        210051,
+        210052,
+        210053,
+        210054
+      ]
+    },
+    "dataset_grade_mismatches": {
+      "count": 320,
+      "note": "Card shows native GRADE_TYPE from cMonsterBasicTable; dataset grade remains read-only source data.",
+      "sample": [
+        {
+          "monster_index": 10005,
+          "dataset_grade": "Normal",
+          "native_grade": "Elite"
+        },
+        {
+          "monster_index": 10012,
+          "dataset_grade": "Normal",
+          "native_grade": "Elite"
+        },
+        {
+          "monster_index": 10013,
+          "dataset_grade": "Normal",
+          "native_grade": "Elite"
+        },
+        {
+          "monster_index": 10014,
+          "dataset_grade": "Normal",
+          "native_grade": "Elite"
+        },
+        {
+          "monster_index": 10015,
+          "dataset_grade": "Normal",
+          "native_grade": "Elite"
+        },
+        {
+          "monster_index": 10017,
+          "dataset_grade": "Normal",
+          "native_grade": "Elite"
+        },
+        {
+          "monster_index": 10020,
+          "dataset_grade": "Normal",
+          "native_grade": "Elite"
+        },
+        {
+          "monster_index": 10021,
+          "dataset_grade": "Normal",
+          "native_grade": "Elite"
+        },
+        {
+          "monster_index": 10027,
+          "dataset_grade": "Normal",
+          "native_grade": "Elite"
+        },
+        {
+          "monster_index": 10029,
+          "dataset_grade": "Normal",
+          "native_grade": "Elite"
+        }
+      ]
+    },
+    "local_aggressive_type_vs_reference_wiki": {
+      "note": "AGGRESSIVE_TYPE is decoded from local cAICommonTable. Third-party reference pages label Wolf and Muertos Chief as Aggressive; local rows AI_COMMON_INDEX 4 and 1 carry AGGRESSIVE_TYPE=1 (NONAGGRESSIVE). The app shows the local table value."
+    },
+    "item_description_gaps": {
+      "count": 345,
+      "note": "345 of 1,105 dataset item IDs have no cItemBasicTable row in local PatchTable_latest.bin."
+    },
+    "equipment_gaps": {
+      "count": 126,
+      "note": "126 of 502 dataset equipment items have no cItemEquipTable row in local PatchTable_latest.bin and no K82 base stats."
+    }
+  }
+}

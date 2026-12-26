@@ -1,0 +1,4957 @@
+{
+ "schema": "k88.field_bosses.v1",
+ "generated_at": "2026-12-26T00:56:43.663594+00:00",
+ "generated_by": "data/research/k88_field_bosses_pipeline/build_k88_field_bosses.py",
+ "source": {
+  "k83_profiles_web": {
+   "path": "data/research/k83_monster_profiles_pipeline/web/k83_monster_profiles_web.json",
+   "sha256": "c4f03eee3c805884dc5cec07e848a2ce3fec8621892c8c7a4160dcf9abc4adaa"
+  },
+  "dataset": {
+   "path": "data/gem_loot_finder.json",
+   "sha256": "ef2993fbaabed5ec9859d3b2623e1398e718802dc9e1b4f71443713de32af247"
+  },
+  "map_spawn_regions": {
+   "path": "data/map_spawn_regions.json",
+   "sha256": "77069902d7b505aafd4bc40c859d5de90bcaee9cb5aa64309938cf09fd11b42f"
+  },
+  "monster_map_complete": {
+   "path": "data/monster_map_complete.json",
+   "sha256": "5b34122b0c812f812de9b3c09f66e117e65fc986d376dd5d38dd30ae6c5fd940"
+  },
+  "immunity_enum": {
+   "path": "assetdump/ExportedProject/Assets/Scripts/Assembly-CSharp/GEM/eNetMezImmunityType.cs",
+   "sha256": "33f60bd039a8d76cf59d09a19944b691b977e12113b3cbfbb3a199cc3dffdd32"
+  }
+ },
+ "immunity": {
+  "enum_source": "assetdump/ExportedProject/Assets/Scripts/Assembly-CSharp/GEM/eNetMezImmunityType.cs",
+  "enum_sha256": "33f60bd039a8d76cf59d09a19944b691b977e12113b3cbfbb3a199cc3dffdd32",
+  "bits": [
+   {
+    "name": "KNOCKBACK",
+    "bit": 1,
+    "label": "Knockback"
+   },
+   {
+    "name": "KNOCKDOWN",
+    "bit": 2,
+    "label": "Knockdown"
+   },
+   {
+    "name": "STUN",
+    "bit": 4,
+    "label": "Stun"
+   },
+   {
+    "name": "TAUNT",
+    "bit": 8,
+    "label": "Taunt"
+   },
+   {
+    "name": "HOLD",
+    "bit": 16,
+    "label": "Hold"
+   },
+   {
+    "name": "FROZEN",
+    "bit": 32,
+    "label": "Frozen"
+   },
+   {
+    "name": "STONE",
+    "bit": 64,
+    "label": "Stone"
+   },
+   {
+    "name": "SLEEP",
+    "bit": 128,
+    "label": "Sleep"
+   },
+   {
+    "name": "PARALYZED",
+    "bit": 256,
+    "label": "Paralyzed"
+   },
+   {
+    "name": "FEAR",
+    "bit": 512,
+    "label": "Fear"
+   },
+   {
+    "name": "GRAB",
+    "bit": 1024,
+    "label": "Grab"
+   },
+   {
+    "name": "TAMING",
+    "bit": 2048,
+    "label": "Taming"
+   }
+  ],
+  "all_bits_mask": 4095,
+  "confidence": "Enum names and bit values are VERIFIED from local eNetMezImmunityType.cs. Reading a set bit as immunity is INFERRED from the enum/flag name: local AiBuff/AiMonster/AiStats methods that use the mask are stub bodies."
+ },
+ "aggression_check": {
+  "settled_in_game": false,
+  "label_scope": "AGGRESSIVE_TYPE is the local cAICommonTable flag from K83. In-game aggression is not verified. Do not treat this label as settled until the in-game check in the K88 README is done.",
+  "procedure": "docs/AGGRESSIVE_TYPE_INGAME_CHECK_2026-12-25.md"
+ },
+ "counts": {
+  "field_bosses": 18,
+  "with_dataset_record": 18,
+  "with_native_map": 18,
+  "with_single_map": 17,
+  "with_multiple_maps": 1,
+  "map_entries": 19,
+  "with_one_spawn_point_per_map_entry": 19,
+  "total_spawn_points": 19,
+  "total_drop_links": 381,
+  "bosses_with_drops": 18,
+  "immunity_enum_bits": 12,
+  "all_bits_mask": 4095,
+  "mask_distribution": {
+   "4087": 18
+  },
+  "ai_type_distribution": {
+   "1": 18
+  },
+  "behaviour_in_game_verified": 0,
+  "timer_fields": 0
+ },
+ "notes": [
+  "AGGRESSIVE_TYPE is the local cAICommonTable flag from K83. In-game aggression is not verified. Do not treat this label as settled until the in-game check in the K88 README is done.",
+  "Enum names and bit values are VERIFIED from local eNetMezImmunityType.cs. Reading a set bit as immunity is INFERRED from the enum/flag name: local AiBuff/AiMonster/AiStats methods that use the mask are stub bodies.",
+  "No boss timer, respawn interval or schedule is included in this export.",
+  "Maps and spawn points come from the native K77 spawn regions table joined by monster id. App map names come from local dataset maps; K77 labels are used when present.",
+  "Loot comes from the local gem_loot_finder dataset (drops + recorded rates when present).",
+  "All 18 Field Bosses have a native map entry. Each map entry has one spawn point; total map entries 19, total spawn points 19."
+ ],
+ "bosses": [
+  {
+   "id": 220001,
+   "name": "Hill Giant",
+   "level": 13,
+   "grade": "Field Boss",
+   "attack_type": "Melee",
+   "stats": {
+    "max_hp": 1070016,
+    "atk": 85,
+    "def": 23,
+    "exp": 144,
+    "hit": 56,
+    "eva": 51,
+    "cri": 32,
+    "aggro_range": 50.0,
+    "sight_range": 50.0,
+    "walk_speed": 2.0,
+    "run_speed": 8.0,
+    "attack_speed": 5.0,
+    "mez_immunity": 4087
+   },
+   "behaviour": {
+    "ai_common_index": 1,
+    "aggressive_type": 1,
+    "aggressive_label": "Non-aggressive",
+    "aggressive_tag": "non_aggressive",
+    "in_game_verified": false,
+    "label_scope": "Local cAICommonTable AGGRESSIVE_TYPE flag; in-game aggression not verified."
+   },
+   "immunity": {
+    "mask": 4087,
+    "raw_hex": "0xFF7",
+    "immune": [
+     "Knockback",
+     "Knockdown",
+     "Stun",
+     "Hold",
+     "Frozen",
+     "Stone",
+     "Sleep",
+     "Paralyzed",
+     "Fear",
+     "Grab",
+     "Taming"
+    ],
+    "not_immune": [
+     "Taunt"
+    ],
+    "unknown_bits": 0,
+    "text": "Immune to Knockback, Knockdown, Stun, Hold, Frozen, Stone, Sleep, Paralyzed, Fear, Grab, Taming. Not immune to Taunt."
+   },
+   "maps": [
+    {
+     "world_key": "WORLD_REBOLDOEUXBATTLE4_01",
+     "native_map_index": 4,
+     "map_name": "Ferruccio Junction",
+     "app_map_id": "map::WORLD_REBOLDOEUXBATTLE4_01",
+     "spawn_point_count": 1,
+     "spawn_list_rows": 1,
+     "divisions": [
+      49
+     ],
+     "flags": [
+      "single_point_special",
+      "native_grade_differs"
+     ],
+     "spawn_points": [
+      {
+       "spawn_index": 67,
+       "division_index": 49,
+       "spawn_group_index": 0,
+       "pos_x": -276.94,
+       "pos_y": 44.58,
+       "pos_z": -238.36,
+       "px": 121.63,
+       "py": 386.01,
+       "alpha": 0,
+       "on_land": false
+      }
+     ],
+     "spawn_note": "One or more projected spawn points are off visible zone art (counted, not moved)."
+    }
+   ],
+   "map_count": 1,
+   "loot": [
+    {
+     "id": 4070410001,
+     "name": "Bronze Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070720001,
+     "name": "Hill Giant",
+     "type": "Etc",
+     "category": "Monster Piece",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4051810001,
+     "name": "Lupino's Egg",
+     "type": "Resource",
+     "category": "Pet Incubation Egg",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070410002,
+     "name": "Silver Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4021210001,
+     "name": "Page EXP Card",
+     "type": "Consumable",
+     "category": "EXP Item",
+     "rarity": "Normal",
+     "rate": 80.0
+    },
+    {
+     "id": 4050310001,
+     "name": "Shiny Armor Enhance Stone",
+     "type": "Resource",
+     "category": "Armor Enhance Stone",
+     "rarity": "Normal",
+     "rate": 72.0
+    },
+    {
+     "id": 4050410001,
+     "name": "Shiny Accessory Enhance Stone",
+     "type": "Resource",
+     "category": "Accessory Enhance Stone",
+     "rarity": "Normal",
+     "rate": 48.63
+    },
+    {
+     "id": 4070111002,
+     "name": "Hatching Tonic",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 40.0
+    },
+    {
+     "id": 4010310012,
+     "name": "Mass-produced Belt",
+     "type": "Equipment",
+     "category": "Belt",
+     "rarity": "Normal",
+     "rate": 37.5
+    },
+    {
+     "id": 4010510012,
+     "name": "Mass-produced Boots",
+     "type": "Equipment",
+     "category": "Shoes",
+     "rarity": "Normal",
+     "rate": 37.5
+    },
+    {
+     "id": 4010410012,
+     "name": "Mass-produced Gloves",
+     "type": "Equipment",
+     "category": "Glove",
+     "rarity": "Normal",
+     "rate": 37.5
+    },
+    {
+     "id": 4010210012,
+     "name": "Mass-produced Leather Armor",
+     "type": "Equipment",
+     "category": "Armor",
+     "rarity": "Normal",
+     "rate": 37.5
+    },
+    {
+     "id": 4070111004,
+     "name": "Piece of Silk",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 25.5
+    },
+    {
+     "id": 4050710001,
+     "name": "Fortification Chip",
+     "type": "Resource",
+     "category": "Enchant Stone",
+     "rarity": "Normal",
+     "rate": 24.8
+    },
+    {
+     "id": 4050210001,
+     "name": "Shiny Weapon Enhance Stone",
+     "type": "Resource",
+     "category": "Weapon Enhance Stone",
+     "rarity": "Normal",
+     "rate": 24.0
+    },
+    {
+     "id": 4070111001,
+     "name": "Hatching Catalyst",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 16.0
+    },
+    {
+     "id": 4070121001,
+     "name": "Shiny Piece of Silk",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Magic",
+     "rate": 12.0
+    },
+    {
+     "id": 4070111003,
+     "name": "Red Fluorite",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 5.2
+    },
+    {
+     "id": 4070130501,
+     "name": "Constellation Sphere (Cite de Reboldoeux)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 0.9
+    }
+   ],
+   "drop_count": 19,
+   "dataset_record": true,
+   "source": {
+    "profile_record_offset": 42176908,
+    "dataset_monster_id": 220001
+   }
+  },
+  {
+   "id": 220002,
+   "name": "Cerbera",
+   "level": 25,
+   "grade": "Field Boss",
+   "attack_type": "Melee",
+   "stats": {
+    "max_hp": 397056,
+    "atk": 124,
+    "def": 34,
+    "exp": 256,
+    "hit": 80,
+    "eva": 64,
+    "cri": 47,
+    "aggro_range": 50.0,
+    "sight_range": 50.0,
+    "walk_speed": 2.0,
+    "run_speed": 8.0,
+    "attack_speed": 1.3,
+    "mez_immunity": 4087
+   },
+   "behaviour": {
+    "ai_common_index": 1,
+    "aggressive_type": 1,
+    "aggressive_label": "Non-aggressive",
+    "aggressive_tag": "non_aggressive",
+    "in_game_verified": false,
+    "label_scope": "Local cAICommonTable AGGRESSIVE_TYPE flag; in-game aggression not verified."
+   },
+   "immunity": {
+    "mask": 4087,
+    "raw_hex": "0xFF7",
+    "immune": [
+     "Knockback",
+     "Knockdown",
+     "Stun",
+     "Hold",
+     "Frozen",
+     "Stone",
+     "Sleep",
+     "Paralyzed",
+     "Fear",
+     "Grab",
+     "Taming"
+    ],
+    "not_immune": [
+     "Taunt"
+    ],
+    "unknown_bits": 0,
+    "text": "Immune to Knockback, Knockdown, Stun, Hold, Frozen, Stone, Sleep, Paralyzed, Fear, Grab, Taming. Not immune to Taunt."
+   },
+   "maps": [
+    {
+     "world_key": "WORLD_ALQUELTMOREZADUNGEON_01",
+     "native_map_index": 6,
+     "map_name": "Al Quelt Moreza Nartex",
+     "app_map_id": "map::WORLD_ALQUELTMOREZADUNGEON_01",
+     "spawn_point_count": 1,
+     "spawn_list_rows": 1,
+     "divisions": [
+      22
+     ],
+     "flags": [
+      "single_point_special",
+      "native_grade_differs"
+     ],
+     "spawn_points": [
+      {
+       "spawn_index": 59,
+       "division_index": 22,
+       "spawn_group_index": 0,
+       "pos_x": -94.01,
+       "pos_y": 0.01,
+       "pos_z": -69.84,
+       "px": 203.1,
+       "py": 288.68,
+       "alpha": 0,
+       "on_land": false
+      }
+     ],
+     "spawn_note": "One or more projected spawn points are off visible zone art (counted, not moved)."
+    }
+   ],
+   "map_count": 1,
+   "loot": [
+    {
+     "id": 4070410001,
+     "name": "Bronze Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070720002,
+     "name": "Cerbera",
+     "type": "Etc",
+     "category": "Monster Piece",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4051810001,
+     "name": "Lupino's Egg",
+     "type": "Resource",
+     "category": "Pet Incubation Egg",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070410002,
+     "name": "Silver Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4021210001,
+     "name": "Page EXP Card",
+     "type": "Consumable",
+     "category": "EXP Item",
+     "rarity": "Normal",
+     "rate": 80.0
+    },
+    {
+     "id": 4050310001,
+     "name": "Shiny Armor Enhance Stone",
+     "type": "Resource",
+     "category": "Armor Enhance Stone",
+     "rarity": "Normal",
+     "rate": 72.0
+    },
+    {
+     "id": 4050410001,
+     "name": "Shiny Accessory Enhance Stone",
+     "type": "Resource",
+     "category": "Accessory Enhance Stone",
+     "rarity": "Normal",
+     "rate": 48.63
+    },
+    {
+     "id": 4070111002,
+     "name": "Hatching Tonic",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 40.0
+    },
+    {
+     "id": 4010220006,
+     "name": "Consolidar Leather Armor",
+     "type": "Equipment",
+     "category": "Armor",
+     "rarity": "Magic",
+     "rate": 38.4
+    },
+    {
+     "id": 4010420006,
+     "name": "Consolidar Magic Gloves",
+     "type": "Equipment",
+     "category": "Glove",
+     "rarity": "Magic",
+     "rate": 38.4
+    },
+    {
+     "id": 4070111004,
+     "name": "Piece of Silk",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 25.5
+    },
+    {
+     "id": 4050710001,
+     "name": "Fortification Chip",
+     "type": "Resource",
+     "category": "Enchant Stone",
+     "rarity": "Normal",
+     "rate": 24.8
+    },
+    {
+     "id": 4050210001,
+     "name": "Shiny Weapon Enhance Stone",
+     "type": "Resource",
+     "category": "Weapon Enhance Stone",
+     "rarity": "Normal",
+     "rate": 24.0
+    },
+    {
+     "id": 4070111001,
+     "name": "Hatching Catalyst",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 16.0
+    },
+    {
+     "id": 4070121001,
+     "name": "Shiny Piece of Silk",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Magic",
+     "rate": 12.0
+    },
+    {
+     "id": 4070111003,
+     "name": "Red Fluorite",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 5.2
+    },
+    {
+     "id": 4070130501,
+     "name": "Constellation Sphere (Cite de Reboldoeux)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 0.95
+    }
+   ],
+   "drop_count": 17,
+   "dataset_record": true,
+   "source": {
+    "profile_record_offset": 42177281,
+    "dataset_monster_id": 220002
+   }
+  },
+  {
+   "id": 220003,
+   "name": "Bird's Nest Head Giant",
+   "level": 28,
+   "grade": "Field Boss",
+   "attack_type": "Melee",
+   "stats": {
+    "max_hp": 428544,
+    "atk": 155,
+    "def": 36,
+    "exp": 295,
+    "hit": 86,
+    "eva": 68,
+    "cri": 50,
+    "aggro_range": 50.0,
+    "sight_range": 50.0,
+    "walk_speed": 5.0,
+    "run_speed": 8.0,
+    "attack_speed": 2.0,
+    "mez_immunity": 4087
+   },
+   "behaviour": {
+    "ai_common_index": 1,
+    "aggressive_type": 1,
+    "aggressive_label": "Non-aggressive",
+    "aggressive_tag": "non_aggressive",
+    "in_game_verified": false,
+    "label_scope": "Local cAICommonTable AGGRESSIVE_TYPE flag; in-game aggression not verified."
+   },
+   "immunity": {
+    "mask": 4087,
+    "raw_hex": "0xFF7",
+    "immune": [
+     "Knockback",
+     "Knockdown",
+     "Stun",
+     "Hold",
+     "Frozen",
+     "Stone",
+     "Sleep",
+     "Paralyzed",
+     "Fear",
+     "Grab",
+     "Taming"
+    ],
+    "not_immune": [
+     "Taunt"
+    ],
+    "unknown_bits": 0,
+    "text": "Immune to Knockback, Knockdown, Stun, Hold, Frozen, Stone, Sleep, Paralyzed, Fear, Grab, Taming. Not immune to Taunt."
+   },
+   "maps": [
+    {
+     "world_key": "WORLD_ALQUELTMOREZADUNGEON3_01",
+     "native_map_index": 8,
+     "map_name": "Al Quelt Moreza Parsonage",
+     "app_map_id": "map::WORLD_ALQUELTMOREZADUNGEON3_01",
+     "spawn_point_count": 1,
+     "spawn_list_rows": 1,
+     "divisions": [
+      15
+     ],
+     "flags": [
+      "single_point_special",
+      "native_grade_differs"
+     ],
+     "spawn_points": [
+      {
+       "spawn_index": 45,
+       "division_index": 15,
+       "spawn_group_index": 0,
+       "pos_x": 335.0,
+       "pos_y": 0.003,
+       "pos_z": 80.04,
+       "px": 447.02,
+       "py": 240.29,
+       "alpha": 255,
+       "on_land": true
+      }
+     ],
+     "spawn_note": null
+    }
+   ],
+   "map_count": 1,
+   "loot": [
+    {
+     "id": 4070720003,
+     "name": "Bird's Nest Head Giant",
+     "type": "Etc",
+     "category": "Monster Piece",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070410001,
+     "name": "Bronze Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4051810001,
+     "name": "Lupino's Egg",
+     "type": "Resource",
+     "category": "Pet Incubation Egg",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070410002,
+     "name": "Silver Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4021210001,
+     "name": "Page EXP Card",
+     "type": "Consumable",
+     "category": "EXP Item",
+     "rarity": "Normal",
+     "rate": 80.0
+    },
+    {
+     "id": 4050310001,
+     "name": "Shiny Armor Enhance Stone",
+     "type": "Resource",
+     "category": "Armor Enhance Stone",
+     "rarity": "Normal",
+     "rate": 72.0
+    },
+    {
+     "id": 4050410001,
+     "name": "Shiny Accessory Enhance Stone",
+     "type": "Resource",
+     "category": "Accessory Enhance Stone",
+     "rarity": "Normal",
+     "rate": 48.63
+    },
+    {
+     "id": 4070111002,
+     "name": "Hatching Tonic",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 40.0
+    },
+    {
+     "id": 4010520009,
+     "name": "Boots of Magician",
+     "type": "Equipment",
+     "category": "Shoes",
+     "rarity": "Magic",
+     "rate": 38.4
+    },
+    {
+     "id": 4010420010,
+     "name": "Gloves of Magician",
+     "type": "Equipment",
+     "category": "Glove",
+     "rarity": "Magic",
+     "rate": 38.4
+    },
+    {
+     "id": 4070111004,
+     "name": "Piece of Silk",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 25.5
+    },
+    {
+     "id": 4050710001,
+     "name": "Fortification Chip",
+     "type": "Resource",
+     "category": "Enchant Stone",
+     "rarity": "Normal",
+     "rate": 24.8
+    },
+    {
+     "id": 4050210001,
+     "name": "Shiny Weapon Enhance Stone",
+     "type": "Resource",
+     "category": "Weapon Enhance Stone",
+     "rarity": "Normal",
+     "rate": 24.0
+    },
+    {
+     "id": 4070111001,
+     "name": "Hatching Catalyst",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 16.0
+    },
+    {
+     "id": 4070121001,
+     "name": "Shiny Piece of Silk",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Magic",
+     "rate": 12.0
+    },
+    {
+     "id": 4070111003,
+     "name": "Red Fluorite",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 5.2
+    },
+    {
+     "id": 4070130501,
+     "name": "Constellation Sphere (Cite de Reboldoeux)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 0.95
+    }
+   ],
+   "drop_count": 17,
+   "dataset_record": true,
+   "source": {
+    "profile_record_offset": 42177663,
+    "dataset_monster_id": 220003
+   }
+  },
+  {
+   "id": 220004,
+   "name": "Silk Hat Giant",
+   "level": 30,
+   "grade": "Field Boss",
+   "attack_type": "Melee",
+   "stats": {
+    "max_hp": 449280,
+    "atk": 185,
+    "def": 38,
+    "exp": 325,
+    "hit": 90,
+    "eva": 70,
+    "cri": 53,
+    "aggro_range": 50.0,
+    "sight_range": 50.0,
+    "walk_speed": 5.0,
+    "run_speed": 8.0,
+    "attack_speed": 2.0,
+    "mez_immunity": 4087
+   },
+   "behaviour": {
+    "ai_common_index": 1,
+    "aggressive_type": 1,
+    "aggressive_label": "Non-aggressive",
+    "aggressive_tag": "non_aggressive",
+    "in_game_verified": false,
+    "label_scope": "Local cAICommonTable AGGRESSIVE_TYPE flag; in-game aggression not verified."
+   },
+   "immunity": {
+    "mask": 4087,
+    "raw_hex": "0xFF7",
+    "immune": [
+     "Knockback",
+     "Knockdown",
+     "Stun",
+     "Hold",
+     "Frozen",
+     "Stone",
+     "Sleep",
+     "Paralyzed",
+     "Fear",
+     "Grab",
+     "Taming"
+    ],
+    "not_immune": [
+     "Taunt"
+    ],
+    "unknown_bits": 0,
+    "text": "Immune to Knockback, Knockdown, Stun, Hold, Frozen, Stone, Sleep, Paralyzed, Fear, Grab, Taming. Not immune to Taunt."
+   },
+   "maps": [
+    {
+     "world_key": "WORLD_ALQUELTMOREZADUNGEON2_01",
+     "native_map_index": 7,
+     "map_name": "Al Quelt Moreza Arcade",
+     "app_map_id": "map::WORLD_ALQUELTMOREZADUNGEON2_01",
+     "spawn_point_count": 1,
+     "spawn_list_rows": 1,
+     "divisions": [
+      14
+     ],
+     "flags": [
+      "single_point_special",
+      "native_grade_differs"
+     ],
+     "spawn_points": [
+      {
+       "spawn_index": 32,
+       "division_index": 14,
+       "spawn_group_index": 0,
+       "pos_x": 50.0,
+       "pos_y": 0.61,
+       "pos_z": -170.0,
+       "px": 285.71,
+       "py": 378.55,
+       "alpha": 255,
+       "on_land": true
+      }
+     ],
+     "spawn_note": null
+    }
+   ],
+   "map_count": 1,
+   "loot": [
+    {
+     "id": 4070410001,
+     "name": "Bronze Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4051810001,
+     "name": "Lupino's Egg",
+     "type": "Resource",
+     "category": "Pet Incubation Egg",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070720004,
+     "name": "Silk Hat Giant",
+     "type": "Etc",
+     "category": "Monster Piece",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070410002,
+     "name": "Silver Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4021210001,
+     "name": "Page EXP Card",
+     "type": "Consumable",
+     "category": "EXP Item",
+     "rarity": "Normal",
+     "rate": 80.0
+    },
+    {
+     "id": 4050310001,
+     "name": "Shiny Armor Enhance Stone",
+     "type": "Resource",
+     "category": "Armor Enhance Stone",
+     "rarity": "Normal",
+     "rate": 72.0
+    },
+    {
+     "id": 4050410001,
+     "name": "Shiny Accessory Enhance Stone",
+     "type": "Resource",
+     "category": "Accessory Enhance Stone",
+     "rarity": "Normal",
+     "rate": 48.63
+    },
+    {
+     "id": 4070111002,
+     "name": "Hatching Tonic",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 40.0
+    },
+    {
+     "id": 4070111004,
+     "name": "Piece of Silk",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 25.5
+    },
+    {
+     "id": 4050710001,
+     "name": "Fortification Chip",
+     "type": "Resource",
+     "category": "Enchant Stone",
+     "rarity": "Normal",
+     "rate": 24.8
+    },
+    {
+     "id": 4050210001,
+     "name": "Shiny Weapon Enhance Stone",
+     "type": "Resource",
+     "category": "Weapon Enhance Stone",
+     "rarity": "Normal",
+     "rate": 24.0
+    },
+    {
+     "id": 4010220012,
+     "name": "Wallon Robe",
+     "type": "Equipment",
+     "category": "Armor",
+     "rarity": "Magic",
+     "rate": 19.2
+    },
+    {
+     "id": 4070111001,
+     "name": "Hatching Catalyst",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 16.0
+    },
+    {
+     "id": 4010820011,
+     "name": "Impressive Ring of Nomadic Merchant",
+     "type": "Equipment",
+     "category": "Ring",
+     "rarity": "Magic",
+     "rate": 14.4
+    },
+    {
+     "id": 4010620011,
+     "name": "Wallon Earring",
+     "type": "Equipment",
+     "category": "Earring",
+     "rarity": "Magic",
+     "rate": 14.4
+    },
+    {
+     "id": 4010720011,
+     "name": "Wallon Necklace",
+     "type": "Equipment",
+     "category": "Necklace",
+     "rarity": "Magic",
+     "rate": 14.4
+    },
+    {
+     "id": 4070121001,
+     "name": "Shiny Piece of Silk",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Magic",
+     "rate": 12.0
+    },
+    {
+     "id": 4070111003,
+     "name": "Red Fluorite",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 5.2
+    },
+    {
+     "id": 4010120011,
+     "name": "Long Spear",
+     "type": "Equipment",
+     "category": "Weapon",
+     "rarity": "Magic",
+     "rate": 4.8
+    },
+    {
+     "id": 4070130501,
+     "name": "Constellation Sphere (Cite de Reboldoeux)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 0.95
+    }
+   ],
+   "drop_count": 20,
+   "dataset_record": true,
+   "source": {
+    "profile_record_offset": 42178043,
+    "dataset_monster_id": 220004
+   }
+  },
+  {
+   "id": 220005,
+   "name": "Phobitan Chieftain",
+   "level": 45,
+   "grade": "Field Boss",
+   "attack_type": "Melee",
+   "stats": {
+    "max_hp": 2035200,
+    "atk": 244,
+    "def": 51,
+    "exp": 671,
+    "hit": 120,
+    "eva": 87,
+    "cri": 71,
+    "aggro_range": 50.0,
+    "sight_range": 50.0,
+    "walk_speed": 5.0,
+    "run_speed": 8.0,
+    "attack_speed": 1.4,
+    "mez_immunity": 4087
+   },
+   "behaviour": {
+    "ai_common_index": 1,
+    "aggressive_type": 1,
+    "aggressive_label": "Non-aggressive",
+    "aggressive_tag": "non_aggressive",
+    "in_game_verified": false,
+    "label_scope": "Local cAICommonTable AGGRESSIVE_TYPE flag; in-game aggression not verified."
+   },
+   "immunity": {
+    "mask": 4087,
+    "raw_hex": "0xFF7",
+    "immune": [
+     "Knockback",
+     "Knockdown",
+     "Stun",
+     "Hold",
+     "Frozen",
+     "Stone",
+     "Sleep",
+     "Paralyzed",
+     "Fear",
+     "Grab",
+     "Taming"
+    ],
+    "not_immune": [
+     "Taunt"
+    ],
+    "unknown_bits": 0,
+    "text": "Immune to Knockback, Knockdown, Stun, Hold, Frozen, Stone, Sleep, Paralyzed, Fear, Grab, Taming. Not immune to Taunt."
+   },
+   "maps": [
+    {
+     "world_key": "WORLD_TETRADUNGEON_01",
+     "native_map_index": 15,
+     "map_name": "Tetra Ruins, Corridor",
+     "app_map_id": "map::WORLD_TETRADUNGEON_01",
+     "spawn_point_count": 1,
+     "spawn_list_rows": 1,
+     "divisions": [
+      16
+     ],
+     "flags": [
+      "single_point_special",
+      "native_grade_differs"
+     ],
+     "spawn_points": [
+      {
+       "spawn_index": 94,
+       "division_index": 16,
+       "spawn_group_index": 0,
+       "pos_x": 187.5,
+       "pos_y": 1.04,
+       "pos_z": -89.82,
+       "px": 419.99,
+       "py": 282.06,
+       "alpha": 255,
+       "on_land": true
+      }
+     ],
+     "spawn_note": null
+    }
+   ],
+   "map_count": 1,
+   "loot": [
+    {
+     "id": 4070410001,
+     "name": "Bronze Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4020711998,
+     "name": "Field Boss Loot Chest",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4050710001,
+     "name": "Fortification Chip",
+     "type": "Resource",
+     "category": "Enchant Stone",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070111002,
+     "name": "Hatching Tonic",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4051810001,
+     "name": "Lupino's Egg",
+     "type": "Resource",
+     "category": "Pet Incubation Egg",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070720005,
+     "name": "Phobitan Chieftain",
+     "type": "Etc",
+     "category": "Monster Piece",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070410002,
+     "name": "Silver Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4021220001,
+     "name": "Squire EXP Card",
+     "type": "Consumable",
+     "category": "EXP Item",
+     "rarity": "Magic",
+     "rate": 78.0
+    },
+    {
+     "id": 4050310001,
+     "name": "Shiny Armor Enhance Stone",
+     "type": "Resource",
+     "category": "Armor Enhance Stone",
+     "rarity": "Normal",
+     "rate": 72.0
+    },
+    {
+     "id": 4050410001,
+     "name": "Shiny Accessory Enhance Stone",
+     "type": "Resource",
+     "category": "Accessory Enhance Stone",
+     "rarity": "Normal",
+     "rate": 48.63
+    },
+    {
+     "id": 4070110006,
+     "name": "Gemstone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 33.33333
+    },
+    {
+     "id": 4070110004,
+     "name": "Talt",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 33.33333
+    },
+    {
+     "id": 4070110005,
+     "name": "Wood",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 33.33333
+    },
+    {
+     "id": 4050210001,
+     "name": "Shiny Weapon Enhance Stone",
+     "type": "Resource",
+     "category": "Weapon Enhance Stone",
+     "rarity": "Normal",
+     "rate": 24.0
+    },
+    {
+     "id": 4070110502,
+     "name": "Constellation Chart (The Port of Coimbra)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 12.0
+    },
+    {
+     "id": 4070111001,
+     "name": "Hatching Catalyst",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 12.0
+    },
+    {
+     "id": 4070121001,
+     "name": "Shiny Piece of Silk",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Magic",
+     "rate": 12.0
+    },
+    {
+     "id": 4010330006,
+     "name": "Clarcana Belt",
+     "type": "Equipment",
+     "category": "Belt",
+     "rarity": "Rare",
+     "rate": 9.54
+    },
+    {
+     "id": 4010530006,
+     "name": "Clarcana Boots",
+     "type": "Equipment",
+     "category": "Shoes",
+     "rarity": "Rare",
+     "rate": 9.54
+    },
+    {
+     "id": 4010430006,
+     "name": "Clarcana Gloves",
+     "type": "Equipment",
+     "category": "Glove",
+     "rarity": "Rare",
+     "rate": 9.54
+    },
+    {
+     "id": 4010230006,
+     "name": "Elite Clarcana",
+     "type": "Equipment",
+     "category": "Armor",
+     "rarity": "Rare",
+     "rate": 9.54
+    },
+    {
+     "id": 4070120001,
+     "name": "Etretanium",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Magic",
+     "rate": 8.0
+    },
+    {
+     "id": 4070120003,
+     "name": "Ingot",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Magic",
+     "rate": 8.0
+    },
+    {
+     "id": 4070120002,
+     "name": "Satin",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Magic",
+     "rate": 8.0
+    },
+    {
+     "id": 4070130502,
+     "name": "Constellation Compass (The Port of Coimbra)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 6.0
+    },
+    {
+     "id": 4070111003,
+     "name": "Red Fluorite",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 3.9
+    }
+   ],
+   "drop_count": 26,
+   "dataset_record": true,
+   "source": {
+    "profile_record_offset": 42178807,
+    "dataset_monster_id": 220005
+   }
+  },
+  {
+   "id": 220006,
+   "name": "Pollux",
+   "level": 47,
+   "grade": "Field Boss",
+   "attack_type": "Melee",
+   "stats": {
+    "max_hp": 2104320,
+    "atk": 271,
+    "def": 53,
+    "exp": 739,
+    "hit": 124,
+    "eva": 90,
+    "cri": 73,
+    "aggro_range": 50.0,
+    "sight_range": 50.0,
+    "walk_speed": 5.0,
+    "run_speed": 8.0,
+    "attack_speed": 2.5,
+    "mez_immunity": 4087
+   },
+   "behaviour": {
+    "ai_common_index": 1,
+    "aggressive_type": 1,
+    "aggressive_label": "Non-aggressive",
+    "aggressive_tag": "non_aggressive",
+    "in_game_verified": false,
+    "label_scope": "Local cAICommonTable AGGRESSIVE_TYPE flag; in-game aggression not verified."
+   },
+   "immunity": {
+    "mask": 4087,
+    "raw_hex": "0xFF7",
+    "immune": [
+     "Knockback",
+     "Knockdown",
+     "Stun",
+     "Hold",
+     "Frozen",
+     "Stone",
+     "Sleep",
+     "Paralyzed",
+     "Fear",
+     "Grab",
+     "Taming"
+    ],
+    "not_immune": [
+     "Taunt"
+    ],
+    "unknown_bits": 0,
+    "text": "Immune to Knockback, Knockdown, Stun, Hold, Frozen, Stone, Sleep, Paralyzed, Fear, Grab, Taming. Not immune to Taunt."
+   },
+   "maps": [
+    {
+     "world_key": "WORLD_TETRADUNGEON2_01",
+     "native_map_index": 16,
+     "map_name": "Tetra Ruins, Catacomb",
+     "app_map_id": "map::WORLD_TETRADUNGEON2_01",
+     "spawn_point_count": 1,
+     "spawn_list_rows": 1,
+     "divisions": [
+      19
+     ],
+     "flags": [
+      "single_point_special",
+      "native_grade_differs"
+     ],
+     "spawn_points": [
+      {
+       "spawn_index": 181,
+       "division_index": 19,
+       "spawn_group_index": 0,
+       "pos_x": -55.0,
+       "pos_y": 10.01,
+       "pos_z": 135.0,
+       "px": 312.98,
+       "py": 163.3,
+       "alpha": 255,
+       "on_land": true
+      }
+     ],
+     "spawn_note": null
+    }
+   ],
+   "map_count": 1,
+   "loot": [
+    {
+     "id": 4070410001,
+     "name": "Bronze Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4020711998,
+     "name": "Field Boss Loot Chest",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4050710001,
+     "name": "Fortification Chip",
+     "type": "Resource",
+     "category": "Enchant Stone",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070111002,
+     "name": "Hatching Tonic",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4051810001,
+     "name": "Lupino's Egg",
+     "type": "Resource",
+     "category": "Pet Incubation Egg",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070720006,
+     "name": "Pollux",
+     "type": "Etc",
+     "category": "Monster Piece",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070410002,
+     "name": "Silver Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4021220001,
+     "name": "Squire EXP Card",
+     "type": "Consumable",
+     "category": "EXP Item",
+     "rarity": "Magic",
+     "rate": 78.0
+    },
+    {
+     "id": 4050310001,
+     "name": "Shiny Armor Enhance Stone",
+     "type": "Resource",
+     "category": "Armor Enhance Stone",
+     "rarity": "Normal",
+     "rate": 72.0
+    },
+    {
+     "id": 4050410001,
+     "name": "Shiny Accessory Enhance Stone",
+     "type": "Resource",
+     "category": "Accessory Enhance Stone",
+     "rarity": "Normal",
+     "rate": 48.63
+    },
+    {
+     "id": 4070110006,
+     "name": "Gemstone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 33.33333
+    },
+    {
+     "id": 4070110004,
+     "name": "Talt",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 33.33333
+    },
+    {
+     "id": 4070110005,
+     "name": "Wood",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 33.33333
+    },
+    {
+     "id": 4050210001,
+     "name": "Shiny Weapon Enhance Stone",
+     "type": "Resource",
+     "category": "Weapon Enhance Stone",
+     "rarity": "Normal",
+     "rate": 24.0
+    },
+    {
+     "id": 4010530009,
+     "name": "Evil Boots",
+     "type": "Equipment",
+     "category": "Shoes",
+     "rarity": "Rare",
+     "rate": 13.1175
+    },
+    {
+     "id": 4010430009,
+     "name": "Evil Gloves",
+     "type": "Equipment",
+     "category": "Glove",
+     "rarity": "Rare",
+     "rate": 13.1175
+    },
+    {
+     "id": 4070110502,
+     "name": "Constellation Chart (The Port of Coimbra)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 12.0
+    },
+    {
+     "id": 4070111001,
+     "name": "Hatching Catalyst",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 12.0
+    },
+    {
+     "id": 4070121001,
+     "name": "Shiny Piece of Silk",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Magic",
+     "rate": 12.0
+    },
+    {
+     "id": 4010630008,
+     "name": "Evil Earring",
+     "type": "Equipment",
+     "category": "Earring",
+     "rarity": "Rare",
+     "rate": 9.9
+    },
+    {
+     "id": 4070120001,
+     "name": "Etretanium",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Magic",
+     "rate": 8.0
+    },
+    {
+     "id": 4070120003,
+     "name": "Ingot",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Magic",
+     "rate": 8.0
+    },
+    {
+     "id": 4070120002,
+     "name": "Satin",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Magic",
+     "rate": 8.0
+    },
+    {
+     "id": 4070130502,
+     "name": "Constellation Compass (The Port of Coimbra)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 6.0
+    },
+    {
+     "id": 4070111003,
+     "name": "Red Fluorite",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 3.9
+    }
+   ],
+   "drop_count": 25,
+   "dataset_record": true,
+   "source": {
+    "profile_record_offset": 42179190,
+    "dataset_monster_id": 220006
+   }
+  },
+  {
+   "id": 220007,
+   "name": "Castor",
+   "level": 51,
+   "grade": "Field Boss",
+   "attack_type": "Melee",
+   "stats": {
+    "max_hp": 2686464,
+    "atk": 217,
+    "def": 57,
+    "exp": 897,
+    "hit": 132,
+    "eva": 94,
+    "cri": 78,
+    "aggro_range": 50.0,
+    "sight_range": 50.0,
+    "walk_speed": 5.0,
+    "run_speed": 8.0,
+    "attack_speed": 1.0,
+    "mez_immunity": 4087
+   },
+   "behaviour": {
+    "ai_common_index": 1,
+    "aggressive_type": 1,
+    "aggressive_label": "Non-aggressive",
+    "aggressive_tag": "non_aggressive",
+    "in_game_verified": false,
+    "label_scope": "Local cAICommonTable AGGRESSIVE_TYPE flag; in-game aggression not verified."
+   },
+   "immunity": {
+    "mask": 4087,
+    "raw_hex": "0xFF7",
+    "immune": [
+     "Knockback",
+     "Knockdown",
+     "Stun",
+     "Hold",
+     "Frozen",
+     "Stone",
+     "Sleep",
+     "Paralyzed",
+     "Fear",
+     "Grab",
+     "Taming"
+    ],
+    "not_immune": [
+     "Taunt"
+    ],
+    "unknown_bits": 0,
+    "text": "Immune to Knockback, Knockdown, Stun, Hold, Frozen, Stone, Sleep, Paralyzed, Fear, Grab, Taming. Not immune to Taunt."
+   },
+   "maps": [
+    {
+     "world_key": "WORLD_TETRADUNGEON3_01",
+     "native_map_index": 17,
+     "map_name": "Tetra Ruins, Golden Road",
+     "app_map_id": "map::WORLD_TETRADUNGEON3_01",
+     "spawn_point_count": 1,
+     "spawn_list_rows": 1,
+     "divisions": [
+      11
+     ],
+     "flags": [
+      "single_point_special",
+      "native_grade_differs"
+     ],
+     "spawn_points": [
+      {
+       "spawn_index": 78,
+       "division_index": 11,
+       "spawn_group_index": 0,
+       "pos_x": -7.95,
+       "pos_y": 0.05,
+       "pos_z": 29.9,
+       "px": 233.19,
+       "py": 217.38,
+       "alpha": 255,
+       "on_land": true
+      }
+     ],
+     "spawn_note": null
+    }
+   ],
+   "map_count": 1,
+   "loot": [
+    {
+     "id": 4070410001,
+     "name": "Bronze Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070720007,
+     "name": "Castor",
+     "type": "Etc",
+     "category": "Monster Piece",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4020711998,
+     "name": "Field Boss Loot Chest",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4050710001,
+     "name": "Fortification Chip",
+     "type": "Resource",
+     "category": "Enchant Stone",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070111002,
+     "name": "Hatching Tonic",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4051810001,
+     "name": "Lupino's Egg",
+     "type": "Resource",
+     "category": "Pet Incubation Egg",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070410002,
+     "name": "Silver Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4021220001,
+     "name": "Squire EXP Card",
+     "type": "Consumable",
+     "category": "EXP Item",
+     "rarity": "Magic",
+     "rate": 78.0
+    },
+    {
+     "id": 4050310001,
+     "name": "Shiny Armor Enhance Stone",
+     "type": "Resource",
+     "category": "Armor Enhance Stone",
+     "rarity": "Normal",
+     "rate": 72.0
+    },
+    {
+     "id": 4050410001,
+     "name": "Shiny Accessory Enhance Stone",
+     "type": "Resource",
+     "category": "Accessory Enhance Stone",
+     "rarity": "Normal",
+     "rate": 48.63
+    },
+    {
+     "id": 4070110006,
+     "name": "Gemstone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 33.33333
+    },
+    {
+     "id": 4070110004,
+     "name": "Talt",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 33.33333
+    },
+    {
+     "id": 4070110005,
+     "name": "Wood",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 33.33333
+    },
+    {
+     "id": 4050210001,
+     "name": "Shiny Weapon Enhance Stone",
+     "type": "Resource",
+     "category": "Weapon Enhance Stone",
+     "rarity": "Normal",
+     "rate": 24.0
+    },
+    {
+     "id": 4010330013,
+     "name": "Amoladera Belt",
+     "type": "Equipment",
+     "category": "Belt",
+     "rarity": "Rare",
+     "rate": 13.1175
+    },
+    {
+     "id": 4010230013,
+     "name": "Amoladera Sunset",
+     "type": "Equipment",
+     "category": "Armor",
+     "rarity": "Rare",
+     "rate": 13.1175
+    },
+    {
+     "id": 4070110502,
+     "name": "Constellation Chart (The Port of Coimbra)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 12.0
+    },
+    {
+     "id": 4070111001,
+     "name": "Hatching Catalyst",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 12.0
+    },
+    {
+     "id": 4070121001,
+     "name": "Shiny Piece of Silk",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Magic",
+     "rate": 12.0
+    },
+    {
+     "id": 4010730012,
+     "name": "Amoladera Necklace",
+     "type": "Equipment",
+     "category": "Necklace",
+     "rarity": "Rare",
+     "rate": 9.9
+    },
+    {
+     "id": 4070120001,
+     "name": "Etretanium",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Magic",
+     "rate": 8.0
+    },
+    {
+     "id": 4070120003,
+     "name": "Ingot",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Magic",
+     "rate": 8.0
+    },
+    {
+     "id": 4070120002,
+     "name": "Satin",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Magic",
+     "rate": 8.0
+    },
+    {
+     "id": 4070130502,
+     "name": "Constellation Compass (The Port of Coimbra)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 6.0
+    },
+    {
+     "id": 4070111003,
+     "name": "Red Fluorite",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 3.9
+    }
+   ],
+   "drop_count": 25,
+   "dataset_record": true,
+   "source": {
+    "profile_record_offset": 42179562,
+    "dataset_monster_id": 220007
+   }
+  },
+  {
+   "id": 220008,
+   "name": "Merman Chieftain",
+   "level": 63,
+   "grade": "Field Boss",
+   "attack_type": "Melee",
+   "stats": {
+    "max_hp": 4254720,
+    "atk": 394,
+    "def": 67,
+    "exp": 1607,
+    "hit": 156,
+    "eva": 108,
+    "cri": 92,
+    "aggro_range": 50.0,
+    "sight_range": 50.0,
+    "walk_speed": 5.0,
+    "run_speed": 8.0,
+    "attack_speed": 2.1,
+    "mez_immunity": 4087
+   },
+   "behaviour": {
+    "ai_common_index": 1,
+    "aggressive_type": 1,
+    "aggressive_label": "Non-aggressive",
+    "aggressive_tag": "non_aggressive",
+    "in_game_verified": false,
+    "label_scope": "Local cAICommonTable AGGRESSIVE_TYPE flag; in-game aggression not verified."
+   },
+   "immunity": {
+    "mask": 4087,
+    "raw_hex": "0xFF7",
+    "immune": [
+     "Knockback",
+     "Knockdown",
+     "Stun",
+     "Hold",
+     "Frozen",
+     "Stone",
+     "Sleep",
+     "Paralyzed",
+     "Fear",
+     "Grab",
+     "Taming"
+    ],
+    "not_immune": [
+     "Taunt"
+    ],
+    "unknown_bits": 0,
+    "text": "Immune to Knockback, Knockdown, Stun, Hold, Frozen, Stone, Sleep, Paralyzed, Fear, Grab, Taming. Not immune to Taunt."
+   },
+   "maps": [
+    {
+     "world_key": "WORLD_PORTOBELLODUNGEON_01",
+     "native_map_index": 22,
+     "map_name": "Porto Bello Deck",
+     "app_map_id": "map::WORLD_PORTOBELLODUNGEON_01",
+     "spawn_point_count": 1,
+     "spawn_list_rows": 1,
+     "divisions": [
+      16
+     ],
+     "flags": [
+      "single_point_special",
+      "native_grade_differs"
+     ],
+     "spawn_points": [
+      {
+       "spawn_index": 251,
+       "division_index": 16,
+       "spawn_group_index": 0,
+       "pos_x": 235.046,
+       "pos_y": 0.012,
+       "pos_z": 49.734,
+       "px": 381.21,
+       "py": 223.86,
+       "alpha": 255,
+       "on_land": true
+      }
+     ],
+     "spawn_note": null
+    }
+   ],
+   "map_count": 1,
+   "loot": [
+    {
+     "id": 4070410001,
+     "name": "Bronze Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4020711998,
+     "name": "Field Boss Loot Chest",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4050710001,
+     "name": "Fortification Chip",
+     "type": "Resource",
+     "category": "Enchant Stone",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070720008,
+     "name": "Merman Chieftain",
+     "type": "Etc",
+     "category": "Monster Piece",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070130003,
+     "name": "Shiny Verdant Shard",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 100.0
+    },
+    {
+     "id": 4070410002,
+     "name": "Silver Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4050310001,
+     "name": "Shiny Armor Enhance Stone",
+     "type": "Resource",
+     "category": "Armor Enhance Stone",
+     "rarity": "Normal",
+     "rate": 72.0
+    },
+    {
+     "id": 4050410001,
+     "name": "Shiny Accessory Enhance Stone",
+     "type": "Resource",
+     "category": "Accessory Enhance Stone",
+     "rarity": "Normal",
+     "rate": 48.63
+    },
+    {
+     "id": 4070130001,
+     "name": "Aidanium Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 48.0
+    },
+    {
+     "id": 4021220001,
+     "name": "Squire EXP Card",
+     "type": "Consumable",
+     "category": "EXP Item",
+     "rarity": "Magic",
+     "rate": 45.0
+    },
+    {
+     "id": 4050210001,
+     "name": "Shiny Weapon Enhance Stone",
+     "type": "Resource",
+     "category": "Weapon Enhance Stone",
+     "rarity": "Normal",
+     "rate": 24.0
+    },
+    {
+     "id": 4070110502,
+     "name": "Constellation Chart (The Port of Coimbra)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 12.0
+    },
+    {
+     "id": 4070121001,
+     "name": "Shiny Piece of Silk",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Magic",
+     "rate": 12.0
+    },
+    {
+     "id": 4010330015,
+     "name": "Gracie Belt",
+     "type": "Equipment",
+     "category": "Belt",
+     "rarity": "Rare",
+     "rate": 9.54
+    },
+    {
+     "id": 4010530016,
+     "name": "Gracie Boots",
+     "type": "Equipment",
+     "category": "Shoes",
+     "rarity": "Rare",
+     "rate": 9.54
+    },
+    {
+     "id": 4010430016,
+     "name": "Gracie Gloves",
+     "type": "Equipment",
+     "category": "Glove",
+     "rarity": "Rare",
+     "rate": 9.54
+    },
+    {
+     "id": 4010230016,
+     "name": "Graciegote",
+     "type": "Equipment",
+     "category": "Armor",
+     "rarity": "Rare",
+     "rate": 9.54
+    },
+    {
+     "id": 4070130502,
+     "name": "Constellation Compass (The Port of Coimbra)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 6.0
+    },
+    {
+     "id": 4051510001,
+     "name": "Stance Book",
+     "type": "Resource",
+     "category": "Stance Unlock Item",
+     "rarity": "Rare",
+     "rate": 1.44
+    },
+    {
+     "id": 4020710351,
+     "name": "Stance Book Chest (Scout)",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Epic",
+     "rate": 0.78
+    }
+   ],
+   "drop_count": 20,
+   "dataset_record": true,
+   "source": {
+    "profile_record_offset": 42179934,
+    "dataset_monster_id": 220008
+   }
+  },
+  {
+   "id": 220009,
+   "name": "Nojiyar Captain",
+   "level": 66,
+   "grade": "Field Boss",
+   "attack_type": "Magic",
+   "stats": {
+    "max_hp": 4964352,
+    "atk": 302,
+    "def": 70,
+    "exp": 1860,
+    "hit": 162,
+    "eva": 112,
+    "cri": 96,
+    "aggro_range": 50.0,
+    "sight_range": 50.0,
+    "walk_speed": 5.0,
+    "run_speed": 8.0,
+    "attack_speed": 1.1,
+    "mez_immunity": 4087
+   },
+   "behaviour": {
+    "ai_common_index": 1,
+    "aggressive_type": 1,
+    "aggressive_label": "Non-aggressive",
+    "aggressive_tag": "non_aggressive",
+    "in_game_verified": false,
+    "label_scope": "Local cAICommonTable AGGRESSIVE_TYPE flag; in-game aggression not verified."
+   },
+   "immunity": {
+    "mask": 4087,
+    "raw_hex": "0xFF7",
+    "immune": [
+     "Knockback",
+     "Knockdown",
+     "Stun",
+     "Hold",
+     "Frozen",
+     "Stone",
+     "Sleep",
+     "Paralyzed",
+     "Fear",
+     "Grab",
+     "Taming"
+    ],
+    "not_immune": [
+     "Taunt"
+    ],
+    "unknown_bits": 0,
+    "text": "Immune to Knockback, Knockdown, Stun, Hold, Frozen, Stone, Sleep, Paralyzed, Fear, Grab, Taming. Not immune to Taunt."
+   },
+   "maps": [
+    {
+     "world_key": "WORLD_PORTOBELLODUNGEON2_01",
+     "native_map_index": 23,
+     "map_name": "Porto Bello Cabin",
+     "app_map_id": "map::WORLD_PORTOBELLODUNGEON2_01",
+     "spawn_point_count": 1,
+     "spawn_list_rows": 1,
+     "divisions": [
+      18
+     ],
+     "flags": [
+      "single_point_special",
+      "native_grade_differs"
+     ],
+     "spawn_points": [
+      {
+       "spawn_index": 245,
+       "division_index": 18,
+       "spawn_group_index": 0,
+       "pos_x": 225.0,
+       "pos_y": 0.06,
+       "pos_z": 0.0,
+       "px": 445.25,
+       "py": 230.21,
+       "alpha": 255,
+       "on_land": true
+      }
+     ],
+     "spawn_note": null
+    }
+   ],
+   "map_count": 1,
+   "loot": [
+    {
+     "id": 4070410001,
+     "name": "Bronze Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4020711998,
+     "name": "Field Boss Loot Chest",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4050710001,
+     "name": "Fortification Chip",
+     "type": "Resource",
+     "category": "Enchant Stone",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070720009,
+     "name": "Nojiyar Captain",
+     "type": "Etc",
+     "category": "Monster Piece",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070130003,
+     "name": "Shiny Verdant Shard",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 100.0
+    },
+    {
+     "id": 4070410002,
+     "name": "Silver Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4050310001,
+     "name": "Shiny Armor Enhance Stone",
+     "type": "Resource",
+     "category": "Armor Enhance Stone",
+     "rarity": "Normal",
+     "rate": 72.0
+    },
+    {
+     "id": 4050410001,
+     "name": "Shiny Accessory Enhance Stone",
+     "type": "Resource",
+     "category": "Accessory Enhance Stone",
+     "rarity": "Normal",
+     "rate": 48.63
+    },
+    {
+     "id": 4070130001,
+     "name": "Aidanium Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 48.0
+    },
+    {
+     "id": 4021220001,
+     "name": "Squire EXP Card",
+     "type": "Consumable",
+     "category": "EXP Item",
+     "rarity": "Magic",
+     "rate": 45.0
+    },
+    {
+     "id": 4050210001,
+     "name": "Shiny Weapon Enhance Stone",
+     "type": "Resource",
+     "category": "Weapon Enhance Stone",
+     "rarity": "Normal",
+     "rate": 24.0
+    },
+    {
+     "id": 4070110502,
+     "name": "Constellation Chart (The Port of Coimbra)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 12.0
+    },
+    {
+     "id": 4070121001,
+     "name": "Shiny Piece of Silk",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Magic",
+     "rate": 12.0
+    },
+    {
+     "id": 4010230017,
+     "name": "Ancient Ruler's Plate",
+     "type": "Equipment",
+     "category": "Armor",
+     "rarity": "Rare",
+     "rate": 9.54
+    },
+    {
+     "id": 4010630014,
+     "name": "Ancient Ruler’s Earring",
+     "type": "Equipment",
+     "category": "Earring",
+     "rarity": "Rare",
+     "rate": 9.54
+    },
+    {
+     "id": 4010430017,
+     "name": "Ancient Ruler’s Earrings",
+     "type": "Equipment",
+     "category": "Glove",
+     "rarity": "Rare",
+     "rate": 9.54
+    },
+    {
+     "id": 4070130502,
+     "name": "Constellation Compass (The Port of Coimbra)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 6.0
+    },
+    {
+     "id": 4051510001,
+     "name": "Stance Book",
+     "type": "Resource",
+     "category": "Stance Unlock Item",
+     "rarity": "Rare",
+     "rate": 1.44
+    },
+    {
+     "id": 4020710351,
+     "name": "Stance Book Chest (Scout)",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Epic",
+     "rate": 0.78
+    }
+   ],
+   "drop_count": 19,
+   "dataset_record": true,
+   "source": {
+    "profile_record_offset": 42180315,
+    "dataset_monster_id": 220009
+   }
+  },
+  {
+   "id": 220010,
+   "name": "Fajiyar Captain",
+   "level": 69,
+   "grade": "Field Boss",
+   "attack_type": "Range",
+   "stats": {
+    "max_hp": 5136384,
+    "atk": 430,
+    "def": 73,
+    "exp": 2153,
+    "hit": 168,
+    "eva": 115,
+    "cri": 100,
+    "aggro_range": 50.0,
+    "sight_range": 50.0,
+    "walk_speed": 5.0,
+    "run_speed": 8.0,
+    "attack_speed": 1.6,
+    "mez_immunity": 4087
+   },
+   "behaviour": {
+    "ai_common_index": 1,
+    "aggressive_type": 1,
+    "aggressive_label": "Non-aggressive",
+    "aggressive_tag": "non_aggressive",
+    "in_game_verified": false,
+    "label_scope": "Local cAICommonTable AGGRESSIVE_TYPE flag; in-game aggression not verified."
+   },
+   "immunity": {
+    "mask": 4087,
+    "raw_hex": "0xFF7",
+    "immune": [
+     "Knockback",
+     "Knockdown",
+     "Stun",
+     "Hold",
+     "Frozen",
+     "Stone",
+     "Sleep",
+     "Paralyzed",
+     "Fear",
+     "Grab",
+     "Taming"
+    ],
+    "not_immune": [
+     "Taunt"
+    ],
+    "unknown_bits": 0,
+    "text": "Immune to Knockback, Knockdown, Stun, Hold, Frozen, Stone, Sleep, Paralyzed, Fear, Grab, Taming. Not immune to Taunt."
+   },
+   "maps": [
+    {
+     "world_key": "WORLD_PORTOBELLODUNGEON3_01",
+     "native_map_index": 24,
+     "map_name": "Porto Bello Hold",
+     "app_map_id": "map::WORLD_PORTOBELLODUNGEON3_01",
+     "spawn_point_count": 1,
+     "spawn_list_rows": 1,
+     "divisions": [
+      14
+     ],
+     "flags": [
+      "single_point_special",
+      "native_grade_differs"
+     ],
+     "spawn_points": [
+      {
+       "spawn_index": 253,
+       "division_index": 14,
+       "spawn_group_index": 0,
+       "pos_x": 184.91,
+       "pos_y": 0.06,
+       "pos_z": -13.657,
+       "px": 434.43,
+       "py": 272.69,
+       "alpha": 255,
+       "on_land": true
+      }
+     ],
+     "spawn_note": null
+    }
+   ],
+   "map_count": 1,
+   "loot": [
+    {
+     "id": 4070410001,
+     "name": "Bronze Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070720010,
+     "name": "Fajiyar Captain",
+     "type": "Etc",
+     "category": "Monster Piece",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4020711998,
+     "name": "Field Boss Loot Chest",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4050710001,
+     "name": "Fortification Chip",
+     "type": "Resource",
+     "category": "Enchant Stone",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070130003,
+     "name": "Shiny Verdant Shard",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 100.0
+    },
+    {
+     "id": 4070410002,
+     "name": "Silver Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4050310001,
+     "name": "Shiny Armor Enhance Stone",
+     "type": "Resource",
+     "category": "Armor Enhance Stone",
+     "rarity": "Normal",
+     "rate": 72.0
+    },
+    {
+     "id": 4050410001,
+     "name": "Shiny Accessory Enhance Stone",
+     "type": "Resource",
+     "category": "Accessory Enhance Stone",
+     "rarity": "Normal",
+     "rate": 48.63
+    },
+    {
+     "id": 4070130001,
+     "name": "Aidanium Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 48.0
+    },
+    {
+     "id": 4021220001,
+     "name": "Squire EXP Card",
+     "type": "Consumable",
+     "category": "EXP Item",
+     "rarity": "Magic",
+     "rate": 45.0
+    },
+    {
+     "id": 4050210001,
+     "name": "Shiny Weapon Enhance Stone",
+     "type": "Resource",
+     "category": "Weapon Enhance Stone",
+     "rarity": "Normal",
+     "rate": 24.0
+    },
+    {
+     "id": 4010330017,
+     "name": "Belt of Amplified Contract",
+     "type": "Equipment",
+     "category": "Belt",
+     "rarity": "Rare",
+     "rate": 14.31
+    },
+    {
+     "id": 4010530017,
+     "name": "Boots of Amplified Contract",
+     "type": "Equipment",
+     "category": "Shoes",
+     "rarity": "Rare",
+     "rate": 14.31
+    },
+    {
+     "id": 4070110502,
+     "name": "Constellation Chart (The Port of Coimbra)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 12.0
+    },
+    {
+     "id": 4070121001,
+     "name": "Shiny Piece of Silk",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Magic",
+     "rate": 12.0
+    },
+    {
+     "id": 4010730015,
+     "name": "Necklace of Amplified Contract",
+     "type": "Equipment",
+     "category": "Necklace",
+     "rarity": "Rare",
+     "rate": 10.8
+    },
+    {
+     "id": 4070130502,
+     "name": "Constellation Compass (The Port of Coimbra)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 6.0
+    },
+    {
+     "id": 4051510001,
+     "name": "Stance Book",
+     "type": "Resource",
+     "category": "Stance Unlock Item",
+     "rarity": "Rare",
+     "rate": 1.44
+    },
+    {
+     "id": 4020710351,
+     "name": "Stance Book Chest (Scout)",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Epic",
+     "rate": 0.78
+    }
+   ],
+   "drop_count": 19,
+   "dataset_record": true,
+   "source": {
+    "profile_record_offset": 42180694,
+    "dataset_monster_id": 220010
+   }
+  },
+  {
+   "id": 220011,
+   "name": "Balanche",
+   "level": 72,
+   "grade": "Field Boss",
+   "attack_type": "Range",
+   "stats": {
+    "max_hp": 5895168,
+    "atk": 297,
+    "def": 75,
+    "exp": 2492,
+    "hit": 174,
+    "eva": 118,
+    "cri": 103,
+    "aggro_range": 50.0,
+    "sight_range": 50.0,
+    "walk_speed": 5.0,
+    "run_speed": 8.0,
+    "attack_speed": 1.0,
+    "mez_immunity": 4087
+   },
+   "behaviour": {
+    "ai_common_index": 1,
+    "aggressive_type": 1,
+    "aggressive_label": "Non-aggressive",
+    "aggressive_tag": "non_aggressive",
+    "in_game_verified": false,
+    "label_scope": "Local cAICommonTable AGGRESSIVE_TYPE flag; in-game aggression not verified."
+   },
+   "immunity": {
+    "mask": 4087,
+    "raw_hex": "0xFF7",
+    "immune": [
+     "Knockback",
+     "Knockdown",
+     "Stun",
+     "Hold",
+     "Frozen",
+     "Stone",
+     "Sleep",
+     "Paralyzed",
+     "Fear",
+     "Grab",
+     "Taming"
+    ],
+    "not_immune": [
+     "Taunt"
+    ],
+    "unknown_bits": 0,
+    "text": "Immune to Knockback, Knockdown, Stun, Hold, Frozen, Stone, Sleep, Paralyzed, Fear, Grab, Taming. Not immune to Taunt."
+   },
+   "maps": [
+    {
+     "world_key": "WORLD_PORTOBELLOBATTLE_01",
+     "native_map_index": 20,
+     "map_name": "Porto Bello, Deserted Quay",
+     "app_map_id": "map::WORLD_PORTOBELLOBATTLE_01",
+     "spawn_point_count": 1,
+     "spawn_list_rows": 1,
+     "divisions": [
+      28
+     ],
+     "flags": [
+      "single_point_special",
+      "native_grade_differs"
+     ],
+     "spawn_points": [
+      {
+       "spawn_index": 271,
+       "division_index": 28,
+       "spawn_group_index": 0,
+       "pos_x": 301.34,
+       "pos_y": 31.31,
+       "pos_z": -733.74,
+       "px": 337.69,
+       "py": 283.5,
+       "alpha": 0,
+       "on_land": false
+      }
+     ],
+     "spawn_note": "One or more projected spawn points are off visible zone art (counted, not moved)."
+    }
+   ],
+   "map_count": 1,
+   "loot": [
+    {
+     "id": 4070720011,
+     "name": "Balanche",
+     "type": "Etc",
+     "category": "Monster Piece",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070410001,
+     "name": "Bronze Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4020711998,
+     "name": "Field Boss Loot Chest",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4050710001,
+     "name": "Fortification Chip",
+     "type": "Resource",
+     "category": "Enchant Stone",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070130003,
+     "name": "Shiny Verdant Shard",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 100.0
+    },
+    {
+     "id": 4070410002,
+     "name": "Silver Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4050310001,
+     "name": "Shiny Armor Enhance Stone",
+     "type": "Resource",
+     "category": "Armor Enhance Stone",
+     "rarity": "Normal",
+     "rate": 72.0
+    },
+    {
+     "id": 4050410001,
+     "name": "Shiny Accessory Enhance Stone",
+     "type": "Resource",
+     "category": "Accessory Enhance Stone",
+     "rarity": "Normal",
+     "rate": 48.63
+    },
+    {
+     "id": 4070130001,
+     "name": "Aidanium Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 48.0
+    },
+    {
+     "id": 4021220001,
+     "name": "Squire EXP Card",
+     "type": "Consumable",
+     "category": "EXP Item",
+     "rarity": "Magic",
+     "rate": 45.0
+    },
+    {
+     "id": 4050210001,
+     "name": "Shiny Weapon Enhance Stone",
+     "type": "Resource",
+     "category": "Weapon Enhance Stone",
+     "rarity": "Normal",
+     "rate": 24.0
+    },
+    {
+     "id": 4020110002,
+     "name": "Medium HP Potion",
+     "type": "Consumable",
+     "category": "HP Potion",
+     "rarity": "Normal",
+     "rate": 20.0
+    },
+    {
+     "id": 4010530018,
+     "name": "Bahamar Boots",
+     "type": "Equipment",
+     "category": "Shoes",
+     "rarity": "Rare",
+     "rate": 13.1175
+    },
+    {
+     "id": 4010430018,
+     "name": "Bahamar Gloves",
+     "type": "Equipment",
+     "category": "Glove",
+     "rarity": "Rare",
+     "rate": 13.1175
+    },
+    {
+     "id": 4070110502,
+     "name": "Constellation Chart (The Port of Coimbra)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 12.0
+    },
+    {
+     "id": 4070121001,
+     "name": "Shiny Piece of Silk",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Magic",
+     "rate": 12.0
+    },
+    {
+     "id": 4010830014,
+     "name": "Bahamar Ring",
+     "type": "Equipment",
+     "category": "Ring",
+     "rarity": "Rare",
+     "rate": 9.9
+    },
+    {
+     "id": 4070130502,
+     "name": "Constellation Compass (The Port of Coimbra)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 6.0
+    },
+    {
+     "id": 4051510001,
+     "name": "Stance Book",
+     "type": "Resource",
+     "category": "Stance Unlock Item",
+     "rarity": "Rare",
+     "rate": 1.44
+    },
+    {
+     "id": 4020710351,
+     "name": "Stance Book Chest (Scout)",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Epic",
+     "rate": 0.78
+    }
+   ],
+   "drop_count": 20,
+   "dataset_record": true,
+   "source": {
+    "profile_record_offset": 42181073,
+    "dataset_monster_id": 220011
+   }
+  },
+  {
+   "id": 220012,
+   "name": "Sunflower Pond Monkey",
+   "level": 75,
+   "grade": "Field Boss",
+   "attack_type": "Melee",
+   "stats": {
+    "max_hp": 5025024,
+    "atk": 463,
+    "def": 78,
+    "exp": 2884,
+    "hit": 180,
+    "eva": 122,
+    "cri": 107,
+    "aggro_range": 50.0,
+    "sight_range": 50.0,
+    "walk_speed": 15.0,
+    "run_speed": 8.0,
+    "attack_speed": 1.9,
+    "mez_immunity": 4087
+   },
+   "behaviour": {
+    "ai_common_index": 1,
+    "aggressive_type": 1,
+    "aggressive_label": "Non-aggressive",
+    "aggressive_tag": "non_aggressive",
+    "in_game_verified": false,
+    "label_scope": "Local cAICommonTable AGGRESSIVE_TYPE flag; in-game aggression not verified."
+   },
+   "immunity": {
+    "mask": 4087,
+    "raw_hex": "0xFF7",
+    "immune": [
+     "Knockback",
+     "Knockdown",
+     "Stun",
+     "Hold",
+     "Frozen",
+     "Stone",
+     "Sleep",
+     "Paralyzed",
+     "Fear",
+     "Grab",
+     "Taming"
+    ],
+    "not_immune": [
+     "Taunt"
+    ],
+    "unknown_bits": 0,
+    "text": "Immune to Knockback, Knockdown, Stun, Hold, Frozen, Stone, Sleep, Paralyzed, Fear, Grab, Taming. Not immune to Taunt."
+   },
+   "maps": [
+    {
+     "world_key": "WORLD_AUCHBATTLE2_01",
+     "native_map_index": 34,
+     "map_name": "El Lago de Tres Hermanas",
+     "app_map_id": "map::WORLD_AUCHBATTLE2_01",
+     "spawn_point_count": 1,
+     "spawn_list_rows": 1,
+     "divisions": [
+      16
+     ],
+     "flags": [
+      "single_point_special",
+      "native_grade_differs"
+     ],
+     "spawn_points": [
+      {
+       "spawn_index": 55,
+       "division_index": 16,
+       "spawn_group_index": 0,
+       "pos_x": 106.9,
+       "pos_y": -17.6,
+       "pos_z": -196.2,
+       "px": 448.54,
+       "py": 273.57,
+       "alpha": 255,
+       "on_land": true
+      }
+     ],
+     "spawn_note": null
+    }
+   ],
+   "map_count": 1,
+   "loot": [
+    {
+     "id": 4070410001,
+     "name": "Bronze Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4020711998,
+     "name": "Field Boss Loot Chest",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4051820001,
+     "name": "Shiny Lupino's Egg",
+     "type": "Resource",
+     "category": "Pet Incubation Egg",
+     "rarity": "Magic",
+     "rate": 100.0
+    },
+    {
+     "id": 4070410002,
+     "name": "Silver Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070720012,
+     "name": "Sunflower Pond Monkey",
+     "type": "Etc",
+     "category": "Monster Piece",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4021230001,
+     "name": "Expert EXP Card",
+     "type": "Consumable",
+     "category": "EXP Item",
+     "rarity": "Rare",
+     "rate": 60.0
+    },
+    {
+     "id": 4070110503,
+     "name": "Constellation Dice (City of Auch)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 12.0
+    },
+    {
+     "id": 4010630016,
+     "name": "Observer's Earring",
+     "type": "Equipment",
+     "category": "Earring",
+     "rarity": "Rare",
+     "rate": 9.0
+    },
+    {
+     "id": 4010730016,
+     "name": "Observer's Necklace",
+     "type": "Equipment",
+     "category": "Necklace",
+     "rarity": "Rare",
+     "rate": 9.0
+    },
+    {
+     "id": 4010830015,
+     "name": "Observer's Ring",
+     "type": "Equipment",
+     "category": "Ring",
+     "rarity": "Rare",
+     "rate": 9.0
+    },
+    {
+     "id": 4070130503,
+     "name": "Constellation Pendulum (City of Auch)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 6.0
+    },
+    {
+     "id": 4070150020,
+     "name": "Destruction Spirit Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.9
+    },
+    {
+     "id": 4070150007,
+     "name": "Soul Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.9
+    },
+    {
+     "id": 4070150008,
+     "name": "Flame Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.45
+    },
+    {
+     "id": 4070150010,
+     "name": "Frost Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.45
+    },
+    {
+     "id": 4070150012,
+     "name": "Lightning Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.45
+    },
+    {
+     "id": 4070150014,
+     "name": "Psychokinesis Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.45
+    }
+   ],
+   "drop_count": 17,
+   "dataset_record": true,
+   "source": {
+    "profile_record_offset": 42181448,
+    "dataset_monster_id": 220012
+   }
+  },
+  {
+   "id": 220015,
+   "name": "Hollow Footman Captain",
+   "level": 82,
+   "grade": "Field Boss",
+   "attack_type": "Melee",
+   "stats": {
+    "max_hp": 6872832,
+    "atk": 435,
+    "def": 84,
+    "exp": 4055,
+    "hit": 194,
+    "eva": 130,
+    "cri": 115,
+    "aggro_range": 50.0,
+    "sight_range": 50.0,
+    "walk_speed": 5.0,
+    "run_speed": 8.0,
+    "attack_speed": 1.3,
+    "mez_immunity": 4087
+   },
+   "behaviour": {
+    "ai_common_index": 1,
+    "aggressive_type": 1,
+    "aggressive_label": "Non-aggressive",
+    "aggressive_tag": "non_aggressive",
+    "in_game_verified": false,
+    "label_scope": "Local cAICommonTable AGGRESSIVE_TYPE flag; in-game aggression not verified."
+   },
+   "immunity": {
+    "mask": 4087,
+    "raw_hex": "0xFF7",
+    "immune": [
+     "Knockback",
+     "Knockdown",
+     "Stun",
+     "Hold",
+     "Frozen",
+     "Stone",
+     "Sleep",
+     "Paralyzed",
+     "Fear",
+     "Grab",
+     "Taming"
+    ],
+    "not_immune": [
+     "Taunt"
+    ],
+    "unknown_bits": 0,
+    "text": "Immune to Knockback, Knockdown, Stun, Hold, Frozen, Stone, Sleep, Paralyzed, Fear, Grab, Taming. Not immune to Taunt."
+   },
+   "maps": [
+    {
+     "world_key": "WORLD_TORSCHEDUNGEON_01",
+     "native_map_index": 37,
+     "map_name": "Dr. Torsche's Mansion, Reception Hall",
+     "app_map_id": "map::WORLD_TORSCHEDUNGEON_01",
+     "spawn_point_count": 1,
+     "spawn_list_rows": 1,
+     "divisions": [
+      14
+     ],
+     "flags": [
+      "single_point_special",
+      "field_boss"
+     ],
+     "spawn_points": [
+      {
+       "spawn_index": 174,
+       "division_index": 14,
+       "spawn_group_index": 0,
+       "pos_x": 165.02,
+       "pos_y": 10.99,
+       "pos_z": -19.96,
+       "px": 444.21,
+       "py": 276.58,
+       "alpha": 255,
+       "on_land": true
+      }
+     ],
+     "spawn_note": null
+    }
+   ],
+   "map_count": 1,
+   "loot": [
+    {
+     "id": 4070410001,
+     "name": "Bronze Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4020711998,
+     "name": "Field Boss Loot Chest",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070720015,
+     "name": "Hollow Footman Captain",
+     "type": "Etc",
+     "category": "Monster Piece",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4051820001,
+     "name": "Shiny Lupino's Egg",
+     "type": "Resource",
+     "category": "Pet Incubation Egg",
+     "rarity": "Magic",
+     "rate": 100.0
+    },
+    {
+     "id": 4070410002,
+     "name": "Silver Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4021230001,
+     "name": "Expert EXP Card",
+     "type": "Consumable",
+     "category": "EXP Item",
+     "rarity": "Rare",
+     "rate": 60.0
+    },
+    {
+     "id": 4070110503,
+     "name": "Constellation Dice (City of Auch)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 12.0
+    },
+    {
+     "id": 4010440008,
+     "name": "Blue Serpent Gloves",
+     "type": "Equipment",
+     "category": "Glove",
+     "rarity": "Epic",
+     "rate": 8.4
+    },
+    {
+     "id": 4010740008,
+     "name": "Blue Serpent Necklace",
+     "type": "Equipment",
+     "category": "Necklace",
+     "rarity": "Epic",
+     "rate": 8.4
+    },
+    {
+     "id": 4070130503,
+     "name": "Constellation Pendulum (City of Auch)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 6.0
+    },
+    {
+     "id": 4070150020,
+     "name": "Destruction Spirit Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.9
+    },
+    {
+     "id": 4070150007,
+     "name": "Soul Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.9
+    },
+    {
+     "id": 4070150008,
+     "name": "Flame Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.45
+    },
+    {
+     "id": 4070150010,
+     "name": "Frost Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.45
+    },
+    {
+     "id": 4070150012,
+     "name": "Lightning Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.45
+    },
+    {
+     "id": 4070150014,
+     "name": "Psychokinesis Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.45
+    }
+   ],
+   "drop_count": 16,
+   "dataset_record": true,
+   "source": {
+    "profile_record_offset": 42181831,
+    "dataset_monster_id": 220015
+   }
+  },
+  {
+   "id": 220016,
+   "name": "Mighty Victor",
+   "level": 84,
+   "grade": "Field Boss",
+   "attack_type": "Melee",
+   "stats": {
+    "max_hp": 7004160,
+    "atk": 344,
+    "def": 84,
+    "exp": 4470,
+    "hit": 198,
+    "eva": 132,
+    "cri": 118,
+    "aggro_range": 50.0,
+    "sight_range": 50.0,
+    "walk_speed": 5.0,
+    "run_speed": 8.0,
+    "attack_speed": 1.0,
+    "mez_immunity": 4087
+   },
+   "behaviour": {
+    "ai_common_index": 1,
+    "aggressive_type": 1,
+    "aggressive_label": "Non-aggressive",
+    "aggressive_tag": "non_aggressive",
+    "in_game_verified": false,
+    "label_scope": "Local cAICommonTable AGGRESSIVE_TYPE flag; in-game aggression not verified."
+   },
+   "immunity": {
+    "mask": 4087,
+    "raw_hex": "0xFF7",
+    "immune": [
+     "Knockback",
+     "Knockdown",
+     "Stun",
+     "Hold",
+     "Frozen",
+     "Stone",
+     "Sleep",
+     "Paralyzed",
+     "Fear",
+     "Grab",
+     "Taming"
+    ],
+    "not_immune": [
+     "Taunt"
+    ],
+    "unknown_bits": 0,
+    "text": "Immune to Knockback, Knockdown, Stun, Hold, Frozen, Stone, Sleep, Paralyzed, Fear, Grab, Taming. Not immune to Taunt."
+   },
+   "maps": [
+    {
+     "world_key": "WORLD_TORSCHEDUNGEON4_01",
+     "native_map_index": 39,
+     "map_name": "Dr. Torsche's Mansion, Annex",
+     "app_map_id": "map::WORLD_TORSCHEDUNGEON4_01",
+     "spawn_point_count": 1,
+     "spawn_list_rows": 1,
+     "divisions": [
+      20
+     ],
+     "flags": [
+      "single_point_special",
+      "field_boss"
+     ],
+     "spawn_points": [
+      {
+       "spawn_index": 151,
+       "division_index": 20,
+       "spawn_group_index": 0,
+       "pos_x": 82.074,
+       "pos_y": 10.16,
+       "pos_z": 221.882,
+       "px": 290.4,
+       "py": 149.52,
+       "alpha": 255,
+       "on_land": true
+      }
+     ],
+     "spawn_note": null
+    }
+   ],
+   "map_count": 1,
+   "loot": [
+    {
+     "id": 4070410001,
+     "name": "Bronze Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4020711998,
+     "name": "Field Boss Loot Chest",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070720016,
+     "name": "Mighty Victor",
+     "type": "Etc",
+     "category": "Monster Piece",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4051820001,
+     "name": "Shiny Lupino's Egg",
+     "type": "Resource",
+     "category": "Pet Incubation Egg",
+     "rarity": "Magic",
+     "rate": 100.0
+    },
+    {
+     "id": 4070410002,
+     "name": "Silver Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4021230001,
+     "name": "Expert EXP Card",
+     "type": "Consumable",
+     "category": "EXP Item",
+     "rarity": "Rare",
+     "rate": 60.0
+    },
+    {
+     "id": 4070110503,
+     "name": "Constellation Dice (City of Auch)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 12.0
+    },
+    {
+     "id": 4070130503,
+     "name": "Constellation Pendulum (City of Auch)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 6.0
+    },
+    {
+     "id": 4010540009,
+     "name": "Ignis Chaos Boots",
+     "type": "Equipment",
+     "category": "Shoes",
+     "rarity": "Epic",
+     "rate": 5.04
+    },
+    {
+     "id": 4010440009,
+     "name": "Ignis Chaos Gloves",
+     "type": "Equipment",
+     "category": "Glove",
+     "rarity": "Epic",
+     "rate": 5.04
+    },
+    {
+     "id": 4010740009,
+     "name": "Bellatoris Necklace",
+     "type": "Equipment",
+     "category": "Necklace",
+     "rarity": "Epic",
+     "rate": 4.8
+    },
+    {
+     "id": 4010640008,
+     "name": "Ignis Chaos Earring",
+     "type": "Equipment",
+     "category": "Earring",
+     "rarity": "Epic",
+     "rate": 4.8
+    },
+    {
+     "id": 4070150020,
+     "name": "Destruction Spirit Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.9
+    },
+    {
+     "id": 4070150007,
+     "name": "Soul Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.9
+    },
+    {
+     "id": 4070150008,
+     "name": "Flame Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.45
+    },
+    {
+     "id": 4070150010,
+     "name": "Frost Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.45
+    },
+    {
+     "id": 4070150012,
+     "name": "Lightning Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.45
+    },
+    {
+     "id": 4070150014,
+     "name": "Psychokinesis Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.45
+    }
+   ],
+   "drop_count": 18,
+   "dataset_record": true,
+   "source": {
+    "profile_record_offset": 42182220,
+    "dataset_monster_id": 220016
+   }
+  },
+  {
+   "id": 220019,
+   "name": "Captain Scharffenberger",
+   "level": 69,
+   "grade": "Field Boss",
+   "attack_type": "Melee",
+   "stats": {
+    "max_hp": 2568192,
+    "atk": 430,
+    "def": 73,
+    "exp": 2153,
+    "hit": 168,
+    "eva": 115,
+    "cri": 100,
+    "aggro_range": 50.0,
+    "sight_range": 50.0,
+    "walk_speed": 5.0,
+    "run_speed": 8.0,
+    "attack_speed": 1.5,
+    "mez_immunity": 4087
+   },
+   "behaviour": {
+    "ai_common_index": 1,
+    "aggressive_type": 1,
+    "aggressive_label": "Non-aggressive",
+    "aggressive_tag": "non_aggressive",
+    "in_game_verified": false,
+    "label_scope": "Local cAICommonTable AGGRESSIVE_TYPE flag; in-game aggression not verified."
+   },
+   "immunity": {
+    "mask": 4087,
+    "raw_hex": "0xFF7",
+    "immune": [
+     "Knockback",
+     "Knockdown",
+     "Stun",
+     "Hold",
+     "Frozen",
+     "Stone",
+     "Sleep",
+     "Paralyzed",
+     "Fear",
+     "Grab",
+     "Taming"
+    ],
+    "not_immune": [
+     "Taunt"
+    ],
+    "unknown_bits": 0,
+    "text": "Immune to Knockback, Knockdown, Stun, Hold, Frozen, Stone, Sleep, Paralyzed, Fear, Grab, Taming. Not immune to Taunt."
+   },
+   "maps": [
+    {
+     "world_key": "WORLD_PORTOBELLOBATTLE2_01",
+     "native_map_index": 31,
+     "map_name": "Desolate Cliff of Porto Bello",
+     "app_map_id": "map::WORLD_PORTOBELLOBATTLE2_01",
+     "spawn_point_count": 1,
+     "spawn_list_rows": 1,
+     "divisions": [
+      13
+     ],
+     "flags": [
+      "single_point_special",
+      "native_grade_differs"
+     ],
+     "spawn_points": [
+      {
+       "spawn_index": 90,
+       "division_index": 13,
+       "spawn_group_index": 0,
+       "pos_x": 212.57,
+       "pos_y": 7.698,
+       "pos_z": 0.54,
+       "px": 439.39,
+       "py": 255.63,
+       "alpha": 255,
+       "on_land": true
+      }
+     ],
+     "spawn_note": null
+    }
+   ],
+   "map_count": 1,
+   "loot": [
+    {
+     "id": 4070410001,
+     "name": "Bronze Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070720019,
+     "name": "Captain Scharffenberger",
+     "type": "Etc",
+     "category": "Monster Piece",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4020711998,
+     "name": "Field Boss Loot Chest",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4050710001,
+     "name": "Fortification Chip",
+     "type": "Resource",
+     "category": "Enchant Stone",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070130003,
+     "name": "Shiny Verdant Shard",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 100.0
+    },
+    {
+     "id": 4070410002,
+     "name": "Silver Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4050310001,
+     "name": "Shiny Armor Enhance Stone",
+     "type": "Resource",
+     "category": "Armor Enhance Stone",
+     "rarity": "Normal",
+     "rate": 72.0
+    },
+    {
+     "id": 4050410001,
+     "name": "Shiny Accessory Enhance Stone",
+     "type": "Resource",
+     "category": "Accessory Enhance Stone",
+     "rarity": "Normal",
+     "rate": 48.63
+    },
+    {
+     "id": 4070130001,
+     "name": "Aidanium Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 48.0
+    },
+    {
+     "id": 4021220001,
+     "name": "Squire EXP Card",
+     "type": "Consumable",
+     "category": "EXP Item",
+     "rarity": "Magic",
+     "rate": 45.0
+    },
+    {
+     "id": 4050210001,
+     "name": "Shiny Weapon Enhance Stone",
+     "type": "Resource",
+     "category": "Weapon Enhance Stone",
+     "rarity": "Normal",
+     "rate": 24.0
+    },
+    {
+     "id": 4010330018,
+     "name": "Basket Hilt Belt",
+     "type": "Equipment",
+     "category": "Belt",
+     "rarity": "Rare",
+     "rate": 13.1175
+    },
+    {
+     "id": 4010230018,
+     "name": "Basket Hilt Coat",
+     "type": "Equipment",
+     "category": "Armor",
+     "rarity": "Rare",
+     "rate": 13.1175
+    },
+    {
+     "id": 4070110502,
+     "name": "Constellation Chart (The Port of Coimbra)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 12.0
+    },
+    {
+     "id": 4070121001,
+     "name": "Shiny Piece of Silk",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Magic",
+     "rate": 12.0
+    },
+    {
+     "id": 4070130502,
+     "name": "Constellation Compass (The Port of Coimbra)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 6.0
+    },
+    {
+     "id": 4010130013,
+     "name": "Elite Staff De Perito",
+     "type": "Equipment",
+     "category": "Weapon",
+     "rarity": "Rare",
+     "rate": 3.2175
+    },
+    {
+     "id": 4051510001,
+     "name": "Stance Book",
+     "type": "Resource",
+     "category": "Stance Unlock Item",
+     "rarity": "Rare",
+     "rate": 1.44
+    },
+    {
+     "id": 4020710351,
+     "name": "Stance Book Chest (Scout)",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Epic",
+     "rate": 0.78
+    }
+   ],
+   "drop_count": 19,
+   "dataset_record": true,
+   "source": {
+    "profile_record_offset": 42182598,
+    "dataset_monster_id": 220019
+   }
+  },
+  {
+   "id": 220020,
+   "name": "Big Cockatrice",
+   "level": 69,
+   "grade": "Field Boss",
+   "attack_type": "Melee",
+   "stats": {
+    "max_hp": 5136384,
+    "atk": 286,
+    "def": 66,
+    "exp": 2153,
+    "hit": 168,
+    "eva": 115,
+    "cri": 100,
+    "aggro_range": 50.0,
+    "sight_range": 50.0,
+    "walk_speed": 5.0,
+    "run_speed": 8.0,
+    "attack_speed": 1.0,
+    "mez_immunity": 4087
+   },
+   "behaviour": {
+    "ai_common_index": 1,
+    "aggressive_type": 1,
+    "aggressive_label": "Non-aggressive",
+    "aggressive_tag": "non_aggressive",
+    "in_game_verified": false,
+    "label_scope": "Local cAICommonTable AGGRESSIVE_TYPE flag; in-game aggression not verified."
+   },
+   "immunity": {
+    "mask": 4087,
+    "raw_hex": "0xFF7",
+    "immune": [
+     "Knockback",
+     "Knockdown",
+     "Stun",
+     "Hold",
+     "Frozen",
+     "Stone",
+     "Sleep",
+     "Paralyzed",
+     "Fear",
+     "Grab",
+     "Taming"
+    ],
+    "not_immune": [
+     "Taunt"
+    ],
+    "unknown_bits": 0,
+    "text": "Immune to Knockback, Knockdown, Stun, Hold, Frozen, Stone, Sleep, Paralyzed, Fear, Grab, Taming. Not immune to Taunt."
+   },
+   "maps": [
+    {
+     "world_key": "WORLD_REBOLDOEUXBATTLE2_01",
+     "native_map_index": 43,
+     "map_name": "Bonavista River",
+     "app_map_id": "map::WORLD_REBOLDOEUXBATTLE2_01",
+     "spawn_point_count": 1,
+     "spawn_list_rows": 1,
+     "divisions": [
+      9
+     ],
+     "flags": [
+      "single_point_special",
+      "native_grade_differs"
+     ],
+     "spawn_points": [
+      {
+       "spawn_index": 75,
+       "division_index": 9,
+       "spawn_group_index": 0,
+       "pos_x": -13.0,
+       "pos_y": -63.33,
+       "pos_z": 176.36,
+       "px": 275.29,
+       "py": 137.4,
+       "alpha": 255,
+       "on_land": true
+      }
+     ],
+     "spawn_note": null
+    }
+   ],
+   "map_count": 1,
+   "loot": [
+    {
+     "id": 4070720020,
+     "name": "Big Cockatrice",
+     "type": "Etc",
+     "category": "Monster Piece",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070410001,
+     "name": "Bronze Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4020711998,
+     "name": "Field Boss Loot Chest",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4050710001,
+     "name": "Fortification Chip",
+     "type": "Resource",
+     "category": "Enchant Stone",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4050310001,
+     "name": "Shiny Armor Enhance Stone",
+     "type": "Resource",
+     "category": "Armor Enhance Stone",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070130003,
+     "name": "Shiny Verdant Shard",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 100.0
+    },
+    {
+     "id": 4070410002,
+     "name": "Silver Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070130001,
+     "name": "Aidanium Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 96.0
+    },
+    {
+     "id": 4050410001,
+     "name": "Shiny Accessory Enhance Stone",
+     "type": "Resource",
+     "category": "Accessory Enhance Stone",
+     "rarity": "Normal",
+     "rate": 72.945
+    },
+    {
+     "id": 4021220001,
+     "name": "Squire EXP Card",
+     "type": "Consumable",
+     "category": "EXP Item",
+     "rarity": "Magic",
+     "rate": 60.0
+    },
+    {
+     "id": 4050210001,
+     "name": "Shiny Weapon Enhance Stone",
+     "type": "Resource",
+     "category": "Weapon Enhance Stone",
+     "rarity": "Normal",
+     "rate": 36.0
+    },
+    {
+     "id": 4070110501,
+     "name": "Constellation Map (Cite de Reboldoeux)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 12.0
+    },
+    {
+     "id": 4070130501,
+     "name": "Constellation Sphere (Cite de Reboldoeux)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 6.0
+    },
+    {
+     "id": 4010140013,
+     "name": "Bloody Divine Staff",
+     "type": "Equipment",
+     "category": "Weapon",
+     "rarity": "Epic",
+     "rate": 3.0
+    },
+    {
+     "id": 4010140012,
+     "name": "Crime Shotgun",
+     "type": "Equipment",
+     "category": "Weapon",
+     "rarity": "Epic",
+     "rate": 3.0
+    },
+    {
+     "id": 4010140011,
+     "name": "Dullahan Claymore",
+     "type": "Equipment",
+     "category": "Weapon",
+     "rarity": "Epic",
+     "rate": 3.0
+    },
+    {
+     "id": 4010140014,
+     "name": "Ghost Supporter Book",
+     "type": "Equipment",
+     "category": "Weapon",
+     "rarity": "Epic",
+     "rate": 3.0
+    },
+    {
+     "id": 4051510001,
+     "name": "Stance Book",
+     "type": "Resource",
+     "category": "Stance Unlock Item",
+     "rarity": "Rare",
+     "rate": 2.88
+    },
+    {
+     "id": 4020710351,
+     "name": "Stance Book Chest (Scout)",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Epic",
+     "rate": 1.56
+    }
+   ],
+   "drop_count": 19,
+   "dataset_record": true,
+   "source": {
+    "profile_record_offset": 42178422,
+    "dataset_monster_id": 220020
+   }
+  },
+  {
+   "id": 220022,
+   "name": "Muertos Chief",
+   "level": 90,
+   "grade": "Field Boss",
+   "attack_type": "Magic",
+   "stats": {
+    "max_hp": 21075840,
+    "atk": 463,
+    "def": 69,
+    "exp": 5989,
+    "hit": 210,
+    "eva": 139,
+    "cri": 375,
+    "aggro_range": 50.0,
+    "sight_range": 50.0,
+    "walk_speed": 5.0,
+    "run_speed": 8.0,
+    "attack_speed": 1.0,
+    "mez_immunity": 4087
+   },
+   "behaviour": {
+    "ai_common_index": 1,
+    "aggressive_type": 1,
+    "aggressive_label": "Non-aggressive",
+    "aggressive_tag": "non_aggressive",
+    "in_game_verified": false,
+    "label_scope": "Local cAICommonTable AGGRESSIVE_TYPE flag; in-game aggression not verified."
+   },
+   "immunity": {
+    "mask": 4087,
+    "raw_hex": "0xFF7",
+    "immune": [
+     "Knockback",
+     "Knockdown",
+     "Stun",
+     "Hold",
+     "Frozen",
+     "Stone",
+     "Sleep",
+     "Paralyzed",
+     "Fear",
+     "Grab",
+     "Taming"
+    ],
+    "not_immune": [
+     "Taunt"
+    ],
+    "unknown_bits": 0,
+    "text": "Immune to Knockback, Knockdown, Stun, Hold, Frozen, Stone, Sleep, Paralyzed, Fear, Grab, Taming. Not immune to Taunt."
+   },
+   "maps": [
+    {
+     "world_key": "WORLD_LOSTOLDOSBATTLE_01",
+     "native_map_index": 46,
+     "map_name": "Land of the Dead",
+     "app_map_id": "map::WORLD_LOSTOLDOSBATTLE_01",
+     "spawn_point_count": 1,
+     "spawn_list_rows": 1,
+     "divisions": [
+      22
+     ],
+     "flags": [
+      "single_point_special",
+      "field_boss",
+      "native_grade_differs"
+     ],
+     "spawn_points": [
+      {
+       "spawn_index": 157,
+       "division_index": 22,
+       "spawn_group_index": 0,
+       "pos_x": -134.52,
+       "pos_y": 41.53,
+       "pos_z": 188.82,
+       "px": 116.01,
+       "py": 96.75,
+       "alpha": 255,
+       "on_land": true
+      }
+     ],
+     "spawn_note": null
+    }
+   ],
+   "map_count": 1,
+   "loot": [
+    {
+     "id": 4020711998,
+     "name": "Field Boss Loot Chest",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070720021,
+     "name": "Muertos Chief",
+     "type": "Etc",
+     "category": "Monster Piece",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4051820001,
+     "name": "Shiny Lupino's Egg",
+     "type": "Resource",
+     "category": "Pet Incubation Egg",
+     "rarity": "Magic",
+     "rate": 100.0
+    },
+    {
+     "id": 4070410002,
+     "name": "Silver Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4021230001,
+     "name": "Expert EXP Card",
+     "type": "Consumable",
+     "category": "EXP Item",
+     "rarity": "Rare",
+     "rate": 60.0
+    },
+    {
+     "id": 4070110503,
+     "name": "Constellation Dice (City of Auch)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate": 12.0
+    },
+    {
+     "id": 4070130503,
+     "name": "Constellation Pendulum (City of Auch)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 6.0
+    },
+    {
+     "id": 4010170006,
+     "name": "Wrath of the Dead",
+     "type": "Equipment",
+     "category": "Weapon",
+     "rarity": "Epic",
+     "rate": 6.0
+    },
+    {
+     "id": 4010670006,
+     "name": "Binge of the Dead",
+     "type": "Equipment",
+     "category": "Earring",
+     "rarity": "Epic",
+     "rate": 3.2
+    },
+    {
+     "id": 4010770006,
+     "name": "Memory of the Dead",
+     "type": "Equipment",
+     "category": "Necklace",
+     "rarity": "Epic",
+     "rate": 3.2
+    },
+    {
+     "id": 4010870006,
+     "name": "Remains of the Dead",
+     "type": "Equipment",
+     "category": "Ring",
+     "rarity": "Epic",
+     "rate": 3.2
+    },
+    {
+     "id": 4010370006,
+     "name": "Curse of the Dead",
+     "type": "Equipment",
+     "category": "Belt",
+     "rarity": "Epic",
+     "rate": 2.52
+    },
+    {
+     "id": 4010270006,
+     "name": "Soul of the Dead",
+     "type": "Equipment",
+     "category": "Armor",
+     "rarity": "Epic",
+     "rate": 2.52
+    },
+    {
+     "id": 4010570006,
+     "name": "Steps of the Dead",
+     "type": "Equipment",
+     "category": "Shoes",
+     "rarity": "Epic",
+     "rate": 2.52
+    },
+    {
+     "id": 4010470006,
+     "name": "Touch of the Dead",
+     "type": "Equipment",
+     "category": "Glove",
+     "rarity": "Epic",
+     "rate": 2.52
+    },
+    {
+     "id": 4070150020,
+     "name": "Destruction Spirit Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.9
+    },
+    {
+     "id": 4070150007,
+     "name": "Soul Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.9
+    },
+    {
+     "id": 4070150008,
+     "name": "Flame Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.45
+    },
+    {
+     "id": 4070150010,
+     "name": "Frost Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.45
+    },
+    {
+     "id": 4070150012,
+     "name": "Lightning Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.45
+    },
+    {
+     "id": 4070150014,
+     "name": "Psychokinesis Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.45
+    },
+    {
+     "id": 4010170007,
+     "name": "Fear of the Immortal",
+     "type": "Equipment",
+     "category": "Weapon",
+     "rarity": "Legendary",
+     "rate": 0.375
+    },
+    {
+     "id": 4010470007,
+     "name": "Gesture of the Immortal",
+     "type": "Equipment",
+     "category": "Glove",
+     "rarity": "Legendary",
+     "rate": 0.375
+    },
+    {
+     "id": 4010570007,
+     "name": "Lingering of the Immortal",
+     "type": "Equipment",
+     "category": "Shoes",
+     "rarity": "Legendary",
+     "rate": 0.375
+    },
+    {
+     "id": 4010370007,
+     "name": "Tenacity of the Immortal",
+     "type": "Equipment",
+     "category": "Belt",
+     "rarity": "Legendary",
+     "rate": 0.375
+    },
+    {
+     "id": 4010270007,
+     "name": "Will of the Immortal",
+     "type": "Equipment",
+     "category": "Armor",
+     "rarity": "Legendary",
+     "rate": 0.375
+    },
+    {
+     "id": 4010770007,
+     "name": "Breath of the Immortal",
+     "type": "Equipment",
+     "category": "Necklace",
+     "rarity": "Legendary",
+     "rate": 0.35
+    },
+    {
+     "id": 4010870007,
+     "name": "Desire of the Immortal",
+     "type": "Equipment",
+     "category": "Ring",
+     "rarity": "Legendary",
+     "rate": 0.35
+    },
+    {
+     "id": 4010670007,
+     "name": "Wish of the Immortal",
+     "type": "Equipment",
+     "category": "Earring",
+     "rarity": "Legendary",
+     "rate": 0.35
+    }
+   ],
+   "drop_count": 29,
+   "dataset_record": true,
+   "source": {
+    "profile_record_offset": 42183348,
+    "dataset_monster_id": 220022
+   }
+  },
+  {
+   "id": 220024,
+   "name": "Demonio Chief",
+   "level": 90,
+   "grade": "Field Boss",
+   "attack_type": "Magic",
+   "stats": {
+    "max_hp": 49893600,
+    "atk": 1848,
+    "def": 1538,
+    "exp": 24748,
+    "hit": 5000000,
+    "eva": 598,
+    "cri": 2233,
+    "aggro_range": 50.0,
+    "sight_range": 50.0,
+    "walk_speed": 5.0,
+    "run_speed": 8.0,
+    "attack_speed": 1.0,
+    "mez_immunity": 4087
+   },
+   "behaviour": {
+    "ai_common_index": 1,
+    "aggressive_type": 1,
+    "aggressive_label": "Non-aggressive",
+    "aggressive_tag": "non_aggressive",
+    "in_game_verified": false,
+    "label_scope": "Local cAICommonTable AGGRESSIVE_TYPE flag; in-game aggression not verified."
+   },
+   "immunity": {
+    "mask": 4087,
+    "raw_hex": "0xFF7",
+    "immune": [
+     "Knockback",
+     "Knockdown",
+     "Stun",
+     "Hold",
+     "Frozen",
+     "Stone",
+     "Sleep",
+     "Paralyzed",
+     "Fear",
+     "Grab",
+     "Taming"
+    ],
+    "not_immune": [
+     "Taunt"
+    ],
+    "unknown_bits": 0,
+    "text": "Immune to Knockback, Knockdown, Stun, Hold, Frozen, Stone, Sleep, Paralyzed, Fear, Grab, Taming. Not immune to Taunt."
+   },
+   "maps": [
+    {
+     "world_key": "WORLD_DEADMANGROUND_03",
+     "native_map_index": 5103,
+     "map_name": "Land of the Dead, Night",
+     "app_map_id": "map::WORLD_DEADMANGROUND_03",
+     "spawn_point_count": 1,
+     "spawn_list_rows": 1,
+     "divisions": [
+      22
+     ],
+     "flags": [
+      "single_point_special",
+      "field_boss",
+      "native_grade_differs"
+     ],
+     "spawn_points": [
+      {
+       "spawn_index": 157,
+       "division_index": 22,
+       "spawn_group_index": 0,
+       "pos_x": 52.82,
+       "pos_y": 29.43,
+       "pos_z": -32.291,
+       "px": 254.36,
+       "py": 258.68,
+       "alpha": 255,
+       "on_land": true
+      }
+     ],
+     "spawn_note": null
+    },
+    {
+     "world_key": "WORLD_DEADMANGROUND_04",
+     "native_map_index": 5104,
+     "map_name": "Land of the Dead, Night",
+     "app_map_id": "map::WORLD_DEADMANGROUND_04",
+     "spawn_point_count": 1,
+     "spawn_list_rows": 1,
+     "divisions": [
+      22
+     ],
+     "flags": [
+      "single_point_special",
+      "field_boss",
+      "native_grade_differs"
+     ],
+     "spawn_points": [
+      {
+       "spawn_index": 157,
+       "division_index": 22,
+       "spawn_group_index": 0,
+       "pos_x": 52.82,
+       "pos_y": 29.43,
+       "pos_z": -32.291,
+       "px": 254.36,
+       "py": 258.68,
+       "alpha": 255,
+       "on_land": true
+      }
+     ],
+     "spawn_note": null
+    }
+   ],
+   "map_count": 2,
+   "loot": [
+    {
+     "id": 4020712011,
+     "name": "Aidanium Supply Box",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4070410003,
+     "name": "Gold Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4051820001,
+     "name": "Shiny Lupino's Egg",
+     "type": "Resource",
+     "category": "Pet Incubation Egg",
+     "rarity": "Magic",
+     "rate": 100.0
+    },
+    {
+     "id": 4070410002,
+     "name": "Silver Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 100.0
+    },
+    {
+     "id": 4021230001,
+     "name": "Expert EXP Card",
+     "type": "Consumable",
+     "category": "EXP Item",
+     "rarity": "Rare",
+     "rate": 90.0
+    },
+    {
+     "id": 4070130003,
+     "name": "Shiny Verdant Shard",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 72.0
+    },
+    {
+     "id": 4070130004,
+     "name": "Relic Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 47.7
+    },
+    {
+     "id": 4070120016,
+     "name": "Chalcedony",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Magic",
+     "rate": 36.0
+    },
+    {
+     "id": 4050710002,
+     "name": "Fortification Chip (High Level)",
+     "type": "Resource",
+     "category": "Enchant Stone",
+     "rarity": "Normal",
+     "rate": 27.0
+    },
+    {
+     "id": 4070140005,
+     "name": "Idge Armor Blueprint Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Epic",
+     "rate": 22.5
+    },
+    {
+     "id": 4070410001,
+     "name": "Bronze Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate": 18.0
+    },
+    {
+     "id": 4051830001,
+     "name": "Gorgeous Lupino's Egg",
+     "type": "Resource",
+     "category": "Pet Incubation Egg",
+     "rarity": "Rare",
+     "rate": 18.0
+    },
+    {
+     "id": 4070140006,
+     "name": "Idge Accessory Blueprint Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Epic",
+     "rate": 18.0
+    },
+    {
+     "id": 4070131001,
+     "name": "Colorful Piece of Silk",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 15.0
+    },
+    {
+     "id": 4070140004,
+     "name": "Idge Weapon Blueprint Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Epic",
+     "rate": 9.0
+    },
+    {
+     "id": 4070130001,
+     "name": "Aidanium Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate": 7.2
+    },
+    {
+     "id": 4070150005,
+     "name": "Claude Armor Blueprint Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 5.4
+    },
+    {
+     "id": 4070150006,
+     "name": "Claude Accessory Blueprint Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 4.32
+    },
+    {
+     "id": 4070141001,
+     "name": "Brilliant Piece of Silk",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Epic",
+     "rate": 3.0
+    },
+    {
+     "id": 4070150004,
+     "name": "Claude Weapon Blueprint Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 2.16
+    },
+    {
+     "id": 4051840001,
+     "name": "Brilliant Lupino's Egg",
+     "type": "Resource",
+     "category": "Pet Incubation Egg",
+     "rarity": "Epic",
+     "rate": 1.8
+    },
+    {
+     "id": 4070150007,
+     "name": "Soul Stone",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 1.8
+    },
+    {
+     "id": 4070140011,
+     "name": "Orb of Fire Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Epic",
+     "rate": 0.675
+    },
+    {
+     "id": 4070140012,
+     "name": "Orb of Ice Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Epic",
+     "rate": 0.675
+    },
+    {
+     "id": 4070140013,
+     "name": "Orb of Lightning Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Epic",
+     "rate": 0.675
+    },
+    {
+     "id": 4070140014,
+     "name": "Orb of Psychokinesis Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Epic",
+     "rate": 0.675
+    },
+    {
+     "id": 4070151001,
+     "name": "Legendary Piece of Silk",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate": 0.6
+    },
+    {
+     "id": 4051840011,
+     "name": "Ustiur's Egg (4-pack)",
+     "type": "Resource",
+     "category": "Pet Incubation Egg",
+     "rarity": "Epic",
+     "rate": 0.45
+    },
+    {
+     "id": 4010170007,
+     "name": "Fear of the Immortal",
+     "type": "Equipment",
+     "category": "Weapon",
+     "rarity": "Legendary",
+     "rate": 0.375
+    },
+    {
+     "id": 4010470007,
+     "name": "Gesture of the Immortal",
+     "type": "Equipment",
+     "category": "Glove",
+     "rarity": "Legendary",
+     "rate": 0.375
+    },
+    {
+     "id": 4010570007,
+     "name": "Lingering of the Immortal",
+     "type": "Equipment",
+     "category": "Shoes",
+     "rarity": "Legendary",
+     "rate": 0.375
+    },
+    {
+     "id": 4010370007,
+     "name": "Tenacity of the Immortal",
+     "type": "Equipment",
+     "category": "Belt",
+     "rarity": "Legendary",
+     "rate": 0.375
+    },
+    {
+     "id": 4010270007,
+     "name": "Will of the Immortal",
+     "type": "Equipment",
+     "category": "Armor",
+     "rarity": "Legendary",
+     "rate": 0.375
+    },
+    {
+     "id": 4010770007,
+     "name": "Breath of the Immortal",
+     "type": "Equipment",
+     "category": "Necklace",
+     "rarity": "Legendary",
+     "rate": 0.35
+    },
+    {
+     "id": 4010870007,
+     "name": "Desire of the Immortal",
+     "type": "Equipment",
+     "category": "Ring",
+     "rarity": "Legendary",
+     "rate": 0.35
+    },
+    {
+     "id": 4010670007,
+     "name": "Wish of the Immortal",
+     "type": "Equipment",
+     "category": "Earring",
+     "rarity": "Legendary",
+     "rate": 0.35
+    }
+   ],
+   "drop_count": 36,
+   "dataset_record": true,
+   "source": {
+    "profile_record_offset": 42183730,
+    "dataset_monster_id": 220024
+   }
+  }
+ ],
+ "validation": {
+  "schema": "k88.field_bosses.validation.v1",
+  "all_checks_pass": true,
+  "checks": [
+   {
+    "name": "sources_present",
+    "ok": true
+   },
+   {
+    "name": "field_bosses_18",
+    "ok": true
+   },
+   {
+    "name": "dataset_record_18",
+    "ok": true
+   },
+   {
+    "name": "native_map_18",
+    "ok": true
+   },
+   {
+    "name": "map_entries_19",
+    "ok": true
+   },
+   {
+    "name": "all_map_entries_one_spawn_point",
+    "ok": true
+   },
+   {
+    "name": "total_spawn_points_19",
+    "ok": true
+   },
+   {
+    "name": "enum_bits_12",
+    "ok": true
+   },
+   {
+    "name": "all_bits_mask_4095",
+    "ok": true
+   },
+   {
+    "name": "mask_4087_decodes_all_except_taunt",
+    "ok": true
+   },
+   {
+    "name": "masks_decoded",
+    "ok": true
+   },
+   {
+    "name": "all_ai_flag_1",
+    "ok": true
+   },
+   {
+    "name": "all_drop_ids_exist",
+    "ok": true
+   },
+   {
+    "name": "app_map_ids_exist",
+    "ok": true
+   },
+   {
+    "name": "no_timer_fields",
+    "ok": true
+   },
+   {
+    "name": "behaviour_not_marked_verified",
+    "ok": true
+   }
+  ]
+ }
+}

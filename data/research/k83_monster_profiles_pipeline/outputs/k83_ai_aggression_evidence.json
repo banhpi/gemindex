@@ -1,0 +1,71 @@
+{
+  "schema": "k83.ai_aggression_evidence.v1",
+  "date": "2026-12-25",
+  "updated": "2026-12-26",
+  "status": "local_code_stub_only_runtime_semantics_unverified",
+  "question": "Does cAICommonTable.AGGRESSIVE_TYPE match in-game aggression, given that all 18 Field Bosses read type 1 (NONAGGRESSIVE)?",
+  "local_code_artifacts": [
+    {
+      "path": "assetdump/AssetRipper_export_20261223_144226/Assemblies/Assembly-CSharp.dll",
+      "bytes": 7288832,
+      "sha256": "9431767d59e40d41eef5b1ef6eca26c114f1a8df5980f66d15d4136bf29987b2",
+      "note": "AssetRipper export stub assembly; default path for probe_ai_il.ps1."
+    },
+    {
+      "path": "assetdump/AuxiliaryFiles/GameAssemblies/Assembly-CSharp.dll",
+      "bytes": 7288832,
+      "sha256": "3d02c8351232f13c481a46785eff13e8f5871ef88837f1dff68e3bf0b0e03be0",
+      "note": "Same stub IL and probe output; differs from the export copy only in 16 MVID bytes near offset 6,766,570."
+    }
+  ],
+  "probe": {
+    "script": "data/research/k83_monster_profiles_pipeline/probe_ai_il.ps1",
+    "output": "data/research/k83_monster_profiles_pipeline/outputs/k83_ai_il_probe.txt",
+    "runtime": "Windows PowerShell 5.1 reflection",
+    "types_loaded": 12970,
+    "type_load_errors": 3,
+    "aggressive_type_field_token": "0x04008CA0",
+    "aggressive_type_field": "GEM.cAICommonTable+Record.AGGRESSIVE_TYPE",
+    "token_hits_in_method_bodies": 0,
+    "example_stub_bodies": {
+      "GEM.ZoneWorld.SortAggressiveType": [
+        "ldc.i4.0",
+        "ret"
+      ],
+      "GEM.Item_Hud_Monster.Setup": [
+        "ret"
+      ],
+      "GEM.Item_Hud_Monster.Start": [
+        "ldnull",
+        "ret"
+      ]
+    },
+    "caveat": "3 types failed to load. Method bodies are placeholders in this export, so zero token hits in loaded bodies is consistent with stubs and does not prove that the game never reads the field."
+  },
+  "exported_script_evidence": [
+    "GEM.cAICommonTable.Record.AGGRESSIVE_TYPE has type eMonsterAggressiveType; enum values are NONE=0, NONAGGRESSIVE=1, AGGRESSIVE=2 (assetdump/ExportedProject/Assets/Scripts/Assembly-CSharp/GEM/Types/eMonsterAggressiveType.cs).",
+    "GEM.cAICommonTable.Record also has AI_COMMON_INDEX (long), BATTLE_END_RANGE (int) and AGGRO_MEMBER_COUNT (int). ATTACK_PRIORITY_TYPE and BT_MONSTER_TYPE are marked editor-only and obsolete (not in the table binary).",
+    "GEM.ZoneWorld declares AggressiveTargetSearch : BaseTargetSearch, ITargetSearch, field AGGRESSIVE_TARGET_SEARCH, method SortAggressiveType(CharacterPawn, CharacterPawn), and eMonsterAggressiveType aggressiveType_ = NONE parameters on FindNearbyTarget and FindSkillTarget.",
+    "GEM.Item_Hud_Monster declares GameObject fields _objAggressive, _objNormal and _objElite, plus Setup(object[] args_).",
+    "GEM.eNetAggressiveType is a separate sbyte enum with inverted values AGGRESSIVE=0, NONAGGRESSIVE=1; do not mix its numbering with eMonsterAggressiveType.",
+    "All exported .cs method bodies are empty/default stubs and the exported DLL methods are stubs, so no runtime control flow or field read can be recovered from assetdump. No native AI method disassembly or runtime IL is present in the workspace."
+  ],
+  "table_facts": {
+    "source": "PatchTable_latest.bin sha256 d37ebf8a3c9af1bc25e901eea70602a86b3f521faea891382b236ebed37a3959",
+    "c_ai_common_table_rows": 41,
+    "monster_rows_linked": 1298,
+    "field_boss_rows": 18,
+    "field_boss_ai_common_index": 1,
+    "field_boss_aggressive_type": 1,
+    "field_boss_battle_start_range": 50.0,
+    "field_boss_sight_range": 50.0,
+    "field_boss_battle_end_range": 50,
+    "field_boss_aggro_member_count": 100,
+    "type_1_rows": 680,
+    "type_1_with_battle_start_range_gt_0": 669,
+    "type_2_rows": 618,
+    "type_2_with_battle_start_range_gt_0": 617,
+    "group_examples": "Type 2 includes AI 13 (132 rows: Walter 16, Lloyd 16, Elena 16, Victor 16, Turrydog 16, Hill Giant 16, Ararat 16 and 20 others) and AI 14 (125 rows: Cannon Turret 32, Improved Cannon Turret 16, Spike Gatling 16, Rotating Blade 15, Spike Trap 15, Electri Punisher 15, Explosive Trap 15, Summons Tomb 1). Type 1 includes AI 15 (122 rows: Safety Ward 32, Regen Ward 32, Concentration Ward 16, Repair Tool 16, Momo 15, two totems 10, Portal 1) and AI 19 (21 rows: Sandbag Stone 6, Portal 4, Egg 2, GuildBattleNexus 2 and 7 single rows)."
+  },
+  "conclusion": "VERIFIED locally: AGGRESSIVE_TYPE is a real cAICommonTable field with a distinct enum, and exported code declares target-search/sort and HUD members that reference aggressive type. INFERRED: the names suggest target filtering/sorting or HUD categorization. NOT PROVEN locally: what the field does at runtime, or whether type 2 equals attack-on-sight or visible in-game aggression. The assetdump managed DLL and scripts are stub-only. All 18 Field Boss rows are type 1 with 50 m BATTLE_START_RANGE and SIGHT_RANGE. Keep the 'AI flag' badge wording and the Field Boss caveat. In-game testing or real native IL2CPP runtime code outside this workspace is needed to settle the gameplay meaning."
+}

@@ -1,0 +1,609 @@
+{
+  "id": "w19",
+  "name": "Tetra Ruins",
+  "kind": "dungeon",
+  "area": "",
+  "slug": "tetra-ruins",
+  "level_range": "36 ~ LV.41",
+  "region": "Cite de Reboldoeux",
+  "zone_images": [
+    "/img/mapzones/tetrafield_01.webp"
+  ],
+  "art": "/img/maps/tetrafield_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Phobitan_Normal.webp",
+      "grade": "Normal",
+      "level": 36,
+      "internal_name": "MONSTER_NAME_153"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_PhobitanRogue_Normal.webp",
+      "grade": "Normal",
+      "level": 36,
+      "internal_name": "MONSTER_NAME_159"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_PhobitanKnight_Normal.webp",
+      "grade": "Normal",
+      "level": 37,
+      "internal_name": "MONSTER_NAME_160"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_LittlePlaqueRouge_Normal.webp",
+      "grade": "Normal",
+      "level": 37,
+      "internal_name": "MONSTER_NAME_155"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Phobitan_Normal.webp",
+      "grade": "Elite",
+      "level": 37,
+      "internal_name": "MONSTER_NAME_154"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_LittlePlaqueEton_Normal.webp",
+      "grade": "Normal",
+      "level": 37,
+      "internal_name": "MONSTER_NAME_156"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_PhobitanRogue_Normal.webp",
+      "grade": "Elite",
+      "level": 38,
+      "internal_name": "MONSTER_NAME_158"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_LittlePlaqueNoir_Normal.webp",
+      "grade": "Normal",
+      "level": 38,
+      "internal_name": "MONSTER_NAME_86"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Tetra Ruins Zone A",
+      "level_range": "36 ~ 36",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_153",
+          "name": "Phobitan",
+          "image": "/img/monsters/SPR_Icon_MON_Phobitan_Normal.webp",
+          "level": 36,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110010",
+            "4070131002",
+            "4051820001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_159",
+          "name": "Phobitan Rogue",
+          "image": "/img/monsters/SPR_Icon_MON_PhobitanRogue_Normal.webp",
+          "level": 36,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": []
+        },
+        {
+          "internal_name": "MONSTER_NAME_163",
+          "name": "Stone Gargoyle",
+          "image": "/img/monsters/SPR_Icon_MON_StoneGargoyle_Normal.webp",
+          "level": 36,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140012"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tetra Ruins Zone B",
+      "level_range": "36 ~ 37",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_160",
+          "name": "Phobitan Knight",
+          "image": "/img/monsters/SPR_Icon_MON_PhobitanKnight_Normal.webp",
+          "level": 37,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110011",
+            "4070111002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_155",
+          "name": "Little Jumeau Plaque Rouge",
+          "image": "/img/monsters/SPR_Icon_MON_LittlePlaqueRouge_Normal.webp",
+          "level": 37,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": []
+        },
+        {
+          "internal_name": "MONSTER_NAME_163",
+          "name": "Stone Gargoyle",
+          "image": "/img/monsters/SPR_Icon_MON_StoneGargoyle_Normal.webp",
+          "level": 36,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070131002",
+            "4070140012"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tetra Ruins Zone C",
+      "level_range": "37 ~ 37",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_154",
+          "name": "Elite Phobitan",
+          "image": "/img/monsters/SPR_Icon_MON_Phobitan_Normal.webp",
+          "level": 37,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070110011",
+            "4070111002",
+            "4010720001",
+            "4010120010",
+            "4010230009",
+            "4010310008",
+            "4010340002",
+            "4050210001",
+            "4070110005",
+            "4070110006",
+            "4070140004",
+            "4021210001",
+            "4021220001",
+            "4070111001",
+            "4070111003",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_156",
+          "name": "Little Jumeau Plaque Eton",
+          "image": "/img/monsters/SPR_Icon_MON_LittlePlaqueEton_Normal.webp",
+          "level": 37,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110012",
+            "4070131002",
+            "4070140014",
+            "4010720001",
+            "4010130009",
+            "4010220007",
+            "4010310009",
+            "4010330010",
+            "4050410001",
+            "4070110005",
+            "4070110006",
+            "4021210001",
+            "4021220001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070210211",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_71",
+          "name": "Rajim Lam",
+          "image": "/img/monsters/SPR_Icon_MON_LazimLam_Normal.webp",
+          "level": 37,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140012",
+            "4010720001",
+            "4010140006",
+            "4010210009",
+            "4010320009",
+            "4010330010",
+            "4050410001",
+            "4070110004",
+            "4070110005",
+            "4070120016",
+            "4051410001",
+            "4051410002",
+            "4070131002",
+            "4070141002",
+            "4070210211",
+            "4020110002"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tetra Ruins Zone D",
+      "level_range": "37 ~ 38",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_158",
+          "name": "Elite Phobitan Rogue",
+          "image": "/img/monsters/SPR_Icon_MON_PhobitanRogue_Normal.webp",
+          "level": 38,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070110012",
+            "4070131002",
+            "4070140014"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_86",
+          "name": "Little Jumeau Plaque Noir",
+          "image": "/img/monsters/SPR_Icon_MON_LittlePlaqueNoir_Normal.webp",
+          "level": 38,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": []
+        },
+        {
+          "internal_name": "MONSTER_NAME_71",
+          "name": "Rajim Lam",
+          "image": "/img/monsters/SPR_Icon_MON_LazimLam_Normal.webp",
+          "level": 37,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140012"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [],
+  "drops": [
+    {
+      "item_id": "4010140006",
+      "item_name": "Atlas' Strength",
+      "image": "/img/items/4010140006.webp",
+      "zones": "Tetra Ruins Zone A, Tetra Ruins Zone B, Tetra Ruins Zone D, Tetra Ruins Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010240004",
+      "item_name": "Experimental Coat",
+      "image": "/img/items/4010240004.webp",
+      "zones": "Tetra Ruins Zone A",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010340002",
+      "item_name": "Angelus Belt",
+      "image": "/img/items/4010340002.webp",
+      "zones": "Tetra Ruins Zone A, Tetra Ruins Zone B, Tetra Ruins Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070141002",
+      "item_name": "Stance Book Piece (Scout)",
+      "image": "/img/items/4070141002.webp",
+      "zones": "Tetra Ruins Zone A, Tetra Ruins Zone B, Tetra Ruins Zone D, Tetra Ruins Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140012",
+      "item_name": "Orb of Ice Piece",
+      "image": "/img/items/4070140012.webp",
+      "zones": "Tetra Ruins Zone A, Tetra Ruins Zone B, Tetra Ruins Zone D, Tetra Ruins Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140004",
+      "item_name": "Idge Weapon Blueprint Piece",
+      "image": "/img/items/4070140004.webp",
+      "zones": "Tetra Ruins Zone B, Tetra Ruins Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140014",
+      "item_name": "Orb of Psychokinesis Piece",
+      "image": "/img/items/4070140014.webp",
+      "zones": "Tetra Ruins Zone D, Tetra Ruins Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010330010",
+      "item_name": "Divine Leather Belt",
+      "image": "/img/items/4010330010.webp",
+      "zones": "Tetra Ruins Zone A, Tetra Ruins Zone B, Tetra Ruins Zone D, Tetra Ruins Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051830001",
+      "item_name": "Gorgeous Lupino's Egg",
+      "image": "/img/items/4051830001.webp",
+      "zones": "Tetra Ruins Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070131002",
+      "item_name": "Stance Book Piece",
+      "image": "/img/items/4070131002.webp",
+      "zones": "Tetra Ruins Zone A, Tetra Ruins Zone B, Tetra Ruins Zone D, Tetra Ruins Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010230009",
+      "item_name": "Violet Crescendo",
+      "image": "/img/items/4010230009.webp",
+      "zones": "Tetra Ruins Zone B, Tetra Ruins Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010130009",
+      "item_name": "Renaissance Lute",
+      "image": "/img/items/4010130009.webp",
+      "zones": "Tetra Ruins Zone D, Tetra Ruins Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010320009",
+      "item_name": "Tough Leather Belt",
+      "image": "/img/items/4010320009.webp",
+      "zones": "Tetra Ruins Zone A, Tetra Ruins Zone B, Tetra Ruins Zone D, Tetra Ruins Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010720005",
+      "item_name": "Refined Crystal Necklace",
+      "image": "/img/items/4010720005.webp",
+      "zones": "Tetra Ruins Zone A, Tetra Ruins Zone B, Tetra Ruins Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4051820001",
+      "item_name": "Shiny Lupino's Egg",
+      "image": "/img/items/4051820001.webp",
+      "zones": "Tetra Ruins Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120016",
+      "item_name": "Chalcedony",
+      "image": "/img/items/4070120016.webp",
+      "zones": "Tetra Ruins Zone A, Tetra Ruins Zone B, Tetra Ruins Zone D, Tetra Ruins Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010120010",
+      "item_name": "Rivera Bracelet",
+      "image": "/img/items/4010120010.webp",
+      "zones": "Tetra Ruins Zone B, Tetra Ruins Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4021220001",
+      "item_name": "Squire EXP Card",
+      "image": "/img/items/4021220001.webp",
+      "zones": "Tetra Ruins Zone B, Tetra Ruins Zone D, Tetra Ruins Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220007",
+      "item_name": "Pioneer Scale Armor",
+      "image": "/img/items/4010220007.webp",
+      "zones": "Tetra Ruins Zone D, Tetra Ruins Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010110009",
+      "item_name": "Parrying Dagger",
+      "image": "/img/items/4010110009.webp",
+      "zones": "Tetra Ruins Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210009",
+      "item_name": "Novice Leather Tunic",
+      "image": "/img/items/4010210009.webp",
+      "zones": "Tetra Ruins Zone A, Tetra Ruins Zone B, Tetra Ruins Zone D, Tetra Ruins Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010910008",
+      "item_name": "Exquisite Half-Mask",
+      "image": "/img/items/4010910008.webp",
+      "zones": "Tetra Ruins Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110002",
+      "item_name": "Medium HP Potion",
+      "image": "/img/items/4020110002.webp",
+      "zones": "Tetra Ruins Zone A, Tetra Ruins Zone B, Tetra Ruins Zone D, Tetra Ruins Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Tetra Ruins Zone A, Tetra Ruins Zone B, Tetra Ruins Zone D, Tetra Ruins Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "Tetra Ruins Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410002",
+      "item_name": "Book of Ancient Era",
+      "image": "/img/items/4051410002.webp",
+      "zones": "Tetra Ruins Zone A, Tetra Ruins Zone B, Tetra Ruins Zone D, Tetra Ruins Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051710001",
+      "item_name": "General Artifact Dust",
+      "image": "/img/items/4051710001.webp",
+      "zones": "Tetra Ruins Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Tetra Ruins Zone A, Tetra Ruins Zone B, Tetra Ruins Zone D, Tetra Ruins Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Tetra Ruins Zone A, Tetra Ruins Zone B, Tetra Ruins Zone D, Tetra Ruins Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Tetra Ruins Zone A, Tetra Ruins Zone B, Tetra Ruins Zone D, Tetra Ruins Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110010",
+      "item_name": "Refined Talt",
+      "image": "/img/items/4070110010.webp",
+      "zones": "Tetra Ruins Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070410002",
+      "item_name": "Monster's Teeth",
+      "image": "/img/items/4070410002.webp",
+      "zones": "Tetra Ruins Zone A, Tetra Ruins Zone B, Tetra Ruins Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310003",
+      "item_name": "Firm Belt",
+      "image": "/img/items/4010310003.webp",
+      "zones": "Tetra Ruins Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4021210001",
+      "item_name": "Page EXP Card",
+      "image": "/img/items/4021210001.webp",
+      "zones": "Tetra Ruins Zone B, Tetra Ruins Zone D, Tetra Ruins Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "Tetra Ruins Zone B, Tetra Ruins Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110017",
+      "item_name": "Shiny Wood",
+      "image": "/img/items/4070110017.webp",
+      "zones": "Tetra Ruins Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "Tetra Ruins Zone B, Tetra Ruins Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111002",
+      "item_name": "Hatching Tonic",
+      "image": "/img/items/4070111002.webp",
+      "zones": "Tetra Ruins Zone B, Tetra Ruins Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111003",
+      "item_name": "Red Fluorite",
+      "image": "/img/items/4070111003.webp",
+      "zones": "Tetra Ruins Zone B, Tetra Ruins Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310009",
+      "item_name": "Light Belt",
+      "image": "/img/items/4010310009.webp",
+      "zones": "Tetra Ruins Zone D, Tetra Ruins Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110012",
+      "item_name": "Refined Gemstone",
+      "image": "/img/items/4070110012.webp",
+      "zones": "Tetra Ruins Zone D, Tetra Ruins Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070410001",
+      "item_name": "Monster's Claw",
+      "image": "/img/items/4070410001.webp",
+      "zones": "Tetra Ruins Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010720001",
+      "item_name": "Gloria Necklace",
+      "image": "/img/items/4010720001.webp",
+      "zones": "Tetra Ruins Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070110011",
+      "item_name": "Refined Wood",
+      "image": "/img/items/4070110011.webp",
+      "zones": "Tetra Ruins Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310008",
+      "item_name": "Pioneer Support Belt",
+      "image": "/img/items/4010310008.webp",
+      "zones": "Tetra Ruins Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Tetra Ruins Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070210211",
+      "item_name": "Silver Bar",
+      "image": "/img/items/4070210211.webp",
+      "zones": "Tetra Ruins Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410001",
+      "item_name": "Combat Book",
+      "image": "/img/items/4051410001.webp",
+      "zones": "Tetra Ruins Zone C",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/tetra-ruins/",
+  "fetched_at": "2026-12-21T23:35:17.191407+00:00",
+  "world_key": "WORLD_TETRAFIELD_01",
+  "fetch_status": "ok"
+}

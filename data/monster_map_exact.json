@@ -1,0 +1,2670 @@
+{
+  "schema_version": 1,
+  "source": "In-game Monster Collection screenshots",
+  "regions": [
+    {
+      "id": "reboldeux-quarry-35-35",
+      "main_map_name_en": "Cite de Reboldoeux",
+      "name_en": "Reboldoeux Quarry",
+      "world_key": "WORLD_REBOLDOEUXBATTLE_01",
+      "spawn_list_table": "MonsterSpawnListTable_2",
+      "monster_level_range": [
+        1,
+        6
+      ],
+      "collection_progress": [
+        35,
+        35
+      ],
+      "source_image": "Pasted Image.png",
+      "monsters": [
+        {
+          "name_en": "Cockatrice",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10001,
+              "level": 2,
+              "drop_count": 0
+            },
+            {
+              "id": 250038,
+              "level": 1,
+              "drop_count": 90
+            }
+          ],
+          "monster_id": 250038,
+          "status": "verified"
+        },
+        {
+          "name_en": "Mandradora",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10010,
+              "level": 3,
+              "drop_count": 84
+            },
+            {
+              "id": 250039,
+              "level": 3,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10010,
+          "status": "verified"
+        },
+        {
+          "name_en": "Hornet",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10117,
+              "level": 1,
+              "drop_count": 92
+            },
+            {
+              "id": 10002,
+              "level": 3,
+              "drop_count": 0
+            },
+            {
+              "id": 10230,
+              "level": 1,
+              "drop_count": 0
+            },
+            {
+              "id": 250040,
+              "level": 1,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10117,
+          "status": "verified"
+        },
+        {
+          "name_en": "Wild Boar",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10118,
+              "level": 2,
+              "drop_count": 95
+            },
+            {
+              "id": 10006,
+              "level": 5,
+              "drop_count": 0
+            },
+            {
+              "id": 10231,
+              "level": 3,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10118,
+          "status": "verified"
+        },
+        {
+          "name_en": "Grassland Crocodile",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10016,
+              "level": 6,
+              "drop_count": 99
+            }
+          ],
+          "monster_id": 10016,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Cockatrice",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10015,
+              "level": 6,
+              "drop_count": 6
+            },
+            {
+              "id": 250096,
+              "level": 6,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10015,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Hornet",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10013,
+              "level": 6,
+              "drop_count": 7
+            },
+            {
+              "id": 250095,
+              "level": 6,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10013,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "ferruccio-junction-38-45",
+      "main_map_name_en": "Cite de Reboldoeux",
+      "name_en": "Ferruccio Junction",
+      "world_key": "WORLD_REBOLDOEUXBATTLE4_01",
+      "spawn_list_table": "MonsterSpawnListTable_3",
+      "monster_level_range": [
+        7,
+        9
+      ],
+      "collection_progress": [
+        38,
+        45
+      ],
+      "source_image": "Pasted Image 2.png",
+      "monsters": [
+        {
+          "name_en": "Grassland Crocodile",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10091,
+              "level": 7,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10091,
+          "status": "verified"
+        },
+        {
+          "name_en": "Scythe Dragonfly",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10022,
+              "level": 7,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10022,
+          "status": "verified"
+        },
+        {
+          "name_en": "Wild Boar",
+          "collection_level": {
+            "current": 4,
+            "next": 5,
+            "progress": "466/1500"
+          },
+          "candidate_monsters": [
+            {
+              "id": 10092,
+              "level": 7,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10092,
+          "status": "verified"
+        },
+        {
+          "name_en": "Green Dragonfly",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10024,
+              "level": 8,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10024,
+          "status": "verified"
+        },
+        {
+          "name_en": "Leaping Croc",
+          "collection_level": {
+            "current": 4,
+            "next": 5,
+            "progress": "790/1500"
+          },
+          "candidate_monsters": [
+            {
+              "id": 10018,
+              "level": 9,
+              "drop_count": 0
+            },
+            {
+              "id": 250065,
+              "level": 7,
+              "drop_count": 88
+            }
+          ],
+          "monster_id": 250065,
+          "status": "verified"
+        },
+        {
+          "name_en": "Gray Fur Wolf",
+          "collection_level": {
+            "current": 4,
+            "next": 5,
+            "progress": "250/1500"
+          },
+          "candidate_monsters": [
+            {
+              "id": 10026,
+              "level": 8,
+              "drop_count": 0
+            },
+            {
+              "id": 250068,
+              "level": 7,
+              "drop_count": 87
+            }
+          ],
+          "monster_id": 250068,
+          "status": "verified"
+        },
+        {
+          "name_en": "Mandrelira",
+          "collection_level": {
+            "current": 3,
+            "next": 4,
+            "progress": "536/750"
+          },
+          "candidate_monsters": [
+            {
+              "id": 10011,
+              "level": 9,
+              "drop_count": 5
+            }
+          ],
+          "monster_id": 10011,
+          "status": "verified"
+        },
+        {
+          "name_en": "Striped Sabre Boar",
+          "collection_level": {
+            "current": 3,
+            "next": 4,
+            "progress": "748/750"
+          },
+          "candidate_monsters": [
+            {
+              "id": 10007,
+              "level": 9,
+              "drop_count": 5
+            }
+          ],
+          "monster_id": 10007,
+          "status": "verified"
+        },
+        {
+          "name_en": "Dynamiter",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10034,
+              "level": 8,
+              "drop_count": 27
+            },
+            {
+              "id": 250075,
+              "level": 8,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10034,
+          "status": "verified"
+        },
+        {
+          "name_en": "Cockatrice",
+          "collection_level": {
+            "current": 0,
+            "next": 1500,
+            "progress": "0/1500"
+          },
+          "candidate_monsters": [
+            {
+              "id": 10287,
+              "level": 7,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10287,
+          "status": "verified",
+          "evidence_label": "RAW_SPAWN_VERIFIED"
+        },
+        {
+          "name_en": "Ferocious Honey Spider",
+          "collection_level": {
+            "current": 0,
+            "next": 1500,
+            "progress": "0/1500"
+          },
+          "candidate_monsters": [
+            {
+              "id": 210002,
+              "level": 7,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 210002,
+          "status": "verified",
+          "evidence_label": "RAW_SPAWN_VERIFIED"
+        },
+        {
+          "name_en": "Hornet",
+          "collection_level": {
+            "current": 0,
+            "next": 1500,
+            "progress": "0/1500"
+          },
+          "candidate_monsters": [
+            {
+              "id": 10288,
+              "level": 9,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10288,
+          "status": "verified",
+          "evidence_label": "RAW_SPAWN_VERIFIED"
+        },
+        {
+          "name_en": "Zebra Eater",
+          "collection_level": {
+            "current": 0,
+            "next": 1500,
+            "progress": "0/1500"
+          },
+          "candidate_monsters": [
+            {
+              "id": 10289,
+              "level": 9,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10289,
+          "status": "verified",
+          "evidence_label": "RAW_SPAWN_VERIFIED"
+        }
+      ]
+    },
+    {
+      "id": "ferruccio-junction-34-45",
+      "main_map_name_en": "Cite de Reboldoeux",
+      "name_en": "Ferruccio Junction",
+      "world_key": "WORLD_REBOLDOEUXBATTLE4_01",
+      "spawn_list_table": "MonsterSpawnListTable_3",
+      "monster_level_range": [
+        9,
+        13
+      ],
+      "collection_progress": [
+        34,
+        45
+      ],
+      "source_image": "Pasted Image 3.png",
+      "monsters": [
+        {
+          "name_en": "Republican",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10033,
+              "level": 9,
+              "drop_count": 116
+            },
+            {
+              "id": 250074,
+              "level": 9,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10033,
+          "status": "verified"
+        },
+        {
+          "name_en": "Tiger Hornet",
+          "collection_level": {
+            "current": 2,
+            "next": 3,
+            "progress": "101/150"
+          },
+          "candidate_monsters": [
+            {
+              "id": 10003,
+              "level": 10,
+              "drop_count": 35
+            }
+          ],
+          "monster_id": 10003,
+          "status": "verified"
+        },
+        {
+          "name_en": "Striped Sabre Boar Leader",
+          "collection_tag": "Elite",
+          "collection_level": {
+            "current": 3,
+            "next": 4,
+            "progress": "86/750"
+          },
+          "candidate_monsters": [
+            {
+              "id": 10021,
+              "level": 9,
+              "drop_count": 5
+            }
+          ],
+          "monster_id": 10021,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Grassland Crocodile",
+          "collection_level": {
+            "current": 4,
+            "next": 5,
+            "progress": "1157/1500"
+          },
+          "candidate_monsters": [
+            {
+              "id": 10017,
+              "level": 10,
+              "drop_count": 4
+            }
+          ],
+          "monster_id": 10017,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Gray Fur Wolf",
+          "collection_level": {
+            "current": 4,
+            "next": 5,
+            "progress": "998/1500"
+          },
+          "candidate_monsters": [
+            {
+              "id": 10027,
+              "level": 9,
+              "drop_count": 4
+            }
+          ],
+          "monster_id": 10027,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Mandrelira",
+          "collection_level": {
+            "current": 3,
+            "next": 4,
+            "progress": "529/750"
+          },
+          "candidate_monsters": [
+            {
+              "id": 10012,
+              "level": 10,
+              "drop_count": 7
+            }
+          ],
+          "monster_id": 10012,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Striped Sabre Boar",
+          "collection_level": {
+            "current": 4,
+            "next": 5,
+            "progress": "213/1500"
+          },
+          "candidate_monsters": [
+            {
+              "id": 10020,
+              "level": 10,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10020,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Tiger Hornet",
+          "collection_level": {
+            "current": 4,
+            "next": 5,
+            "progress": "122/1500"
+          },
+          "candidate_monsters": [
+            {
+              "id": 10014,
+              "level": 11,
+              "drop_count": 12
+            }
+          ],
+          "monster_id": 10014,
+          "status": "verified"
+        },
+        {
+          "name_en": "Hill Giant",
+          "collection_tag": "Field Boss",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 250183,
+              "level": 10,
+              "drop_count": 9
+            }
+          ],
+          "monster_id": 250183,
+          "status": "verified"
+        },
+        {
+          "name_en": "Anger Wolf",
+          "collection_level": {
+            "current": 0,
+            "next": 1500,
+            "progress": "0/1500"
+          },
+          "candidate_monsters": [
+            {
+              "id": 210014,
+              "level": 13,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 210014,
+          "status": "verified",
+          "evidence_label": "RAW_SPAWN_VERIFIED"
+        },
+        {
+          "name_en": "Hill Giant",
+          "collection_tag": "Field Boss",
+          "collection_level": {
+            "current": 0,
+            "next": 1500,
+            "progress": "0/1500"
+          },
+          "candidate_monsters": [
+            {
+              "id": 220001,
+              "level": 13,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 220001,
+          "status": "verified",
+          "evidence_label": "RAW_SPAWN_VERIFIED"
+        }
+      ]
+    },
+    {
+      "id": "al-quelt-moreza-25-35",
+      "main_map_name_en": "Cite de Reboldoeux",
+      "name_en": "Al Quelt Moreza",
+      "world_key": "WORLD_ALQUELTMOREZAFIELD_01",
+      "spawn_list_table": "MonsterSpawnListTable_4",
+      "monster_level_range": [
+        10,
+        15
+      ],
+      "collection_progress": [
+        25,
+        35
+      ],
+      "source_image": "user screenshot 1 of 10",
+      "monsters": [
+        {
+          "name_en": "Tiger Hornet",
+          "candidate_monsters": [
+            {
+              "id": 10003,
+              "level": 10,
+              "drop_count": 35
+            },
+            {
+              "id": 10093,
+              "level": 12,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10003,
+          "status": "verified"
+        },
+        {
+          "name_en": "Zebra Eater",
+          "candidate_monsters": [
+            {
+              "id": 10040,
+              "level": 13,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10040,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Tiger Hornet",
+          "candidate_monsters": [
+            {
+              "id": 10014,
+              "level": 11,
+              "drop_count": 12
+            },
+            {
+              "id": 10094,
+              "level": 13,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10014,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Zebra Eater",
+          "candidate_monsters": [
+            {
+              "id": 10041,
+              "level": 14,
+              "drop_count": 13
+            }
+          ],
+          "monster_id": 10041,
+          "status": "verified"
+        },
+        {
+          "name_en": "Vedanova",
+          "candidate_monsters": [
+            {
+              "id": 10044,
+              "level": 15,
+              "drop_count": 99
+            }
+          ],
+          "monster_id": 10044,
+          "status": "verified"
+        },
+        {
+          "name_en": "Marcus",
+          "candidate_monsters": [
+            {
+              "id": 10008,
+              "level": 15,
+              "drop_count": 26
+            }
+          ],
+          "monster_id": 10008,
+          "status": "verified"
+        },
+        {
+          "name_en": "Hell Hound",
+          "candidate_monsters": [
+            {
+              "id": 10035,
+              "level": 14,
+              "drop_count": 20
+            }
+          ],
+          "monster_id": 10035,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "al-quelt-moreza-nartex-47-60",
+      "main_map_name_en": "Cite de Reboldoeux",
+      "name_en": "Al Quelt Moreza Nartex",
+      "world_key": "WORLD_ALQUELTMOREZADUNGEON_01",
+      "spawn_list_table": "MonsterSpawnListTable_5",
+      "monster_level_range": [
+        20,
+        25
+      ],
+      "collection_progress": [
+        47,
+        60
+      ],
+      "source_image": "user screenshot 2 of 10",
+      "monsters": [
+        {
+          "name_en": "Hell Hound",
+          "candidate_monsters": [
+            {
+              "id": 10095,
+              "level": 20,
+              "drop_count": 0
+            },
+            {
+              "id": 250027,
+              "level": 20,
+              "drop_count": 0
+            },
+            {
+              "id": 250021,
+              "level": 23,
+              "drop_count": 0
+            },
+            {
+              "id": 10296,
+              "level": 24,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": null,
+          "status": "unresolved_ambiguous"
+        },
+        {
+          "name_en": "Zebra Eater",
+          "candidate_monsters": [
+            {
+              "id": 10096,
+              "level": 20,
+              "drop_count": 0
+            },
+            {
+              "id": 250028,
+              "level": 20,
+              "drop_count": 0
+            },
+            {
+              "id": 250022,
+              "level": 24,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": null,
+          "status": "unresolved_ambiguous"
+        },
+        {
+          "name_en": "Marcus",
+          "candidate_monsters": [
+            {
+              "id": 10097,
+              "level": 21,
+              "drop_count": 0
+            },
+            {
+              "id": 10200,
+              "level": 24,
+              "drop_count": 0
+            },
+            {
+              "id": 250026,
+              "level": 25,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": null,
+          "status": "unresolved_ambiguous"
+        },
+        {
+          "name_en": "Vedanova",
+          "candidate_monsters": [
+            {
+              "id": 250031,
+              "level": 20,
+              "drop_count": 0
+            },
+            {
+              "id": 10098,
+              "level": 21,
+              "drop_count": 0
+            },
+            {
+              "id": 250088,
+              "level": 24,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": null,
+          "status": "unresolved_ambiguous"
+        },
+        {
+          "name_en": "Vedanova Rog",
+          "candidate_monsters": [
+            {
+              "id": 250030,
+              "level": 20,
+              "drop_count": 9
+            },
+            {
+              "id": 10048,
+              "level": 22,
+              "drop_count": 0
+            },
+            {
+              "id": 250090,
+              "level": 24,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 250030,
+          "status": "verified"
+        },
+        {
+          "name_en": "Vedanova Warrior",
+          "candidate_monsters": [
+            {
+              "id": 10046,
+              "level": 22,
+              "drop_count": 28
+            },
+            {
+              "id": 10100,
+              "level": 24,
+              "drop_count": 0
+            },
+            {
+              "id": 250089,
+              "level": 24,
+              "drop_count": 0
+            },
+            {
+              "id": 10298,
+              "level": 25,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10046,
+          "status": "verified"
+        },
+        {
+          "name_en": "Rusty Zealot",
+          "candidate_monsters": [
+            {
+              "id": 250106,
+              "level": 20,
+              "drop_count": 93
+            },
+            {
+              "id": 10052,
+              "level": 22,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 250106,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Zebra Eater",
+          "candidate_monsters": [
+            {
+              "id": 10099,
+              "level": 23,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10099,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Vedanova",
+          "candidate_monsters": [
+            {
+              "id": 10045,
+              "level": 23,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10045,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Vedanova Rog",
+          "candidate_monsters": [
+            {
+              "id": 250105,
+              "level": 20,
+              "drop_count": 8
+            },
+            {
+              "id": 10049,
+              "level": 23,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 250105,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "al-quelt-moreza-parsonage-32-40",
+      "main_map_name_en": "Cite de Reboldoeux",
+      "name_en": "Al Quelt Moreza Parsonage",
+      "world_key": "WORLD_ALQUELTMOREZADUNGEON3_01",
+      "spawn_list_table": "MonsterSpawnListTable_6",
+      "monster_level_range": [
+        22,
+        28
+      ],
+      "collection_progress": [
+        32,
+        40
+      ],
+      "source_image": "user screenshot 3 of 10",
+      "monsters": [
+        {
+          "name_en": "Vedanova Warrior",
+          "candidate_monsters": [
+            {
+              "id": 10046,
+              "level": 22,
+              "drop_count": 28
+            },
+            {
+              "id": 10100,
+              "level": 24,
+              "drop_count": 0
+            },
+            {
+              "id": 250089,
+              "level": 24,
+              "drop_count": 0
+            },
+            {
+              "id": 10298,
+              "level": 25,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10046,
+          "status": "verified"
+        },
+        {
+          "name_en": "Rusty Heretic",
+          "candidate_monsters": [
+            {
+              "id": 10057,
+              "level": 24,
+              "drop_count": 0
+            },
+            {
+              "id": 10101,
+              "level": 25,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": null,
+          "status": "unresolved_ambiguous"
+        },
+        {
+          "name_en": "Zealot",
+          "candidate_monsters": [
+            {
+              "id": 10295,
+              "level": 22,
+              "drop_count": 13
+            },
+            {
+              "id": 250077,
+              "level": 23,
+              "drop_count": 0
+            },
+            {
+              "id": 10050,
+              "level": 24,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10295,
+          "status": "verified"
+        },
+        {
+          "name_en": "Heretic",
+          "candidate_monsters": [
+            {
+              "id": 10055,
+              "level": 24,
+              "drop_count": 12
+            },
+            {
+              "id": 250078,
+              "level": 24,
+              "drop_count": 0
+            },
+            {
+              "id": 10103,
+              "level": 25,
+              "drop_count": 0
+            },
+            {
+              "id": 250024,
+              "level": 25,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10055,
+          "status": "verified"
+        },
+        {
+          "name_en": "Rusty Fanatic",
+          "candidate_monsters": [
+            {
+              "id": 10060,
+              "level": 25,
+              "drop_count": 0
+            },
+            {
+              "id": 10102,
+              "level": 25,
+              "drop_count": 0
+            },
+            {
+              "id": 250098,
+              "level": 25,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": null,
+          "status": "unresolved_ambiguous"
+        },
+        {
+          "name_en": "Elite Zealot",
+          "candidate_monsters": [
+            {
+              "id": 250091,
+              "level": 25,
+              "drop_count": 14
+            },
+            {
+              "id": 10051,
+              "level": 26,
+              "drop_count": 0
+            },
+            {
+              "id": 10299,
+              "level": 27,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 250091,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Heretic",
+          "candidate_monsters": [
+            {
+              "id": 250092,
+              "level": 25,
+              "drop_count": 12
+            },
+            {
+              "id": 10056,
+              "level": 26,
+              "drop_count": 0
+            },
+            {
+              "id": 10105,
+              "level": 27,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 250092,
+          "status": "verified"
+        },
+        {
+          "name_en": "Bird's Nest Head Giant",
+          "candidate_monsters": [
+            {
+              "id": 250184,
+              "level": 23,
+              "drop_count": 0
+            },
+            {
+              "id": 220003,
+              "level": 28,
+              "drop_count": 17
+            }
+          ],
+          "monster_id": 220003,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "al-quelt-moreza-arcade-30-35",
+      "main_map_name_en": "Cite de Reboldoeux",
+      "name_en": "Al Quelt Moreza Arcade",
+      "world_key": "WORLD_ALQUELTMOREZADUNGEON2_01",
+      "spawn_list_table": "MonsterSpawnListTable_8",
+      "monster_level_range": [
+        20,
+        27
+      ],
+      "collection_progress": [
+        30,
+        35
+      ],
+      "source_image": "user screenshot 4 of 10",
+      "monsters": [
+        {
+          "name_en": "Rusty Heretic",
+          "candidate_monsters": [
+            {
+              "id": 10294,
+              "level": 20,
+              "drop_count": 29
+            },
+            {
+              "id": 250107,
+              "level": 21,
+              "drop_count": 0
+            },
+            {
+              "id": 10057,
+              "level": 24,
+              "drop_count": 0
+            },
+            {
+              "id": 10101,
+              "level": 25,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10294,
+          "status": "verified"
+        },
+        {
+          "name_en": "Rusty Fanatic",
+          "candidate_monsters": [
+            {
+              "id": 250108,
+              "level": 21,
+              "drop_count": 11
+            },
+            {
+              "id": 10060,
+              "level": 25,
+              "drop_count": 0
+            },
+            {
+              "id": 10102,
+              "level": 25,
+              "drop_count": 0
+            },
+            {
+              "id": 250098,
+              "level": 25,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 250108,
+          "status": "verified"
+        },
+        {
+          "name_en": "Rusty Frenzy",
+          "candidate_monsters": [
+            {
+              "id": 250085,
+              "level": 24,
+              "drop_count": 87
+            },
+            {
+              "id": 10063,
+              "level": 25,
+              "drop_count": 0
+            },
+            {
+              "id": 250099,
+              "level": 25,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 250085,
+          "status": "verified"
+        },
+        {
+          "name_en": "Heretic",
+          "candidate_monsters": [
+            {
+              "id": 10055,
+              "level": 24,
+              "drop_count": 12
+            },
+            {
+              "id": 250078,
+              "level": 24,
+              "drop_count": 0
+            },
+            {
+              "id": 10103,
+              "level": 25,
+              "drop_count": 0
+            },
+            {
+              "id": 250024,
+              "level": 25,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10055,
+          "status": "verified"
+        },
+        {
+          "name_en": "Fanatic",
+          "candidate_monsters": [
+            {
+              "id": 250079,
+              "level": 24,
+              "drop_count": 86
+            },
+            {
+              "id": 10058,
+              "level": 25,
+              "drop_count": 0
+            },
+            {
+              "id": 250025,
+              "level": 25,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 250079,
+          "status": "verified"
+        },
+        {
+          "name_en": "Frenzy",
+          "candidate_monsters": [
+            {
+              "id": 250084,
+              "level": 23,
+              "drop_count": 12
+            },
+            {
+              "id": 250080,
+              "level": 25,
+              "drop_count": 0
+            },
+            {
+              "id": 10061,
+              "level": 26,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 250084,
+          "status": "verified"
+        },
+        {
+          "name_en": "Mask Raider",
+          "candidate_monsters": [
+            {
+              "id": 250109,
+              "level": 21,
+              "drop_count": 12
+            },
+            {
+              "id": 10297,
+              "level": 25,
+              "drop_count": 0
+            },
+            {
+              "id": 250081,
+              "level": 25,
+              "drop_count": 0
+            },
+            {
+              "id": 10066,
+              "level": 27,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 250109,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "al-quelt-moreza-arcade-27-35",
+      "main_map_name_en": "Cite de Reboldoeux",
+      "name_en": "Al Quelt Moreza Arcade",
+      "world_key": "WORLD_ALQUELTMOREZADUNGEON2_01",
+      "spawn_list_table": "MonsterSpawnListTable_8",
+      "monster_level_range": [
+        20,
+        30
+      ],
+      "collection_progress": [
+        27,
+        35
+      ],
+      "source_image": "user screenshot 5 of 10",
+      "monsters": [
+        {
+          "name_en": "Hound Eater",
+          "candidate_monsters": [
+            {
+              "id": 250048,
+              "level": 20,
+              "drop_count": 0
+            },
+            {
+              "id": 250023,
+              "level": 24,
+              "drop_count": 0
+            },
+            {
+              "id": 10104,
+              "level": 27,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": null,
+          "status": "unresolved_ambiguous"
+        },
+        {
+          "name_en": "Elite Heretic",
+          "candidate_monsters": [
+            {
+              "id": 250092,
+              "level": 25,
+              "drop_count": 12
+            },
+            {
+              "id": 10056,
+              "level": 26,
+              "drop_count": 0
+            },
+            {
+              "id": 10105,
+              "level": 27,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 250092,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Fanatic",
+          "candidate_monsters": [
+            {
+              "id": 250083,
+              "level": 23,
+              "drop_count": 5
+            },
+            {
+              "id": 250093,
+              "level": 25,
+              "drop_count": 0
+            },
+            {
+              "id": 10059,
+              "level": 27,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 250083,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Frenzy",
+          "candidate_monsters": [
+            {
+              "id": 10062,
+              "level": 27,
+              "drop_count": 5
+            }
+          ],
+          "monster_id": 10062,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Mask Raider",
+          "candidate_monsters": [
+            {
+              "id": 250110,
+              "level": 21,
+              "drop_count": 7
+            },
+            {
+              "id": 250086,
+              "level": 26,
+              "drop_count": 0
+            },
+            {
+              "id": 10067,
+              "level": 28,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 250110,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Hound Eater",
+          "candidate_monsters": [
+            {
+              "id": 10106,
+              "level": 28,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10106,
+          "status": "verified"
+        },
+        {
+          "name_en": "Silk Hat Giant",
+          "candidate_monsters": [
+            {
+              "id": 220004,
+              "level": 30,
+              "drop_count": 20
+            }
+          ],
+          "monster_id": 220004,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "al-quelt-moreza-hollow-5-5",
+      "main_map_name_en": "Cite de Reboldoeux",
+      "name_en": "Al Quelt Moreza Hollow",
+      "world_key": "WORLD_ALQUELTMOREZABOSS_01",
+      "spawn_list_table": "MonsterSpawnListTable_7",
+      "monster_level_range": [
+        25,
+        40
+      ],
+      "collection_progress": [
+        5,
+        5
+      ],
+      "source_image": "user screenshot 6 of 10",
+      "monsters": [
+        {
+          "name_en": "Dilos Latem",
+          "candidate_monsters": [
+            {
+              "id": 10087,
+              "level": 25,
+              "drop_count": 0
+            },
+            {
+              "id": 10088,
+              "level": 30,
+              "drop_count": 0
+            },
+            {
+              "id": 10161,
+              "level": 30,
+              "drop_count": 0
+            },
+            {
+              "id": 10068,
+              "level": 35,
+              "drop_count": 0
+            },
+            {
+              "id": 10089,
+              "level": 35,
+              "drop_count": 0
+            },
+            {
+              "id": 250102,
+              "level": 35,
+              "drop_count": 0
+            },
+            {
+              "id": 10090,
+              "level": 40,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": null,
+          "status": "unresolved_ambiguous"
+        }
+      ]
+    },
+    {
+      "id": "cathari-falls-42-60",
+      "main_map_name_en": "Cite de Reboldoeux",
+      "name_en": "Cathari Falls",
+      "world_key": "WORLD_ALQUELTMOREZABATTLE_01",
+      "spawn_list_table": "MonsterSpawnListTable_9",
+      "monster_level_range": [
+        16,
+        20
+      ],
+      "collection_progress": [
+        42,
+        60
+      ],
+      "source_image": "user screenshot 7 of 10",
+      "monsters": [
+        {
+          "name_en": "Hound Eater",
+          "candidate_monsters": [
+            {
+              "id": 10042,
+              "level": 16,
+              "drop_count": 41
+            },
+            {
+              "id": 250048,
+              "level": 20,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10042,
+          "status": "verified"
+        },
+        {
+          "name_en": "Red Fur Wolf",
+          "candidate_monsters": [
+            {
+              "id": 10028,
+              "level": 16,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10028,
+          "status": "verified"
+        },
+        {
+          "name_en": "Sabre Boar",
+          "candidate_monsters": [
+            {
+              "id": 10004,
+              "level": 16,
+              "drop_count": 102
+            }
+          ],
+          "monster_id": 10004,
+          "status": "verified"
+        },
+        {
+          "name_en": "White Fur Wolf",
+          "candidate_monsters": [
+            {
+              "id": 10030,
+              "level": 16,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10030,
+          "status": "verified"
+        },
+        {
+          "name_en": "Little Komodo",
+          "candidate_monsters": [
+            {
+              "id": 10083,
+              "level": 17,
+              "drop_count": 33
+            }
+          ],
+          "monster_id": 10083,
+          "status": "verified"
+        },
+        {
+          "name_en": "Skeleton",
+          "candidate_monsters": [
+            {
+              "id": 10079,
+              "level": 17,
+              "drop_count": 0
+            },
+            {
+              "id": 260010,
+              "level": 20,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": null,
+          "status": "unresolved_ambiguous"
+        },
+        {
+          "name_en": "Skeleton Leader",
+          "candidate_monsters": [
+            {
+              "id": 10081,
+              "level": 17,
+              "drop_count": 6
+            }
+          ],
+          "monster_id": 10081,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Hound Eater",
+          "candidate_monsters": [
+            {
+              "id": 10043,
+              "level": 18,
+              "drop_count": 12
+            }
+          ],
+          "monster_id": 10043,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Sabre Boar",
+          "candidate_monsters": [
+            {
+              "id": 10005,
+              "level": 18,
+              "drop_count": 5
+            }
+          ],
+          "monster_id": 10005,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Red Fur Wolf",
+          "candidate_monsters": [
+            {
+              "id": 10029,
+              "level": 18,
+              "drop_count": 4
+            }
+          ],
+          "monster_id": 10029,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite White Fur Wolf",
+          "candidate_monsters": [
+            {
+              "id": 10031,
+              "level": 19,
+              "drop_count": 18
+            }
+          ],
+          "monster_id": 10031,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Skeleton",
+          "candidate_monsters": [
+            {
+              "id": 10080,
+              "level": 19,
+              "drop_count": 21
+            }
+          ],
+          "monster_id": 10080,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "rion-plains-30-40",
+      "main_map_name_en": "Cite de Reboldoeux",
+      "name_en": "Rion Plains",
+      "world_key": "WORLD_REBOLDOEUXBATTLE3_01",
+      "spawn_list_table": "MonsterSpawnListTable_43",
+      "monster_level_range": [
+        62,
+        65
+      ],
+      "collection_progress": [
+        30,
+        40
+      ],
+      "source_image": "user screenshot 8 of 10",
+      "monsters": [
+        {
+          "name_en": "Little Komodo",
+          "candidate_monsters": [
+            {
+              "id": 10345,
+              "level": 62,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10345,
+          "status": "verified"
+        },
+        {
+          "name_en": "Wolf",
+          "candidate_monsters": [
+            {
+              "id": 10346,
+              "level": 62,
+              "drop_count": 0
+            },
+            {
+              "id": 10373,
+              "level": 62,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": null,
+          "status": "unresolved_ambiguous"
+        },
+        {
+          "name_en": "Doggy Panzer",
+          "candidate_monsters": [
+            {
+              "id": 10347,
+              "level": 63,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10347,
+          "status": "verified"
+        },
+        {
+          "name_en": "Jacquin Komodo",
+          "candidate_monsters": [
+            {
+              "id": 10348,
+              "level": 63,
+              "drop_count": 15
+            },
+            {
+              "id": 10374,
+              "level": 63,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10348,
+          "status": "verified"
+        },
+        {
+          "name_en": "Rion Black Bear",
+          "candidate_monsters": [
+            {
+              "id": 10349,
+              "level": 64,
+              "drop_count": 9
+            }
+          ],
+          "monster_id": 10349,
+          "status": "verified"
+        },
+        {
+          "name_en": "Doggy Bomber",
+          "candidate_monsters": [
+            {
+              "id": 10350,
+              "level": 64,
+              "drop_count": 0
+            },
+            {
+              "id": 10377,
+              "level": 64,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": null,
+          "status": "unresolved_ambiguous"
+        },
+        {
+          "name_en": "Elite Jacquin Komodo",
+          "candidate_monsters": [
+            {
+              "id": 10351,
+              "level": 65,
+              "drop_count": 8
+            }
+          ],
+          "monster_id": 10351,
+          "status": "verified"
+        },
+        {
+          "name_en": "Turrydog",
+          "candidate_monsters": [
+            {
+              "id": 10352,
+              "level": 65,
+              "drop_count": 137
+            },
+            {
+              "id": 10378,
+              "level": 65,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10352,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "bonavista-river-15-25",
+      "main_map_name_en": "Cite de Reboldoeux",
+      "name_en": "Bonavista River",
+      "world_key": "WORLD_REBOLDOEUXBATTLE2_01",
+      "spawn_list_table": "MonsterSpawnListTable_10",
+      "monster_level_range": [
+        66,
+        69
+      ],
+      "collection_progress": [
+        15,
+        25
+      ],
+      "source_image": "user screenshot 9 of 10",
+      "monsters": [
+        {
+          "name_en": "Lightning Cockatrice",
+          "candidate_monsters": [
+            {
+              "id": 10353,
+              "level": 66,
+              "drop_count": 9
+            }
+          ],
+          "monster_id": 10353,
+          "status": "verified"
+        },
+        {
+          "name_en": "Flame Cockatrice",
+          "candidate_monsters": [
+            {
+              "id": 10354,
+              "level": 66,
+              "drop_count": 140
+            },
+            {
+              "id": 10375,
+              "level": 66,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10354,
+          "status": "verified"
+        },
+        {
+          "name_en": "Ice Cockatrice",
+          "candidate_monsters": [
+            {
+              "id": 10355,
+              "level": 66,
+              "drop_count": 73
+            }
+          ],
+          "monster_id": 10355,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Lightning Cockatrice",
+          "candidate_monsters": [
+            {
+              "id": 10356,
+              "level": 67,
+              "drop_count": 9
+            }
+          ],
+          "monster_id": 10356,
+          "status": "verified"
+        },
+        {
+          "name_en": "Big Cockatrice",
+          "candidate_monsters": [
+            {
+              "id": 220020,
+              "level": 69,
+              "drop_count": 19
+            }
+          ],
+          "monster_id": 220020,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "vegas-javier-10-15",
+      "main_map_name_en": "Cite de Reboldoeux",
+      "name_en": "Vegas Javier",
+      "world_key": "WORLD_REBOLDOEUXBATTLE6_01",
+      "spawn_list_table": "MonsterSpawnListTable_44",
+      "monster_level_range": [
+        67,
+        69
+      ],
+      "collection_progress": [
+        10,
+        15
+      ],
+      "source_image": "user screenshot 10 of 10",
+      "monsters": [
+        {
+          "name_en": "Crying Croc",
+          "candidate_monsters": [
+            {
+              "id": 10357,
+              "level": 67,
+              "drop_count": 9
+            }
+          ],
+          "monster_id": 10357,
+          "status": "verified"
+        },
+        {
+          "name_en": "Rhesus Gargoyle",
+          "candidate_monsters": [
+            {
+              "id": 10358,
+              "level": 68,
+              "drop_count": 82
+            },
+            {
+              "id": 10376,
+              "level": 68,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10358,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Grassland Plain Phobitan",
+          "candidate_monsters": [],
+          "monster_id": null,
+          "status": "unresolved_entity_match"
+        }
+      ]
+    },
+    {
+      "id": "garden-of-kings-25-40",
+      "main_map_name_en": "The Port of Coimbra",
+      "name_en": "Garden of Kings",
+      "world_key": "WORLD_TETRABATTLE2_01",
+      "spawn_list_table": "MonsterSpawnListTable_45",
+      "monster_level_range": [
+        14,
+        32
+      ],
+      "collection_progress": [
+        25,
+        40
+      ],
+      "source_image": "user screenshot - Garden of Kings",
+      "monsters": [
+        {
+          "name_en": "Little Komodo",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10083,
+              "level": 17,
+              "drop_count": 33
+            },
+            {
+              "id": 10107,
+              "level": 29,
+              "drop_count": 0
+            },
+            {
+              "id": 10110,
+              "level": 30,
+              "drop_count": 0
+            },
+            {
+              "id": 250044,
+              "level": 28,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10083,
+          "status": "verified"
+        },
+        {
+          "name_en": "Little Bear",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10085,
+              "level": 29,
+              "drop_count": 0
+            },
+            {
+              "id": 10111,
+              "level": 30,
+              "drop_count": 0
+            },
+            {
+              "id": 10293,
+              "level": 17,
+              "drop_count": 106
+            }
+          ],
+          "monster_id": 10293,
+          "status": "verified"
+        },
+        {
+          "name_en": "Brown Buffalo",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10069,
+              "level": 30,
+              "drop_count": 27
+            },
+            {
+              "id": 10112,
+              "level": 31,
+              "drop_count": 0
+            },
+            {
+              "id": 250047,
+              "level": 22,
+              "drop_count": 0
+            },
+            {
+              "id": 250060,
+              "level": 22,
+              "drop_count": 0
+            },
+            {
+              "id": 250061,
+              "level": 22,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10069,
+          "status": "verified"
+        },
+        {
+          "name_en": "Rajim Lam",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10071,
+              "level": 30,
+              "drop_count": 96
+            }
+          ],
+          "monster_id": 10071,
+          "status": "verified"
+        },
+        {
+          "name_en": "Skeleton",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10079,
+              "level": 17,
+              "drop_count": 0
+            },
+            {
+              "id": 10108,
+              "level": 30,
+              "drop_count": 0
+            },
+            {
+              "id": 10113,
+              "level": 31,
+              "drop_count": 0
+            },
+            {
+              "id": 10291,
+              "level": 14,
+              "drop_count": 35
+            },
+            {
+              "id": 250043,
+              "level": 27,
+              "drop_count": 0
+            },
+            {
+              "id": 260010,
+              "level": 20,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10291,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Brown Buffalo",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10070,
+              "level": 31,
+              "drop_count": 7
+            }
+          ],
+          "monster_id": 10070,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Skeleton",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10080,
+              "level": 19,
+              "drop_count": 21
+            },
+            {
+              "id": 10109,
+              "level": 32,
+              "drop_count": 0
+            },
+            {
+              "id": 10114,
+              "level": 32,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10080,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Rajim Lam",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10072,
+              "level": 32,
+              "drop_count": 12
+            }
+          ],
+          "monster_id": 10072,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "coimbra-nimrod-bridge-24-25",
+      "main_map_name_en": "The Port of Coimbra",
+      "name_en": "Port of Coimbra Nimrod Bridge",
+      "world_key": "WORLD_COIMBRAFIELD_01",
+      "spawn_list_table": "",
+      "monster_level_range": [
+        14,
+        30
+      ],
+      "collection_progress": [
+        24,
+        25
+      ],
+      "source_image": "user screenshot - Port of Coimbra Nimrod Bridge",
+      "monsters": [
+        {
+          "name_en": "Little Komodo",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10083,
+              "level": 17,
+              "drop_count": 33
+            },
+            {
+              "id": 10107,
+              "level": 29,
+              "drop_count": 0
+            },
+            {
+              "id": 10110,
+              "level": 30,
+              "drop_count": 0
+            },
+            {
+              "id": 250044,
+              "level": 28,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10083,
+          "status": "verified"
+        },
+        {
+          "name_en": "Little Bear",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10085,
+              "level": 29,
+              "drop_count": 0
+            },
+            {
+              "id": 10111,
+              "level": 30,
+              "drop_count": 0
+            },
+            {
+              "id": 10293,
+              "level": 17,
+              "drop_count": 106
+            }
+          ],
+          "monster_id": 10293,
+          "status": "verified"
+        },
+        {
+          "name_en": "Brown Buffalo",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10069,
+              "level": 30,
+              "drop_count": 27
+            },
+            {
+              "id": 250047,
+              "level": 22,
+              "drop_count": 0
+            },
+            {
+              "id": 250060,
+              "level": 22,
+              "drop_count": 0
+            },
+            {
+              "id": 250061,
+              "level": 22,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10069,
+          "status": "verified"
+        },
+        {
+          "name_en": "Skeleton",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10079,
+              "level": 17,
+              "drop_count": 0
+            },
+            {
+              "id": 10108,
+              "level": 30,
+              "drop_count": 0
+            },
+            {
+              "id": 10291,
+              "level": 14,
+              "drop_count": 35
+            },
+            {
+              "id": 250043,
+              "level": 27,
+              "drop_count": 0
+            },
+            {
+              "id": 260010,
+              "level": 20,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10291,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Skeleton",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10080,
+              "level": 19,
+              "drop_count": 21
+            }
+          ],
+          "monster_id": 10080,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "tetra-hill-27-35",
+      "main_map_name_en": "The Port of Coimbra",
+      "name_en": "Tetra Hill",
+      "world_key": "WORLD_TETRABATTLE_01",
+      "spawn_list_table": "MonsterSpawnListTable_12",
+      "monster_level_range": [
+        30,
+        35
+      ],
+      "collection_progress": [
+        27,
+        35
+      ],
+      "source_image": "user screenshot - Tetra Hill",
+      "monsters": [
+        {
+          "name_en": "Phobitan",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10119,
+              "level": 33,
+              "drop_count": 185
+            },
+            {
+              "id": 250124,
+              "level": 33,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10119,
+          "status": "verified"
+        },
+        {
+          "name_en": "Rajim Lam",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10071,
+              "level": 30,
+              "drop_count": 96
+            },
+            {
+              "id": 10120,
+              "level": 34,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10071,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Phobitan",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10121,
+              "level": 34,
+              "drop_count": 11
+            }
+          ],
+          "monster_id": 10121,
+          "status": "verified"
+        },
+        {
+          "name_en": "Little Jumeau Plaque Rouge",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10122,
+              "level": 34,
+              "drop_count": 84
+            },
+            {
+              "id": 250125,
+              "level": 34,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10122,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Rajim Lam",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10072,
+              "level": 32,
+              "drop_count": 12
+            },
+            {
+              "id": 10123,
+              "level": 35,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10072,
+          "status": "verified"
+        },
+        {
+          "name_en": "Little Jumeau Plaque Eton",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10124,
+              "level": 34,
+              "drop_count": 86
+            },
+            {
+              "id": 250126,
+              "level": 34,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10124,
+          "status": "verified"
+        },
+        {
+          "name_en": "Little Jumeau Plaque Noir",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10125,
+              "level": 35,
+              "drop_count": 20
+            },
+            {
+              "id": 250127,
+              "level": 35,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10125,
+          "status": "verified"
+        }
+      ]
+    },
+    {
+      "id": "tetra-ruins-34-40",
+      "main_map_name_en": "The Port of Coimbra",
+      "name_en": "Tetra Ruins",
+      "world_key": "WORLD_TETRAFIELD_01",
+      "spawn_list_table": "MonsterSpawnListTable_18",
+      "monster_level_range": [
+        33,
+        38
+      ],
+      "collection_progress": [
+        34,
+        40
+      ],
+      "source_image": "user screenshot - Tetra Ruins",
+      "monsters": [
+        {
+          "name_en": "Phobitan",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10119,
+              "level": 33,
+              "drop_count": 185
+            },
+            {
+              "id": 10126,
+              "level": 36,
+              "drop_count": 0
+            },
+            {
+              "id": 250112,
+              "level": 36,
+              "drop_count": 0
+            },
+            {
+              "id": 250124,
+              "level": 33,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10119,
+          "status": "verified"
+        },
+        {
+          "name_en": "Phobitan Rogue",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10127,
+              "level": 36,
+              "drop_count": 0
+            },
+            {
+              "id": 250113,
+              "level": 36,
+              "drop_count": 0
+            },
+            {
+              "id": 250164,
+              "level": 35,
+              "drop_count": 91
+            }
+          ],
+          "monster_id": 250164,
+          "status": "verified"
+        },
+        {
+          "name_en": "Phobitan Knight",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10128,
+              "level": 37,
+              "drop_count": 0
+            },
+            {
+              "id": 250114,
+              "level": 37,
+              "drop_count": 0
+            },
+            {
+              "id": 250165,
+              "level": 36,
+              "drop_count": 18
+            }
+          ],
+          "monster_id": 250165,
+          "status": "verified"
+        },
+        {
+          "name_en": "Little Jumeau Plaque Rouge",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10122,
+              "level": 34,
+              "drop_count": 84
+            },
+            {
+              "id": 10129,
+              "level": 37,
+              "drop_count": 0
+            },
+            {
+              "id": 250115,
+              "level": 37,
+              "drop_count": 0
+            },
+            {
+              "id": 250125,
+              "level": 34,
+              "drop_count": 0
+            },
+            {
+              "id": 250166,
+              "level": 36,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10122,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Phobitan",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10121,
+              "level": 34,
+              "drop_count": 11
+            },
+            {
+              "id": 10130,
+              "level": 37,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10121,
+          "status": "verified"
+        },
+        {
+          "name_en": "Little Jumeau Plaque Eton",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10124,
+              "level": 34,
+              "drop_count": 86
+            },
+            {
+              "id": 10131,
+              "level": 37,
+              "drop_count": 0
+            },
+            {
+              "id": 250126,
+              "level": 34,
+              "drop_count": 0
+            },
+            {
+              "id": 250167,
+              "level": 36,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10124,
+          "status": "verified"
+        },
+        {
+          "name_en": "Elite Phobitan Rogue",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10132,
+              "level": 38,
+              "drop_count": 18
+            },
+            {
+              "id": 250116,
+              "level": 38,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10132,
+          "status": "verified"
+        },
+        {
+          "name_en": "Little Jumeau Plaque Noir",
+          "collection_level": "MAX",
+          "candidate_monsters": [
+            {
+              "id": 10125,
+              "level": 35,
+              "drop_count": 20
+            },
+            {
+              "id": 10133,
+              "level": 38,
+              "drop_count": 0
+            },
+            {
+              "id": 250117,
+              "level": 38,
+              "drop_count": 0
+            },
+            {
+              "id": 250127,
+              "level": 35,
+              "drop_count": 0
+            }
+          ],
+          "monster_id": 10125,
+          "status": "verified"
+        }
+      ]
+    }
+  ]
+}

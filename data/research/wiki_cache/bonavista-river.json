@@ -1,0 +1,738 @@
+{
+  "id": "m43",
+  "name": "Bonavista River",
+  "kind": "field",
+  "area": "Cite de Reboldoeux",
+  "slug": "bonavista-river",
+  "level_range": "62 ~ LV.69",
+  "region": "Cite de Reboldoeux",
+  "zone_images": [
+    "/img/mapzones/reboldoeuxbattle2_01.webp"
+  ],
+  "art": "/img/maps/reboldoeuxbattle2_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_CockatriesLightning_Normal.webp",
+      "grade": "Normal",
+      "level": 66,
+      "internal_name": "MONSTER_NAME_254"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_CockatriesFire_Normal.webp",
+      "grade": "Normal",
+      "level": 66,
+      "internal_name": "MONSTER_NAME_255"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_CockatriesIce_Normal.webp",
+      "grade": "Normal",
+      "level": 66,
+      "internal_name": "MONSTER_NAME_256"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_CockatriesLightning_Normal.webp",
+      "grade": "Elite",
+      "level": 67,
+      "internal_name": "MONSTER_NAME_261"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_BigCockatries_FieldBoss.webp",
+      "grade": "Field Boss",
+      "level": 69,
+      "internal_name": "MONSTER_NAME_220020"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Bonavista River Zone A",
+      "level_range": "62 ~ 66",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_9",
+          "name": "Wolf",
+          "image": "/img/monsters/SPR_Icon_MON_Wolf_Normal.webp",
+          "level": 62,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140012",
+            "4070140013",
+            "4051820001",
+            "4010440004",
+            "4010610005",
+            "4010710005",
+            "4010320006",
+            "4010320007",
+            "4010730006",
+            "4010740004",
+            "4051810001",
+            "4021220001",
+            "4070111001",
+            "4070111002",
+            "4050410001",
+            "4020110002",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_254",
+          "name": "Lightning Cockatrice",
+          "image": "/img/monsters/SPR_Icon_MON_CockatriesLightning_Normal.webp",
+          "level": 66,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110011",
+            "4070131002",
+            "4010340006",
+            "4010370002",
+            "4010410002",
+            "4010410008",
+            "4010820002",
+            "4010820009",
+            "4010130005",
+            "4050410001",
+            "4070120003",
+            "4070120016",
+            "4021220001",
+            "4070141002",
+            "4020110002",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_255",
+          "name": "Flame Cockatrice",
+          "image": "/img/monsters/SPR_Icon_MON_CockatriesFire_Normal.webp",
+          "level": 66,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010340006",
+            "4010370002",
+            "4010410003",
+            "4010410008",
+            "4010820002",
+            "4010820009",
+            "4010130005",
+            "4050410001",
+            "4070110011",
+            "4070120003",
+            "4070120016",
+            "4021220001",
+            "4070131002",
+            "4070141002",
+            "4020110002",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bonavista River Zone B",
+      "level_range": "62 ~ 66",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_9",
+          "name": "Wolf",
+          "image": "/img/monsters/SPR_Icon_MON_Wolf_Normal.webp",
+          "level": 62,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140012",
+            "4070140013",
+            "4051820001",
+            "4010440004",
+            "4010610005",
+            "4010710005",
+            "4010320006",
+            "4010320007",
+            "4010730006",
+            "4010740004",
+            "4051810001",
+            "4021220001",
+            "4070111001",
+            "4070111002",
+            "4050410001",
+            "4020110002",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_255",
+          "name": "Flame Cockatrice",
+          "image": "/img/monsters/SPR_Icon_MON_CockatriesFire_Normal.webp",
+          "level": 66,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110011",
+            "4070131002",
+            "4010340006",
+            "4010370002",
+            "4010410003",
+            "4010410008",
+            "4010820002",
+            "4010820009",
+            "4010130005",
+            "4050410001",
+            "4070120003",
+            "4070120016",
+            "4021220001",
+            "4070141002",
+            "4020110002",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_256",
+          "name": "Ice Cockatrice",
+          "image": "/img/monsters/SPR_Icon_MON_CockatriesIce_Normal.webp",
+          "level": 66,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070111002",
+            "4010140011",
+            "4010370002",
+            "4010610003",
+            "4010610006",
+            "4010620007",
+            "4010720007",
+            "4010130010",
+            "4010910008",
+            "4050410001",
+            "4070120002",
+            "4070130003",
+            "4070111001",
+            "4020110002",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bonavista River Zone C",
+      "level_range": "63 ~ 67",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_82",
+          "name": "Jacquin Komodo",
+          "image": "/img/monsters/SPR_Icon_MON_Comodo_Normal.webp",
+          "level": 63,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140012",
+            "4070140013",
+            "4051820001",
+            "4010440006",
+            "4010510004",
+            "4010510006",
+            "4010220002",
+            "4010220010",
+            "4010630003",
+            "4010870002",
+            "4070140004",
+            "4070140005",
+            "4070140006",
+            "4021220001",
+            "4070140014",
+            "4070110012",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_256",
+          "name": "Ice Cockatrice",
+          "image": "/img/monsters/SPR_Icon_MON_CockatriesIce_Normal.webp",
+          "level": 66,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070111002",
+            "4010140011",
+            "4010370002",
+            "4010610003",
+            "4010610006",
+            "4010620007",
+            "4010720007",
+            "4010130010",
+            "4010910008",
+            "4050410001",
+            "4070120002",
+            "4070130003",
+            "4070111001",
+            "4020110002",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_261",
+          "name": "Elite Lightning Cockatrice",
+          "image": "/img/monsters/SPR_Icon_MON_CockatriesLightning_Normal.webp",
+          "level": 67,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010140011",
+            "4010370002",
+            "4010610003",
+            "4010610006",
+            "4010620007",
+            "4010720007",
+            "4010130010",
+            "4010910008",
+            "4050410001",
+            "4070120002",
+            "4070130003",
+            "4070111001",
+            "4070111002",
+            "4020110002",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "internal_name": "MONSTER_NAME_220020",
+      "name": "Big Cockatrice",
+      "image": "/img/monsters/SPR_Icon_MON_BigCockatries_FieldBoss.webp",
+      "level": 69,
+      "type": "Field Boss",
+      "role": "boss"
+    }
+  ],
+  "drops": [
+    {
+      "item_id": "4070140012",
+      "item_name": "Orb of Ice Piece",
+      "image": "/img/items/4070140012.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B, Bonavista River Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140013",
+      "item_name": "Orb of Lightning Piece",
+      "image": "/img/items/4070140013.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B, Bonavista River Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010440004",
+      "item_name": "Animalis Gloves",
+      "image": "/img/items/4010440004.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010740004",
+      "item_name": "Vivace Necklace",
+      "image": "/img/items/4010740004.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010340006",
+      "item_name": "Le Noir Belt",
+      "image": "/img/items/4010340006.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010370002",
+      "item_name": "Andre's Experience",
+      "image": "/img/items/4010370002.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B, Bonavista River Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070141002",
+      "item_name": "Stance Book Piece (Scout)",
+      "image": "/img/items/4070141002.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010140011",
+      "item_name": "Dullahan Claymore",
+      "image": "/img/items/4010140011.webp",
+      "zones": "Bonavista River Zone B, Bonavista River Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010440006",
+      "item_name": "Despacito Gloves",
+      "image": "/img/items/4010440006.webp",
+      "zones": "Bonavista River Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010870002",
+      "item_name": "Andre's Lesson",
+      "image": "/img/items/4010870002.webp",
+      "zones": "Bonavista River Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140004",
+      "item_name": "Idge Weapon Blueprint Piece",
+      "image": "/img/items/4070140004.webp",
+      "zones": "Bonavista River Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140005",
+      "item_name": "Idge Armor Blueprint Piece",
+      "image": "/img/items/4070140005.webp",
+      "zones": "Bonavista River Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140006",
+      "item_name": "Idge Accessory Blueprint Piece",
+      "image": "/img/items/4070140006.webp",
+      "zones": "Bonavista River Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140014",
+      "item_name": "Orb of Psychokinesis Piece",
+      "image": "/img/items/4070140014.webp",
+      "zones": "Bonavista River Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070131002",
+      "item_name": "Stance Book Piece",
+      "image": "/img/items/4070131002.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730006",
+      "item_name": "Hope of Desapio",
+      "image": "/img/items/4010730006.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010130005",
+      "item_name": "Pioneer's Bracelet",
+      "image": "/img/items/4010130005.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010130010",
+      "item_name": "Elite of de Rivera",
+      "image": "/img/items/4010130010.webp",
+      "zones": "Bonavista River Zone B, Bonavista River Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130003",
+      "item_name": "Shiny Verdant Shard",
+      "image": "/img/items/4070130003.webp",
+      "zones": "Bonavista River Zone B, Bonavista River Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010630003",
+      "item_name": "Luck of Reydeavaricia",
+      "image": "/img/items/4010630003.webp",
+      "zones": "Bonavista River Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051820001",
+      "item_name": "Shiny Lupino's Egg",
+      "image": "/img/items/4051820001.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B, Bonavista River Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320006",
+      "item_name": "Elite Hard Belt",
+      "image": "/img/items/4010320006.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320007",
+      "item_name": "High Quality Leather Belt",
+      "image": "/img/items/4010320007.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4021220001",
+      "item_name": "Squire EXP Card",
+      "image": "/img/items/4021220001.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B, Bonavista River Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820002",
+      "item_name": "Gloria Ring",
+      "image": "/img/items/4010820002.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820009",
+      "item_name": "Elite Magic Ring",
+      "image": "/img/items/4010820009.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120003",
+      "item_name": "Ingot",
+      "image": "/img/items/4070120003.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120016",
+      "item_name": "Chalcedony",
+      "image": "/img/items/4070120016.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620007",
+      "item_name": "Deep Sea Earrings of Nomadic Merchant",
+      "image": "/img/items/4010620007.webp",
+      "zones": "Bonavista River Zone B, Bonavista River Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010720007",
+      "item_name": "Special Necklace of Nomadic Merchant",
+      "image": "/img/items/4010720007.webp",
+      "zones": "Bonavista River Zone B, Bonavista River Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010910008",
+      "item_name": "Exquisite Half-Mask",
+      "image": "/img/items/4010910008.webp",
+      "zones": "Bonavista River Zone B, Bonavista River Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120002",
+      "item_name": "Satin",
+      "image": "/img/items/4070120002.webp",
+      "zones": "Bonavista River Zone B, Bonavista River Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220002",
+      "item_name": "Leather Tunic",
+      "image": "/img/items/4010220002.webp",
+      "zones": "Bonavista River Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220010",
+      "item_name": "Pioneer Metal Armor",
+      "image": "/img/items/4010220010.webp",
+      "zones": "Bonavista River Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070110011",
+      "item_name": "Refined Wood",
+      "image": "/img/items/4070110011.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111002",
+      "item_name": "Hatching Tonic",
+      "image": "/img/items/4070111002.webp",
+      "zones": "Bonavista River Zone B, Bonavista River Zone C, Bonavista River Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610005",
+      "item_name": "Skull Stud Earring",
+      "image": "/img/items/4010610005.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710005",
+      "item_name": "Mysterious Necklace",
+      "image": "/img/items/4010710005.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051810001",
+      "item_name": "Lupino's Egg",
+      "image": "/img/items/4051810001.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B, Bonavista River Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B, Bonavista River Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110002",
+      "item_name": "Medium HP Potion",
+      "image": "/img/items/4020110002.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B, Bonavista River Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050310001",
+      "item_name": "Shiny Armor Enhance Stone",
+      "image": "/img/items/4050310001.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B, Bonavista River Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B, Bonavista River Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B, Bonavista River Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B, Bonavista River Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B, Bonavista River Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410002",
+      "item_name": "Legion Gloves",
+      "image": "/img/items/4010410002.webp",
+      "zones": "Bonavista River Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410008",
+      "item_name": "Light Gloves",
+      "image": "/img/items/4010410008.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410003",
+      "item_name": "Practice Gloves",
+      "image": "/img/items/4010410003.webp",
+      "zones": "Bonavista River Zone A, Bonavista River Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610003",
+      "item_name": "Round Earring",
+      "image": "/img/items/4010610003.webp",
+      "zones": "Bonavista River Zone B, Bonavista River Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610006",
+      "item_name": "Blue Gem Earring",
+      "image": "/img/items/4010610006.webp",
+      "zones": "Bonavista River Zone B, Bonavista River Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510004",
+      "item_name": "Practice Boots",
+      "image": "/img/items/4010510004.webp",
+      "zones": "Bonavista River Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510006",
+      "item_name": "Light Boots",
+      "image": "/img/items/4010510006.webp",
+      "zones": "Bonavista River Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110012",
+      "item_name": "Refined Gemstone",
+      "image": "/img/items/4070110012.webp",
+      "zones": "Bonavista River Zone C",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/bonavista-river/",
+  "fetched_at": "2026-12-21T23:35:07.289688+00:00",
+  "world_key": "WORLD_REBOLDOEUXBATTLE2_01",
+  "fetch_status": "ok"
+}

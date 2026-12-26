@@ -1,0 +1,279 @@
+spawn_index,division_index,pos_x,pos_y,pos_z,rot_y,projected_px,projected_py,projected_in_land_mask,zone_scope,zone_letters,zone_assignment_basis,source_offset,source_offset_hex
+1,2,322.70001220703125,28.610000610351562,-111.2699966430664,0.0,451.002,321.894,True,Zone A,A,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43697935,0x29ac70f
+2,2,279.8999938964844,26.100000381469727,-83.80000305175781,0.0,420.062,300.272,True,Zone A,A,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43697984,0x29ac740
+3,2,249.1999969482422,27.270000457763672,-120.22000122070312,0.0,397.868,328.938,True,Zone A,A,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43698033,0x29ac771
+4,2,254.3000030517578,25.100000381469727,-95.5,0.0,401.555,309.481,True,Zone A,A,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43698082,0x29ac7a2
+5,2,278.1000061035156,27.399999618530273,-118.5,0.0,418.76,327.584,True,Zone A,A,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43698131,0x29ac7d3
+6,2,288.20001220703125,23.950000762939453,-55.099998474121094,0.0,426.062,277.683,True,Zone A,A,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43698180,0x29ac804
+7,2,304.79998779296875,25.799999237060547,-92.9000015258789,0.0,438.062,307.435,True,Zone A,A,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43698229,0x29ac835
+8,2,303.29998779296875,28.600000381469727,-127.69999694824219,0.0,436.978,334.826,True,Zone A,A,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43698278,0x29ac866
+9,1,267.5,21.700000762939453,-56.0,0.0,411.098,278.391,True,Zone A,A,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43698327,0x29ac897
+10,1,250.6999969482422,20.200000762939453,-61.5,0.0,398.953,282.72,True,Zone A,A,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43698376,0x29ac8c8
+11,1,235.0,19.100000381469727,-69.9000015258789,0.0,387.603,289.332,True,Zone A,A,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43698425,0x29ac8f9
+12,1,220.3000030517578,19.299999237060547,-79.5999984741211,0.0,376.976,296.966,True,Zone A,A,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43698474,0x29ac92a
+13,2,286.8999938964844,27.600000381469727,-154.39999389648438,0.0,425.122,355.841,True,Zone A,A,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43698523,0x29ac95b
+14,1,265.8999938964844,26.299999237060547,-145.8000030517578,0.0,409.941,349.072,True,Zone A,A,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43698572,0x29ac98c
+15,1,266.29998779296875,27.700000762939453,-165.10000610351562,0.0,410.23,364.263,True,Zone A,A,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43698621,0x29ac9bd
+16,4,202.39999389648438,23.799999237060547,-109.80000305175781,0.0,364.036,320.737,True,Zone B,B,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43698670,0x29ac9ee
+17,4,215.8000030517578,25.0,-145.5,0.0,373.723,348.836,True,Zone B,B,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43698719,0x29aca1f
+18,3,244.89999389648438,27.5,-160.1999969482422,0.0,394.76,360.406,True,Zone B,B,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43698768,0x29aca50
+19,3,263.3999938964844,29.0,-204.0,0.0,408.134,394.881,True,Zone B,B,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43698817,0x29aca81
+20,3,229.8000030517578,27.299999237060547,-212.3000030517578,0.0,383.844,401.414,True,Zone B,B,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43698866,0x29acab2
+21,3,175.66000366210938,26.299999237060547,-149.9199981689453,0.0,344.705,352.315,True,Zone B,B,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43698915,0x29acae3
+22,3,168.3000030517578,25.600000381469727,-119.0,0.0,339.384,327.978,True,Zone B,B,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43698964,0x29acb14
+23,3,147.10000610351562,28.299999237060547,-101.19999694824219,0.0,324.059,313.968,True,Zone B,B,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43699013,0x29acb45
+24,3,124.41000366210938,27.59000015258789,-113.83000183105469,0.0,307.656,323.909,True,Zone B,B,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43699062,0x29acb76
+25,3,176.5,22.200000762939453,-92.4000015258789,0.0,345.312,307.041,True,Zone B,B,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43699111,0x29acba7
+26,3,117.30000305175781,27.600000381469727,-144.5,0.0,302.516,348.049,True,Zone B,B,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43699160,0x29acbd8
+27,3,145.60000610351562,25.299999237060547,-138.8000030517578,0.0,322.974,343.562,True,Zone B,B,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43699209,0x29acc09
+28,3,176.60000610351562,23.600000381469727,-175.1999969482422,0.0,345.385,372.213,True,Zone B,B,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43699258,0x29acc3a
+29,3,233.39999389648438,25.100000381469727,-185.10000610351562,0.0,386.446,380.005,True,Zone B,B,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43699307,0x29acc6b
+30,3,206.5,29.0,-225.3000030517578,0.0,367.0,411.646,True,Zone B,B,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43699356,0x29acc9c
+31,3,203.3000030517578,24.899999618530273,-184.1999969482422,0.0,364.686,379.297,True,Zone B,B,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43699405,0x29acccd
+32,4,124.4000015258789,22.93000030517578,-177.60000610351562,0.0,307.648,374.102,True,Zone B,B,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43699454,0x29accfe
+33,3,171.8000030517578,26.100000381469727,-206.60000610351562,0.0,341.915,396.927,True,Zone B,B,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43699503,0x29acd2f
+34,3,154.6999969482422,23.5,-187.5,0.0,329.553,381.894,True,Zone B,B,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43699552,0x29acd60
+35,5,144.7899932861328,31.739999771118164,-213.61000061035156,0.0,322.389,402.445,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43699601,0x29acd91
+36,5,148.0500030517578,28.579999923706055,-221.7100067138672,0.0,324.745,408.82,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43699650,0x29acdc2
+37,6,154.3300018310547,27.81999969482422,-233.32000732421875,0.0,329.285,417.959,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43699699,0x29acdf3
+38,6,171.52000427246094,29.360000610351562,-243.5399932861328,0.0,341.712,426.003,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43699748,0x29ace24
+39,7,194.47000122070312,30.649999618530273,-275.6000061035156,0.0,358.303,451.237,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43699797,0x29ace55
+40,6,188.22000122070312,31.18000030517578,-253.44000244140625,0.0,353.785,433.795,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43699846,0x29ace86
+41,6,175.14999389648438,31.100000381469727,-265.260009765625,0.0,344.336,443.098,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43699895,0x29aceb7
+42,6,158.22000122070312,30.100000381469727,-260.0199890136719,0.0,332.097,438.974,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43699944,0x29acee8
+43,6,145.0,27.5,-248.5,0.0,322.54,429.907,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43699993,0x29acf19
+44,6,127.5,24.100000381469727,-245.60000610351562,0.0,309.889,427.624,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43700042,0x29acf4a
+45,5,111.5999984741211,19.399999618530273,-248.8000030517578,0.0,298.395,430.143,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43700091,0x29acf7b
+46,5,100.30000305175781,16.5,-251.1999969482422,0.0,290.226,432.032,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43700140,0x29acfac
+47,5,89.0999984741211,13.699999809265137,-253.39999389648438,0.0,282.13,433.763,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43700189,0x29acfdd
+48,6,71.5,9.84000015258789,-257.0,0.0,269.406,436.597,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43700238,0x29ad00e
+49,6,56.04999923706055,6.0,-249.7100067138672,0.0,258.237,430.859,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43700287,0x29ad03f
+50,6,55.45000076293945,8.0600004196167,-231.85000610351562,0.0,257.803,416.802,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43700336,0x29ad070
+51,6,73.44999694824219,9.09000015258789,-231.6199951171875,0.0,270.816,416.621,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43700385,0x29ad0a1
+52,7,85.5,9.800000190734863,-212.60000610351562,0.0,279.527,401.65,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43700434,0x29ad0d2
+53,7,59.119998931884766,8.84000015258789,-208.89999389648438,0.0,260.457,398.738,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43700483,0x29ad103
+54,6,71.80000305175781,8.170000076293945,-179.8000030517578,0.0,269.623,375.833,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43700532,0x29ad134
+55,5,82.16999816894531,8.6899995803833,-190.6199951171875,0.0,277.12,384.35,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43700581,0x29ad165
+56,5,74.76000213623047,8.649999618530273,-199.72000122070312,0.0,271.763,391.512,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43700630,0x29ad196
+57,5,64.63999938964844,8.180000305175781,-192.02000427246094,0.0,264.447,385.452,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43700679,0x29ad1c7
+58,5,59.70000076293945,5.789999961853027,-262.70001220703125,0.0,260.876,441.083,True,Zone C,C,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43700728,0x29ad1f8
+59,10,-27.899999618530273,30.100000381469727,44.79999923706055,0.0,197.548,199.052,True,Zone D,D,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43700777,0x29ad229
+60,10,-49.5,33.5,78.5,0.0,181.933,172.527,True,Zone D,D,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43700826,0x29ad25a
+61,9,-69.69999694824219,33.79999923706055,54.20000076293945,0.0,167.331,191.653,True,Zone D,D,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43700875,0x29ad28b
+62,8,-54.20000076293945,30.799999237060547,40.79999923706055,0.0,178.536,202.2,True,Zone D,D,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43700924,0x29ad2bc
+63,8,-66.0,28.899999618530273,33.0,0.0,170.005,208.34,True,Zone D,D,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43700973,0x29ad2ed
+64,9,-88.63999938964844,32.599998474121094,39.099998474121094,0.0,153.639,203.538,True,Zone D,D,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43701022,0x29ad31e
+65,8,-107.43000030517578,34.20000076293945,46.86000061035156,0.0,140.055,197.431,True,Zone D,D,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43701071,0x29ad34f
+66,8,-119.08999633789062,35.310001373291016,54.0099983215332,0.0,131.626,191.803,True,Zone D,D,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43701120,0x29ad380
+67,9,-101.80000305175781,27.899999618530273,17.399999618530273,0.0,144.125,220.618,True,Zone D,D,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43701169,0x29ad3b1
+68,9,-79.19999694824219,20.799999237060547,3.5999999046325684,0.0,160.463,231.48,True,Zone D,D,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43701218,0x29ad3e2
+69,9,-84.4000015258789,18.600000381469727,-20.790000915527344,0.0,156.704,250.677,True,Zone D,D,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43701267,0x29ad413
+70,9,-95.5999984741211,14.800000190734863,-44.79999923706055,0.0,148.607,269.576,True,Zone D,D,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43701316,0x29ad444
+71,8,-102.44999694824219,14.800000190734863,-62.79999923706055,0.0,143.655,283.743,True,Zone D,D,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43701365,0x29ad475
+72,8,-99.4000015258789,19.799999237060547,-3.700000047683716,0.0,145.86,237.226,True,Zone D,D,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43701414,0x29ad4a6
+73,9,-126.69999694824219,30.200000762939453,26.399999618530273,0.0,126.124,213.534,True,Zone D,D,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43701463,0x29ad4d7
+74,9,-142.77999877929688,26.309999465942383,2.380000114440918,0.0,114.5,232.44,True,Zone D,D,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43701512,0x29ad508
+75,8,-145.8000030517578,28.139999389648438,21.799999237060547,0.0,112.317,217.155,True,Zone D,D,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43701561,0x29ad539
+76,8,-132.9600067138672,32.279998779296875,44.650001525878906,0.0,121.599,199.17,True,Zone D,D,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43701610,0x29ad56a
+77,8,-120.87999725341797,25.200000762939453,7.179999828338623,0.0,130.332,228.662,True,Zone D,D,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43701659,0x29ad59b
+78,9,-130.39999389648438,22.399999618530273,-27.100000381469727,0.0,123.45,255.644,True,Zone D,D,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43701708,0x29ad5cc
+79,9,-156.0,25.989999771118164,-23.100000381469727,0.0,104.943,252.496,True,Zone D,D,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43701757,0x29ad5fd
+80,8,-119.4000015258789,22.200000762939453,-9.399999618530273,0.0,131.402,241.712,True,Zone D,D,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43701806,0x29ad62e
+81,12,-9.0,28.200000762939453,89.5,0.0,211.212,163.869,True,Zone E,E,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43701855,0x29ad65f
+82,12,12.399999618530273,26.100000381469727,73.9000015258789,0.0,226.682,176.148,True,Zone E,E,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43701904,0x29ad690
+83,11,15.899999618530273,25.5,97.4000015258789,0.0,229.212,157.651,True,Zone E,E,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43701953,0x29ad6c1
+84,12,27.200000762939453,29.0,118.80000305175781,0.0,237.381,140.807,True,Zone E,E,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43702002,0x29ad6f2
+85,11,28.799999237060547,31.299999237060547,141.1999969482422,0.0,238.538,123.176,True,Zone E,E,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43702051,0x29ad723
+86,11,46.900001525878906,28.200000762939453,130.5,0.0,251.622,131.598,True,Zone E,E,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43702100,0x29ad754
+87,11,75.4000015258789,23.899999618530273,129.39999389648438,0.0,272.226,132.464,True,Zone E,E,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43702149,0x29ad785
+88,11,123.69000244140625,14.699999809265137,145.22999572753906,0.0,307.135,120.004,True,Zone E,E,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43702198,0x29ad7b6
+89,11,144.86000061035156,12.770000457763672,161.57000732421875,0.0,322.439,107.143,True,Zone E,E,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43702247,0x29ad7e7
+90,11,44.95000076293945,17.6200008392334,83.37000274658203,0.0,250.213,168.694,True,Zone E,E,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43702296,0x29ad818
+91,11,62.79999923706055,14.100000381469727,89.4000015258789,0.0,263.117,163.948,True,Zone E,E,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43702345,0x29ad849
+92,11,80.4000015258789,12.0,97.0999984741211,0.0,275.84,157.887,True,Zone E,E,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43702394,0x29ad87a
+93,11,101.23999786376953,8.960000038146973,104.33000183105469,0.0,290.906,152.196,True,Zone E,E,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43702443,0x29ad8ab
+94,11,119.4000015258789,6.400000095367432,113.2699966430664,0.0,304.034,145.16,True,Zone E,E,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43702492,0x29ad8dc
+95,11,138.75,7.289999961853027,116.30999755859375,0.0,318.022,142.767,True,Zone E,E,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43702541,0x29ad90d
+96,11,151.1999969482422,6.929999828338623,131.8000030517578,0.0,327.023,130.575,True,Zone E,E,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43702590,0x29ad93e
+97,11,168.41000366210938,7.039999961853027,144.97999572753906,0.0,339.464,120.201,True,Zone E,E,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43702639,0x29ad96f
+98,15,-80.19999694824219,34.70000076293945,202.8000030517578,0.0,159.74,74.691,True,Zone F,F,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43702688,0x29ad9a0
+99,15,-49.5,36.310001373291016,182.1999969482422,0.0,181.933,90.905,True,Zone F,F,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43702737,0x29ad9d1
+100,15,-15.600000381469727,34.5,168.1300048828125,0.0,206.44,101.98,True,Zone F,F,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43702786,0x29ada02
+101,13,8.930000305175781,33.25,163.52999877929688,0.0,224.173,105.6,True,Zone F,F,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43702835,0x29ada33
+102,15,-14.0,35.5,131.0,0.0,207.597,131.204,True,Zone F,F,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43702884,0x29ada64
+103,13,6.199999809265137,33.93000030517578,149.0,0.0,222.2,117.037,True,Zone F,F,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43702933,0x29ada95
+104,15,-50.0,35.5,123.4000015258789,0.0,181.572,137.186,True,Zone F,F,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43702982,0x29adac6
+105,14,-76.69999694824219,35.5,105.69999694824219,0.0,162.27,151.118,True,Zone F,F,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43703031,0x29adaf7
+106,15,-98.19999694824219,38.099998474121094,82.0999984741211,0.0,146.728,169.693,True,Zone F,F,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43703080,0x29adb28
+107,14,-69.19999694824219,36.400001525878906,156.60000610351562,0.0,167.692,111.055,True,Zone F,F,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43703129,0x29adb59
+108,15,-92.4000015258789,36.400001525878906,133.8000030517578,0.0,150.92,129.001,True,Zone F,F,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43703178,0x29adb8a
+109,14,-111.5,36.0,109.0999984741211,0.0,137.113,148.442,True,Zone F,F,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43703227,0x29adbbb
+110,13,-121.30000305175781,35.70000076293945,92.30000305175781,0.0,130.028,161.665,True,Zone F,F,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43703276,0x29adbec
+111,13,-115.5,33.79999923706055,143.89999389648438,0.0,134.221,121.051,True,Zone F,F,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43703325,0x29adc1d
+112,13,-77.5,35.0099983215332,175.8000030517578,0.0,161.692,95.943,True,Zone F,F,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43703374,0x29adc4e
+113,13,-124.19999694824219,36.79999923706055,74.19999694824219,0.0,127.932,175.911,True,Zone F,F,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43703423,0x29adc7f
+114,13,-116.88999938964844,35.18000030517578,128.97999572753906,0.0,133.216,132.794,True,Zone F,F,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43703472,0x29adcb0
+115,19,-174.39999389648438,34.70000076293945,108.5,0.0,91.641,148.914,True,Zone G,G,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43703521,0x29adce1
+116,19,-144.1999969482422,34.099998474121094,122.0999984741211,0.0,113.473,138.21,True,Zone G,G,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43703570,0x29add12
+117,19,-147.8000030517578,35.0,89.69999694824219,0.0,110.871,163.711,True,Zone G,G,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43703619,0x29add43
+118,19,-177.60000610351562,34.599998474121094,75.80000305175781,0.0,89.328,174.652,True,Zone G,G,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43703668,0x29add74
+119,19,-160.10000610351562,34.400001525878906,47.900001525878906,0.0,101.979,196.612,True,Zone G,G,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43703717,0x29adda5
+120,17,-142.39999389648438,35.599998474121094,65.30000305175781,0.0,114.775,182.917,True,Zone G,G,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43703766,0x29addd6
+121,19,-178.5,32.29999923706055,21.100000381469727,0.0,88.677,217.706,True,Zone G,G,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43703815,0x29ade07
+122,18,-191.39999389648438,30.200000762939453,-5.099999904632568,0.0,79.352,238.328,True,Zone G,G,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43703864,0x29ade38
+123,16,-173.1999969482422,29.799999237060547,-1.100000023841858,0.0,92.509,235.18,True,Zone G,G,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43703913,0x29ade69
+124,18,-215.3800048828125,28.56999969482422,-4.110000133514404,0.0,62.016,237.549,True,Zone G,G,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43703962,0x29ade9a
+125,18,-215.89999389648438,30.600000381469727,20.799999237060547,0.0,61.64,217.942,True,Zone G,G,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43704011,0x29adecb
+126,16,-227.4600067138672,27.440000534057617,8.420000076293945,0.0,53.284,227.686,True,Zone G,G,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43704060,0x29adefc
+127,16,-231.75,28.3799991607666,21.899999618530273,0.0,50.182,217.076,True,Zone G,G,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43704109,0x29adf2d
+128,16,-208.80999755859375,31.510000228881836,36.97999954223633,0.0,66.766,205.207,True,Zone G,G,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43704158,0x29adf5e
+129,16,-200.67999267578125,32.41999816894531,46.11000061035156,0.0,72.643,198.021,True,Zone G,G,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43704207,0x29adf8f
+130,17,-183.72999572753906,32.61000061035156,45.27000045776367,0.0,84.897,198.682,True,Zone G,G,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43704256,0x29adfc0
+131,16,-193.8000030517578,33.47999954223633,56.86000061035156,0.0,77.617,189.56,True,Zone G,G,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43704305,0x29adff1
+132,21,-211.3000030517578,26.399999618530273,-38.599998474121094,0.0,64.966,264.696,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43704354,0x29ae022
+133,21,-177.10000610351562,24.399999618530273,-53.29999923706055,0.0,89.69,276.266,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43704403,0x29ae053
+134,21,-126.5999984741211,16.799999237060547,-83.69999694824219,0.0,126.197,300.194,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43704452,0x29ae084
+135,21,-139.5,18.299999237060547,-122.30000305175781,0.0,116.871,330.575,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43704501,0x29ae0b5
+136,21,-161.89999389648438,19.200000762939453,-153.1999969482422,0.0,100.678,354.897,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43704550,0x29ae0e6
+137,21,-186.89999389648438,22.0,-108.0,0.0,82.605,319.32,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43704599,0x29ae117
+138,21,-209.0,24.799999237060547,-75.9000015258789,0.0,66.629,294.054,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43704648,0x29ae148
+139,20,-180.6999969482422,21.399999618530273,-81.19999694824219,0.0,87.087,298.226,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43704697,0x29ae179
+140,20,-161.6999969482422,21.100000381469727,-77.5,0.0,100.822,295.314,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43704746,0x29ae1aa
+141,20,-166.10000610351562,21.100000381469727,-92.0999984741211,0.0,97.642,306.805,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43704795,0x29ae1db
+142,20,-219.60000610351562,24.700000762939453,-101.5999984741211,0.0,58.966,314.283,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43704844,0x29ae20c
+143,20,-211.8000030517578,23.600000381469727,-112.19999694824219,0.0,64.604,322.626,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43704893,0x29ae23d
+144,20,-226.69000244140625,23.469999313354492,-116.56999969482422,0.0,53.84,326.065,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43704942,0x29ae26e
+145,20,-220.57000732421875,23.579999923706055,-129.42999267578125,0.0,58.264,336.187,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43704991,0x29ae29f
+146,20,-208.60000610351562,22.639999389648438,-137.6199951171875,0.0,66.918,342.634,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43705040,0x29ae2d0
+147,20,-193.3000030517578,20.200000762939453,-153.6999969482422,0.0,77.978,355.29,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43705089,0x29ae301
+148,20,-184.1999969482422,19.479999542236328,-139.6999969482422,0.0,84.557,344.271,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43705138,0x29ae332
+149,20,-167.39999389648438,18.93000030517578,-127.27999877929688,0.0,96.702,334.495,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43705187,0x29ae363
+150,20,-146.3000030517578,21.799999237060547,-45.099998474121094,0.0,111.955,269.812,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43705236,0x29ae394
+151,20,-101.5999984741211,12.670000076293945,-80.19999694824219,0.0,144.27,297.439,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43705285,0x29ae3c5
+152,20,-111.5999984741211,11.899999618530273,-104.30000305175781,0.0,137.04,316.408,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43705334,0x29ae3f6
+153,20,-99.8499984741211,10.770000457763672,-94.69999694824219,0.0,145.535,308.852,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43705383,0x29ae427
+154,20,-145.3000030517578,18.0,-62.20000076293945,0.0,112.678,283.271,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43705432,0x29ae458
+155,20,-129.10000610351562,17.100000381469727,-56.20000076293945,0.0,124.389,278.548,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43705481,0x29ae489
+156,20,-114.0999984741211,16.200000762939453,-50.70000076293945,0.0,135.233,274.219,True,Zone H,H,wiki zone monster roster joined to native spawn-list DIVISION_INDEX,43705530,0x29ae4ba
+157,22,-134.52000427246094,41.529998779296875,188.82000732421875,195.0,120.471,85.695,True,Field Boss (wiki top list),,wiki field boss + native division,43705579,0x29ae4eb
+158,23,-186.50999450683594,32.849998474121094,131.7899932861328,0.0,82.887,130.583,True,unlisted_in_wiki_cache,,no matching wiki zone monster for this division,43705628,0x29ae51c
+159,24,322.70001220703125,28.610000610351562,-111.2699966430664,0.0,451.002,321.894,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43705677,0x29ae54d
+160,24,279.8999938964844,26.100000381469727,-83.80000305175781,0.0,420.062,300.272,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43705726,0x29ae57e
+161,24,249.1999969482422,27.270000457763672,-120.22000122070312,0.0,397.868,328.938,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43705775,0x29ae5af
+162,24,254.3000030517578,25.100000381469727,-95.5,0.0,401.555,309.481,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43705824,0x29ae5e0
+163,24,278.1000061035156,27.399999618530273,-118.5,0.0,418.76,327.584,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43705873,0x29ae611
+164,24,288.20001220703125,23.950000762939453,-55.099998474121094,0.0,426.062,277.683,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43705922,0x29ae642
+165,24,304.79998779296875,25.799999237060547,-92.9000015258789,0.0,438.062,307.435,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43705971,0x29ae673
+166,24,303.29998779296875,28.600000381469727,-127.69999694824219,0.0,436.978,334.826,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43706020,0x29ae6a4
+167,24,267.5,21.700000762939453,-56.0,0.0,411.098,278.391,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43706069,0x29ae6d5
+168,24,235.0,19.100000381469727,-69.9000015258789,0.0,387.603,289.332,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43706118,0x29ae706
+169,24,220.3000030517578,19.299999237060547,-79.5999984741211,0.0,376.976,296.966,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43706167,0x29ae737
+170,24,286.8999938964844,27.600000381469727,-154.39999389648438,0.0,425.122,355.841,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43706216,0x29ae768
+171,24,265.8999938964844,26.299999237060547,-145.8000030517578,0.0,409.941,349.072,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43706265,0x29ae799
+172,24,202.39999389648438,23.799999237060547,-109.80000305175781,0.0,364.036,320.737,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43706314,0x29ae7ca
+173,24,215.8000030517578,25.0,-145.5,0.0,373.723,348.836,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43706363,0x29ae7fb
+174,24,244.89999389648438,27.5,-160.1999969482422,0.0,394.76,360.406,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43706412,0x29ae82c
+175,24,263.3999938964844,29.0,-204.0,0.0,408.134,394.881,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43706461,0x29ae85d
+176,24,229.8000030517578,27.299999237060547,-212.3000030517578,0.0,383.844,401.414,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43706510,0x29ae88e
+177,24,175.66000366210938,26.299999237060547,-149.9199981689453,0.0,344.705,352.315,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43706559,0x29ae8bf
+178,24,168.3000030517578,25.600000381469727,-119.0,0.0,339.384,327.978,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43706608,0x29ae8f0
+179,24,147.10000610351562,28.299999237060547,-101.19999694824219,0.0,324.059,313.968,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43706657,0x29ae921
+180,24,124.41000366210938,27.59000015258789,-113.83000183105469,0.0,307.656,323.909,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43706706,0x29ae952
+181,24,176.5,22.200000762939453,-92.4000015258789,0.0,345.312,307.041,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43706755,0x29ae983
+182,24,117.30000305175781,27.600000381469727,-144.5,0.0,302.516,348.049,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43706804,0x29ae9b4
+183,24,145.60000610351562,25.299999237060547,-138.8000030517578,0.0,322.974,343.562,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43706853,0x29ae9e5
+184,24,176.60000610351562,23.600000381469727,-175.1999969482422,0.0,345.385,372.213,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43706902,0x29aea16
+185,24,233.39999389648438,25.100000381469727,-185.10000610351562,0.0,386.446,380.005,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43706951,0x29aea47
+186,24,206.5,29.0,-225.3000030517578,0.0,367.0,411.646,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43707000,0x29aea78
+187,24,203.3000030517578,24.899999618530273,-184.1999969482422,0.0,364.686,379.297,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43707049,0x29aeaa9
+188,24,124.4000015258789,22.93000030517578,-177.60000610351562,0.0,307.648,374.102,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43707098,0x29aeada
+189,24,171.8000030517578,26.100000381469727,-206.60000610351562,0.0,341.915,396.927,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43707147,0x29aeb0b
+190,24,154.6999969482422,23.5,-187.5,0.0,329.553,381.894,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43707196,0x29aeb3c
+191,24,144.7899932861328,31.739999771118164,-213.61000061035156,0.0,322.389,402.445,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43707245,0x29aeb6d
+192,24,154.3300018310547,27.81999969482422,-233.32000732421875,0.0,329.285,417.959,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43707294,0x29aeb9e
+193,24,194.47000122070312,30.649999618530273,-275.6000061035156,0.0,358.303,451.237,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43707343,0x29aebcf
+194,24,188.22000122070312,31.18000030517578,-253.44000244140625,0.0,353.785,433.795,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43707392,0x29aec00
+195,24,158.22000122070312,30.100000381469727,-260.0199890136719,0.0,332.097,438.974,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43707441,0x29aec31
+196,24,127.5,24.100000381469727,-245.60000610351562,0.0,309.889,427.624,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43707490,0x29aec62
+197,24,89.0999984741211,13.699999809265137,-253.39999389648438,0.0,282.13,433.763,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43707539,0x29aec93
+198,24,56.04999923706055,6.0,-249.7100067138672,0.0,258.237,430.859,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43707588,0x29aecc4
+199,24,73.44999694824219,9.09000015258789,-231.6199951171875,0.0,270.816,416.621,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43707637,0x29aecf5
+200,24,85.5,9.800000190734863,-212.60000610351562,0.0,279.527,401.65,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43707686,0x29aed26
+201,24,59.119998931884766,8.84000015258789,-208.89999389648438,0.0,260.457,398.738,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43707735,0x29aed57
+202,24,82.16999816894531,8.6899995803833,-190.6199951171875,0.0,277.12,384.35,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43707784,0x29aed88
+203,24,-27.899999618530273,30.100000381469727,44.79999923706055,0.0,197.548,199.052,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43707833,0x29aedb9
+204,24,-49.5,33.5,78.5,0.0,181.933,172.527,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43707882,0x29aedea
+205,24,-69.69999694824219,33.79999923706055,54.20000076293945,0.0,167.331,191.653,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43707931,0x29aee1b
+206,24,-54.20000076293945,30.799999237060547,40.79999923706055,0.0,178.536,202.2,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43707980,0x29aee4c
+207,24,-88.63999938964844,32.599998474121094,39.099998474121094,0.0,153.639,203.538,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43708029,0x29aee7d
+208,24,-119.08999633789062,35.310001373291016,54.0099983215332,0.0,131.626,191.803,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43708078,0x29aeeae
+209,24,-101.80000305175781,27.899999618530273,17.399999618530273,0.0,144.125,220.618,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43708127,0x29aeedf
+210,24,-79.19999694824219,20.799999237060547,3.5999999046325684,0.0,160.463,231.48,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43708176,0x29aef10
+211,24,-84.4000015258789,18.600000381469727,-20.790000915527344,0.0,156.704,250.677,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43708225,0x29aef41
+212,24,-95.5999984741211,14.800000190734863,-44.79999923706055,0.0,148.607,269.576,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43708274,0x29aef72
+213,24,-102.44999694824219,14.800000190734863,-62.79999923706055,0.0,143.655,283.743,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43708323,0x29aefa3
+214,24,-99.4000015258789,19.799999237060547,-3.700000047683716,0.0,145.86,237.226,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43708372,0x29aefd4
+215,24,-126.69999694824219,30.200000762939453,26.399999618530273,0.0,126.124,213.534,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43708421,0x29af005
+216,24,-142.77999877929688,26.309999465942383,2.380000114440918,0.0,114.5,232.44,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43708470,0x29af036
+217,24,-145.8000030517578,28.139999389648438,21.799999237060547,0.0,112.317,217.155,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43708519,0x29af067
+218,24,-130.39999389648438,22.399999618530273,-27.100000381469727,0.0,123.45,255.644,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43708568,0x29af098
+219,24,-156.0,25.989999771118164,-23.100000381469727,0.0,104.943,252.496,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43708617,0x29af0c9
+220,24,-119.4000015258789,22.200000762939453,-9.399999618530273,0.0,131.402,241.712,True,Zones A-D (shared division; exact zone not resolved),A;B;C;D,division shared by multiple wiki zones' monsters,43708666,0x29af0fa
+221,25,-9.0,28.200000762939453,89.5,0.0,211.212,163.869,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43708715,0x29af12b
+222,25,12.399999618530273,26.100000381469727,73.9000015258789,0.0,226.682,176.148,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43708764,0x29af15c
+223,25,27.200000762939453,29.0,118.80000305175781,0.0,237.381,140.807,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43708813,0x29af18d
+224,25,46.900001525878906,28.200000762939453,130.5,0.0,251.622,131.598,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43708862,0x29af1be
+225,25,75.4000015258789,23.899999618530273,129.39999389648438,0.0,272.226,132.464,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43708911,0x29af1ef
+226,25,123.69000244140625,14.699999809265137,145.22999572753906,0.0,307.135,120.004,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43708960,0x29af220
+227,25,144.86000061035156,12.770000457763672,161.57000732421875,0.0,322.439,107.143,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43709009,0x29af251
+228,25,62.79999923706055,14.100000381469727,89.4000015258789,0.0,263.117,163.948,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43709058,0x29af282
+229,25,80.4000015258789,12.0,97.0999984741211,0.0,275.84,157.887,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43709107,0x29af2b3
+230,25,119.4000015258789,6.400000095367432,113.2699966430664,0.0,304.034,145.16,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43709156,0x29af2e4
+231,25,151.1999969482422,6.929999828338623,131.8000030517578,0.0,327.023,130.575,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43709205,0x29af315
+232,25,168.41000366210938,7.039999961853027,144.97999572753906,0.0,339.464,120.201,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43709254,0x29af346
+233,25,-80.19999694824219,34.70000076293945,202.8000030517578,0.0,159.74,74.691,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43709303,0x29af377
+234,25,-49.5,36.310001373291016,182.1999969482422,0.0,181.933,90.905,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43709352,0x29af3a8
+235,25,-15.600000381469727,34.5,168.1300048828125,0.0,206.44,101.98,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43709401,0x29af3d9
+236,25,-14.0,35.5,131.0,0.0,207.597,131.204,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43709450,0x29af40a
+237,25,-50.0,35.5,123.4000015258789,0.0,181.572,137.186,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43709499,0x29af43b
+238,25,-76.69999694824219,35.5,105.69999694824219,0.0,162.27,151.118,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43709548,0x29af46c
+239,25,-98.19999694824219,38.099998474121094,82.0999984741211,0.0,146.728,169.693,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43709597,0x29af49d
+240,25,-69.19999694824219,36.400001525878906,156.60000610351562,0.0,167.692,111.055,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43709646,0x29af4ce
+241,25,-92.4000015258789,36.400001525878906,133.8000030517578,0.0,150.92,129.001,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43709695,0x29af4ff
+242,25,-111.5,36.0,109.0999984741211,0.0,137.113,148.442,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43709744,0x29af530
+243,25,-121.30000305175781,35.70000076293945,92.30000305175781,0.0,130.028,161.665,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43709793,0x29af561
+244,25,-115.5,33.79999923706055,143.89999389648438,0.0,134.221,121.051,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43709842,0x29af592
+245,25,-77.5,35.0099983215332,175.8000030517578,0.0,161.692,95.943,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43709891,0x29af5c3
+246,25,-174.39999389648438,34.70000076293945,108.5,0.0,91.641,148.914,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43709940,0x29af5f4
+247,25,-144.1999969482422,34.099998474121094,122.0999984741211,0.0,113.473,138.21,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43709989,0x29af625
+248,25,-147.8000030517578,35.0,89.69999694824219,0.0,110.871,163.711,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43710038,0x29af656
+249,25,-177.60000610351562,34.599998474121094,75.80000305175781,0.0,89.328,174.652,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43710087,0x29af687
+250,25,-160.10000610351562,34.400001525878906,47.900001525878906,0.0,101.979,196.612,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43710136,0x29af6b8
+251,25,-142.39999389648438,35.599998474121094,65.30000305175781,0.0,114.775,182.917,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43710185,0x29af6e9
+252,25,-178.5,32.29999923706055,21.100000381469727,0.0,88.677,217.706,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43710234,0x29af71a
+253,25,-191.39999389648438,30.200000762939453,-5.099999904632568,0.0,79.352,238.328,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43710283,0x29af74b
+254,25,-173.1999969482422,29.799999237060547,-1.100000023841858,0.0,92.509,235.18,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43710332,0x29af77c
+255,25,-215.3800048828125,28.56999969482422,-4.110000133514404,0.0,62.016,237.549,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43710381,0x29af7ad
+256,25,-215.89999389648438,30.600000381469727,20.799999237060547,0.0,61.64,217.942,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43710430,0x29af7de
+257,25,-231.75,28.3799991607666,21.899999618530273,0.0,50.182,217.076,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43710479,0x29af80f
+258,25,-208.80999755859375,31.510000228881836,36.97999954223633,0.0,66.766,205.207,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43710528,0x29af840
+259,25,-183.72999572753906,32.61000061035156,45.27000045776367,0.0,84.897,198.682,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43710577,0x29af871
+260,25,-193.8000030517578,33.47999954223633,56.86000061035156,0.0,77.617,189.56,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43710626,0x29af8a2
+261,25,-211.3000030517578,26.399999618530273,-38.599998474121094,0.0,64.966,264.696,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43710675,0x29af8d3
+262,25,-177.10000610351562,24.399999618530273,-53.29999923706055,0.0,89.69,276.266,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43710724,0x29af904
+263,25,-126.5999984741211,16.799999237060547,-83.69999694824219,0.0,126.197,300.194,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43710773,0x29af935
+264,25,-139.5,18.299999237060547,-122.30000305175781,0.0,116.871,330.575,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43710822,0x29af966
+265,25,-161.89999389648438,19.200000762939453,-153.1999969482422,0.0,100.678,354.897,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43710871,0x29af997
+266,25,-186.89999389648438,22.0,-108.0,0.0,82.605,319.32,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43710920,0x29af9c8
+267,25,-209.0,24.799999237060547,-75.9000015258789,0.0,66.629,294.054,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43710969,0x29af9f9
+268,25,-180.6999969482422,21.399999618530273,-81.19999694824219,0.0,87.087,298.226,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43711018,0x29afa2a
+269,25,-166.10000610351562,21.100000381469727,-92.0999984741211,0.0,97.642,306.805,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43711067,0x29afa5b
+270,25,-219.60000610351562,24.700000762939453,-101.5999984741211,0.0,58.966,314.283,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43711116,0x29afa8c
+271,25,-226.69000244140625,23.469999313354492,-116.56999969482422,0.0,53.84,326.065,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43711165,0x29afabd
+272,25,-208.60000610351562,22.639999389648438,-137.6199951171875,0.0,66.918,342.634,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43711214,0x29afaee
+273,25,-193.3000030517578,20.200000762939453,-153.6999969482422,0.0,77.978,355.29,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43711263,0x29afb1f
+274,25,-184.1999969482422,19.479999542236328,-139.6999969482422,0.0,84.557,344.271,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43711312,0x29afb50
+275,25,-167.39999389648438,18.93000030517578,-127.27999877929688,0.0,96.702,334.495,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43711361,0x29afb81
+276,25,-111.5999984741211,11.899999618530273,-104.30000305175781,0.0,137.04,316.408,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43711410,0x29afbb2
+277,25,-145.3000030517578,18.0,-62.20000076293945,0.0,112.678,283.271,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43711459,0x29afbe3
+278,25,-114.0999984741211,16.200000762939453,-50.70000076293945,0.0,135.233,274.219,True,Zones E-H (shared division; exact zone not resolved),E;F;G;H,division shared by multiple wiki zones' monsters,43711508,0x29afc14

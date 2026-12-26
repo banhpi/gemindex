@@ -1,0 +1,372 @@
+{
+  "validator": "GEM Index data integrity framework",
+  "schema_version": 1,
+  "generated_at": "2026-12-19T13:34:27.925086+00:00",
+  "status": "PASS_WITH_NOT_TESTABLE_CHECKS",
+  "inventory": [
+    {
+      "domain": "Items",
+      "path": "data/gem_loot_finder.json",
+      "format": "JSON",
+      "record_count": 1105,
+      "primary_identifier": "id (export alias for ITEM_INDEX)",
+      "relation_fields": [
+        "drops_from",
+        "set_index",
+        "set_key",
+        "is_codex_piece"
+      ],
+      "data_class": "populated plus schema-only stat/set fields",
+      "limitations": [
+        "stat/equipment/set values are null or empty"
+      ]
+    },
+    {
+      "domain": "Monsters",
+      "path": "data/gem_loot_finder.json",
+      "format": "JSON",
+      "record_count": 1303,
+      "primary_identifier": "id (MONSTER_INDEX)",
+      "relation_fields": [
+        "drops",
+        "drop_rates",
+        "verified_map_locations"
+      ],
+      "data_class": "populated and derived projections",
+      "limitations": [
+        "different project projections have different counts"
+      ]
+    },
+    {
+      "domain": "Drops",
+      "path": "GEM_monster_drops(Monster drops).csv",
+      "format": "CSV",
+      "record_count": 32685,
+      "primary_identifier": "Monster ID + Item ID relation",
+      "relation_fields": [
+        "Monster ID",
+        "Item ID",
+        "Drop rate %",
+        "Grade"
+      ],
+      "data_class": "populated authoritative project input",
+      "limitations": [
+        "not a native cDropTable row export"
+      ]
+    },
+    {
+      "domain": "Maps",
+      "path": "data/gem_loot_finder.json",
+      "format": "JSON",
+      "record_count": 63,
+      "primary_identifier": "world_key / id",
+      "relation_fields": [
+        "world_key",
+        "monsters",
+        "verified_monsters",
+        "monster_count"
+      ],
+      "data_class": "populated metadata plus manually verified subset",
+      "limitations": [
+        "109 verified monster-map links; full spawn rows unavailable"
+      ]
+    },
+    {
+      "domain": "Characters",
+      "path": "data/character_phase1_schema.json; static/data/character_assets_preview.json",
+      "format": "JSON schema and preview manifest",
+      "record_count": 0,
+      "primary_identifier": "CHARACTER_INDEX (schema-only)",
+      "relation_fields": [
+        "STANCE_INDEX",
+        "CHARACTER_CODE",
+        "asset_key (preview only)"
+      ],
+      "data_class": "schema-only plus separate derived icon preview",
+      "limitations": [
+        "no populated character definition rows; preview is not a resource-table join"
+      ]
+    },
+    {
+      "domain": "Stances",
+      "path": "data/character_phase1_schema.json",
+      "format": "JSON schema",
+      "record_count": 0,
+      "primary_identifier": "STANCE_INDEX (schema-only)",
+      "relation_fields": [
+        "SKILL_INDEX",
+        "PASSIVE_SKILL_INDEX",
+        "SKILL_INDEX_01..05"
+      ],
+      "data_class": "schema-only",
+      "limitations": [
+        "no populated stance rows or STANCE_ICON_ASSETKEY values"
+      ]
+    },
+    {
+      "domain": "Skills",
+      "path": "data/character_phase1_schema.json",
+      "format": "JSON schema",
+      "record_count": 0,
+      "primary_identifier": "SKILL_INDEX (schema-only)",
+      "relation_fields": [
+        "SKILL_LEVEL_INDEX",
+        "SKILL_ABILITYVALUE_INDEX",
+        "SKILL_ABILITY_INDEX"
+      ],
+      "data_class": "schema-only",
+      "limitations": [
+        "no populated skill/resource rows or SKILL_ICON_ASSETKEY values"
+      ]
+    },
+    {
+      "domain": "Sets",
+      "path": "data/phase11_relationship_completion.md; data/gem_loot_finder.json",
+      "format": "Markdown evidence and JSON placeholder fields",
+      "record_count": 0,
+      "primary_identifier": "SET_INDEX + SET_KEY (schema-only)",
+      "relation_fields": [
+        "set_index",
+        "set_key",
+        "set_bonuses"
+      ],
+      "data_class": "schema-only",
+      "limitations": [
+        "no populated membership/effect rows; SET_KEY selection unresolved"
+      ]
+    },
+    {
+      "domain": "Localization",
+      "path": "data/character_phase1_schema.json; data/reports/MONSTER_NAME_ID_MAPPING.md",
+      "format": "JSON schema and Markdown evidence",
+      "record_count": 0,
+      "primary_identifier": "STRKEY (schema-only)",
+      "relation_fields": [
+        "*_STRKEY",
+        "KO_KR",
+        "EN_US"
+      ],
+      "data_class": "schema-only in current project export",
+      "limitations": [
+        "locale rows and build availability are not complete"
+      ]
+    },
+    {
+      "domain": "Monster-map manual evidence",
+      "path": "data/monster_map_exact.json",
+      "format": "JSON",
+      "record_count": 17,
+      "primary_identifier": "region id / monster_id within verified region",
+      "relation_fields": [
+        "world_key",
+        "monster_id",
+        "status",
+        "source_image"
+      ],
+      "data_class": "manually verified derived relationship",
+      "limitations": [
+        "subset only; candidate lists must not be treated as verified edges"
+      ]
+    }
+  ],
+  "source_shapes": {
+    "data/gem_loot_finder.json": {
+      "path": "data\\gem_loot_finder.json",
+      "format": "JSON",
+      "collections": {
+        "items": 1105,
+        "monsters": 1303,
+        "maps": 63,
+        "monster_codex": 473
+      }
+    },
+    "gem_entities.json": {
+      "path": "gem_entities.json",
+      "format": "JSON",
+      "collections": {
+        "items": 2969,
+        "monsters": 1202,
+        "maps": 63
+      }
+    },
+    "gem_loot_guide.json": {
+      "path": "gem_loot_guide.json",
+      "format": "JSON",
+      "collections": {
+        "items": 1105,
+        "drops": 9953
+      }
+    },
+    "data/monster_map_exact.json": {
+      "path": "data\\monster_map_exact.json",
+      "format": "JSON",
+      "collections": {
+        "regions": 17
+      }
+    },
+    "static/data/character_assets_preview.json": {
+      "path": "static\\data\\character_assets_preview.json",
+      "format": "JSON",
+      "collections": {
+        "characters": 170
+      }
+    }
+  },
+  "identifier_checks": [
+    {
+      "name": "ITEM_INDEX",
+      "status": "PASS",
+      "rows": 1105,
+      "missing": 0,
+      "malformed": [],
+      "duplicate_ids": [],
+      "conflicting_ids": []
+    },
+    {
+      "name": "MONSTER_INDEX",
+      "status": "PASS",
+      "rows": 1303,
+      "missing": 0,
+      "malformed": [],
+      "duplicate_ids": [],
+      "conflicting_ids": []
+    },
+    {
+      "name": "MAP_INDEX",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    },
+    {
+      "name": "WORLD_KEY",
+      "status": "PASS",
+      "rows": 63,
+      "missing": 0,
+      "malformed": [],
+      "duplicate_ids": [],
+      "conflicting_ids": []
+    },
+    {
+      "name": "CHARACTER_INDEX",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    },
+    {
+      "name": "STANCE_INDEX",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    },
+    {
+      "name": "SKILL_INDEX",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    },
+    {
+      "name": "Item set key (SET_INDEX, SET_KEY)",
+      "status": "NOT_TESTABLE",
+      "reason": "Composite-key fields exist in the schema but all supplied values are null or empty.",
+      "fields": [
+        "set_index",
+        "set_key"
+      ]
+    },
+    {
+      "name": "cDropTable (DROP_INDEX, SUB_KEY)",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    },
+    {
+      "name": "cLevelDropTable (LEVEL_INDEX, MONSTER_GRADE_TYPE)",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    },
+    {
+      "name": "cMonsterSpawnTable (MAP_INDEX, SPAWN_INDEX)",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    },
+    {
+      "name": "cMonsterSpawnListTable (MAP_INDEX, SPAWN_LIST_INDEX)",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    },
+    {
+      "name": "cCharacterBasicStatus (CHARACTER_INDEX, SKILL_INDEX_KEY)",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    },
+    {
+      "name": "cCharacterLevelTable (CHARACTER_INDEX, TIER_TYPE)",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    },
+    {
+      "name": "cCharLimitTable (CHAR_LIMIT_INDEX, CHAR_LIMIT_KEY)",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    },
+    {
+      "name": "cSkillLevelTable (SKILL_INDEX, SKILL_LEVEL_INDEX)",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    },
+    {
+      "name": "cSkillUpgradeTable (SKILL_LEVEL_INDEX, REQUIRE_CHARACTER_LEVEL)",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    }
+  ],
+  "relationship_checks": [
+    {
+      "name": "Monster -> Drop -> Item",
+      "status": "PASS",
+      "monster_count": 1303,
+      "item_count": 1105,
+      "missing_item_references": []
+    },
+    {
+      "name": "Item -> Monster inverse",
+      "status": "PASS",
+      "missing_monster_references": [],
+      "inverse_mismatches": []
+    },
+    {
+      "name": "Monster -> Map verified locations",
+      "status": "PASS",
+      "verified_edge_count": 109,
+      "missing_map_references": []
+    },
+    {
+      "name": "Monster Piece -> Owner Monster",
+      "status": "PASS",
+      "codex_count": 473,
+      "missing_owner_references": []
+    },
+    {
+      "name": "Character -> Stance",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows for the required source and target domains."
+    },
+    {
+      "name": "Stance -> Skill",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows for the required source and target domains."
+    },
+    {
+      "name": "Skill -> Ability Value",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows for the required source and target domains."
+    },
+    {
+      "name": "Ability Value -> Ability",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows for the required source and target domains."
+    },
+    {
+      "name": "Item -> Set Effect",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows for the required source and target domains."
+    }
+  ],
+  "not_testable_count": 19,
+  "failure_count": 0
+}

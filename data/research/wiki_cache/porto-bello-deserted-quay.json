@@ -1,0 +1,697 @@
+{
+  "id": "w20",
+  "name": "Porto Bello, Deserted Quay",
+  "kind": "field",
+  "area": "",
+  "slug": "porto-bello-deserted-quay",
+  "level_range": "68 ~ LV.72",
+  "region": "The Port of Coimbra",
+  "zone_images": [
+    "/img/mapzones/portobellobattle_01.webp"
+  ],
+  "art": "/img/maps/portobellobattle_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_TortoiseCannon_Normal.webp",
+      "grade": "Normal",
+      "level": 68,
+      "internal_name": "MONSTER_NAME_77"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Tortoise_Normal.webp",
+      "grade": "Normal",
+      "level": 68,
+      "internal_name": "MONSTER_NAME_102"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_TortoiseArmed_Normal.webp",
+      "grade": "Normal",
+      "level": 69,
+      "internal_name": "MONSTER_NAME_78"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Tortoise_Normal.webp",
+      "grade": "Normal",
+      "level": 70,
+      "internal_name": "MONSTER_NAME_101"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Wahlanche_FieldBoss.webp",
+      "grade": "Field Boss",
+      "level": 72,
+      "internal_name": "MONSTER_NAME_240"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Porto Bello, Deserted Quay Zone A",
+      "level_range": "68 ~ 68",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_102",
+          "name": "Corrupted Stoneshell Turtle",
+          "image": "/img/monsters/SPR_Icon_MON_Tortoise_Normal.webp",
+          "level": 68,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010820001",
+            "4010110014",
+            "4010230011",
+            "4010320012",
+            "4010740006",
+            "4070140004",
+            "4051810001",
+            "4051820001",
+            "4070140011",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4021220001",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_116",
+          "name": "Elite Imagnon",
+          "image": "/img/monsters/SPR_Icon_MON_Imanon_Normal.webp",
+          "level": 68,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010820001",
+            "4010140014",
+            "4010220013",
+            "4010330011",
+            "4010530011",
+            "4010510011",
+            "4010610012",
+            "4010710012",
+            "4070210211",
+            "4070210212",
+            "4070141002",
+            "4021230001",
+            "4070120003",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_77",
+          "name": "Self-Propelled Turtle",
+          "image": "/img/monsters/SPR_Icon_MON_TortoiseCannon_Normal.webp",
+          "level": 68,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140011",
+            "4051820001",
+            "4010820001",
+            "4010110013",
+            "4010110014",
+            "4010230011",
+            "4010320012",
+            "4010740006",
+            "4070140004",
+            "4051810001",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4021220001",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Porto Bello, Deserted Quay Zone B",
+      "level_range": "68 ~ 69",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_102",
+          "name": "Corrupted Stoneshell Turtle",
+          "image": "/img/monsters/SPR_Icon_MON_Tortoise_Normal.webp",
+          "level": 68,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140011",
+            "4051820001",
+            "4010820001",
+            "4010110014",
+            "4010230011",
+            "4010320012",
+            "4010740006",
+            "4070140004",
+            "4051810001",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4021220001",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_116",
+          "name": "Elite Imagnon",
+          "image": "/img/monsters/SPR_Icon_MON_Imanon_Normal.webp",
+          "level": 68,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010820001",
+            "4010140014",
+            "4010220013",
+            "4010330011",
+            "4010530011",
+            "4010510011",
+            "4010610012",
+            "4010710012",
+            "4070210211",
+            "4070210212",
+            "4070141002",
+            "4021230001",
+            "4070120003",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_78",
+          "name": "Steel Self-Propelled Turtle",
+          "image": "/img/monsters/SPR_Icon_MON_TortoiseArmed_Normal.webp",
+          "level": 69,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010210003",
+            "4010820001",
+            "4010120007",
+            "4010120013",
+            "4010210011",
+            "4010420014",
+            "4010430011",
+            "4010840006",
+            "4051410001",
+            "4051410002",
+            "4050710001",
+            "4050210001",
+            "4070130004",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Porto Bello, Deserted Quay Zone C",
+      "level_range": "68 ~ 70",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_102",
+          "name": "Corrupted Stoneshell Turtle",
+          "image": "/img/monsters/SPR_Icon_MON_Tortoise_Normal.webp",
+          "level": 68,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140011",
+            "4051820001",
+            "4010820001",
+            "4010110014",
+            "4010230011",
+            "4010320012",
+            "4010740006",
+            "4070140004",
+            "4051810001",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4021220001",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_116",
+          "name": "Elite Imagnon",
+          "image": "/img/monsters/SPR_Icon_MON_Imanon_Normal.webp",
+          "level": 68,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010820001",
+            "4010140014",
+            "4010220013",
+            "4010330011",
+            "4010530011",
+            "4010510011",
+            "4010610012",
+            "4010710012",
+            "4070210211",
+            "4070210212",
+            "4070141002",
+            "4021230001",
+            "4070120003",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_78",
+          "name": "Steel Self-Propelled Turtle",
+          "image": "/img/monsters/SPR_Icon_MON_TortoiseArmed_Normal.webp",
+          "level": 69,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010210003",
+            "4010820001",
+            "4010120007",
+            "4010120013",
+            "4010210011",
+            "4010420014",
+            "4010430011",
+            "4010840006",
+            "4051410001",
+            "4051410002",
+            "4050710001",
+            "4050210001",
+            "4070130004",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_101",
+          "name": "Stoneshell Turtle",
+          "image": "/img/monsters/SPR_Icon_MON_Tortoise_Normal.webp",
+          "level": 70,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010820001",
+            "4010120007",
+            "4010120013",
+            "4010210003",
+            "4010210011",
+            "4010420014",
+            "4010430011",
+            "4010840006",
+            "4051410001",
+            "4051410002",
+            "4050710001",
+            "4050210001",
+            "4070130004",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "internal_name": "MONSTER_NAME_240",
+      "name": "Balanche",
+      "image": "/img/monsters/SPR_Icon_MON_Wahlanche_FieldBoss.webp",
+      "level": 72,
+      "type": "Field Boss",
+      "role": "boss"
+    }
+  ],
+  "drops": [
+    {
+      "item_id": "4070140011",
+      "item_name": "Orb of Fire Piece",
+      "image": "/img/items/4070140011.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Deserted Quay Zone B, Deserted Quay Zone C, Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010740006",
+      "item_name": "Checkmate Necklace",
+      "image": "/img/items/4010740006.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140004",
+      "item_name": "Idge Weapon Blueprint Piece",
+      "image": "/img/items/4070140004.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010140014",
+      "item_name": "Ghost Supporter Book",
+      "image": "/img/items/4010140014.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070141002",
+      "item_name": "Stance Book Piece (Scout)",
+      "image": "/img/items/4070141002.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010840006",
+      "item_name": "Le Noir Ring",
+      "image": "/img/items/4010840006.webp",
+      "zones": "Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010230011",
+      "item_name": "Crimal Metallic Suit",
+      "image": "/img/items/4010230011.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010330011",
+      "item_name": "Elite Bristia Belt",
+      "image": "/img/items/4010330011.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010530011",
+      "item_name": "Mystic Boots",
+      "image": "/img/items/4010530011.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4021230001",
+      "item_name": "Expert EXP Card",
+      "image": "/img/items/4021230001.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010430011",
+      "item_name": "Gloves of Ancient Magician",
+      "image": "/img/items/4010430011.webp",
+      "zones": "Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130004",
+      "item_name": "Relic Piece",
+      "image": "/img/items/4070130004.webp",
+      "zones": "Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051820001",
+      "item_name": "Shiny Lupino's Egg",
+      "image": "/img/items/4051820001.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Deserted Quay Zone B, Deserted Quay Zone C, Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820001",
+      "item_name": "Pioneer Magic Ring",
+      "image": "/img/items/4010820001.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320012",
+      "item_name": "Experimental Magic Belt",
+      "image": "/img/items/4010320012.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120001",
+      "item_name": "Etretanium",
+      "image": "/img/items/4070120001.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120002",
+      "item_name": "Satin",
+      "image": "/img/items/4070120002.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120003",
+      "item_name": "Ingot",
+      "image": "/img/items/4070120003.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4021220001",
+      "item_name": "Squire EXP Card",
+      "image": "/img/items/4021220001.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220013",
+      "item_name": "Alegrias",
+      "image": "/img/items/4010220013.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010120007",
+      "item_name": "Crescemento Shotgun",
+      "image": "/img/items/4010120007.webp",
+      "zones": "Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010120013",
+      "item_name": "Staff De Savio",
+      "image": "/img/items/4010120013.webp",
+      "zones": "Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420014",
+      "item_name": "Charming Gloves of Nomadic Merchant",
+      "image": "/img/items/4010420014.webp",
+      "zones": "Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010210003",
+      "item_name": "Novice Shirt",
+      "image": "/img/items/4010210003.webp",
+      "zones": "Porto Bello, Deserted Quay Zone B, Deserted Quay Zone C, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110014",
+      "item_name": "Low-end Drum",
+      "image": "/img/items/4010110014.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051810001",
+      "item_name": "Lupino's Egg",
+      "image": "/img/items/4051810001.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110002",
+      "item_name": "Medium HP Potion",
+      "image": "/img/items/4020110002.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050310001",
+      "item_name": "Shiny Armor Enhance Stone",
+      "image": "/img/items/4050310001.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510011",
+      "item_name": "Shabby Boots",
+      "image": "/img/items/4010510011.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610012",
+      "item_name": "Yellow Square Earring",
+      "image": "/img/items/4010610012.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710012",
+      "item_name": "Diamond Necklace",
+      "image": "/img/items/4010710012.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070210211",
+      "item_name": "Silver Bar",
+      "image": "/img/items/4070210211.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070210212",
+      "item_name": "Gold Bar",
+      "image": "/img/items/4070210212.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A, Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110013",
+      "item_name": "Practice Staff",
+      "image": "/img/items/4010110013.webp",
+      "zones": "Porto Bello, Deserted Quay Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210011",
+      "item_name": "Low-end Metal Armor",
+      "image": "/img/items/4010210011.webp",
+      "zones": "Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410001",
+      "item_name": "Combat Book",
+      "image": "/img/items/4051410001.webp",
+      "zones": "Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410002",
+      "item_name": "Book of Ancient Era",
+      "image": "/img/items/4051410002.webp",
+      "zones": "Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "Porto Bello, Deserted Quay Zone B, Porto Bello, Deserted Quay Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110003",
+      "item_name": "Large HP Potion",
+      "image": "/img/items/4020110003.webp",
+      "zones": "Porto Bello, Deserted Quay Zone C",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/porto-bello-deserted-quay/",
+  "fetched_at": "2026-12-21T23:35:18.073691+00:00",
+  "world_key": "WORLD_PORTOBELLOBATTLE_01",
+  "fetch_status": "ok"
+}

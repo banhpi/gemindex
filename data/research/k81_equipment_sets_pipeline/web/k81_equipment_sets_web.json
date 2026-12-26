@@ -1,0 +1,3265 @@
+{
+  "schema": "k81.equipment_sets.web.v1",
+  "source": {
+    "file": "PatchTable_latest.bin",
+    "sha256": "d37ebf8a3c9af1bc25e901eea70602a86b3f521faea891382b236ebed37a3959",
+    "source_output_sha256": "7e1e31611bafdb2106cd2da5d3c550a0cc8a252bd952b39041453edfc43a081b"
+  },
+  "labels": {
+    "set_title": "Set information",
+    "set_effect_title": "Set effect",
+    "set_number_template": "{0} Set -",
+    "set_effect_desc_template": "{0} {1}",
+    "set_count_template": "{0}/{1} set",
+    "derived_name_note": "Local tables have no official set-name field. Labels are derived from shared member item-name words and are marked by label_source.",
+    "abilities": {
+      "1": {
+        "ability_enum": "MHP_IN",
+        "family_label": "Max HP",
+        "family_label_key": "UI_FAMILY_ABILITY_MHP_IN",
+        "hud_template_key": "SKILL_HUD_BUFF_MHP_IN",
+        "hud_template": "Max HP: +{0}"
+      },
+      "2": {
+        "ability_enum": "MHP_IN_RATE",
+        "family_label": "Max HP",
+        "family_label_key": "UI_FAMILY_ABILITY_MHP_IN_RATE",
+        "hud_template_key": "SKILL_HUD_BUFF_MHP_IN_RATE",
+        "hud_template": "Max HP: +{0}%"
+      },
+      "10": {
+        "ability_enum": "HP_REGEN_IN_RATE",
+        "family_label": "HP Recovery",
+        "family_label_key": "UI_FAMILY_ABILITY_HP_REGEN_IN_RATE",
+        "hud_template_key": "SKILL_HUD_BUFF_HP_REGEN_IN_RATE",
+        "hud_template": "HP Recovery: +{0}%"
+      },
+      "13": {
+        "ability_enum": "SP_REGEN_IN",
+        "family_label": "SP Recovery",
+        "family_label_key": "UI_FAMILY_ABILITY_SP_REGEN_IN",
+        "hud_template_key": "SKILL_HUD_BUFF_SP_REGEN_IN",
+        "hud_template": "SP Recovery: +{0}"
+      },
+      "21": {
+        "ability_enum": "ATK_IN",
+        "family_label": "Attack Power",
+        "family_label_key": "UI_FAMILY_ABILITY_ATK_IN",
+        "hud_template_key": "SKILL_HUD_BUFF_ATK_IN",
+        "hud_template": "Attack Power: +{0}"
+      },
+      "22": {
+        "ability_enum": "ATK_IN_RATE",
+        "family_label": "Attack Power",
+        "family_label_key": "UI_FAMILY_ABILITY_ATK_IN_RATE",
+        "hud_template_key": "SKILL_HUD_BUFF_ATK_IN_RATE",
+        "hud_template": "Attack Power: +{0}%"
+      },
+      "25": {
+        "ability_enum": "HIT_IN",
+        "family_label": "Accuracy",
+        "family_label_key": "UI_FAMILY_ABILITY_HIT_IN",
+        "hud_template_key": "SKILL_HUD_BUFF_HIT_IN",
+        "hud_template": "Accuracy: +{0}"
+      },
+      "29": {
+        "ability_enum": "IDEF_IN",
+        "family_label": "Defense Negation",
+        "family_label_key": "UI_FAMILY_ABILITY_IDEF_IN",
+        "hud_template_key": "SKILL_HUD_BUFF_IDEF_IN",
+        "hud_template": "Defense Negation: +{0}"
+      },
+      "33": {
+        "ability_enum": "FIRE_ATK_IN",
+        "family_label": "Fire Damage",
+        "family_label_key": "UI_FAMILY_ABILITY_FIRE_ATK_IN",
+        "hud_template_key": "SKILL_HUD_BUFF_FIRE_ATK_IN",
+        "hud_template": "Fire Damage: +{0}"
+      },
+      "37": {
+        "ability_enum": "ICE_ATK_IN",
+        "family_label": "Ice Damage",
+        "family_label_key": "UI_FAMILY_ABILITY_ICE_ATK_IN",
+        "hud_template_key": "SKILL_HUD_BUFF_ICE_ATK_IN",
+        "hud_template": "Ice Damage: +{0}"
+      },
+      "41": {
+        "ability_enum": "LIGHT_ATK_IN",
+        "family_label": "Lightning Damage",
+        "family_label_key": "UI_FAMILY_ABILITY_LIGHT_ATK_IN",
+        "hud_template_key": "SKILL_HUD_BUFF_LIGHT_ATK_IN",
+        "hud_template": "Lightning Damage: +{0}"
+      },
+      "45": {
+        "ability_enum": "PSY_ATK_IN",
+        "family_label": "Psychic Damage",
+        "family_label_key": "UI_FAMILY_ABILITY_PSY_ATK_IN",
+        "hud_template_key": "SKILL_HUD_BUFF_PSY_ATK_IN",
+        "hud_template": "Psychic Damage: +{0}"
+      },
+      "49": {
+        "ability_enum": "CRI_IN",
+        "family_label": "Critical",
+        "family_label_key": "UI_FAMILY_ABILITY_CRI_IN",
+        "hud_template_key": "SKILL_HUD_BUFF_CRI_IN",
+        "hud_template": "Critical: +{0}"
+      },
+      "50": {
+        "ability_enum": "CRI_IN_RATE",
+        "family_label": "Critical",
+        "family_label_key": "UI_FAMILY_ABILITY_CRI_IN_RATE",
+        "hud_template_key": "SKILL_HUD_BUFF_CRI_IN_RATE",
+        "hud_template": "Critical: +{0}%"
+      },
+      "53": {
+        "ability_enum": "CRI_ATK_IN",
+        "family_label": "Critical Damage",
+        "family_label_key": "UI_FAMILY_ABILITY_CRI_ATK_IN",
+        "hud_template_key": "SKILL_HUD_BUFF_CRI_ATK_IN",
+        "hud_template": "Critical Damage: +{0}"
+      },
+      "54": {
+        "ability_enum": "CRI_ATK_IN_RATE",
+        "family_label": "Critical Damage",
+        "family_label_key": "UI_FAMILY_ABILITY_CRI_ATK_IN_RATE",
+        "hud_template_key": "SKILL_HUD_BUFF_CRI_ATK_IN_RATE",
+        "hud_template": "Critical Damage: +{0}%"
+      },
+      "61": {
+        "ability_enum": "COOL_TIME_IN",
+        "family_label": "Cooldown",
+        "family_label_key": "UI_FAMILY_ABILITY_COOL_TIME_IN",
+        "hud_template_key": "SKILL_HUD_BUFF_COOL_TIME_IN",
+        "hud_template": "Cooldown: -{0}"
+      },
+      "69": {
+        "ability_enum": "PVP_ATK_IN",
+        "family_label": "PvP Damage",
+        "family_label_key": "UI_FAMILY_ABILITY_PVP_ATK_IN",
+        "hud_template_key": "SKILL_HUD_BUFF_PVP_ATK_IN",
+        "hud_template": "PvP Damage: +{0}"
+      },
+      "70": {
+        "ability_enum": "PVP_ATK_IN_RATE",
+        "family_label": "PvP Damage",
+        "family_label_key": "UI_FAMILY_ABILITY_PVP_ATK_IN_RATE",
+        "hud_template_key": "SKILL_HUD_BUFF_PVP_ATK_IN_RATE",
+        "hud_template": "PvP Damage: +{0}%"
+      },
+      "77": {
+        "ability_enum": "DEF_IN",
+        "family_label": "Defense Power",
+        "family_label_key": "UI_FAMILY_ABILITY_DEF_IN",
+        "hud_template_key": "SKILL_HUD_BUFF_DEF_IN",
+        "hud_template": "Defense Power: +{0}"
+      },
+      "81": {
+        "ability_enum": "EVA_IN",
+        "family_label": "Chance of Evasion",
+        "family_label_key": "UI_FAMILY_ABILITY_EVA_IN",
+        "hud_template_key": "SKILL_HUD_BUFF_EVA_IN",
+        "hud_template": "Chance of Evasion: +{0}"
+      },
+      "100": {
+        "ability_enum": "ICE_DEF_DE_RATE",
+        "family_label": "Ice Damage Resistance",
+        "family_label_key": "UI_FAMILY_ABILITY_ICE_DEF_DE_RATE",
+        "hud_template_key": "SKILL_HUD_BUFF_ICE_DEF_DE_RATE",
+        "hud_template": "Ice Damage Resistance: -{0}%"
+      },
+      "104": {
+        "ability_enum": "LIGHT_DEF_DE_RATE",
+        "family_label": "Lightning Damage Resistance",
+        "family_label_key": "UI_FAMILY_ABILITY_LIGHT_DEF_DE_RATE",
+        "hud_template_key": "SKILL_HUD_BUFF_LIGHT_DEF_DE_RATE",
+        "hud_template": "Lightning Damage Resistance: -{0}%"
+      },
+      "108": {
+        "ability_enum": "PSY_DEF_DE_RATE",
+        "family_label": "Psychic Damage Resistance",
+        "family_label_key": "UI_FAMILY_ABILITY_PSY_DEF_DE_RATE",
+        "hud_template_key": "SKILL_HUD_BUFF_PSY_DEF_DE_RATE",
+        "hud_template": "Psychic Damage Resistance: -{0}%"
+      },
+      "110": {
+        "ability_enum": "CRI_RES_IN_RATE",
+        "family_label": "Critical Resistance",
+        "family_label_key": "UI_FAMILY_ABILITY_CRI_RES_IN_RATE",
+        "hud_template_key": "SKILL_HUD_BUFF_CRI_RES_IN_RATE",
+        "hud_template": "Critical Resistance: +{0}%"
+      },
+      "112": {
+        "ability_enum": "CRI_RES_DE_RATE",
+        "family_label": "Critical Resistance",
+        "family_label_key": "UI_FAMILY_ABILITY_CRI_RES_DE_RATE",
+        "hud_template_key": "SKILL_HUD_BUFF_CRI_RES_DE_RATE",
+        "hud_template": "Critical Resistance: -{0}%"
+      },
+      "116": {
+        "ability_enum": "BOSS_DEF_DE_RATE",
+        "family_label": "Receiving Boss Damage Resistance",
+        "family_label_key": "UI_FAMILY_ABILITY_BOSS_DEF_DE_RATE",
+        "hud_template_key": "SKILL_HUD_BUFF_BOSS_DEF_DE_RATE",
+        "hud_template": "Receiving Boss Damage Resistance: -{0}%"
+      },
+      "117": {
+        "ability_enum": "PVP_DEF_IN",
+        "family_label": "Receiving PvP Damage Resistance",
+        "family_label_key": "UI_FAMILY_ABILITY_PVP_DEF_IN",
+        "hud_template_key": "SKILL_HUD_BUFF_PVP_DEF_IN",
+        "hud_template": "Receiving PvP Damage Resistance: +{0}"
+      },
+      "118": {
+        "ability_enum": "PVP_DEF_IN_RATE",
+        "family_label": "Receiving PvP Damage Resistance",
+        "family_label_key": "UI_FAMILY_ABILITY_PVP_DEF_IN_RATE",
+        "hud_template_key": "SKILL_HUD_BUFF_PVP_DEF_IN_RATE",
+        "hud_template": "Receiving PvP Damage Resistance: +{0}%"
+      },
+      "122": {
+        "ability_enum": "CC_RES_PROB_IN_RATE",
+        "family_label": "Status Effect Resistance",
+        "family_label_key": "UI_FAMILY_ABILITY_CC_RES_PROB_IN_RATE",
+        "hud_template_key": "SKILL_HUD_BUFF_CC_RES_PROB_IN_RATE",
+        "hud_template": "Status Effect Resistance: +{0}%"
+      },
+      "193": {
+        "ability_enum": "CRI_ATK_RES_IN",
+        "family_label": "Critical Damage Resistance",
+        "family_label_key": "UI_FAMILY_ABILITY_CRI_ATK_RES_IN",
+        "hud_template_key": "SKILL_HUD_BUFF_CRI_ATK_RES_IN",
+        "hud_template": "Critical Damage Resistance: +{0}"
+      }
+    }
+  },
+  "counts": {
+    "equip_rows": 1350,
+    "equip_rows_with_set": 225,
+    "equip_rows_without_set": 1125,
+    "active_sets": 28,
+    "pieces_total_unique_names": 113,
+    "piece_count_histogram": {
+      "1": 4,
+      "2": 3,
+      "3": 10,
+      "4": 3,
+      "5": 1,
+      "8": 7
+    },
+    "set_effect_rows": 98,
+    "active_set_effect_rows": 59,
+    "unattached_set_effect_ids": 16,
+    "unattached_set_effect_rows": 39,
+    "ability_types_used_all": 31,
+    "ability_types_used_list": [
+      1,
+      2,
+      10,
+      13,
+      21,
+      22,
+      25,
+      29,
+      33,
+      37,
+      41,
+      45,
+      49,
+      50,
+      53,
+      54,
+      61,
+      69,
+      70,
+      77,
+      81,
+      100,
+      104,
+      108,
+      110,
+      112,
+      116,
+      117,
+      118,
+      122,
+      193
+    ],
+    "ability_effect_slots": 111,
+    "max_abilities_in_one_tier": 3
+  },
+  "sets": [
+    {
+      "set_index": 40000,
+      "label": "Light Sword",
+      "label_source": "single_member_item_name",
+      "label_basis": "Light Sword",
+      "label_coverage": 1,
+      "official_name": null,
+      "piece_count": 1,
+      "equip_row_count": 1,
+      "bonus_keys": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "tiers_above_piece_count": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "bonuses": [
+        {
+          "set_key": 2,
+          "prefix": "2 Set -",
+          "label": "2 Set - HP Recovery +1% · Status Effect Resistance +1% · Receiving Boss Damage Resistance -1%",
+          "reachable_by_unique_pieces": false,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 10,
+              "ability_enum": "HP_REGEN_IN_RATE",
+              "value": 1,
+              "label": "HP Recovery",
+              "display_value": "+1%",
+              "display_text": "HP Recovery +1%",
+              "hud_text": "HP Recovery: +1%"
+            },
+            {
+              "slot": 2,
+              "ability_type": 122,
+              "ability_enum": "CC_RES_PROB_IN_RATE",
+              "value": 1,
+              "label": "Status Effect Resistance",
+              "display_value": "+1%",
+              "display_text": "Status Effect Resistance +1%",
+              "hud_text": "Status Effect Resistance: +1%"
+            },
+            {
+              "slot": 3,
+              "ability_type": 116,
+              "ability_enum": "BOSS_DEF_DE_RATE",
+              "value": 1,
+              "label": "Receiving Boss Damage Resistance",
+              "display_value": "-1%",
+              "display_text": "Receiving Boss Damage Resistance -1%",
+              "hud_text": "Receiving Boss Damage Resistance: -1%"
+            }
+          ]
+        },
+        {
+          "set_key": 3,
+          "prefix": "3 Set -",
+          "label": "3 Set - Critical Resistance -1% · Psychic Damage Resistance -1%",
+          "reachable_by_unique_pieces": false,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 112,
+              "ability_enum": "CRI_RES_DE_RATE",
+              "value": 1,
+              "label": "Critical Resistance",
+              "display_value": "-1%",
+              "display_text": "Critical Resistance -1%",
+              "hud_text": "Critical Resistance: -1%"
+            },
+            {
+              "slot": 2,
+              "ability_type": 108,
+              "ability_enum": "PSY_DEF_DE_RATE",
+              "value": 1,
+              "label": "Psychic Damage Resistance",
+              "display_value": "-1%",
+              "display_text": "Psychic Damage Resistance -1%",
+              "hud_text": "Psychic Damage Resistance: -1%"
+            }
+          ]
+        },
+        {
+          "set_key": 4,
+          "prefix": "4 Set -",
+          "label": "4 Set - Lightning Damage Resistance -1%",
+          "reachable_by_unique_pieces": false,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 104,
+              "ability_enum": "LIGHT_DEF_DE_RATE",
+              "value": 1,
+              "label": "Lightning Damage Resistance",
+              "display_value": "-1%",
+              "display_text": "Lightning Damage Resistance -1%",
+              "hud_text": "Lightning Damage Resistance: -1%"
+            }
+          ]
+        },
+        {
+          "set_key": 5,
+          "prefix": "5 Set -",
+          "label": "5 Set - Ice Damage Resistance -1%",
+          "reachable_by_unique_pieces": false,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 100,
+              "ability_enum": "ICE_DEF_DE_RATE",
+              "value": 1,
+              "label": "Ice Damage Resistance",
+              "display_value": "-1%",
+              "display_text": "Ice Damage Resistance -1%",
+              "hud_text": "Ice Damage Resistance: -1%"
+            }
+          ]
+        },
+        {
+          "set_key": 6,
+          "prefix": "6 Set -",
+          "label": "6 Set - Attack Power +1",
+          "reachable_by_unique_pieces": false,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 21,
+              "ability_enum": "ATK_IN",
+              "value": 1,
+              "label": "Attack Power",
+              "display_value": "+1",
+              "display_text": "Attack Power +1",
+              "hud_text": "Attack Power: +1"
+            }
+          ]
+        },
+        {
+          "set_key": 7,
+          "prefix": "7 Set -",
+          "label": "7 Set - Attack Power +1",
+          "reachable_by_unique_pieces": false,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 21,
+              "ability_enum": "ATK_IN",
+              "value": 1,
+              "label": "Attack Power",
+              "display_value": "+1",
+              "display_text": "Attack Power +1",
+              "hud_text": "Attack Power: +1"
+            }
+          ]
+        },
+        {
+          "set_key": 8,
+          "prefix": "8 Set -",
+          "label": "8 Set - Accuracy +1",
+          "reachable_by_unique_pieces": false,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 25,
+              "ability_enum": "HIT_IN",
+              "value": 1,
+              "label": "Accuracy",
+              "display_value": "+1",
+              "display_text": "Accuracy +1",
+              "hud_text": "Accuracy: +1"
+            }
+          ]
+        },
+        {
+          "set_key": 9,
+          "prefix": "9 Set -",
+          "label": "9 Set - Critical +1",
+          "reachable_by_unique_pieces": false,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 49,
+              "ability_enum": "CRI_IN",
+              "value": 1,
+              "label": "Critical",
+              "display_value": "+1",
+              "display_text": "Critical +1",
+              "hud_text": "Critical: +1"
+            }
+          ]
+        },
+        {
+          "set_key": 10,
+          "prefix": "10 Set -",
+          "label": "10 Set - Attack Power +1",
+          "reachable_by_unique_pieces": false,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 21,
+              "ability_enum": "ATK_IN",
+              "value": 1,
+              "label": "Attack Power",
+              "display_value": "+1",
+              "display_text": "Attack Power +1",
+              "hud_text": "Attack Power: +1"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Light Sword",
+          "name_key": "ITEM_NAME_EQUIP_WEAPON_NORMAL_01",
+          "primary_item_id": 4010160006,
+          "item_ids": [
+            4010160006
+          ],
+          "category": "Weapon",
+          "row_count": 1
+        }
+      ]
+    },
+    {
+      "set_index": 40001,
+      "label": "Mass-produced Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Mass-produced",
+      "label_coverage": 4,
+      "official_name": null,
+      "piece_count": 4,
+      "equip_row_count": 8,
+      "bonus_keys": [
+        2,
+        4
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 2,
+          "prefix": "2 Set -",
+          "label": "2 Set - Attack Power +1",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 21,
+              "ability_enum": "ATK_IN",
+              "value": 1,
+              "label": "Attack Power",
+              "display_value": "+1",
+              "display_text": "Attack Power +1",
+              "hud_text": "Attack Power: +1"
+            }
+          ]
+        },
+        {
+          "set_key": 4,
+          "prefix": "4 Set -",
+          "label": "4 Set - Accuracy +1",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 25,
+              "ability_enum": "HIT_IN",
+              "value": 1,
+              "label": "Accuracy",
+              "display_value": "+1",
+              "display_text": "Accuracy +1",
+              "hud_text": "Accuracy: +1"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Mass-produced Leather Armor",
+          "name_key": "ITEM_NAME_EQUIP_ARMOR_NORMAL_13",
+          "primary_item_id": 4010210012,
+          "item_ids": [
+            4010210012,
+            4010215012
+          ],
+          "category": "Armor",
+          "row_count": 2
+        },
+        {
+          "name": "Mass-produced Belt",
+          "name_key": "ITEM_NAME_EQUIP_BELT_NORMAL_10",
+          "primary_item_id": 4010310012,
+          "item_ids": [
+            4010310012,
+            4010315012
+          ],
+          "category": "Belt",
+          "row_count": 2
+        },
+        {
+          "name": "Mass-produced Gloves",
+          "name_key": "ITEM_NAME_EQUIP_GLOVE_NORMAL_07",
+          "primary_item_id": 4010410012,
+          "item_ids": [
+            4010410012,
+            4010415012
+          ],
+          "category": "Glove",
+          "row_count": 2
+        },
+        {
+          "name": "Mass-produced Boots",
+          "name_key": "ITEM_NAME_EQUIP_SHOES_NORMAL_12",
+          "primary_item_id": 4010510012,
+          "item_ids": [
+            4010510012,
+            4010515012
+          ],
+          "category": "Shoes",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40002,
+      "label": "Consolidar Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Consolidar",
+      "label_coverage": 2,
+      "official_name": null,
+      "piece_count": 2,
+      "equip_row_count": 4,
+      "bonus_keys": [
+        2
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 2,
+          "prefix": "2 Set -",
+          "label": "2 Set - Accuracy +3",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 25,
+              "ability_enum": "HIT_IN",
+              "value": 3,
+              "label": "Accuracy",
+              "display_value": "+3",
+              "display_text": "Accuracy +3",
+              "hud_text": "Accuracy: +3"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Consolidar Leather Armor",
+          "name_key": "ITEM_NAME_EQUIP_ARMOR_MAGIC_08",
+          "primary_item_id": 4010220006,
+          "item_ids": [
+            4010220006,
+            4010225006
+          ],
+          "category": "Armor",
+          "row_count": 2
+        },
+        {
+          "name": "Consolidar Magic Gloves",
+          "name_key": "ITEM_NAME_EQUIP_GLOVE_MAGIC_03",
+          "primary_item_id": 4010420006,
+          "item_ids": [
+            4010420006,
+            4010425006
+          ],
+          "category": "Glove",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40003,
+      "label": "Magician Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Magician",
+      "label_coverage": 2,
+      "official_name": null,
+      "piece_count": 2,
+      "equip_row_count": 4,
+      "bonus_keys": [
+        2
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 2,
+          "prefix": "2 Set -",
+          "label": "2 Set - Defense Power +3",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 77,
+              "ability_enum": "DEF_IN",
+              "value": 3,
+              "label": "Defense Power",
+              "display_value": "+3",
+              "display_text": "Defense Power +3",
+              "hud_text": "Defense Power: +3"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Gloves of Magician",
+          "name_key": "ITEM_NAME_EQUIP_GLOVE_MAGIC_05",
+          "primary_item_id": 4010420010,
+          "item_ids": [
+            4010420010,
+            4010425010
+          ],
+          "category": "Glove",
+          "row_count": 2
+        },
+        {
+          "name": "Boots of Magician",
+          "name_key": "ITEM_NAME_EQUIP_SHOES_MAGIC_12",
+          "primary_item_id": 4010520009,
+          "item_ids": [
+            4010520009,
+            4010525009
+          ],
+          "category": "Shoes",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40004,
+      "label": "Wallon Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Wallon",
+      "label_coverage": 3,
+      "official_name": null,
+      "piece_count": 5,
+      "equip_row_count": 10,
+      "bonus_keys": [
+        2,
+        5
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 2,
+          "prefix": "2 Set -",
+          "label": "2 Set - Attack Power +3",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 21,
+              "ability_enum": "ATK_IN",
+              "value": 3,
+              "label": "Attack Power",
+              "display_value": "+3",
+              "display_text": "Attack Power +3",
+              "hud_text": "Attack Power: +3"
+            }
+          ]
+        },
+        {
+          "set_key": 5,
+          "prefix": "5 Set -",
+          "label": "5 Set - SP Recovery +3",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 13,
+              "ability_enum": "SP_REGEN_IN",
+              "value": 3,
+              "label": "SP Recovery",
+              "display_value": "+3",
+              "display_text": "SP Recovery +3",
+              "hud_text": "SP Recovery: +3"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Long Spear",
+          "name_key": "ITEM_NAME_EQUIP_WEAPON_MAGIC_13",
+          "primary_item_id": 4010120011,
+          "item_ids": [
+            4010120011,
+            4010125011
+          ],
+          "category": "Weapon",
+          "row_count": 2
+        },
+        {
+          "name": "Wallon Robe",
+          "name_key": "ITEM_NAME_EQUIP_ARMOR_MAGIC_16",
+          "primary_item_id": 4010220012,
+          "item_ids": [
+            4010220012,
+            4010225012
+          ],
+          "category": "Armor",
+          "row_count": 2
+        },
+        {
+          "name": "Wallon Earring",
+          "name_key": "ITEM_NAME_EQUIP_EARRING_MAGIC_13",
+          "primary_item_id": 4010620011,
+          "item_ids": [
+            4010620011,
+            4010625011
+          ],
+          "category": "Earring",
+          "row_count": 2
+        },
+        {
+          "name": "Wallon Necklace",
+          "name_key": "ITEM_NAME_EQUIP_NECKLACE_MAGIC_09",
+          "primary_item_id": 4010720011,
+          "item_ids": [
+            4010720011,
+            4010725011
+          ],
+          "category": "Necklace",
+          "row_count": 2
+        },
+        {
+          "name": "Impressive Ring of Nomadic Merchant",
+          "name_key": "ITEM_NAME_EQUIP_RING_MAGIC_11",
+          "primary_item_id": 4010820011,
+          "item_ids": [
+            4010820011,
+            4010825011
+          ],
+          "category": "Ring",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40005,
+      "label": "Clarcana Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Clarcana",
+      "label_coverage": 4,
+      "official_name": null,
+      "piece_count": 4,
+      "equip_row_count": 8,
+      "bonus_keys": [
+        2,
+        4
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 2,
+          "prefix": "2 Set -",
+          "label": "2 Set - Max HP +130",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 1,
+              "ability_enum": "MHP_IN",
+              "value": 130,
+              "label": "Max HP",
+              "display_value": "+130",
+              "display_text": "Max HP +130",
+              "hud_text": "Max HP: +130"
+            }
+          ]
+        },
+        {
+          "set_key": 4,
+          "prefix": "4 Set -",
+          "label": "4 Set - Accuracy +4",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 25,
+              "ability_enum": "HIT_IN",
+              "value": 4,
+              "label": "Accuracy",
+              "display_value": "+4",
+              "display_text": "Accuracy +4",
+              "hud_text": "Accuracy: +4"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Elite Clarcana",
+          "name_key": "ITEM_NAME_EQUIP_ARMOR_RARE_09",
+          "primary_item_id": 4010230006,
+          "item_ids": [
+            4010230006,
+            4010235006
+          ],
+          "category": "Armor",
+          "row_count": 2
+        },
+        {
+          "name": "Clarcana Belt",
+          "name_key": "ITEM_NAME_EQUIP_BELT_RARE_06",
+          "primary_item_id": 4010330006,
+          "item_ids": [
+            4010330006,
+            4010335006
+          ],
+          "category": "Belt",
+          "row_count": 2
+        },
+        {
+          "name": "Clarcana Gloves",
+          "name_key": "ITEM_NAME_EQUIP_GLOVE_RARE_14",
+          "primary_item_id": 4010430006,
+          "item_ids": [
+            4010430006,
+            4010435006
+          ],
+          "category": "Glove",
+          "row_count": 2
+        },
+        {
+          "name": "Clarcana Boots",
+          "name_key": "ITEM_NAME_EQUIP_SHOES_RARE_03",
+          "primary_item_id": 4010530006,
+          "item_ids": [
+            4010530006,
+            4010535006
+          ],
+          "category": "Shoes",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40006,
+      "label": "Evil Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Evil",
+      "label_coverage": 3,
+      "official_name": null,
+      "piece_count": 3,
+      "equip_row_count": 6,
+      "bonus_keys": [
+        3
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 3,
+          "prefix": "3 Set -",
+          "label": "3 Set - Defense Power +4",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 77,
+              "ability_enum": "DEF_IN",
+              "value": 4,
+              "label": "Defense Power",
+              "display_value": "+4",
+              "display_text": "Defense Power +4",
+              "hud_text": "Defense Power: +4"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Evil Gloves",
+          "name_key": "ITEM_NAME_EQUIP_GLOVE_RARE_16",
+          "primary_item_id": 4010430009,
+          "item_ids": [
+            4010430009,
+            4010435009
+          ],
+          "category": "Glove",
+          "row_count": 2
+        },
+        {
+          "name": "Evil Boots",
+          "name_key": "ITEM_NAME_EQUIP_SHOES_RARE_09",
+          "primary_item_id": 4010530009,
+          "item_ids": [
+            4010530009,
+            4010535009
+          ],
+          "category": "Shoes",
+          "row_count": 2
+        },
+        {
+          "name": "Evil Earring",
+          "name_key": "ITEM_NAME_EQUIP_EARRING_RARE_03",
+          "primary_item_id": 4010630008,
+          "item_ids": [
+            4010630008,
+            4010635008
+          ],
+          "category": "Earring",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40007,
+      "label": "Amoladera Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Amoladera",
+      "label_coverage": 3,
+      "official_name": null,
+      "piece_count": 3,
+      "equip_row_count": 6,
+      "bonus_keys": [
+        3
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 3,
+          "prefix": "3 Set -",
+          "label": "3 Set - Chance of Evasion +33",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 81,
+              "ability_enum": "EVA_IN",
+              "value": 33,
+              "label": "Chance of Evasion",
+              "display_value": "+33",
+              "display_text": "Chance of Evasion +33",
+              "hud_text": "Chance of Evasion: +33"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Amoladera Sunset",
+          "name_key": "ITEM_NAME_EQUIP_ARMOR_RARE_17",
+          "primary_item_id": 4010230013,
+          "item_ids": [
+            4010230013,
+            4010235013
+          ],
+          "category": "Armor",
+          "row_count": 2
+        },
+        {
+          "name": "Amoladera Belt",
+          "name_key": "ITEM_NAME_EQUIP_BELT_RARE_09",
+          "primary_item_id": 4010330013,
+          "item_ids": [
+            4010330013,
+            4010335013
+          ],
+          "category": "Belt",
+          "row_count": 2
+        },
+        {
+          "name": "Amoladera Necklace",
+          "name_key": "ITEM_NAME_EQUIP_NECKLACE_RARE_02",
+          "primary_item_id": 4010730012,
+          "item_ids": [
+            4010730012,
+            4010735012
+          ],
+          "category": "Necklace",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40008,
+      "label": "Gracie Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Gracie",
+      "label_coverage": 3,
+      "official_name": null,
+      "piece_count": 4,
+      "equip_row_count": 8,
+      "bonus_keys": [
+        2,
+        4
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 2,
+          "prefix": "2 Set -",
+          "label": "2 Set - Critical Resistance +2%",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 110,
+              "ability_enum": "CRI_RES_IN_RATE",
+              "value": 2,
+              "label": "Critical Resistance",
+              "display_value": "+2%",
+              "display_text": "Critical Resistance +2%",
+              "hud_text": "Critical Resistance: +2%"
+            }
+          ]
+        },
+        {
+          "set_key": 4,
+          "prefix": "4 Set -",
+          "label": "4 Set - Max HP +130",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 1,
+              "ability_enum": "MHP_IN",
+              "value": 130,
+              "label": "Max HP",
+              "display_value": "+130",
+              "display_text": "Max HP +130",
+              "hud_text": "Max HP: +130"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Graciegote",
+          "name_key": "ITEM_NAME_EQUIP_ARMOR_RARE_07",
+          "primary_item_id": 4010230016,
+          "item_ids": [
+            4010230016,
+            4010235016
+          ],
+          "category": "Armor",
+          "row_count": 2
+        },
+        {
+          "name": "Gracie Belt",
+          "name_key": "ITEM_NAME_EQUIP_BELT_RARE_02",
+          "primary_item_id": 4010330015,
+          "item_ids": [
+            4010330015,
+            4010335015
+          ],
+          "category": "Belt",
+          "row_count": 2
+        },
+        {
+          "name": "Gracie Gloves",
+          "name_key": "ITEM_NAME_EQUIP_GLOVE_RARE_09",
+          "primary_item_id": 4010430016,
+          "item_ids": [
+            4010430016,
+            4010435016
+          ],
+          "category": "Glove",
+          "row_count": 2
+        },
+        {
+          "name": "Gracie Boots",
+          "name_key": "ITEM_NAME_EQUIP_SHOES_RARE_05",
+          "primary_item_id": 4010530016,
+          "item_ids": [
+            4010530016,
+            4010535016
+          ],
+          "category": "Shoes",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40009,
+      "label": "Ancient Ruler Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Ancient Ruler",
+      "label_coverage": 3,
+      "official_name": null,
+      "piece_count": 3,
+      "equip_row_count": 6,
+      "bonus_keys": [
+        3
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 3,
+          "prefix": "3 Set -",
+          "label": "3 Set - Defense Power +5",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 77,
+              "ability_enum": "DEF_IN",
+              "value": 5,
+              "label": "Defense Power",
+              "display_value": "+5",
+              "display_text": "Defense Power +5",
+              "hud_text": "Defense Power: +5"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Ancient Ruler's Plate",
+          "name_key": "ITEM_NAME_EQUIP_ARMOR_RARE_04",
+          "primary_item_id": 4010230017,
+          "item_ids": [
+            4010230017,
+            4010235017
+          ],
+          "category": "Armor",
+          "row_count": 2
+        },
+        {
+          "name": "Ancient Ruler’s Earrings",
+          "name_key": "ITEM_NAME_EQUIP_GLOVE_RARE_07",
+          "primary_item_id": 4010430017,
+          "item_ids": [
+            4010430017,
+            4010435017
+          ],
+          "category": "Glove",
+          "row_count": 2
+        },
+        {
+          "name": "Ancient Ruler’s Earring",
+          "name_key": "ITEM_NAME_EQUIP_EARRING_RARE_07",
+          "primary_item_id": 4010630014,
+          "item_ids": [
+            4010630014,
+            4010635014
+          ],
+          "category": "Earring",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40010,
+      "label": "Amplified Contract Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Amplified Contract",
+      "label_coverage": 3,
+      "official_name": null,
+      "piece_count": 3,
+      "equip_row_count": 6,
+      "bonus_keys": [
+        3
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 3,
+          "prefix": "3 Set -",
+          "label": "3 Set - Attack Power +4",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 21,
+              "ability_enum": "ATK_IN",
+              "value": 4,
+              "label": "Attack Power",
+              "display_value": "+4",
+              "display_text": "Attack Power +4",
+              "hud_text": "Attack Power: +4"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Belt of Amplified Contract",
+          "name_key": "ITEM_NAME_EQUIP_BELT_RARE_07",
+          "primary_item_id": 4010330017,
+          "item_ids": [
+            4010330017,
+            4010335017
+          ],
+          "category": "Belt",
+          "row_count": 2
+        },
+        {
+          "name": "Boots of Amplified Contract",
+          "name_key": "ITEM_NAME_EQUIP_SHOES_RARE_02",
+          "primary_item_id": 4010530017,
+          "item_ids": [
+            4010530017,
+            4010535017
+          ],
+          "category": "Shoes",
+          "row_count": 2
+        },
+        {
+          "name": "Necklace of Amplified Contract",
+          "name_key": "ITEM_NAME_EQUIP_NECKLACE_RARE_11",
+          "primary_item_id": 4010730015,
+          "item_ids": [
+            4010730015,
+            4010735015
+          ],
+          "category": "Necklace",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40011,
+      "label": "Bahamar Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Bahamar",
+      "label_coverage": 3,
+      "official_name": null,
+      "piece_count": 3,
+      "equip_row_count": 6,
+      "bonus_keys": [
+        3
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 3,
+          "prefix": "3 Set -",
+          "label": "3 Set - Critical +3%",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 50,
+              "ability_enum": "CRI_IN_RATE",
+              "value": 3,
+              "label": "Critical",
+              "display_value": "+3%",
+              "display_text": "Critical +3%",
+              "hud_text": "Critical: +3%"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Bahamar Gloves",
+          "name_key": "ITEM_NAME_EQUIP_GLOVE_RARE_01",
+          "primary_item_id": 4010430018,
+          "item_ids": [
+            4010430018,
+            4010435018
+          ],
+          "category": "Glove",
+          "row_count": 2
+        },
+        {
+          "name": "Bahamar Boots",
+          "name_key": "ITEM_NAME_EQUIP_SHOES_RARE_11",
+          "primary_item_id": 4010530018,
+          "item_ids": [
+            4010530018,
+            4010535018
+          ],
+          "category": "Shoes",
+          "row_count": 2
+        },
+        {
+          "name": "Bahamar Ring",
+          "name_key": "ITEM_NAME_EQUIP_RING_RARE_11",
+          "primary_item_id": 4010830014,
+          "item_ids": [
+            4010830014,
+            4010835014
+          ],
+          "category": "Ring",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40012,
+      "label": "Basket Hilt Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Basket Hilt",
+      "label_coverage": 2,
+      "official_name": null,
+      "piece_count": 3,
+      "equip_row_count": 6,
+      "bonus_keys": [
+        3
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 3,
+          "prefix": "3 Set -",
+          "label": "3 Set - Critical Damage +3%",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 54,
+              "ability_enum": "CRI_ATK_IN_RATE",
+              "value": 3,
+              "label": "Critical Damage",
+              "display_value": "+3%",
+              "display_text": "Critical Damage +3%",
+              "hud_text": "Critical Damage: +3%"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Elite Staff De Perito",
+          "name_key": "ITEM_NAME_EQUIP_WEAPON_RARE_04",
+          "primary_item_id": 4010130013,
+          "item_ids": [
+            4010130013,
+            4010135013
+          ],
+          "category": "Weapon",
+          "row_count": 2
+        },
+        {
+          "name": "Basket Hilt Coat",
+          "name_key": "ITEM_NAME_EQUIP_ARMOR_RARE_13",
+          "primary_item_id": 4010230018,
+          "item_ids": [
+            4010230018,
+            4010235018
+          ],
+          "category": "Armor",
+          "row_count": 2
+        },
+        {
+          "name": "Basket Hilt Belt",
+          "name_key": "ITEM_NAME_EQUIP_BELT_RARE_03",
+          "primary_item_id": 4010330018,
+          "item_ids": [
+            4010330018,
+            4010335018
+          ],
+          "category": "Belt",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40013,
+      "label": "Observer Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Observer",
+      "label_coverage": 3,
+      "official_name": null,
+      "piece_count": 3,
+      "equip_row_count": 6,
+      "bonus_keys": [
+        3
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 3,
+          "prefix": "3 Set -",
+          "label": "3 Set - Attack Power +3",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 21,
+              "ability_enum": "ATK_IN",
+              "value": 3,
+              "label": "Attack Power",
+              "display_value": "+3",
+              "display_text": "Attack Power +3",
+              "hud_text": "Attack Power: +3"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Observer's Earring",
+          "name_key": "ITEM_NAME_EQUIP_EARRING_RARE_17",
+          "primary_item_id": 4010630016,
+          "item_ids": [
+            4010630016,
+            4010635016
+          ],
+          "category": "Earring",
+          "row_count": 2
+        },
+        {
+          "name": "Observer's Necklace",
+          "name_key": "ITEM_NAME_EQUIP_NECKLACE_RARE_16",
+          "primary_item_id": 4010730016,
+          "item_ids": [
+            4010730016,
+            4010735016
+          ],
+          "category": "Necklace",
+          "row_count": 2
+        },
+        {
+          "name": "Observer's Ring",
+          "name_key": "ITEM_NAME_EQUIP_RING_RARE_02",
+          "primary_item_id": 4010830015,
+          "item_ids": [
+            4010830015,
+            4010835015
+          ],
+          "category": "Ring",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40014,
+      "label": "Prophet's Bracelet",
+      "label_source": "single_member_item_name",
+      "label_basis": "Prophet's Bracelet",
+      "label_coverage": 1,
+      "official_name": null,
+      "piece_count": 1,
+      "equip_row_count": 2,
+      "bonus_keys": [
+        3
+      ],
+      "tiers_above_piece_count": [
+        3
+      ],
+      "bonuses": [
+        {
+          "set_key": 3,
+          "prefix": "3 Set -",
+          "label": "3 Set - Attack Power +4",
+          "reachable_by_unique_pieces": false,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 21,
+              "ability_enum": "ATK_IN",
+              "value": 4,
+              "label": "Attack Power",
+              "display_value": "+4",
+              "display_text": "Attack Power +4",
+              "hud_text": "Attack Power: +4"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Prophet's Bracelet",
+          "name_key": "ITEM_NAME_EQUIP_WEAPON_RARE_23",
+          "primary_item_id": 4010130015,
+          "item_ids": [
+            4010130015,
+            4010135015
+          ],
+          "category": "Weapon",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40016,
+      "label": "Blue Serpent Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Blue Serpent",
+      "label_coverage": 2,
+      "official_name": null,
+      "piece_count": 2,
+      "equip_row_count": 4,
+      "bonus_keys": [
+        2
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 2,
+          "prefix": "2 Set -",
+          "label": "2 Set - Accuracy +10",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 25,
+              "ability_enum": "HIT_IN",
+              "value": 10,
+              "label": "Accuracy",
+              "display_value": "+10",
+              "display_text": "Accuracy +10",
+              "hud_text": "Accuracy: +10"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Blue Serpent Gloves",
+          "name_key": "ITEM_NAME_EQUIP_GLOVE_EPIC_06",
+          "primary_item_id": 4010440008,
+          "item_ids": [
+            4010440008,
+            4010445008
+          ],
+          "category": "Glove",
+          "row_count": 2
+        },
+        {
+          "name": "Blue Serpent Necklace",
+          "name_key": "ITEM_NAME_EQUIP_NECKLACE_EPIC_08",
+          "primary_item_id": 4010740008,
+          "item_ids": [
+            4010740008,
+            4010745008
+          ],
+          "category": "Necklace",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40018,
+      "label": "Ignis Chaos Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Ignis Chaos",
+      "label_coverage": 3,
+      "official_name": null,
+      "piece_count": 3,
+      "equip_row_count": 6,
+      "bonus_keys": [
+        3
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 3,
+          "prefix": "3 Set -",
+          "label": "3 Set - Defense Power +9",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 77,
+              "ability_enum": "DEF_IN",
+              "value": 9,
+              "label": "Defense Power",
+              "display_value": "+9",
+              "display_text": "Defense Power +9",
+              "hud_text": "Defense Power: +9"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Ignis Chaos Gloves",
+          "name_key": "ITEM_NAME_EQUIP_GLOVE_EPIC_07",
+          "primary_item_id": 4010440009,
+          "item_ids": [
+            4010440009,
+            4010445009
+          ],
+          "category": "Glove",
+          "row_count": 2
+        },
+        {
+          "name": "Ignis Chaos Boots",
+          "name_key": "ITEM_NAME_EQUIP_SHOES_EPIC_03",
+          "primary_item_id": 4010540009,
+          "item_ids": [
+            4010540009,
+            4010545009
+          ],
+          "category": "Shoes",
+          "row_count": 2
+        },
+        {
+          "name": "Ignis Chaos Earring",
+          "name_key": "ITEM_NAME_EQUIP_EARRING_EPIC_08",
+          "primary_item_id": 4010640008,
+          "item_ids": [
+            4010640008,
+            4010645008
+          ],
+          "category": "Earring",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40019,
+      "label": "Bellatoris Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Bellatoris",
+      "label_coverage": 2,
+      "official_name": null,
+      "piece_count": 3,
+      "equip_row_count": 6,
+      "bonus_keys": [
+        3
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 3,
+          "prefix": "3 Set -",
+          "label": "3 Set - Attack Power +7",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 21,
+              "ability_enum": "ATK_IN",
+              "value": 7,
+              "label": "Attack Power",
+              "display_value": "+7",
+              "display_text": "Attack Power +7",
+              "hud_text": "Attack Power: +7"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Bellatoris Belt",
+          "name_key": "ITEM_NAME_EQUIP_BELT_EPIC_02",
+          "primary_item_id": 4010340009,
+          "item_ids": [
+            4010340009,
+            4010345009
+          ],
+          "category": "Belt",
+          "row_count": 2
+        },
+        {
+          "name": "Bellatoris Necklace",
+          "name_key": "ITEM_NAME_EQUIP_NECKLACE_EPIC_04",
+          "primary_item_id": 4010740009,
+          "item_ids": [
+            4010740009,
+            4010745009
+          ],
+          "category": "Necklace",
+          "row_count": 2
+        },
+        {
+          "name": "Yellow Sapphire Ring",
+          "name_key": "ITEM_NAME_EQUIP_RING_EPIC_08",
+          "primary_item_id": 4010840009,
+          "item_ids": [
+            4010840009,
+            4010845009
+          ],
+          "category": "Ring",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40020,
+      "label": "Archbishop Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Archbishop",
+      "label_coverage": 8,
+      "official_name": null,
+      "piece_count": 8,
+      "equip_row_count": 16,
+      "bonus_keys": [
+        2,
+        4,
+        6
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 2,
+          "prefix": "2 Set -",
+          "label": "2 Set - Accuracy +5",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 25,
+              "ability_enum": "HIT_IN",
+              "value": 5,
+              "label": "Accuracy",
+              "display_value": "+5",
+              "display_text": "Accuracy +5",
+              "hud_text": "Accuracy: +5"
+            }
+          ]
+        },
+        {
+          "set_key": 4,
+          "prefix": "4 Set -",
+          "label": "4 Set - Defense Power +5",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 77,
+              "ability_enum": "DEF_IN",
+              "value": 5,
+              "label": "Defense Power",
+              "display_value": "+5",
+              "display_text": "Defense Power +5",
+              "hud_text": "Defense Power: +5"
+            }
+          ]
+        },
+        {
+          "set_key": 6,
+          "prefix": "6 Set -",
+          "label": "6 Set - Attack Power +4",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 21,
+              "ability_enum": "ATK_IN",
+              "value": 4,
+              "label": "Attack Power",
+              "display_value": "+4",
+              "display_text": "Attack Power +4",
+              "hud_text": "Attack Power: +4"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Archbishop’s Authority",
+          "name_key": "ITEM_NAME_EQUIP_WEAPON_REBOLDOEUX_01",
+          "primary_item_id": 4010170001,
+          "item_ids": [
+            4010170001,
+            4010175001
+          ],
+          "category": "Weapon",
+          "row_count": 2
+        },
+        {
+          "name": "Archbishop’s Dignity",
+          "name_key": "ITEM_NAME_EQUIP_ARMOR_REBOLDOEUX_01",
+          "primary_item_id": 4010270001,
+          "item_ids": [
+            4010270001,
+            4010275001
+          ],
+          "category": "Armor",
+          "row_count": 2
+        },
+        {
+          "name": "Archbishop’s Will",
+          "name_key": "ITEM_NAME_EQUIP_BELT_REBOLDOEUX_01",
+          "primary_item_id": 4010370001,
+          "item_ids": [
+            4010370001,
+            4010375001
+          ],
+          "category": "Belt",
+          "row_count": 2
+        },
+        {
+          "name": "Archbishop’s Wish",
+          "name_key": "ITEM_NAME_EQUIP_GLOVE_REBOLDOEUX_01",
+          "primary_item_id": 4010470001,
+          "item_ids": [
+            4010470001,
+            4010475001
+          ],
+          "category": "Glove",
+          "row_count": 2
+        },
+        {
+          "name": "Archbishop’s Faith",
+          "name_key": "ITEM_NAME_EQUIP_SHOES_REBOLDOEUX_01",
+          "primary_item_id": 4010570001,
+          "item_ids": [
+            4010570001,
+            4010575001
+          ],
+          "category": "Shoes",
+          "row_count": 2
+        },
+        {
+          "name": "Archbishop's Example",
+          "name_key": "ITEM_NAME_EQUIP_EARRING_REBOLDOEUX_01",
+          "primary_item_id": 4010670001,
+          "item_ids": [
+            4010670001,
+            4010675001
+          ],
+          "category": "Earring",
+          "row_count": 2
+        },
+        {
+          "name": "Archbishop's Qualification",
+          "name_key": "ITEM_NAME_EQUIP_NECKLACE_REBOLDOEUX_01",
+          "primary_item_id": 4010770001,
+          "item_ids": [
+            4010770001,
+            4010775001
+          ],
+          "category": "Necklace",
+          "row_count": 2
+        },
+        {
+          "name": "Archbishop's Nobility",
+          "name_key": "ITEM_NAME_EQUIP_RING_REBOLDOEUX_01",
+          "primary_item_id": 4010870001,
+          "item_ids": [
+            4010870001,
+            4010875001
+          ],
+          "category": "Ring",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40021,
+      "label": "Andre Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Andre",
+      "label_coverage": 3,
+      "official_name": null,
+      "piece_count": 3,
+      "equip_row_count": 6,
+      "bonus_keys": [
+        2,
+        4,
+        6
+      ],
+      "tiers_above_piece_count": [
+        4,
+        6
+      ],
+      "bonuses": [
+        {
+          "set_key": 2,
+          "prefix": "2 Set -",
+          "label": "2 Set - Max HP +260",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 1,
+              "ability_enum": "MHP_IN",
+              "value": 260,
+              "label": "Max HP",
+              "display_value": "+260",
+              "display_text": "Max HP +260",
+              "hud_text": "Max HP: +260"
+            }
+          ]
+        },
+        {
+          "set_key": 4,
+          "prefix": "4 Set -",
+          "label": "4 Set - Accuracy +3",
+          "reachable_by_unique_pieces": false,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 25,
+              "ability_enum": "HIT_IN",
+              "value": 3,
+              "label": "Accuracy",
+              "display_value": "+3",
+              "display_text": "Accuracy +3",
+              "hud_text": "Accuracy: +3"
+            }
+          ]
+        },
+        {
+          "set_key": 6,
+          "prefix": "6 Set -",
+          "label": "6 Set - Attack Power +4",
+          "reachable_by_unique_pieces": false,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 21,
+              "ability_enum": "ATK_IN",
+              "value": 4,
+              "label": "Attack Power",
+              "display_value": "+4",
+              "display_text": "Attack Power +4",
+              "hud_text": "Attack Power: +4"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Andre's Experience",
+          "name_key": "ITEM_NAME_EQUIP_BELT_REBOLDOEUX_02",
+          "primary_item_id": 4010370002,
+          "item_ids": [
+            4010370002,
+            4010375002
+          ],
+          "category": "Belt",
+          "row_count": 2
+        },
+        {
+          "name": "Andre’s Talent",
+          "name_key": "ITEM_NAME_EQUIP_SHOES_REBOLDOEUX_02",
+          "primary_item_id": 4010570002,
+          "item_ids": [
+            4010570002,
+            4010575002
+          ],
+          "category": "Shoes",
+          "row_count": 2
+        },
+        {
+          "name": "Andre's Lesson",
+          "name_key": "ITEM_NAME_EQUIP_RING_REBOLDOEUX_02",
+          "primary_item_id": 4010870002,
+          "item_ids": [
+            4010870002,
+            4010875002
+          ],
+          "category": "Ring",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40022,
+      "label": "Desire Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Desire",
+      "label_coverage": 8,
+      "official_name": null,
+      "piece_count": 8,
+      "equip_row_count": 16,
+      "bonus_keys": [
+        2,
+        4,
+        6
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 2,
+          "prefix": "2 Set -",
+          "label": "2 Set - Max HP +260",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 1,
+              "ability_enum": "MHP_IN",
+              "value": 260,
+              "label": "Max HP",
+              "display_value": "+260",
+              "display_text": "Max HP +260",
+              "hud_text": "Max HP: +260"
+            }
+          ]
+        },
+        {
+          "set_key": 4,
+          "prefix": "4 Set -",
+          "label": "4 Set - PvP Damage +3%",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 70,
+              "ability_enum": "PVP_ATK_IN_RATE",
+              "value": 3,
+              "label": "PvP Damage",
+              "display_value": "+3%",
+              "display_text": "PvP Damage +3%",
+              "hud_text": "PvP Damage: +3%"
+            }
+          ]
+        },
+        {
+          "set_key": 6,
+          "prefix": "6 Set -",
+          "label": "6 Set - Attack Power +7",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 21,
+              "ability_enum": "ATK_IN",
+              "value": 7,
+              "label": "Attack Power",
+              "display_value": "+7",
+              "display_text": "Attack Power +7",
+              "hud_text": "Attack Power: +7"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Burning Desire",
+          "name_key": "ITEM_NAME_EQUIP_WEAPON_COIMBRA_01",
+          "primary_item_id": 4010170003,
+          "item_ids": [
+            4010170003,
+            4010175003
+          ],
+          "category": "Weapon",
+          "row_count": 2
+        },
+        {
+          "name": "Repressed Desire",
+          "name_key": "ITEM_NAME_EQUIP_ARMOR_COIMBRA_01",
+          "primary_item_id": 4010270003,
+          "item_ids": [
+            4010270003,
+            4010275003
+          ],
+          "category": "Armor",
+          "row_count": 2
+        },
+        {
+          "name": "Sinful Desire",
+          "name_key": "ITEM_NAME_EQUIP_BELT_COIMBRA_01",
+          "primary_item_id": 4010370003,
+          "item_ids": [
+            4010370003,
+            4010375003
+          ],
+          "category": "Belt",
+          "row_count": 2
+        },
+        {
+          "name": "Hidden Desire",
+          "name_key": "ITEM_NAME_EQUIP_GLOVE_COIMBRA_01",
+          "primary_item_id": 4010470003,
+          "item_ids": [
+            4010470003,
+            4010475003
+          ],
+          "category": "Glove",
+          "row_count": 2
+        },
+        {
+          "name": "Leaked Desire",
+          "name_key": "ITEM_NAME_EQUIP_SHOES_COIMBRA_01",
+          "primary_item_id": 4010570003,
+          "item_ids": [
+            4010570003,
+            4010575003
+          ],
+          "category": "Shoes",
+          "row_count": 2
+        },
+        {
+          "name": "Blooming desire",
+          "name_key": "ITEM_NAME_EQUIP_EARRING_COIMBRA_01",
+          "primary_item_id": 4010670003,
+          "item_ids": [
+            4010670003,
+            4010675003
+          ],
+          "category": "Earring",
+          "row_count": 2
+        },
+        {
+          "name": "Excessive Desire",
+          "name_key": "ITEM_NAME_EQUIP_NECKLACE_COIMBRA_01",
+          "primary_item_id": 4010770003,
+          "item_ids": [
+            4010770003,
+            4010775003
+          ],
+          "category": "Necklace",
+          "row_count": 2
+        },
+        {
+          "name": "Brilliant Desire",
+          "name_key": "ITEM_NAME_EQUIP_RING_COIMBRA_01",
+          "primary_item_id": 4010870003,
+          "item_ids": [
+            4010870003,
+            4010875003
+          ],
+          "category": "Ring",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40023,
+      "label": "Chimera Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Chimera",
+      "label_coverage": 8,
+      "official_name": null,
+      "piece_count": 8,
+      "equip_row_count": 16,
+      "bonus_keys": [
+        2,
+        4,
+        6
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 2,
+          "prefix": "2 Set -",
+          "label": "2 Set - Accuracy +10",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 25,
+              "ability_enum": "HIT_IN",
+              "value": 10,
+              "label": "Accuracy",
+              "display_value": "+10",
+              "display_text": "Accuracy +10",
+              "hud_text": "Accuracy: +10"
+            }
+          ]
+        },
+        {
+          "set_key": 4,
+          "prefix": "4 Set -",
+          "label": "4 Set - Critical +91",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 49,
+              "ability_enum": "CRI_IN",
+              "value": 91,
+              "label": "Critical",
+              "display_value": "+91",
+              "display_text": "Critical +91",
+              "hud_text": "Critical: +91"
+            }
+          ]
+        },
+        {
+          "set_key": 6,
+          "prefix": "6 Set -",
+          "label": "6 Set - Critical Damage +5%",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 54,
+              "ability_enum": "CRI_ATK_IN_RATE",
+              "value": 5,
+              "label": "Critical Damage",
+              "display_value": "+5%",
+              "display_text": "Critical Damage +5%",
+              "hud_text": "Critical Damage: +5%"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Chimera's Instinct",
+          "name_key": "ITEM_NAME_EQUIP_WEAPON_COIMBRA_02",
+          "primary_item_id": 4010170004,
+          "item_ids": [
+            4010170004,
+            4010175004
+          ],
+          "category": "Weapon",
+          "row_count": 2
+        },
+        {
+          "name": "Chimera's Protection",
+          "name_key": "ITEM_NAME_EQUIP_ARMOR_COIMBRA_02",
+          "primary_item_id": 4010270004,
+          "item_ids": [
+            4010270004,
+            4010275004
+          ],
+          "category": "Armor",
+          "row_count": 2
+        },
+        {
+          "name": "Chimera's Fighting Spirit",
+          "name_key": "ITEM_NAME_EQUIP_BELT_COIMBRA_02",
+          "primary_item_id": 4010370004,
+          "item_ids": [
+            4010370004,
+            4010375004
+          ],
+          "category": "Belt",
+          "row_count": 2
+        },
+        {
+          "name": "Chimera's Power",
+          "name_key": "ITEM_NAME_EQUIP_GLOVE_COIMBRA_02",
+          "primary_item_id": 4010470004,
+          "item_ids": [
+            4010470004,
+            4010475004
+          ],
+          "category": "Glove",
+          "row_count": 2
+        },
+        {
+          "name": "Chimera's Rest",
+          "name_key": "ITEM_NAME_EQUIP_SHOES_COIMBRA_02",
+          "primary_item_id": 4010570004,
+          "item_ids": [
+            4010570004,
+            4010575004
+          ],
+          "category": "Shoes",
+          "row_count": 2
+        },
+        {
+          "name": "Chimera's Charge",
+          "name_key": "ITEM_NAME_EQUIP_EARRING_COIMBRA_02",
+          "primary_item_id": 4010670004,
+          "item_ids": [
+            4010670004,
+            4010675004
+          ],
+          "category": "Earring",
+          "row_count": 2
+        },
+        {
+          "name": "Chimera's Greed",
+          "name_key": "ITEM_NAME_EQUIP_NECKLACE_COIMBRA_02",
+          "primary_item_id": 4010770004,
+          "item_ids": [
+            4010770004,
+            4010775004
+          ],
+          "category": "Necklace",
+          "row_count": 2
+        },
+        {
+          "name": "Chimera's Nightmare",
+          "name_key": "ITEM_NAME_EQUIP_RING_COIMBRA_02",
+          "primary_item_id": 4010870004,
+          "item_ids": [
+            4010870004,
+            4010875004
+          ],
+          "category": "Ring",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40024,
+      "label": "Illusion Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Illusion",
+      "label_coverage": 7,
+      "official_name": null,
+      "piece_count": 8,
+      "equip_row_count": 16,
+      "bonus_keys": [
+        2,
+        4,
+        6
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 2,
+          "prefix": "2 Set -",
+          "label": "2 Set - Defense Power +13",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 77,
+              "ability_enum": "DEF_IN",
+              "value": 13,
+              "label": "Defense Power",
+              "display_value": "+13",
+              "display_text": "Defense Power +13",
+              "hud_text": "Defense Power: +13"
+            }
+          ]
+        },
+        {
+          "set_key": 4,
+          "prefix": "4 Set -",
+          "label": "4 Set - Accuracy +10",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 25,
+              "ability_enum": "HIT_IN",
+              "value": 10,
+              "label": "Accuracy",
+              "display_value": "+10",
+              "display_text": "Accuracy +10",
+              "hud_text": "Accuracy: +10"
+            }
+          ]
+        },
+        {
+          "set_key": 6,
+          "prefix": "6 Set -",
+          "label": "6 Set - Attack Power +7",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 21,
+              "ability_enum": "ATK_IN",
+              "value": 7,
+              "label": "Attack Power",
+              "display_value": "+7",
+              "display_text": "Attack Power +7",
+              "hud_text": "Attack Power: +7"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Grand Illusion",
+          "name_key": "ITEM_NAME_EQUIP_WEAPON_AUCH_01",
+          "primary_item_id": 4010170005,
+          "item_ids": [
+            4010170005,
+            4010175005
+          ],
+          "category": "Weapon",
+          "row_count": 2
+        },
+        {
+          "name": "Dark Illusion",
+          "name_key": "ITEM_NAME_EQUIP_ARMOR_AUCH_01",
+          "primary_item_id": 4010270005,
+          "item_ids": [
+            4010270005,
+            4010275005
+          ],
+          "category": "Armor",
+          "row_count": 2
+        },
+        {
+          "name": "Terrifying Illusion",
+          "name_key": "ITEM_NAME_EQUIP_BELT_AUCH_01",
+          "primary_item_id": 4010370005,
+          "item_ids": [
+            4010370005,
+            4010375005
+          ],
+          "category": "Belt",
+          "row_count": 2
+        },
+        {
+          "name": "Beautiful Illusion",
+          "name_key": "ITEM_NAME_EQUIP_GLOVE_AUCH_01",
+          "primary_item_id": 4010470005,
+          "item_ids": [
+            4010470005,
+            4010475005
+          ],
+          "category": "Glove",
+          "row_count": 2
+        },
+        {
+          "name": "Violent Illusion",
+          "name_key": "ITEM_NAME_EQUIP_SHOES_AUCH_01",
+          "primary_item_id": 4010570005,
+          "item_ids": [
+            4010570005,
+            4010575005
+          ],
+          "category": "Shoes",
+          "row_count": 2
+        },
+        {
+          "name": "Rampaging Illusion",
+          "name_key": "ITEM_NAME_EQUIP_EARRING_AUCH_01",
+          "primary_item_id": 4010670005,
+          "item_ids": [
+            4010670005,
+            4010675005
+          ],
+          "category": "Earring",
+          "row_count": 2
+        },
+        {
+          "name": "Mysterious Illusion",
+          "name_key": "ITEM_NAME_EQUIP_NECKLACE_AUCH_01",
+          "primary_item_id": 4010770005,
+          "item_ids": [
+            4010770005,
+            4010775005
+          ],
+          "category": "Necklace",
+          "row_count": 2
+        },
+        {
+          "name": "Dazzling Welcome",
+          "name_key": "ITEM_NAME_EQUIP_RING_AUCH_01",
+          "primary_item_id": 4010870005,
+          "item_ids": [
+            4010870005,
+            4010875005
+          ],
+          "category": "Ring",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40025,
+      "label": "Dead Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Dead",
+      "label_coverage": 8,
+      "official_name": null,
+      "piece_count": 8,
+      "equip_row_count": 16,
+      "bonus_keys": [
+        2,
+        4,
+        6
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 2,
+          "prefix": "2 Set -",
+          "label": "2 Set - PvP Damage +4%",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 70,
+              "ability_enum": "PVP_ATK_IN_RATE",
+              "value": 4,
+              "label": "PvP Damage",
+              "display_value": "+4%",
+              "display_text": "PvP Damage +4%",
+              "hud_text": "PvP Damage: +4%"
+            }
+          ]
+        },
+        {
+          "set_key": 4,
+          "prefix": "4 Set -",
+          "label": "4 Set - Receiving PvP Damage Resistance +4%",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 118,
+              "ability_enum": "PVP_DEF_IN_RATE",
+              "value": 4,
+              "label": "Receiving PvP Damage Resistance",
+              "display_value": "+4%",
+              "display_text": "Receiving PvP Damage Resistance +4%",
+              "hud_text": "Receiving PvP Damage Resistance: +4%"
+            }
+          ]
+        },
+        {
+          "set_key": 6,
+          "prefix": "6 Set -",
+          "label": "6 Set - Attack Power +7",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 21,
+              "ability_enum": "ATK_IN",
+              "value": 7,
+              "label": "Attack Power",
+              "display_value": "+7",
+              "display_text": "Attack Power +7",
+              "hud_text": "Attack Power: +7"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Wrath of the Dead",
+          "name_key": "ITEM_NAME_EQUIP_WEAPON_LOSTOLDOS_01",
+          "primary_item_id": 4010170006,
+          "item_ids": [
+            4010170006,
+            4010175006
+          ],
+          "category": "Weapon",
+          "row_count": 2
+        },
+        {
+          "name": "Soul of the Dead",
+          "name_key": "ITEM_NAME_EQUIP_ARMOR_LOSTOLDOS_01",
+          "primary_item_id": 4010270006,
+          "item_ids": [
+            4010270006,
+            4010275006
+          ],
+          "category": "Armor",
+          "row_count": 2
+        },
+        {
+          "name": "Curse of the Dead",
+          "name_key": "ITEM_NAME_EQUIP_BELT_LOSTOLDOS_01",
+          "primary_item_id": 4010370006,
+          "item_ids": [
+            4010370006,
+            4010375006
+          ],
+          "category": "Belt",
+          "row_count": 2
+        },
+        {
+          "name": "Touch of the Dead",
+          "name_key": "ITEM_NAME_EQUIP_GLOVE_LOSTOLDOS_01",
+          "primary_item_id": 4010470006,
+          "item_ids": [
+            4010470006,
+            4010475006
+          ],
+          "category": "Glove",
+          "row_count": 2
+        },
+        {
+          "name": "Steps of the Dead",
+          "name_key": "ITEM_NAME_EQUIP_SHOES_LOSTOLDOS_01",
+          "primary_item_id": 4010570006,
+          "item_ids": [
+            4010570006,
+            4010575006
+          ],
+          "category": "Shoes",
+          "row_count": 2
+        },
+        {
+          "name": "Binge of the Dead",
+          "name_key": "ITEM_NAME_EQUIP_EARRING_LOSTOLDOS_01",
+          "primary_item_id": 4010670006,
+          "item_ids": [
+            4010670006,
+            4010675006
+          ],
+          "category": "Earring",
+          "row_count": 2
+        },
+        {
+          "name": "Memory of the Dead",
+          "name_key": "ITEM_NAME_EQUIP_NECKLACE_LOSTOLDOS_01",
+          "primary_item_id": 4010770006,
+          "item_ids": [
+            4010770006,
+            4010775006
+          ],
+          "category": "Necklace",
+          "row_count": 2
+        },
+        {
+          "name": "Remains of the Dead",
+          "name_key": "ITEM_NAME_EQUIP_RING_LOSTOLDOS_01",
+          "primary_item_id": 4010870006,
+          "item_ids": [
+            4010870006,
+            4010875006
+          ],
+          "category": "Ring",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40026,
+      "label": "Immortal Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Immortal",
+      "label_coverage": 8,
+      "official_name": null,
+      "piece_count": 8,
+      "equip_row_count": 16,
+      "bonus_keys": [
+        2,
+        4,
+        6
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 2,
+          "prefix": "2 Set -",
+          "label": "2 Set - PvP Damage +5%",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 70,
+              "ability_enum": "PVP_ATK_IN_RATE",
+              "value": 5,
+              "label": "PvP Damage",
+              "display_value": "+5%",
+              "display_text": "PvP Damage +5%",
+              "hud_text": "PvP Damage: +5%"
+            }
+          ]
+        },
+        {
+          "set_key": 4,
+          "prefix": "4 Set -",
+          "label": "4 Set - Receiving PvP Damage Resistance +5%",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 118,
+              "ability_enum": "PVP_DEF_IN_RATE",
+              "value": 5,
+              "label": "Receiving PvP Damage Resistance",
+              "display_value": "+5%",
+              "display_text": "Receiving PvP Damage Resistance +5%",
+              "hud_text": "Receiving PvP Damage Resistance: +5%"
+            }
+          ]
+        },
+        {
+          "set_key": 6,
+          "prefix": "6 Set -",
+          "label": "6 Set - Attack Power +9",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 21,
+              "ability_enum": "ATK_IN",
+              "value": 9,
+              "label": "Attack Power",
+              "display_value": "+9",
+              "display_text": "Attack Power +9",
+              "hud_text": "Attack Power: +9"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Fear of the Immortal",
+          "name_key": "ITEM_NAME_EQUIP_WEAPON_LOSTOLDOS_02",
+          "primary_item_id": 4010170007,
+          "item_ids": [
+            4010170007,
+            4010175007
+          ],
+          "category": "Weapon",
+          "row_count": 2
+        },
+        {
+          "name": "Will of the Immortal",
+          "name_key": "ITEM_NAME_EQUIP_ARMOR_LOSTOLDOS_02",
+          "primary_item_id": 4010270007,
+          "item_ids": [
+            4010270007,
+            4010275007
+          ],
+          "category": "Armor",
+          "row_count": 2
+        },
+        {
+          "name": "Tenacity of the Immortal",
+          "name_key": "ITEM_NAME_EQUIP_BELT_LOSTOLDOS_02",
+          "primary_item_id": 4010370007,
+          "item_ids": [
+            4010370007,
+            4010375007
+          ],
+          "category": "Belt",
+          "row_count": 2
+        },
+        {
+          "name": "Gesture of the Immortal",
+          "name_key": "ITEM_NAME_EQUIP_GLOVE_LOSTOLDOS_02",
+          "primary_item_id": 4010470007,
+          "item_ids": [
+            4010470007,
+            4010475007
+          ],
+          "category": "Glove",
+          "row_count": 2
+        },
+        {
+          "name": "Lingering of the Immortal",
+          "name_key": "ITEM_NAME_EQUIP_SHOES_LOSTOLDOS_02",
+          "primary_item_id": 4010570007,
+          "item_ids": [
+            4010570007,
+            4010575007
+          ],
+          "category": "Shoes",
+          "row_count": 2
+        },
+        {
+          "name": "Wish of the Immortal",
+          "name_key": "ITEM_NAME_EQUIP_EARRING_LOSTOLDOS_02",
+          "primary_item_id": 4010670007,
+          "item_ids": [
+            4010670007,
+            4010675007
+          ],
+          "category": "Earring",
+          "row_count": 2
+        },
+        {
+          "name": "Breath of the Immortal",
+          "name_key": "ITEM_NAME_EQUIP_NECKLACE_LOSTOLDOS_02",
+          "primary_item_id": 4010770007,
+          "item_ids": [
+            4010770007,
+            4010775007
+          ],
+          "category": "Necklace",
+          "row_count": 2
+        },
+        {
+          "name": "Desire of the Immortal",
+          "name_key": "ITEM_NAME_EQUIP_RING_LOSTOLDOS_02",
+          "primary_item_id": 4010870007,
+          "item_ids": [
+            4010870007,
+            4010875007
+          ],
+          "category": "Ring",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40037,
+      "label": "Paladino Spellbook",
+      "label_source": "single_member_item_name",
+      "label_basis": "Paladino Spellbook",
+      "label_coverage": 1,
+      "official_name": null,
+      "piece_count": 1,
+      "equip_row_count": 2,
+      "bonus_keys": [
+        2,
+        4,
+        6
+      ],
+      "tiers_above_piece_count": [
+        2,
+        4,
+        6
+      ],
+      "bonuses": [
+        {
+          "set_key": 2,
+          "prefix": "2 Set -",
+          "label": "2 Set - Cooldown -100",
+          "reachable_by_unique_pieces": false,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 61,
+              "ability_enum": "COOL_TIME_IN",
+              "value": 100,
+              "label": "Cooldown",
+              "display_value": "-100",
+              "display_text": "Cooldown -100",
+              "hud_text": "Cooldown: -100"
+            }
+          ]
+        },
+        {
+          "set_key": 4,
+          "prefix": "4 Set -",
+          "label": "4 Set - Attack Power +3% · Max HP +4%",
+          "reachable_by_unique_pieces": false,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 22,
+              "ability_enum": "ATK_IN_RATE",
+              "value": 3,
+              "label": "Attack Power",
+              "display_value": "+3%",
+              "display_text": "Attack Power +3%",
+              "hud_text": "Attack Power: +3%"
+            },
+            {
+              "slot": 2,
+              "ability_type": 2,
+              "ability_enum": "MHP_IN_RATE",
+              "value": 4,
+              "label": "Max HP",
+              "display_value": "+4%",
+              "display_text": "Max HP +4%",
+              "hud_text": "Max HP: +4%"
+            }
+          ]
+        },
+        {
+          "set_key": 6,
+          "prefix": "6 Set -",
+          "label": "6 Set - Attack Power +3% · Max HP +6%",
+          "reachable_by_unique_pieces": false,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 22,
+              "ability_enum": "ATK_IN_RATE",
+              "value": 3,
+              "label": "Attack Power",
+              "display_value": "+3%",
+              "display_text": "Attack Power +3%",
+              "hud_text": "Attack Power: +3%"
+            },
+            {
+              "slot": 2,
+              "ability_type": 2,
+              "ability_enum": "MHP_IN_RATE",
+              "value": 6,
+              "label": "Max HP",
+              "display_value": "+6%",
+              "display_text": "Max HP +6%",
+              "hud_text": "Max HP: +6%"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Paladino Spellbook",
+          "name_key": "ITEM_NAME_EQUIP_WEAPON_MYTHIC_11",
+          "primary_item_id": 4010160011,
+          "item_ids": [
+            4010160011,
+            4010165011
+          ],
+          "category": "Weapon",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 40039,
+      "label": "Chronoveil Sword",
+      "label_source": "single_member_item_name",
+      "label_basis": "Chronoveil Sword",
+      "label_coverage": 1,
+      "official_name": null,
+      "piece_count": 1,
+      "equip_row_count": 2,
+      "bonus_keys": [
+        3,
+        6
+      ],
+      "tiers_above_piece_count": [
+        3,
+        6
+      ],
+      "bonuses": [
+        {
+          "set_key": 3,
+          "prefix": "3 Set -",
+          "label": "3 Set - Attack Power +3% · Max HP +6%",
+          "reachable_by_unique_pieces": false,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 22,
+              "ability_enum": "ATK_IN_RATE",
+              "value": 3,
+              "label": "Attack Power",
+              "display_value": "+3%",
+              "display_text": "Attack Power +3%",
+              "hud_text": "Attack Power: +3%"
+            },
+            {
+              "slot": 2,
+              "ability_type": 2,
+              "ability_enum": "MHP_IN_RATE",
+              "value": 6,
+              "label": "Max HP",
+              "display_value": "+6%",
+              "display_text": "Max HP +6%",
+              "hud_text": "Max HP: +6%"
+            }
+          ]
+        },
+        {
+          "set_key": 6,
+          "prefix": "6 Set -",
+          "label": "6 Set - Attack Power +5% · Max HP +8%",
+          "reachable_by_unique_pieces": false,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 22,
+              "ability_enum": "ATK_IN_RATE",
+              "value": 5,
+              "label": "Attack Power",
+              "display_value": "+5%",
+              "display_text": "Attack Power +5%",
+              "hud_text": "Attack Power: +5%"
+            },
+            {
+              "slot": 2,
+              "ability_type": 2,
+              "ability_enum": "MHP_IN_RATE",
+              "value": 8,
+              "label": "Max HP",
+              "display_value": "+8%",
+              "display_text": "Max HP +8%",
+              "hud_text": "Max HP: +8%"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Chronoveil Sword",
+          "name_key": "ITEM_NAME_EQUIP_WEAPON_ELDER_02",
+          "primary_item_id": 4010180002,
+          "item_ids": [
+            4010180002,
+            4010185002
+          ],
+          "category": "Weapon",
+          "row_count": 2
+        }
+      ]
+    },
+    {
+      "set_index": 1040035,
+      "label": "Overlord Set",
+      "label_source": "derived_common_words_from_member_names",
+      "label_basis": "Overlord",
+      "label_coverage": 8,
+      "official_name": null,
+      "piece_count": 8,
+      "equip_row_count": 16,
+      "bonus_keys": [
+        2,
+        4,
+        6
+      ],
+      "tiers_above_piece_count": [],
+      "bonuses": [
+        {
+          "set_key": 2,
+          "prefix": "2 Set -",
+          "label": "2 Set - Attack Power +20",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 21,
+              "ability_enum": "ATK_IN",
+              "value": 20,
+              "label": "Attack Power",
+              "display_value": "+20",
+              "display_text": "Attack Power +20",
+              "hud_text": "Attack Power: +20"
+            }
+          ]
+        },
+        {
+          "set_key": 4,
+          "prefix": "4 Set -",
+          "label": "4 Set - Max HP +2% · Receiving PvP Damage Resistance +50",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 2,
+              "ability_enum": "MHP_IN_RATE",
+              "value": 2,
+              "label": "Max HP",
+              "display_value": "+2%",
+              "display_text": "Max HP +2%",
+              "hud_text": "Max HP: +2%"
+            },
+            {
+              "slot": 2,
+              "ability_type": 117,
+              "ability_enum": "PVP_DEF_IN",
+              "value": 50,
+              "label": "Receiving PvP Damage Resistance",
+              "display_value": "+50",
+              "display_text": "Receiving PvP Damage Resistance +50",
+              "hud_text": "Receiving PvP Damage Resistance: +50"
+            }
+          ]
+        },
+        {
+          "set_key": 6,
+          "prefix": "6 Set -",
+          "label": "6 Set - Attack Power +1% · PvP Damage +75",
+          "reachable_by_unique_pieces": true,
+          "effects": [
+            {
+              "slot": 1,
+              "ability_type": 22,
+              "ability_enum": "ATK_IN_RATE",
+              "value": 1,
+              "label": "Attack Power",
+              "display_value": "+1%",
+              "display_text": "Attack Power +1%",
+              "hud_text": "Attack Power: +1%"
+            },
+            {
+              "slot": 2,
+              "ability_type": 69,
+              "ability_enum": "PVP_ATK_IN",
+              "value": 75,
+              "label": "PvP Damage",
+              "display_value": "+75",
+              "display_text": "PvP Damage +75",
+              "hud_text": "PvP Damage: +75"
+            }
+          ]
+        }
+      ],
+      "pieces": [
+        {
+          "name": "Overlord's Weapon",
+          "name_key": "ITEM_NAME_EQUIP_WEAPON_ARENA_01",
+          "primary_item_id": 4010170013,
+          "item_ids": [
+            4010170013,
+            4010175013
+          ],
+          "category": "Weapon",
+          "row_count": 2
+        },
+        {
+          "name": "Overlord's Armor",
+          "name_key": "ITEM_NAME_EQUIP_ARMOR_ARENA_01",
+          "primary_item_id": 4010270013,
+          "item_ids": [
+            4010270013,
+            4010275013
+          ],
+          "category": "Armor",
+          "row_count": 2
+        },
+        {
+          "name": "Overlord's Belt",
+          "name_key": "ITEM_NAME_EQUIP_BELT_ARENA_01",
+          "primary_item_id": 4010370013,
+          "item_ids": [
+            4010370013,
+            4010375013
+          ],
+          "category": "Belt",
+          "row_count": 2
+        },
+        {
+          "name": "Overlord's Gloves",
+          "name_key": "ITEM_NAME_EQUIP_GLOVE_ARENA_01",
+          "primary_item_id": 4010470013,
+          "item_ids": [
+            4010470013,
+            4010475013
+          ],
+          "category": "Glove",
+          "row_count": 2
+        },
+        {
+          "name": "Overlord's Shoes",
+          "name_key": "ITEM_NAME_EQUIP_SHOES_ARENA_01",
+          "primary_item_id": 4010570013,
+          "item_ids": [
+            4010570013,
+            4010575013
+          ],
+          "category": "Shoes",
+          "row_count": 2
+        },
+        {
+          "name": "Overlord's Earring",
+          "name_key": "ITEM_NAME_EQUIP_EARRING_ARENA_01",
+          "primary_item_id": 4010670013,
+          "item_ids": [
+            4010670013,
+            4010675013
+          ],
+          "category": "Earring",
+          "row_count": 2
+        },
+        {
+          "name": "Overlord's Necklace",
+          "name_key": "ITEM_NAME_EQUIP_NECKLACE_ARENA_01",
+          "primary_item_id": 4010770013,
+          "item_ids": [
+            4010770013,
+            4010775013
+          ],
+          "category": "Necklace",
+          "row_count": 2
+        },
+        {
+          "name": "Overlord's Ring",
+          "name_key": "ITEM_NAME_EQUIP_RING_ARENA_01",
+          "primary_item_id": 4010870013,
+          "item_ids": [
+            4010870013,
+            4010875013
+          ],
+          "category": "Ring",
+          "row_count": 2
+        }
+      ]
+    }
+  ],
+  "unattached_set_effects": {
+    "count": 16,
+    "row_count": 39,
+    "set_indexes": [
+      40015,
+      40017,
+      40027,
+      40028,
+      40029,
+      40030,
+      40031,
+      40032,
+      40033,
+      40034,
+      40035,
+      40036,
+      40038,
+      40040,
+      41033,
+      41036
+    ]
+  }
+}

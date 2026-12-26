@@ -1,0 +1,98 @@
+[
+  {
+    "file": "coimbra_512x512_obj0.webp",
+    "bundle": "coimbra",
+    "obj_index": 0,
+    "w": 512,
+    "h": 512,
+    "src": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\8df9fa12bdb70027a0c5c1c776a11575\\092e02f1f729221fd1416ab454338d87\\__data"
+  },
+  {
+    "file": "coimbra_1280x720_obj2.webp",
+    "bundle": "coimbra",
+    "obj_index": 2,
+    "w": 1280,
+    "h": 720,
+    "src": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\8df9fa12bdb70027a0c5c1c776a11575\\092e02f1f729221fd1416ab454338d87\\__data"
+  },
+  {
+    "file": "coimbra_1280x720_obj7.webp",
+    "bundle": "coimbra",
+    "obj_index": 7,
+    "w": 1280,
+    "h": 720,
+    "src": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\8df9fa12bdb70027a0c5c1c776a11575\\092e02f1f729221fd1416ab454338d87\\__data"
+  },
+  {
+    "file": "coimbra_512x512_obj8.webp",
+    "bundle": "coimbra",
+    "obj_index": 8,
+    "w": 512,
+    "h": 512,
+    "src": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\8df9fa12bdb70027a0c5c1c776a11575\\092e02f1f729221fd1416ab454338d87\\__data"
+  },
+  {
+    "file": "coimbra_1280x720_obj12.webp",
+    "bundle": "coimbra",
+    "obj_index": 12,
+    "w": 1280,
+    "h": 720,
+    "src": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\8df9fa12bdb70027a0c5c1c776a11575\\092e02f1f729221fd1416ab454338d87\\__data"
+  },
+  {
+    "file": "coimbra_512x512_obj15.webp",
+    "bundle": "coimbra",
+    "obj_index": 15,
+    "w": 512,
+    "h": 512,
+    "src": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\8df9fa12bdb70027a0c5c1c776a11575\\092e02f1f729221fd1416ab454338d87\\__data"
+  },
+  {
+    "file": "castilla_1024x576_obj0.webp",
+    "bundle": "castilla",
+    "obj_index": 0,
+    "w": 1024,
+    "h": 576,
+    "src": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\f0f013c8090d5cd1a6b256a4cb65f274\\b274e94888e5fc80e3f71caf0394d16f\\__data"
+  },
+  {
+    "file": "castilla_512x512_obj1.webp",
+    "bundle": "castilla",
+    "obj_index": 1,
+    "w": 512,
+    "h": 512,
+    "src": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\f0f013c8090d5cd1a6b256a4cb65f274\\b274e94888e5fc80e3f71caf0394d16f\\__data"
+  },
+  {
+    "file": "castilla_1024x576_obj2.webp",
+    "bundle": "castilla",
+    "obj_index": 2,
+    "w": 1024,
+    "h": 576,
+    "src": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\f0f013c8090d5cd1a6b256a4cb65f274\\b274e94888e5fc80e3f71caf0394d16f\\__data"
+  },
+  {
+    "file": "castilla_1024x576_obj4.webp",
+    "bundle": "castilla",
+    "obj_index": 4,
+    "w": 1024,
+    "h": 576,
+    "src": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\f0f013c8090d5cd1a6b256a4cb65f274\\b274e94888e5fc80e3f71caf0394d16f\\__data"
+  },
+  {
+    "file": "castilla_512x512_obj13.webp",
+    "bundle": "castilla",
+    "obj_index": 13,
+    "w": 512,
+    "h": 512,
+    "src": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\f0f013c8090d5cd1a6b256a4cb65f274\\b274e94888e5fc80e3f71caf0394d16f\\__data"
+  },
+  {
+    "file": "castilla_512x512_obj15.webp",
+    "bundle": "castilla",
+    "obj_index": 15,
+    "w": 512,
+    "h": 512,
+    "src": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\f0f013c8090d5cd1a6b256a4cb65f274\\b274e94888e5fc80e3f71caf0394d16f\\__data"
+  }
+]

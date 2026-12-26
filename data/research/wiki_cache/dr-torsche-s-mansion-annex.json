@@ -1,0 +1,1066 @@
+{
+  "id": "cDrTorschesMansionAnnex",
+  "name": "Dr. Torsche's Mansion, Annex",
+  "kind": "field",
+  "area": "",
+  "slug": "dr-torsche-s-mansion-annex",
+  "level_range": "79 ~ LV.82",
+  "region": "City of Auch",
+  "zone_images": [
+    "/img/mapzones/torschedungeon4_01.webp"
+  ],
+  "art": "/img/maps/torschedungeon4_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Sasha_Normal.webp",
+      "grade": "Normal",
+      "level": 79,
+      "internal_name": "MONSTER_NAME_221"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Helena_Normal.webp",
+      "grade": "Normal",
+      "level": 79,
+      "internal_name": "MONSTER_NAME_226"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Walter_Normal.webp",
+      "grade": "Normal",
+      "level": 79,
+      "internal_name": "MONSTER_NAME_216"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Lloyd_Normal.webp",
+      "grade": "Normal",
+      "level": 80,
+      "internal_name": "MONSTER_NAME_220"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Pyg_Normal.webp",
+      "grade": "Normal",
+      "level": 80,
+      "internal_name": "MONSTER_NAME_227"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Wight_Normal.webp",
+      "grade": "Normal",
+      "level": 81,
+      "internal_name": "MONSTER_NAME_228"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Gwraig_Normal.webp",
+      "grade": "Normal",
+      "level": 81,
+      "internal_name": "MONSTER_NAME_229"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_LloydCrwon_Normal.webp",
+      "grade": "Normal",
+      "level": 82,
+      "internal_name": "MONSTER_NAME_230"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_SashaLady_Normal.webp",
+      "grade": "Normal",
+      "level": 82,
+      "internal_name": "MONSTER_NAME_231"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_VictorMighty_FieldBoss.webp",
+      "grade": "Field Boss",
+      "level": 84,
+      "internal_name": "MONSTER_NAME_244"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Mansion of Dr. Torsche, Annex Zone A",
+      "level_range": "79 ~ 79",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_221",
+          "name": "Sasha",
+          "image": "/img/monsters/SPR_Icon_MON_Sasha_Normal.webp",
+          "level": 79,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010240001",
+            "4010730013",
+            "4010320014",
+            "4010420016",
+            "4010410013",
+            "4010510011",
+            "4050710001",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4070140005",
+            "4070140006",
+            "4051410001",
+            "4070141002",
+            "4070111003",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_224",
+          "name": "Elite Hollow Footman",
+          "image": "/img/monsters/SPR_Icon_MON_HollowFootman_Normal.webp",
+          "level": 79,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010310003",
+            "4070131002",
+            "4070140011",
+            "4070140014",
+            "4010440001",
+            "4010210008",
+            "4010230011",
+            "4010620013",
+            "4010820002",
+            "4051840001",
+            "4020110003",
+            "4051410001",
+            "4070111001",
+            "4051810001",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mansion of Dr. Torsche, Annex Zone B",
+      "level_range": "79 ~ 79",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_216",
+          "name": "Walter",
+          "image": "/img/monsters/SPR_Icon_MON_Walter_Normal.webp",
+          "level": 79,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010510003",
+            "4070110010",
+            "4010440001",
+            "4010420007",
+            "4010420012",
+            "4010410009",
+            "4010630011",
+            "4070120016",
+            "4021220001",
+            "4070210211",
+            "4070140005",
+            "4051410002",
+            "4070130003",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_224",
+          "name": "Elite Hollow Footman",
+          "image": "/img/monsters/SPR_Icon_MON_HollowFootman_Normal.webp",
+          "level": 79,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010310003",
+            "4070131002",
+            "4070140011",
+            "4070140014",
+            "4010440001",
+            "4010210008",
+            "4010230011",
+            "4010620013",
+            "4010820002",
+            "4051840001",
+            "4020110003",
+            "4051410001",
+            "4070111001",
+            "4051810001",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_226",
+          "name": "Elena",
+          "image": "/img/monsters/SPR_Icon_MON_Helena_Normal.webp",
+          "level": 79,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010650001",
+            "4020110003",
+            "4010110005",
+            "4010110012",
+            "4010430012",
+            "4050710001",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4021220001",
+            "4070210211",
+            "4070140005",
+            "4070120016",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mansion of Dr. Torsche, Annex Zone C",
+      "level_range": "79 ~ 80",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_224",
+          "name": "Elite Hollow Footman",
+          "image": "/img/monsters/SPR_Icon_MON_HollowFootman_Normal.webp",
+          "level": 79,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010310003",
+            "4070140011",
+            "4070140014",
+            "4010440001",
+            "4010210008",
+            "4010230011",
+            "4010620013",
+            "4010820002",
+            "4051840001",
+            "4020110003",
+            "4051410001",
+            "4070131002",
+            "4070111001",
+            "4051810001",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_220",
+          "name": "Lloyd",
+          "image": "/img/monsters/SPR_Icon_MON_Lloyd_Normal.webp",
+          "level": 80,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010510003",
+            "4070110010",
+            "4010440001",
+            "4010420007",
+            "4010420012",
+            "4010410009",
+            "4010630011",
+            "4070120016",
+            "4021220001",
+            "4070210211",
+            "4070140005",
+            "4051410002",
+            "4070130003",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_227",
+          "name": "Paig",
+          "image": "/img/monsters/SPR_Icon_MON_Pyg_Normal.webp",
+          "level": 80,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010120002",
+            "4070131002",
+            "4010910002",
+            "4010120012",
+            "4010610007",
+            "4010610012",
+            "4010430014",
+            "4050210001",
+            "4051410001",
+            "4070111001",
+            "4070141002",
+            "4070210212",
+            "4051410002",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mansion of Dr. Torsche, Annex Zone D",
+      "level_range": "79 ~ 81",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_232",
+          "name": "Haunted Book",
+          "image": "/img/monsters/SPR_Icon_MON_HauntedBook_FieldBoss.webp",
+          "level": 79,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010310004",
+            "4070140011",
+            "4070140014",
+            "4010350001",
+            "4020110003",
+            "4010710012",
+            "4010810011",
+            "4010220011",
+            "4010520012",
+            "4010430011",
+            "4070110012",
+            "4051830001",
+            "4021220001",
+            "4021230001",
+            "4070140006",
+            "4050710001",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_228",
+          "name": "Wight",
+          "image": "/img/monsters/SPR_Icon_MON_Wight_Normal.webp",
+          "level": 81,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010120002",
+            "4070131002",
+            "4010550001",
+            "4020110003",
+            "4010120012",
+            "4010610007",
+            "4010610012",
+            "4010430014",
+            "4050210001",
+            "4051410001",
+            "4070111001",
+            "4070141002",
+            "4070210212",
+            "4051410002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_229",
+          "name": "Gouraig",
+          "image": "/img/monsters/SPR_Icon_MON_Gwraig_Normal.webp",
+          "level": 81,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010550001",
+            "4020110003",
+            "4010120002",
+            "4010120012",
+            "4010610007",
+            "4010610012",
+            "4010430014",
+            "4050210001",
+            "4051410001",
+            "4070131002",
+            "4070111001",
+            "4070141002",
+            "4070210212",
+            "4051410002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mansion of Dr. Torsche, Annex Zone E",
+      "level_range": "79 ~ 82",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_232",
+          "name": "Haunted Book",
+          "image": "/img/monsters/SPR_Icon_MON_HauntedBook_FieldBoss.webp",
+          "level": 79,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010310004",
+            "4070140011",
+            "4070140014",
+            "4010350001",
+            "4020110003",
+            "4010710012",
+            "4010810011",
+            "4010220011",
+            "4010520012",
+            "4010430011",
+            "4070110012",
+            "4051830001",
+            "4021220001",
+            "4021230001",
+            "4070140006",
+            "4050710001",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_230",
+          "name": "Crown Lloyd",
+          "image": "/img/monsters/SPR_Icon_MON_LloydCrwon_Normal.webp",
+          "level": 82,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010810003",
+            "4070131002",
+            "4010440001",
+            "4010130012",
+            "4010220008",
+            "4010220013",
+            "4010710009",
+            "4070120016",
+            "4070130003",
+            "4051830001",
+            "4020110003",
+            "4051410001",
+            "4070111001",
+            "4070140004",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_231",
+          "name": "Lady Sasha",
+          "image": "/img/monsters/SPR_Icon_MON_SashaLady_Normal.webp",
+          "level": 82,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010440001",
+            "4010130012",
+            "4010220008",
+            "4010220013",
+            "4010710009",
+            "4010810003",
+            "4070120016",
+            "4070130003",
+            "4051830001",
+            "4020110003",
+            "4051410001",
+            "4070131002",
+            "4070111001",
+            "4070140004",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "internal_name": "MONSTER_NAME_244",
+      "name": "Mighty Victor",
+      "image": "/img/monsters/SPR_Icon_MON_VictorMighty_FieldBoss.webp",
+      "level": 84,
+      "type": "Field Boss",
+      "role": "boss"
+    }
+  ],
+  "drops": [
+    {
+      "item_id": "4010650001",
+      "item_name": "Claude Earring",
+      "image": "/img/items/4010650001.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone B",
+      "rarity": "legendary"
+    },
+    {
+      "item_id": "4010350001",
+      "item_name": "Claude Leather Belt",
+      "image": "/img/items/4010350001.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "legendary"
+    },
+    {
+      "item_id": "4010550001",
+      "item_name": "Croix Schvarlier Boots",
+      "image": "/img/items/4010550001.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone D",
+      "rarity": "legendary"
+    },
+    {
+      "item_id": "4070140011",
+      "item_name": "Orb of Fire Piece",
+      "image": "/img/items/4070140011.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Annex Zone B, Annex Zone C, Annex Zone D, Annex Zone E, Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140014",
+      "item_name": "Orb of Psychokinesis Piece",
+      "image": "/img/items/4070140014.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Annex Zone B, Annex Zone C, Annex Zone D, Annex Zone E, Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010240001",
+      "item_name": "Camisa De Soldado",
+      "image": "/img/items/4010240001.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140005",
+      "item_name": "Idge Armor Blueprint Piece",
+      "image": "/img/items/4070140005.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140006",
+      "item_name": "Idge Accessory Blueprint Piece",
+      "image": "/img/items/4070140006.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070141002",
+      "item_name": "Stance Book Piece (Scout)",
+      "image": "/img/items/4070141002.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010440001",
+      "item_name": "Decrescendo Gloves",
+      "image": "/img/items/4010440001.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4051840001",
+      "item_name": "Brilliant Lupino's Egg",
+      "image": "/img/items/4051840001.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140004",
+      "item_name": "Idge Weapon Blueprint Piece",
+      "image": "/img/items/4070140004.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070131002",
+      "item_name": "Stance Book Piece",
+      "image": "/img/items/4070131002.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone C, Annex Zone D, Annex Zone E, Annex Zone A, Annex Zone B, Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730013",
+      "item_name": "Violet’s Cut Necklace",
+      "image": "/img/items/4010730013.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010230011",
+      "item_name": "Crimal Metallic Suit",
+      "image": "/img/items/4010230011.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010630011",
+      "item_name": "Charisma of Reydeavaricia",
+      "image": "/img/items/4010630011.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130003",
+      "item_name": "Shiny Verdant Shard",
+      "image": "/img/items/4070130003.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010430012",
+      "item_name": "Gloves of Pledge",
+      "image": "/img/items/4010430012.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010910002",
+      "item_name": "Golden Key",
+      "image": "/img/items/4010910002.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010430014",
+      "item_name": "Bounty Hunter Gloves",
+      "image": "/img/items/4010430014.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010430011",
+      "item_name": "Gloves of Ancient Magician",
+      "image": "/img/items/4010430011.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051830001",
+      "item_name": "Gorgeous Lupino's Egg",
+      "image": "/img/items/4051830001.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4021230001",
+      "item_name": "Expert EXP Card",
+      "image": "/img/items/4021230001.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010130012",
+      "item_name": "Elite El Loco",
+      "image": "/img/items/4010130012.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010120002",
+      "item_name": "Hunting Crossbow",
+      "image": "/img/items/4010120002.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone C, Annex Zone D, Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320014",
+      "item_name": "Belt of Magician",
+      "image": "/img/items/4010320014.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420016",
+      "item_name": "Elite Hard Gloves",
+      "image": "/img/items/4010420016.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120001",
+      "item_name": "Etretanium",
+      "image": "/img/items/4070120001.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120002",
+      "item_name": "Satin",
+      "image": "/img/items/4070120002.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120003",
+      "item_name": "Ingot",
+      "image": "/img/items/4070120003.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620013",
+      "item_name": "Pioneer Magic Earring",
+      "image": "/img/items/4010620013.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820002",
+      "item_name": "Gloria Ring",
+      "image": "/img/items/4010820002.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420007",
+      "item_name": "Beginner Course Complete Gloves",
+      "image": "/img/items/4010420007.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420012",
+      "item_name": "Marina Gloves",
+      "image": "/img/items/4010420012.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120016",
+      "item_name": "Chalcedony",
+      "image": "/img/items/4070120016.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4021220001",
+      "item_name": "Squire EXP Card",
+      "image": "/img/items/4021220001.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010120012",
+      "item_name": "Battle Crossbow",
+      "image": "/img/items/4010120012.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220011",
+      "item_name": "Amoladera Leather Armor",
+      "image": "/img/items/4010220011.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520012",
+      "item_name": "Gloria Boots",
+      "image": "/img/items/4010520012.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220008",
+      "item_name": "Hard-leather Armor",
+      "image": "/img/items/4010220008.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220013",
+      "item_name": "Alegrias",
+      "image": "/img/items/4010220013.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010510003",
+      "item_name": "Firm Boots",
+      "image": "/img/items/4010510003.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone B, Annex Zone C, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310004",
+      "item_name": "Novice Belt",
+      "image": "/img/items/4010310004.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810003",
+      "item_name": "Shiny Ring",
+      "image": "/img/items/4010810003.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone E, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310003",
+      "item_name": "Firm Belt",
+      "image": "/img/items/4010310003.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Annex Zone B, Annex Zone C, Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110010",
+      "item_name": "Refined Talt",
+      "image": "/img/items/4070110010.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone B, Annex Zone C, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410013",
+      "item_name": "Shabby Gloves",
+      "image": "/img/items/4010410013.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510011",
+      "item_name": "Shabby Boots",
+      "image": "/img/items/4010510011.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410001",
+      "item_name": "Combat Book",
+      "image": "/img/items/4051410001.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111003",
+      "item_name": "Red Fluorite",
+      "image": "/img/items/4070111003.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110003",
+      "item_name": "Large HP Potion",
+      "image": "/img/items/4020110003.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050310001",
+      "item_name": "Shiny Armor Enhance Stone",
+      "image": "/img/items/4050310001.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210008",
+      "item_name": "Training Metal Vest",
+      "image": "/img/items/4010210008.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051810001",
+      "item_name": "Lupino's Egg",
+      "image": "/img/items/4051810001.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone A, Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410009",
+      "item_name": "Pioneer Support Gloves",
+      "image": "/img/items/4010410009.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070210211",
+      "item_name": "Silver Bar",
+      "image": "/img/items/4070210211.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410002",
+      "item_name": "Book of Ancient Era",
+      "image": "/img/items/4051410002.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone B, Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110005",
+      "item_name": "Low-level Bracelet",
+      "image": "/img/items/4010110005.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110012",
+      "item_name": "Low-end Rifle",
+      "image": "/img/items/4010110012.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610007",
+      "item_name": "Red Gem Earring",
+      "image": "/img/items/4010610007.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610012",
+      "item_name": "Yellow Square Earring",
+      "image": "/img/items/4010610012.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070210212",
+      "item_name": "Gold Bar",
+      "image": "/img/items/4070210212.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone C, Mansion of Dr. Torsche, Annex Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710012",
+      "item_name": "Diamond Necklace",
+      "image": "/img/items/4010710012.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810011",
+      "item_name": "Circular Silver Ring",
+      "image": "/img/items/4010810011.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110012",
+      "item_name": "Refined Gemstone",
+      "image": "/img/items/4070110012.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone D, Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710009",
+      "item_name": "Gold Necklace",
+      "image": "/img/items/4010710009.webp",
+      "zones": "Mansion of Dr. Torsche, Annex Zone E",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/dr-torsche-s-mansion-annex/",
+  "fetched_at": "2026-12-21T23:35:33.394215+00:00",
+  "world_key": "WORLD_TORSCHEDUNGEON4_01",
+  "fetch_status": "ok"
+}

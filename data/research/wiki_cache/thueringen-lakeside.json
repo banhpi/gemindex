@@ -1,0 +1,678 @@
+{
+  "id": "cThueringenLakeside",
+  "name": "Thueringen Lakeside",
+  "kind": "field",
+  "area": "",
+  "slug": "thueringen-lakeside",
+  "level_range": "70 ~ LV.71",
+  "region": "City of Auch",
+  "zone_images": [
+    "/img/mapzones/auchfield_01.webp"
+  ],
+  "art": "/img/maps/auchfield_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Bandelier_Normal.webp",
+      "grade": "Elite",
+      "level": 70,
+      "internal_name": "MONSTER_NAME_133"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Milhou_Normal.webp",
+      "grade": "Elite",
+      "level": 70,
+      "internal_name": "MONSTER_NAME_138"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Republican_Normal.webp",
+      "grade": "Normal",
+      "level": 71,
+      "internal_name": "MONSTER_NAME_33"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_RogueBombAgent_Normal.webp",
+      "grade": "Normal",
+      "level": 71,
+      "internal_name": "MONSTER_NAME_34"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_TigerHornet_Normal.webp",
+      "grade": "Normal",
+      "level": 71,
+      "internal_name": "MONSTER_NAME_3"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_WolfWhite_Normal.webp",
+      "grade": "Elite",
+      "level": 71,
+      "internal_name": "MONSTER_NAME_31"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Thueringen Lakeside Zone A",
+      "level_range": "70 ~ 70",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_133",
+          "name": "Elite Pirate Bandelier",
+          "image": "/img/monsters/SPR_Icon_MON_Bandelier_Normal.webp",
+          "level": 70,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010730001",
+            "4010720015",
+            "4010820013",
+            "4010610012",
+            "4010810012",
+            "4010110009",
+            "4010110015",
+            "4010740002",
+            "4010910007",
+            "4050710001",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4021230001",
+            "4051410001",
+            "4051410002",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_138",
+          "name": "Elite Pirate Milu",
+          "image": "/img/monsters/SPR_Icon_MON_Milhou_Normal.webp",
+          "level": 70,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010730001",
+            "4010720015",
+            "4010820013",
+            "4010610012",
+            "4010810012",
+            "4010110009",
+            "4010110015",
+            "4010740002",
+            "4010910007",
+            "4050710001",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4021230001",
+            "4051410001",
+            "4051410002",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_77",
+          "name": "Self-Propelled Turtle",
+          "image": "/img/monsters/SPR_Icon_MON_TortoiseCannon_Normal.webp",
+          "level": 70,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070131002",
+            "4070140013",
+            "4010730013",
+            "4010420012",
+            "4010420013",
+            "4010410006",
+            "4010410013",
+            "4010130012",
+            "4010640004",
+            "4050410001",
+            "4070141002",
+            "4070210211",
+            "4020110003",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Thueringen Lakeside Zone B",
+      "level_range": "70 ~ 71",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_77",
+          "name": "Self-Propelled Turtle",
+          "image": "/img/monsters/SPR_Icon_MON_TortoiseCannon_Normal.webp",
+          "level": 70,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070131002",
+            "4070140013",
+            "4010730013",
+            "4010420012",
+            "4010420013",
+            "4010410006",
+            "4010410013",
+            "4010130012",
+            "4010640004",
+            "4050410001",
+            "4070141002",
+            "4070210211",
+            "4020110003",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_33",
+          "name": "Republican",
+          "image": "/img/monsters/SPR_Icon_MON_Republican_Normal.webp",
+          "level": 71,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010730001",
+            "4010720015",
+            "4010820013",
+            "4010610012",
+            "4010810012",
+            "4010110009",
+            "4010110015",
+            "4010740002",
+            "4010910007",
+            "4050710001",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4021230001",
+            "4051410001",
+            "4051410002",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_34",
+          "name": "Dynamiter",
+          "image": "/img/monsters/SPR_Icon_MON_RogueBombAgent_Normal.webp",
+          "level": 71,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010310003",
+            "4070111002",
+            "4010730001",
+            "4010520003",
+            "4010520013",
+            "4010220014",
+            "4010310011",
+            "4010120015",
+            "4010140015",
+            "4050210001",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4070140004",
+            "4070111001",
+            "4070111003",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Thueringen Lakeside Zone C",
+      "level_range": "71 ~ 71",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_3",
+          "name": "Tiger Hornet",
+          "image": "/img/monsters/SPR_Icon_MON_TigerHornet_Normal.webp",
+          "level": 71,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010310003",
+            "4070111002",
+            "4010730001",
+            "4010520003",
+            "4010520013",
+            "4010310011",
+            "4010120015",
+            "4010140015",
+            "4050210001",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4070140004",
+            "4070111001",
+            "4070111003",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_31",
+          "name": "Elite White Fur Wolf",
+          "image": "/img/monsters/SPR_Icon_MON_WolfWhite_Normal.webp",
+          "level": 71,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070131002",
+            "4070140013",
+            "4010730013",
+            "4010420012",
+            "4010420013",
+            "4010410006",
+            "4010410013",
+            "4010130012",
+            "4010640004",
+            "4050410001",
+            "4070141002",
+            "4070210211",
+            "4020110003",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [],
+  "drops": [
+    {
+      "item_id": "4070140013",
+      "item_name": "Orb of Lightning Piece",
+      "image": "/img/items/4070140013.webp",
+      "zones": "Thueringen Lakeside Zone C, Thueringen Lakeside Zone A, Thueringen Lakeside Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010740002",
+      "item_name": "Stalemate Necklace",
+      "image": "/img/items/4010740002.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010640004",
+      "item_name": "Decrescendo Earring",
+      "image": "/img/items/4010640004.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070141002",
+      "item_name": "Stance Book Piece (Scout)",
+      "image": "/img/items/4070141002.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010140015",
+      "item_name": "Call of Chaos",
+      "image": "/img/items/4010140015.webp",
+      "zones": "Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140004",
+      "item_name": "Idge Weapon Blueprint Piece",
+      "image": "/img/items/4070140004.webp",
+      "zones": "Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070131002",
+      "item_name": "Stance Book Piece",
+      "image": "/img/items/4070131002.webp",
+      "zones": "Thueringen Lakeside Zone C, Thueringen Lakeside Zone A, Thueringen Lakeside Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730001",
+      "item_name": "Bounty Hunter Necklace",
+      "image": "/img/items/4010730001.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4021230001",
+      "item_name": "Expert EXP Card",
+      "image": "/img/items/4021230001.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730013",
+      "item_name": "Violet’s Cut Necklace",
+      "image": "/img/items/4010730013.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010130012",
+      "item_name": "Elite El Loco",
+      "image": "/img/items/4010130012.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010720015",
+      "item_name": "Elite Magic Necklace",
+      "image": "/img/items/4010720015.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820013",
+      "item_name": "Victoria Ring",
+      "image": "/img/items/4010820013.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010110009",
+      "item_name": "Parrying Dagger",
+      "image": "/img/items/4010110009.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010910007",
+      "item_name": "Black Ribbon Veil",
+      "image": "/img/items/4010910007.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120001",
+      "item_name": "Etretanium",
+      "image": "/img/items/4070120001.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120002",
+      "item_name": "Satin",
+      "image": "/img/items/4070120002.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120003",
+      "item_name": "Ingot",
+      "image": "/img/items/4070120003.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420012",
+      "item_name": "Marina Gloves",
+      "image": "/img/items/4010420012.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420013",
+      "item_name": "Sturdy Gloves of Nomadic Merchant",
+      "image": "/img/items/4010420013.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520003",
+      "item_name": "Deep Down Boots",
+      "image": "/img/items/4010520003.webp",
+      "zones": "Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520013",
+      "item_name": "Pioneer Support Magic Boots",
+      "image": "/img/items/4010520013.webp",
+      "zones": "Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220014",
+      "item_name": "Elite Long Coat",
+      "image": "/img/items/4010220014.webp",
+      "zones": "Thueringen Lakeside Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010120015",
+      "item_name": "Orb of Fighting Spirit",
+      "image": "/img/items/4010120015.webp",
+      "zones": "Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010310003",
+      "item_name": "Firm Belt",
+      "image": "/img/items/4010310003.webp",
+      "zones": "Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110010",
+      "item_name": "Refined Talt",
+      "image": "/img/items/4070110010.webp",
+      "zones": "Thueringen Lakeside Zone C, Thueringen Lakeside Zone A, Thueringen Lakeside Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110011",
+      "item_name": "Refined Wood",
+      "image": "/img/items/4070110011.webp",
+      "zones": "Thueringen Lakeside Zone C, Thueringen Lakeside Zone A, Thueringen Lakeside Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110012",
+      "item_name": "Refined Gemstone",
+      "image": "/img/items/4070110012.webp",
+      "zones": "Thueringen Lakeside Zone C, Thueringen Lakeside Zone A, Thueringen Lakeside Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111002",
+      "item_name": "Hatching Tonic",
+      "image": "/img/items/4070111002.webp",
+      "zones": "Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610012",
+      "item_name": "Yellow Square Earring",
+      "image": "/img/items/4010610012.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810012",
+      "item_name": "Brass Ring",
+      "image": "/img/items/4010810012.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110015",
+      "item_name": "Plain Bracelet",
+      "image": "/img/items/4010110015.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410001",
+      "item_name": "Combat Book",
+      "image": "/img/items/4051410001.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410002",
+      "item_name": "Book of Ancient Era",
+      "image": "/img/items/4051410002.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110003",
+      "item_name": "Large HP Potion",
+      "image": "/img/items/4020110003.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050310001",
+      "item_name": "Shiny Armor Enhance Stone",
+      "image": "/img/items/4050310001.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410006",
+      "item_name": "Old Gloves",
+      "image": "/img/items/4010410006.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410013",
+      "item_name": "Shabby Gloves",
+      "image": "/img/items/4010410013.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070210211",
+      "item_name": "Silver Bar",
+      "image": "/img/items/4070210211.webp",
+      "zones": "Thueringen Lakeside Zone A, Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310011",
+      "item_name": "Old Belt",
+      "image": "/img/items/4010310011.webp",
+      "zones": "Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111003",
+      "item_name": "Red Fluorite",
+      "image": "/img/items/4070111003.webp",
+      "zones": "Thueringen Lakeside Zone B, Thueringen Lakeside Zone C",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/thueringen-lakeside/",
+  "fetched_at": "2026-12-21T23:35:27.114516+00:00",
+  "world_key": "WORLD_AUCHFIELD_01",
+  "fetch_status": "ok"
+}

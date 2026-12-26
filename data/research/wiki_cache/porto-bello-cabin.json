@@ -1,0 +1,706 @@
+{
+  "id": "cPortoBelloCabin",
+  "name": "Porto Bello Cabin",
+  "kind": "field",
+  "area": "",
+  "slug": "porto-bello-cabin",
+  "level_range": "61 ~ LV.64",
+  "region": "The Port of Coimbra",
+  "zone_images": [
+    "/img/mapzones/portobellodungeon2_01.webp"
+  ],
+  "art": "/img/maps/portobellodungeon2_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_MermanZombie_Elite.webp",
+      "grade": "Elite",
+      "level": 61,
+      "internal_name": "MONSTER_NAME_114"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_DreadAnchor_Normal.webp",
+      "grade": "Elite",
+      "level": 61,
+      "internal_name": "MONSTER_NAME_109"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Nosiar_Normal.webp",
+      "grade": "Elite",
+      "level": 62,
+      "internal_name": "MONSTER_NAME_130"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_AbyssalClaw_Elite.webp",
+      "grade": "Elite",
+      "level": 63,
+      "internal_name": "MONSTER_NAME_106"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Pasiar_Normal.webp",
+      "grade": "Elite",
+      "level": 64,
+      "internal_name": "MONSTER_NAME_127"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Nosiar_FieldBoss.webp",
+      "grade": "Field Boss",
+      "level": 66,
+      "internal_name": "MONSTER_NAME_131"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Porto Bello Cabin Zone A",
+      "level_range": "61 ~ 61",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_109",
+          "name": "Elite Dread Anchor",
+          "image": "/img/monsters/SPR_Icon_MON_DreadAnchor_Normal.webp",
+          "level": 61,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010230007",
+            "4010270004",
+            "4010110007",
+            "4010130002",
+            "4010620010",
+            "4010820003",
+            "4010810008",
+            "4070110010",
+            "4070120001",
+            "4070120002",
+            "4051810001",
+            "4051820001",
+            "4070111001",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_114",
+          "name": "Elite Corpse Half Fish Man",
+          "image": "/img/monsters/SPR_Icon_MON_MermanZombie_Elite.webp",
+          "level": 61,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010820003",
+            "4010130002",
+            "4070110010",
+            "4051820001",
+            "4010230007",
+            "4010270004",
+            "4010110007",
+            "4010620010",
+            "4010810008",
+            "4070120001",
+            "4070120002",
+            "4051810001",
+            "4070111001",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_120",
+          "name": "Elite Gabi Di Gabi",
+          "image": "/img/monsters/SPR_Icon_MON_GaviDiGavi_Normal.webp",
+          "level": 61,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010220002",
+            "4010230001",
+            "4070111002",
+            "4010430005",
+            "4010110008",
+            "4010540001",
+            "4051830001",
+            "4020110002",
+            "4021220001",
+            "4051410001",
+            "4051410002",
+            "4070111001",
+            "4070111003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Porto Bello Cabin Zone B",
+      "level_range": "61 ~ 62",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_114",
+          "name": "Elite Corpse Half Fish Man",
+          "image": "/img/monsters/SPR_Icon_MON_MermanZombie_Elite.webp",
+          "level": 61,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010820003",
+            "4010130002",
+            "4070110010",
+            "4051820001",
+            "4010230007",
+            "4010270004",
+            "4010110007",
+            "4010620010",
+            "4010810008",
+            "4070120001",
+            "4070120002",
+            "4051810001",
+            "4070111001",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_120",
+          "name": "Elite Gabi Di Gabi",
+          "image": "/img/monsters/SPR_Icon_MON_GaviDiGavi_Normal.webp",
+          "level": 61,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010220002",
+            "4070111002",
+            "4010230001",
+            "4010430005",
+            "4010110008",
+            "4010540001",
+            "4051830001",
+            "4020110002",
+            "4021220001",
+            "4051410001",
+            "4051410002",
+            "4070111001",
+            "4070111003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_130",
+          "name": "Elite Nojiyar",
+          "image": "/img/monsters/SPR_Icon_MON_Nosiar_Normal.webp",
+          "level": 62,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010120003",
+            "4010810003",
+            "4070110011",
+            "4010230001",
+            "4070131002",
+            "4070140011",
+            "4070140014",
+            "4010270004",
+            "4010610009",
+            "4010730003",
+            "4051410002",
+            "4070210211",
+            "4070140005",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Porto Bello Cabin Zone C",
+      "level_range": "62 ~ 63",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_130",
+          "name": "Elite Nojiyar",
+          "image": "/img/monsters/SPR_Icon_MON_Nosiar_Normal.webp",
+          "level": 62,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010230001",
+            "4010270004",
+            "4010120003",
+            "4010610009",
+            "4010810003",
+            "4010730003",
+            "4070110011",
+            "4070140011",
+            "4070140014",
+            "4051410002",
+            "4070131002",
+            "4070210211",
+            "4070140005",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_106",
+          "name": "Elite Abyss Claw",
+          "image": "/img/monsters/SPR_Icon_MON_AbyssalClaw_Elite.webp",
+          "level": 63,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010120003",
+            "4010810003",
+            "4070110011",
+            "4010230001",
+            "4070131002",
+            "4070140011",
+            "4070140014",
+            "4010270004",
+            "4010610009",
+            "4010730003",
+            "4051410002",
+            "4070210211",
+            "4070140005",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_118",
+          "name": "Elite Dumagnon",
+          "image": "/img/monsters/SPR_Icon_MON_Dumanon_Elite.webp",
+          "level": 63,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010220002",
+            "4070111002",
+            "4010230001",
+            "4010430005",
+            "4010110008",
+            "4010540001",
+            "4051830001",
+            "4020110002",
+            "4021220001",
+            "4051410001",
+            "4051410002",
+            "4070111001",
+            "4070111003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Porto Bello Cabin Zone D",
+      "level_range": "63 ~ 64",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_106",
+          "name": "Elite Abyss Claw",
+          "image": "/img/monsters/SPR_Icon_MON_AbyssalClaw_Elite.webp",
+          "level": 63,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010120003",
+            "4010810003",
+            "4070110011",
+            "4010230001",
+            "4070131002",
+            "4070140011",
+            "4070140014",
+            "4010270004",
+            "4010610009",
+            "4010730003",
+            "4051410002",
+            "4070210211",
+            "4070140005",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_127",
+          "name": "Elite Fajiyar",
+          "image": "/img/monsters/SPR_Icon_MON_Pasiar_Normal.webp",
+          "level": 64,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010220002",
+            "4070111002",
+            "4010230001",
+            "4010430005",
+            "4010110008",
+            "4010540001",
+            "4051830001",
+            "4020110002",
+            "4021220001",
+            "4051410001",
+            "4051410002",
+            "4070111001",
+            "4070111003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "internal_name": "MONSTER_NAME_131",
+      "name": "Nojiyar Captain",
+      "image": "/img/monsters/SPR_Icon_MON_Nosiar_FieldBoss.webp",
+      "level": 66,
+      "type": "Field Boss",
+      "role": "boss"
+    }
+  ],
+  "drops": [
+    {
+      "item_id": "4070140011",
+      "item_name": "Orb of Fire Piece",
+      "image": "/img/items/4070140011.webp",
+      "zones": "Porto Bello Cabin Zone C, Porto Bello Cabin Zone D, Porto Bello Cabin Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140014",
+      "item_name": "Orb of Psychokinesis Piece",
+      "image": "/img/items/4070140014.webp",
+      "zones": "Porto Bello Cabin Zone C, Porto Bello Cabin Zone D, Porto Bello Cabin Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010270004",
+      "item_name": "Chimera's Protection",
+      "image": "/img/items/4010270004.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B, Porto Bello Cabin Zone C, Porto Bello Cabin Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010540001",
+      "item_name": "Stalemate Boots",
+      "image": "/img/items/4010540001.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B, Porto Bello Cabin Zone C, Porto Bello Cabin Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140005",
+      "item_name": "Idge Armor Blueprint Piece",
+      "image": "/img/items/4070140005.webp",
+      "zones": "Porto Bello Cabin Zone B, Porto Bello Cabin Zone C, Porto Bello Cabin Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010130002",
+      "item_name": "Barkir Shotgun",
+      "image": "/img/items/4010130002.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010230001",
+      "item_name": "White Consolidar",
+      "image": "/img/items/4010230001.webp",
+      "zones": "Porto Bello Cabin Zone C, Porto Bello Cabin Zone D, Porto Bello Cabin Zone B, Porto Bello Cabin Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070131002",
+      "item_name": "Stance Book Piece",
+      "image": "/img/items/4070131002.webp",
+      "zones": "Porto Bello Cabin Zone C, Porto Bello Cabin Zone D, Porto Bello Cabin Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010230007",
+      "item_name": "Le Scarce Plate",
+      "image": "/img/items/4010230007.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010430005",
+      "item_name": "Hard Bristia Gloves",
+      "image": "/img/items/4010430005.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B, Porto Bello Cabin Zone C, Porto Bello Cabin Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051830001",
+      "item_name": "Gorgeous Lupino's Egg",
+      "image": "/img/items/4051830001.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B, Porto Bello Cabin Zone C, Porto Bello Cabin Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730003",
+      "item_name": "Crafted Bounty Hunter Necklace",
+      "image": "/img/items/4010730003.webp",
+      "zones": "Porto Bello Cabin Zone B, Porto Bello Cabin Zone C, Porto Bello Cabin Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010120003",
+      "item_name": "Spiritual Staff",
+      "image": "/img/items/4010120003.webp",
+      "zones": "Porto Bello Cabin Zone C, Porto Bello Cabin Zone D, Porto Bello Cabin Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220002",
+      "item_name": "Leather Tunic",
+      "image": "/img/items/4010220002.webp",
+      "zones": "Porto Bello Cabin Zone D, Porto Bello Cabin Zone A, Porto Bello Cabin Zone B, Porto Bello Cabin Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820003",
+      "item_name": "Yellow Morningstar Ring of Nomadic Merchant",
+      "image": "/img/items/4010820003.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4051820001",
+      "item_name": "Shiny Lupino's Egg",
+      "image": "/img/items/4051820001.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620010",
+      "item_name": "Thunder Lightning Earrings of Nomadic Merchant",
+      "image": "/img/items/4010620010.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120001",
+      "item_name": "Etretanium",
+      "image": "/img/items/4070120001.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120002",
+      "item_name": "Satin",
+      "image": "/img/items/4070120002.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4021220001",
+      "item_name": "Squire EXP Card",
+      "image": "/img/items/4021220001.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B, Porto Bello Cabin Zone C, Porto Bello Cabin Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010810003",
+      "item_name": "Shiny Ring",
+      "image": "/img/items/4010810003.webp",
+      "zones": "Porto Bello Cabin Zone C, Porto Bello Cabin Zone D, Porto Bello Cabin Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110010",
+      "item_name": "Refined Talt",
+      "image": "/img/items/4070110010.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110011",
+      "item_name": "Refined Wood",
+      "image": "/img/items/4070110011.webp",
+      "zones": "Porto Bello Cabin Zone C, Porto Bello Cabin Zone D, Porto Bello Cabin Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111002",
+      "item_name": "Hatching Tonic",
+      "image": "/img/items/4070111002.webp",
+      "zones": "Porto Bello Cabin Zone D, Porto Bello Cabin Zone A, Porto Bello Cabin Zone B, Porto Bello Cabin Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110007",
+      "item_name": "Light Crossbow",
+      "image": "/img/items/4010110007.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810008",
+      "item_name": "Gold Ring",
+      "image": "/img/items/4010810008.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051810001",
+      "item_name": "Lupino's Egg",
+      "image": "/img/items/4051810001.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B, Porto Bello Cabin Zone C, Porto Bello Cabin Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110002",
+      "item_name": "Medium HP Potion",
+      "image": "/img/items/4020110002.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B, Porto Bello Cabin Zone C, Porto Bello Cabin Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B, Porto Bello Cabin Zone C, Porto Bello Cabin Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050310001",
+      "item_name": "Shiny Armor Enhance Stone",
+      "image": "/img/items/4050310001.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B, Porto Bello Cabin Zone C, Porto Bello Cabin Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B, Porto Bello Cabin Zone C, Porto Bello Cabin Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B, Porto Bello Cabin Zone C, Porto Bello Cabin Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B, Porto Bello Cabin Zone C, Porto Bello Cabin Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B, Porto Bello Cabin Zone C, Porto Bello Cabin Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110008",
+      "item_name": "Plain Staff",
+      "image": "/img/items/4010110008.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B, Porto Bello Cabin Zone C, Porto Bello Cabin Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410001",
+      "item_name": "Combat Book",
+      "image": "/img/items/4051410001.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B, Porto Bello Cabin Zone C, Porto Bello Cabin Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410002",
+      "item_name": "Book of Ancient Era",
+      "image": "/img/items/4051410002.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B, Porto Bello Cabin Zone C, Porto Bello Cabin Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111003",
+      "item_name": "Red Fluorite",
+      "image": "/img/items/4070111003.webp",
+      "zones": "Porto Bello Cabin Zone A, Porto Bello Cabin Zone B, Porto Bello Cabin Zone C, Porto Bello Cabin Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610009",
+      "item_name": "White Pearl Earring",
+      "image": "/img/items/4010610009.webp",
+      "zones": "Porto Bello Cabin Zone B, Porto Bello Cabin Zone C, Porto Bello Cabin Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070210211",
+      "item_name": "Silver Bar",
+      "image": "/img/items/4070210211.webp",
+      "zones": "Porto Bello Cabin Zone B, Porto Bello Cabin Zone C, Porto Bello Cabin Zone D",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/porto-bello-cabin/",
+  "fetched_at": "2026-12-21T23:35:21.701028+00:00",
+  "world_key": "WORLD_PORTOBELLODUNGEON2_01",
+  "fetch_status": "ok"
+}

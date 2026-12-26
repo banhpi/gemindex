@@ -1,0 +1,37 @@
+{
+  "id": "cDrTorschesMechanicalRoom",
+  "name": "Dr. Torsche's Mechanical Room",
+  "kind": "field",
+  "area": "",
+  "slug": "dr-torsche-s-mechanical-room",
+  "level_range": "85 ~ LV.85",
+  "region": "City of Auch",
+  "zone_images": [
+    "/img/mapzones/torscheboss_01.webp"
+  ],
+  "art": "/img/maps/torscheboss_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_DoctorTorsche_MainBoss.webp",
+      "grade": "Dungeon boss",
+      "level": 85,
+      "internal_name": "MONSTER_NAME_230016"
+    }
+  ],
+  "zones": [],
+  "bosses": [
+    {
+      "internal_name": "MONSTER_NAME_230016",
+      "name": "Dr. Torsche",
+      "image": "/img/monsters/SPR_Icon_MON_DoctorTorsche_MainBoss.webp",
+      "level": 85,
+      "type": "Dungeon boss",
+      "role": "boss"
+    }
+  ],
+  "drops": [],
+  "wiki_url": "https://gemobile.wiki/en/maps/dr-torsche-s-mechanical-room/",
+  "fetched_at": "2026-12-21T23:35:34.276861+00:00",
+  "world_key": "WORLD_TORSCHEBOSS_01",
+  "fetch_status": "ok"
+}

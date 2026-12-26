@@ -1,0 +1,21 @@
+{
+  "id": "m1001",
+  "name": "Startonia",
+  "kind": "field",
+  "area": "Cite de Reboldoeux",
+  "slug": "startonia",
+  "level_range": null,
+  "region": "Cite de Reboldoeux",
+  "zone_images": [
+    "/img/mapzones/startoniabattle_01.webp"
+  ],
+  "art": "/img/maps/startoniabattle_01.webp",
+  "monsters": [],
+  "zones": [],
+  "bosses": [],
+  "drops": [],
+  "wiki_url": "https://gemobile.wiki/en/maps/startonia/",
+  "fetched_at": "2026-12-21T23:35:36.199851+00:00",
+  "world_key": "WORLD_STARTONIABATTLE_01",
+  "fetch_status": "ok"
+}

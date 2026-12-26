@@ -1,0 +1,1043 @@
+{
+  "id": "cTetraRuinsCorridor",
+  "name": "Tetra Ruins, Corridor",
+  "kind": "field",
+  "area": "",
+  "slug": "tetra-ruins-corridor",
+  "level_range": "40 ~ LV.43",
+  "region": "Cite de Reboldoeux",
+  "zone_images": [
+    "/img/mapzones/tetradungeon_01.webp"
+  ],
+  "art": "/img/maps/tetradungeon_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_PhobitanRogue_Normal.webp",
+      "grade": "Normal",
+      "level": 40,
+      "internal_name": "MONSTER_NAME_159"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_PhobitanKnight_Normal.webp",
+      "grade": "Normal",
+      "level": 40,
+      "internal_name": "MONSTER_NAME_160"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_PhobitanRogue_Normal.webp",
+      "grade": "Elite",
+      "level": 40,
+      "internal_name": "MONSTER_NAME_158"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_ComodoFire_Normal.webp",
+      "grade": "Normal",
+      "level": 40,
+      "internal_name": "MONSTER_NAME_164"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_StoneGargoyle_Normal.webp",
+      "grade": "Normal",
+      "level": 40,
+      "internal_name": "MONSTER_NAME_163"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_LesserGargoyle_Normal.webp",
+      "grade": "Normal",
+      "level": 41,
+      "internal_name": "MONSTER_NAME_167"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_WingedGargoyle_Normal.webp",
+      "grade": "Normal",
+      "level": 41,
+      "internal_name": "MONSTER_NAME_168"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_StoneGargoyle_Normal.webp",
+      "grade": "Elite",
+      "level": 41,
+      "internal_name": "MONSTER_NAME_162"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_WingedGargoyle_Normal.webp",
+      "grade": "Elite",
+      "level": 43,
+      "internal_name": "MONSTER_NAME_165"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_LesserGargoyle_Normal.webp",
+      "grade": "Elite",
+      "level": 43,
+      "internal_name": "MONSTER_NAME_166"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_PhobitanChieftain_FieldBoss.webp",
+      "grade": "Field Boss",
+      "level": 45,
+      "internal_name": "MONSTER_NAME_146"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Tetra Ruins, Corridor Zone A",
+      "level_range": "40 ~ 40",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_159",
+          "name": "Phobitan Rogue",
+          "image": "/img/monsters/SPR_Icon_MON_PhobitanRogue_Normal.webp",
+          "level": 40,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010120004",
+            "4010420001",
+            "4010110010",
+            "4010110005",
+            "4010120009",
+            "4010330007",
+            "4010330002",
+            "4010340004",
+            "4010870003",
+            "4070140005",
+            "4021210001",
+            "4051410001",
+            "4051410002",
+            "4070130003",
+            "4070130004",
+            "4070120003",
+            "4070120016",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_160",
+          "name": "Phobitan Knight",
+          "image": "/img/monsters/SPR_Icon_MON_PhobitanKnight_Normal.webp",
+          "level": 40,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010420001",
+            "4010110010",
+            "4010110005",
+            "4010120009",
+            "4010120004",
+            "4010330007",
+            "4010330002",
+            "4010340004",
+            "4010870003",
+            "4070140005",
+            "4021210001",
+            "4051410001",
+            "4051410002",
+            "4070130003",
+            "4070130004",
+            "4070120003",
+            "4070120016",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_86",
+          "name": "Little Jumeau Plaque Noir",
+          "image": "/img/monsters/SPR_Icon_MON_LittlePlaqueNoir_Normal.webp",
+          "level": 40,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010420003",
+            "4070111002",
+            "4010710007",
+            "4010710008",
+            "4010720009",
+            "4010720010",
+            "4010820009",
+            "4010830009",
+            "4010830010",
+            "4010910002",
+            "4050710001",
+            "4070140006",
+            "4021210001",
+            "4021220001",
+            "4070111001",
+            "4070111003",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070210211",
+            "4020110002"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tetra Ruins, Corridor Zone B",
+      "level_range": "40 ~ 40",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_158",
+          "name": "Elite Phobitan Rogue",
+          "image": "/img/monsters/SPR_Icon_MON_PhobitanRogue_Normal.webp",
+          "level": 40,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010510003",
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070140013",
+            "4010420001",
+            "4010130010",
+            "4010130001",
+            "4010510007",
+            "4010520007",
+            "4010520003",
+            "4010870003",
+            "4070140005",
+            "4021210001",
+            "4051410001",
+            "4051410002",
+            "4070120001",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_164",
+          "name": "Fire Komodo",
+          "image": "/img/monsters/SPR_Icon_MON_ComodoFire_Normal.webp",
+          "level": 40,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010420001",
+            "4010130010",
+            "4010130001",
+            "4010510007",
+            "4010510003",
+            "4010520007",
+            "4010520003",
+            "4010870003",
+            "4070140013",
+            "4070140005",
+            "4021210001",
+            "4051410001",
+            "4051410002",
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070120001",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_86",
+          "name": "Little Jumeau Plaque Noir",
+          "image": "/img/monsters/SPR_Icon_MON_LittlePlaqueNoir_Normal.webp",
+          "level": 40,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010420003",
+            "4070111002",
+            "4010710007",
+            "4010710008",
+            "4010720009",
+            "4010720010",
+            "4010820009",
+            "4010830009",
+            "4010830010",
+            "4010910002",
+            "4050710001",
+            "4070140006",
+            "4021210001",
+            "4021220001",
+            "4070111001",
+            "4070111003",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070210211",
+            "4020110002"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tetra Ruins, Corridor Zone C",
+      "level_range": "40 ~ 41",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_163",
+          "name": "Stone Gargoyle",
+          "image": "/img/monsters/SPR_Icon_MON_StoneGargoyle_Normal.webp",
+          "level": 40,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070131002",
+            "4070140013",
+            "4010420008",
+            "4010320006",
+            "4010140001",
+            "4010310007",
+            "4010530007",
+            "4010530003",
+            "4010820010",
+            "4050410001",
+            "4070140004",
+            "4021210001",
+            "4070141002",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070210211",
+            "4070120002",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_86",
+          "name": "Little Jumeau Plaque Noir",
+          "image": "/img/monsters/SPR_Icon_MON_LittlePlaqueNoir_Normal.webp",
+          "level": 40,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010420003",
+            "4070111002",
+            "4010710007",
+            "4010710008",
+            "4010720009",
+            "4010720010",
+            "4010820009",
+            "4010830009",
+            "4010830010",
+            "4010910002",
+            "4050710001",
+            "4070140006",
+            "4021210001",
+            "4021220001",
+            "4070111001",
+            "4070111003",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070210211",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_167",
+          "name": "Lesser Gargoyle",
+          "image": "/img/monsters/SPR_Icon_MON_LesserGargoyle_Normal.webp",
+          "level": 41,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010420008",
+            "4010320006",
+            "4010140001",
+            "4010310007",
+            "4010530007",
+            "4010530003",
+            "4010820010",
+            "4050410001",
+            "4070140004",
+            "4021210001",
+            "4070131002",
+            "4070141002",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070210211",
+            "4070120002",
+            "4070140013",
+            "4020110002"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tetra Ruins, Corridor Zone D",
+      "level_range": "41 ~ 41",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_162",
+          "name": "Elite Stone Gargoyle",
+          "image": "/img/monsters/SPR_Icon_MON_StoneGargoyle_Normal.webp",
+          "level": 41,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010420008",
+            "4010610009",
+            "4010610004",
+            "4010620010",
+            "4010620003",
+            "4010630010",
+            "4010730010",
+            "4050210001",
+            "4070140006",
+            "4051810001",
+            "4051820001",
+            "4051830001",
+            "4020110002",
+            "4021210001",
+            "4021220001",
+            "4070131002",
+            "4070141002",
+            "4051410001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_168",
+          "name": "Winged Gargoyle",
+          "image": "/img/monsters/SPR_Icon_MON_WingedGargoyle_Normal.webp",
+          "level": 41,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010620003",
+            "4070131002",
+            "4051820001",
+            "4010420008",
+            "4010610009",
+            "4010610004",
+            "4010620010",
+            "4010630010",
+            "4010730010",
+            "4050210001",
+            "4070140006",
+            "4051810001",
+            "4051830001",
+            "4020110002",
+            "4021210001",
+            "4021220001",
+            "4070141002",
+            "4051410001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_88",
+          "name": "Novar",
+          "image": "/img/monsters/SPR_Icon_MON_Nevare_Normal.webp",
+          "level": 41,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010420004",
+            "4070111002",
+            "4010710007",
+            "4010710008",
+            "4010720009",
+            "4010720010",
+            "4010820009",
+            "4010830009",
+            "4010830010",
+            "4010910002",
+            "4050710001",
+            "4070140006",
+            "4021210001",
+            "4021220001",
+            "4070111001",
+            "4070111003",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070210211",
+            "4020110002"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tetra Ruins, Corridor Zone E",
+      "level_range": "41 ~ 43",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_88",
+          "name": "Novar",
+          "image": "/img/monsters/SPR_Icon_MON_Nevare_Normal.webp",
+          "level": 41,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010420004",
+            "4010710007",
+            "4010710008",
+            "4010720009",
+            "4010720010",
+            "4010820009",
+            "4010830009",
+            "4010830010",
+            "4010910002",
+            "4050710001",
+            "4070140006",
+            "4021210001",
+            "4021220001",
+            "4070111001",
+            "4070111002",
+            "4070111003",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070210211",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_165",
+          "name": "Elite Winged Gargoyle",
+          "image": "/img/monsters/SPR_Icon_MON_WingedGargoyle_Normal.webp",
+          "level": 43,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010620003",
+            "4070131002",
+            "4051820001",
+            "4010420008",
+            "4010610009",
+            "4010610004",
+            "4010620010",
+            "4010630010",
+            "4010730010",
+            "4050210001",
+            "4070140006",
+            "4051810001",
+            "4051830001",
+            "4020110002",
+            "4021210001",
+            "4021220001",
+            "4070141002",
+            "4051410001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_166",
+          "name": "Elite Lesser Gargoyle",
+          "image": "/img/monsters/SPR_Icon_MON_LesserGargoyle_Normal.webp",
+          "level": 43,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070111002",
+            "4010420002",
+            "4010710007",
+            "4010710008",
+            "4010720009",
+            "4010720010",
+            "4010820009",
+            "4010830009",
+            "4010830010",
+            "4010910002",
+            "4050710001",
+            "4070140006",
+            "4021210001",
+            "4021220001",
+            "4070111001",
+            "4070111003",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070210211",
+            "4020110002"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "internal_name": "MONSTER_NAME_146",
+      "name": "Phobitan Chieftain",
+      "image": "/img/monsters/SPR_Icon_MON_PhobitanChieftain_FieldBoss.webp",
+      "level": 45,
+      "type": "Field Boss",
+      "role": "boss"
+    }
+  ],
+  "drops": [
+    {
+      "item_id": "4070140013",
+      "item_name": "Orb of Lightning Piece",
+      "image": "/img/items/4070140013.webp",
+      "zones": "Tetra Ruins, Corridor Zone B, Corridor Zone C, Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010340004",
+      "item_name": "Demoness Belt",
+      "image": "/img/items/4010340004.webp",
+      "zones": "Tetra Ruins, Corridor Zone A",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010870003",
+      "item_name": "Brilliant Desire",
+      "image": "/img/items/4010870003.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140005",
+      "item_name": "Idge Armor Blueprint Piece",
+      "image": "/img/items/4070140005.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140006",
+      "item_name": "Idge Accessory Blueprint Piece",
+      "image": "/img/items/4070140006.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone C, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010140001",
+      "item_name": "Kobolt Bone Sabre",
+      "image": "/img/items/4010140001.webp",
+      "zones": "Tetra Ruins, Corridor Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140004",
+      "item_name": "Idge Weapon Blueprint Piece",
+      "image": "/img/items/4070140004.webp",
+      "zones": "Tetra Ruins, Corridor Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070141002",
+      "item_name": "Stance Book Piece (Scout)",
+      "image": "/img/items/4070141002.webp",
+      "zones": "Tetra Ruins, Corridor Zone C, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070131002",
+      "item_name": "Stance Book Piece",
+      "image": "/img/items/4070131002.webp",
+      "zones": "Tetra Ruins, Corridor Zone C, Corridor Zone D, Corridor Zone E, Tetra Ruins, Corridor Zone C, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010330007",
+      "item_name": "Bounty Hunter Belt",
+      "image": "/img/items/4010330007.webp",
+      "zones": "Tetra Ruins, Corridor Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010330002",
+      "item_name": "Belt of Skillful Contract",
+      "image": "/img/items/4010330002.webp",
+      "zones": "Tetra Ruins, Corridor Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130003",
+      "item_name": "Shiny Verdant Shard",
+      "image": "/img/items/4070130003.webp",
+      "zones": "Tetra Ruins, Corridor Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130004",
+      "item_name": "Relic Piece",
+      "image": "/img/items/4070130004.webp",
+      "zones": "Tetra Ruins, Corridor Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010830009",
+      "item_name": "Enhanced War God's Ring",
+      "image": "/img/items/4010830009.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone C, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010830010",
+      "item_name": "Cut Clown's Ring",
+      "image": "/img/items/4010830010.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone C, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010910002",
+      "item_name": "Golden Key",
+      "image": "/img/items/4010910002.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone C, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010130010",
+      "item_name": "Elite of de Rivera",
+      "image": "/img/items/4010130010.webp",
+      "zones": "Tetra Ruins, Corridor Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010130001",
+      "item_name": "Pole-axe",
+      "image": "/img/items/4010130001.webp",
+      "zones": "Tetra Ruins, Corridor Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010530007",
+      "item_name": "Divine Leather Boots",
+      "image": "/img/items/4010530007.webp",
+      "zones": "Tetra Ruins, Corridor Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010530003",
+      "item_name": "Boots of Sealed Magic",
+      "image": "/img/items/4010530003.webp",
+      "zones": "Tetra Ruins, Corridor Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010630010",
+      "item_name": "Courage of Argus",
+      "image": "/img/items/4010630010.webp",
+      "zones": "Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730010",
+      "item_name": "Cut Bounty Hunter Necklace",
+      "image": "/img/items/4010730010.webp",
+      "zones": "Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051830001",
+      "item_name": "Gorgeous Lupino's Egg",
+      "image": "/img/items/4051830001.webp",
+      "zones": "Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010420003",
+      "item_name": "Armonia Gloves",
+      "image": "/img/items/4010420003.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Corridor Zone B, Corridor Zone C, Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010120004",
+      "item_name": "Pioneer Main-Gauche",
+      "image": "/img/items/4010120004.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620003",
+      "item_name": "Gloria Earring",
+      "image": "/img/items/4010620003.webp",
+      "zones": "Tetra Ruins, Corridor Zone D, Corridor Zone E, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420004",
+      "item_name": "Hard-leather Gloves",
+      "image": "/img/items/4010420004.webp",
+      "zones": "Tetra Ruins, Corridor Zone D, Corridor Zone E, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4051820001",
+      "item_name": "Shiny Lupino's Egg",
+      "image": "/img/items/4051820001.webp",
+      "zones": "Tetra Ruins, Corridor Zone D, Corridor Zone E, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420001",
+      "item_name": "Experimental Legion Gloves",
+      "image": "/img/items/4010420001.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010120009",
+      "item_name": "Musician Lute",
+      "image": "/img/items/4010120009.webp",
+      "zones": "Tetra Ruins, Corridor Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120003",
+      "item_name": "Ingot",
+      "image": "/img/items/4070120003.webp",
+      "zones": "Tetra Ruins, Corridor Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120016",
+      "item_name": "Chalcedony",
+      "image": "/img/items/4070120016.webp",
+      "zones": "Tetra Ruins, Corridor Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010720009",
+      "item_name": "Eccentric Necklace of Nomadic Merchant",
+      "image": "/img/items/4010720009.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone C, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010720010",
+      "item_name": "High Quality Crystal Necklace",
+      "image": "/img/items/4010720010.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone C, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820009",
+      "item_name": "Elite Magic Ring",
+      "image": "/img/items/4010820009.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone C, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4021220001",
+      "item_name": "Squire EXP Card",
+      "image": "/img/items/4021220001.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone C, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520007",
+      "item_name": "High-quality Leather Boots",
+      "image": "/img/items/4010520007.webp",
+      "zones": "Tetra Ruins, Corridor Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520003",
+      "item_name": "Deep Down Boots",
+      "image": "/img/items/4010520003.webp",
+      "zones": "Tetra Ruins, Corridor Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120001",
+      "item_name": "Etretanium",
+      "image": "/img/items/4070120001.webp",
+      "zones": "Tetra Ruins, Corridor Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420008",
+      "item_name": "Pioneer Metal Gloves",
+      "image": "/img/items/4010420008.webp",
+      "zones": "Tetra Ruins, Corridor Zone C, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320006",
+      "item_name": "Elite Hard Belt",
+      "image": "/img/items/4010320006.webp",
+      "zones": "Tetra Ruins, Corridor Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820010",
+      "item_name": "High Quality Ruby​Ring",
+      "image": "/img/items/4010820010.webp",
+      "zones": "Tetra Ruins, Corridor Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120002",
+      "item_name": "Satin",
+      "image": "/img/items/4070120002.webp",
+      "zones": "Tetra Ruins, Corridor Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620010",
+      "item_name": "Thunder Lightning Earrings of Nomadic Merchant",
+      "image": "/img/items/4010620010.webp",
+      "zones": "Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420002",
+      "item_name": "Mysterious Gloves of Nomadic Merchant",
+      "image": "/img/items/4010420002.webp",
+      "zones": "Tetra Ruins, Corridor Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010510003",
+      "item_name": "Firm Boots",
+      "image": "/img/items/4010510003.webp",
+      "zones": "Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110010",
+      "item_name": "Refined Talt",
+      "image": "/img/items/4070110010.webp",
+      "zones": "Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110011",
+      "item_name": "Refined Wood",
+      "image": "/img/items/4070110011.webp",
+      "zones": "Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110012",
+      "item_name": "Refined Gemstone",
+      "image": "/img/items/4070110012.webp",
+      "zones": "Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111002",
+      "item_name": "Hatching Tonic",
+      "image": "/img/items/4070111002.webp",
+      "zones": "Tetra Ruins, Corridor Zone E, Corridor Zone A, Corridor Zone B, Corridor Zone C, Corridor Zone D, Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone C, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110010",
+      "item_name": "Low-End Orb",
+      "image": "/img/items/4010110010.webp",
+      "zones": "Tetra Ruins, Corridor Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110005",
+      "item_name": "Low-level Bracelet",
+      "image": "/img/items/4010110005.webp",
+      "zones": "Tetra Ruins, Corridor Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4021210001",
+      "item_name": "Page EXP Card",
+      "image": "/img/items/4021210001.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone C, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410001",
+      "item_name": "Combat Book",
+      "image": "/img/items/4051410001.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410002",
+      "item_name": "Book of Ancient Era",
+      "image": "/img/items/4051410002.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110002",
+      "item_name": "Medium HP Potion",
+      "image": "/img/items/4020110002.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone C, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710007",
+      "item_name": "Round Necklace",
+      "image": "/img/items/4010710007.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone C, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710008",
+      "item_name": "Brass Necklace",
+      "image": "/img/items/4010710008.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone C, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone C, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone C, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111003",
+      "item_name": "Red Fluorite",
+      "image": "/img/items/4070111003.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone C, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone C, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070210211",
+      "item_name": "Silver Bar",
+      "image": "/img/items/4070210211.webp",
+      "zones": "Tetra Ruins, Corridor Zone A, Tetra Ruins, Corridor Zone B, Tetra Ruins, Corridor Zone C, Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510007",
+      "item_name": "Pioneer Support Boots",
+      "image": "/img/items/4010510007.webp",
+      "zones": "Tetra Ruins, Corridor Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310007",
+      "item_name": "Legion Belt",
+      "image": "/img/items/4010310007.webp",
+      "zones": "Tetra Ruins, Corridor Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Tetra Ruins, Corridor Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610009",
+      "item_name": "White Pearl Earring",
+      "image": "/img/items/4010610009.webp",
+      "zones": "Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610004",
+      "item_name": "Wolf Stud Earring",
+      "image": "/img/items/4010610004.webp",
+      "zones": "Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051810001",
+      "item_name": "Lupino's Egg",
+      "image": "/img/items/4051810001.webp",
+      "zones": "Tetra Ruins, Corridor Zone D, Tetra Ruins, Corridor Zone E",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/tetra-ruins-corridor/",
+  "fetched_at": "2026-12-21T23:35:13.583829+00:00",
+  "world_key": "WORLD_TETRADUNGEON_01",
+  "fetch_status": "ok"
+}

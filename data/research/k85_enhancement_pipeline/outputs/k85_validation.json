@@ -1,0 +1,519 @@
+{
+  "schema": "k85.validation.v1",
+  "source": {
+    "file": "PatchTable_latest.bin",
+    "bytes": 53619518,
+    "sha256": "d37ebf8a3c9af1bc25e901eea70602a86b3f521faea891382b236ebed37a3959",
+    "matches_reference_sha256": true
+  },
+  "checks": [
+    {
+      "name": "source_sha256_matches_reference",
+      "pass": true
+    },
+    {
+      "name": "cReinTable_count_2340",
+      "pass": true,
+      "detail": 2340
+    },
+    {
+      "name": "cReinTable_ladders_156_x_15",
+      "pass": true,
+      "detail": {
+        "ladders": 156,
+        "rows": 2340
+      }
+    },
+    {
+      "name": "cReinAbilityTable_count_1665",
+      "pass": true,
+      "detail": 1665
+    },
+    {
+      "name": "cReinProTable_count_225_15_indexes",
+      "pass": true,
+      "detail": {
+        "rows": 225,
+        "indexes": 15
+      }
+    },
+    {
+      "name": "cUpgradeTable_count_198",
+      "pass": true,
+      "detail": 198
+    },
+    {
+      "name": "all_tables_end_at_expected_offsets",
+      "pass": true,
+      "detail": {
+        "rein": 46591630,
+        "ability": 46621604,
+        "pro": 46633308,
+        "upgrade": 46671526,
+        "item": 45501714
+      }
+    },
+    {
+      "name": "ability_references_1498_missing_33",
+      "pass": true,
+      "detail": {
+        "referenced": 1498,
+        "missing": 33
+      }
+    },
+    {
+      "name": "missing_ability_1000000001_preserved",
+      "pass": true,
+      "detail": [
+        10101,
+        10201,
+        20101,
+        20201,
+        20301,
+        30101,
+        30201,
+        30301
+      ]
+    },
+    {
+      "name": "light_sword_111001_main_values",
+      "pass": true,
+      "detail": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        9,
+        12,
+        15,
+        19,
+        24,
+        29,
+        35,
+        41,
+        48
+      ]
+    },
+    {
+      "name": "light_sword_step1_main_and_outputs",
+      "pass": true,
+      "detail": {
+        "main": {
+          "index": 111010001,
+          "resolved": true,
+          "ability_type": 21,
+          "enum": "ATK_IN",
+          "label": "Attack Power",
+          "value": 1,
+          "value_label": "Attack Power +1"
+        },
+        "outputs": [
+          {
+            "slot": 1,
+            "item_id": 4070110001,
+            "name": "Abrasive",
+            "name_found": true,
+            "display_name": "Abrasive",
+            "min_count": 1,
+            "max_count": 1
+          },
+          {
+            "slot": 2,
+            "item_id": 4050210001,
+            "name": "Shiny Weapon Enhance Stone",
+            "name_found": true,
+            "display_name": "Shiny Weapon Enhance Stone",
+            "min_count": 0,
+            "max_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "light_sword_step6_fix_bonus",
+      "pass": true,
+      "detail": [
+        {
+          "slot": 1,
+          "type": 1,
+          "type_name": "FIX",
+          "raw_index": 101010006,
+          "resolved": true,
+          "ability_type": 25,
+          "enum": "HIT_IN",
+          "label": "Accuracy",
+          "value": 1,
+          "value_label": "Accuracy +1",
+          "ability_index": 101010006
+        }
+      ]
+    },
+    {
+      "name": "light_sword_step15_fix_bonus_value_10",
+      "pass": true,
+      "detail": [
+        {
+          "slot": 1,
+          "type": 1,
+          "type_name": "FIX",
+          "raw_index": 101010015,
+          "resolved": true,
+          "ability_type": 25,
+          "enum": "HIT_IN",
+          "label": "Accuracy",
+          "value": 10,
+          "value_label": "Accuracy +10",
+          "ability_index": 101010015
+        }
+      ]
+    },
+    {
+      "name": "ladder_141001_main_values",
+      "pass": true,
+      "detail": [
+        4,
+        8,
+        12,
+        16,
+        20,
+        27,
+        36,
+        46,
+        58,
+        71,
+        86,
+        102,
+        120,
+        139,
+        160
+      ]
+    },
+    {
+      "name": "ladder_141001_step6_random_unresolved_preserved",
+      "pass": true,
+      "detail": [
+        {
+          "slot": 1,
+          "type": 2,
+          "type_name": "RANDOM",
+          "raw_index": 1000000001,
+          "resolved": false,
+          "ability_type": null,
+          "enum": null,
+          "label": null,
+          "value": null,
+          "value_label": "Unresolved ability index 1000000001",
+          "ability_index": 1000000001
+        }
+      ]
+    },
+    {
+      "name": "armor_210101_step1_defense_and_outputs",
+      "pass": true,
+      "detail": {
+        "main": {
+          "index": 211010001,
+          "resolved": true,
+          "ability_type": 77,
+          "enum": "DEF_IN",
+          "label": "Defense Power",
+          "value": 1,
+          "value_label": "Defense Power +1"
+        },
+        "outputs": [
+          {
+            "slot": 1,
+            "item_id": 4070110002,
+            "name": "Piece of Leather",
+            "name_found": true,
+            "display_name": "Piece of Leather",
+            "min_count": 1,
+            "max_count": 1
+          },
+          {
+            "slot": 2,
+            "item_id": 4050310001,
+            "name": "Shiny Armor Enhance Stone",
+            "name_found": true,
+            "display_name": "Shiny Armor Enhance Stone",
+            "min_count": 0,
+            "max_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "armor_210101_step1_leather_1_1",
+      "pass": true,
+      "detail": [
+        [
+          4070110002,
+          1,
+          1
+        ],
+        [
+          4050310001,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "armor_230101_step1_leather_range_8_10",
+      "pass": true,
+      "detail": [
+        [
+          4070110002,
+          "Piece of Leather",
+          8,
+          10
+        ],
+        [
+          4050310001,
+          "Shiny Armor Enhance Stone",
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "name": "output_item_missing_table_4070140032",
+      "pass": true,
+      "detail": [
+        4070140032
+      ]
+    },
+    {
+      "name": "pro_111001_step1_rates",
+      "pass": true,
+      "detail": {
+        "step": 1,
+        "success_units": 1000000,
+        "double_units": 500000,
+        "triple_units": 200000,
+        "down_units": 0,
+        "double_down_units": 0
+      }
+    },
+    {
+      "name": "pro_111001_step6_rates",
+      "pass": true,
+      "detail": {
+        "step": 6,
+        "success_units": 850000,
+        "double_units": 250000,
+        "triple_units": 100000,
+        "down_units": 250000,
+        "double_down_units": 500000
+      }
+    },
+    {
+      "name": "pro_111001_step1_success_pct_100",
+      "pass": true,
+      "detail": 100.0
+    },
+    {
+      "name": "pro_211001_step1_rates",
+      "pass": true,
+      "detail": {
+        "step": 1,
+        "success_units": 1000000,
+        "double_units": 400000,
+        "triple_units": 200000,
+        "down_units": 0,
+        "double_down_units": 0
+      }
+    },
+    {
+      "name": "upgrade_first_row_110910001",
+      "pass": true,
+      "detail": {
+        "upgrade_index": 110910001,
+        "base_item": {
+          "item_id": 5010910001,
+          "name": "Black Half-Cape",
+          "name_key": "ITEM_NAME_EQUIP_ARTIFACT_RARE_COMMON_01",
+          "name_found": true,
+          "display_name": "Black Half-Cape"
+        },
+        "result_item": {
+          "item_id": 5010920001,
+          "name": "Black Half-Cape",
+          "name_key": "ITEM_NAME_EQUIP_ARTIFACT_RARE_COMMON_01",
+          "name_found": true,
+          "display_name": "Black Half-Cape"
+        },
+        "price": {
+          "type": 103,
+          "enum": "VIS",
+          "value": 2000
+        },
+        "flags": {
+          "check_result_enchant": true,
+          "check_result_reoption": false,
+          "check_result_exclusive_reoption": false
+        }
+      }
+    },
+    {
+      "name": "upgrade_first_row_materials",
+      "pass": true,
+      "detail": [
+        [
+          1,
+          [
+            [
+              5010910001,
+              "Black Half-Cape"
+            ]
+          ],
+          1,
+          "REIN_NUMBER",
+          15
+        ],
+        [
+          2,
+          [
+            [
+              4051610001,
+              "General Artifact Piece"
+            ]
+          ],
+          5,
+          null,
+          null
+        ],
+        [
+          3,
+          [
+            [
+              4051710001,
+              "General Artifact Dust"
+            ]
+          ],
+          10,
+          null,
+          null
+        ]
+      ]
+    },
+    {
+      "name": "upgrade_table_patterns",
+      "pass": true,
+      "detail": {
+        "rows": 198
+      }
+    },
+    {
+      "name": "upgrade_transition_counts_10_10_89_89",
+      "pass": true,
+      "detail": {
+        "501091->501092": 10,
+        "501092->501093": 10,
+        "501093->501094": 89,
+        "501094->501095": 89
+      }
+    },
+    {
+      "name": "upgrade_referenced_items_369_missing_table_326",
+      "pass": true,
+      "detail": {
+        "referenced": 369,
+        "missing_table": 326
+      }
+    },
+    {
+      "name": "k82_join_1266_rows_75_ladders_10_pro_indexes",
+      "pass": true,
+      "detail": {
+        "rows": 1266,
+        "ladders": 75,
+        "pro_indexes": 10
+      }
+    },
+    {
+      "name": "k82_rows_without_rein_84",
+      "pass": true,
+      "detail": 84
+    },
+    {
+      "name": "linked_ladders_all_exist_in_cReinTable",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "unattached_ladders_81",
+      "pass": true,
+      "detail": 81
+    },
+    {
+      "name": "multi_pro_ladders_3",
+      "pass": true,
+      "detail": [
+        421001,
+        9000000001,
+        9000111001
+      ]
+    },
+    {
+      "name": "pro_indexes_not_linked_5",
+      "pass": true,
+      "detail": [
+        451001,
+        461001,
+        462001,
+        464001,
+        570001
+      ]
+    },
+    {
+      "name": "exclusive_select_rows_38",
+      "pass": true,
+      "detail": 38
+    },
+    {
+      "name": "material_names_resolved",
+      "pass": true,
+      "detail": {
+        "4070110001": "Abrasive",
+        "4070110002": "Piece of Leather",
+        "4050210001": "Shiny Weapon Enhance Stone",
+        "4050310001": "Shiny Armor Enhance Stone",
+        "4051610001": "General Artifact Piece",
+        "4051710001": "General Artifact Dust",
+        "4051710003": "Exclusive Artifact Dust",
+        "5010910001": "Black Half-Cape"
+      }
+    }
+  ],
+  "all_checks_pass": true,
+  "counts": {
+    "cReinTable_rows": 2340,
+    "cReinTable_ladders": 156,
+    "cReinTable_steps_per_ladder": 15,
+    "cReinAbilityTable_rows": 1665,
+    "cReinProTable_rows": 225,
+    "cReinProTable_indexes": 15,
+    "cUpgradeTable_rows": 198,
+    "referenced_ability_indexes": 1498,
+    "missing_ability_indexes": 33,
+    "k82_rows_total": 1350,
+    "k82_rows_with_rein_index": 1266,
+    "k82_rows_without_rein_index": 84,
+    "linked_ladders": 75,
+    "unattached_ladders": 81,
+    "linked_pro_indexes": 10,
+    "pro_indexes_not_linked": 5,
+    "ladders_with_multiple_pro_indexes": 3,
+    "k82_rows_with_exclusive_select_index": 38,
+    "cReinTable_output_item_ids": 16,
+    "cReinTable_output_items_missing_table": 1,
+    "cReinTable_output_items_missing_name": 0,
+    "cUpgrade_referenced_item_ids": 369,
+    "cUpgrade_item_ids_missing_item_table": 326,
+    "cUpgrade_item_ids_missing_english_name": 0,
+    "cUpgrade_families": 168
+  }
+}

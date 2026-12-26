@@ -1,0 +1,106 @@
+{
+  "schema": "k89.crafted_items.combined_validation.v1",
+  "all_checks_pass": true,
+  "crafted_items_checks": {
+    "all_checks_pass": true,
+    "checks": [
+      {
+        "name": "sources_present",
+        "ok": true
+      },
+      {
+        "name": "craft_items_366",
+        "ok": true
+      },
+      {
+        "name": "recipes_154",
+        "ok": true
+      },
+      {
+        "name": "in_dataset_48",
+        "ok": true
+      },
+      {
+        "name": "craft_only_318",
+        "ok": true
+      },
+      {
+        "name": "with_k82_200",
+        "ok": true
+      },
+      {
+        "name": "craft_only_with_k82_200",
+        "ok": true
+      },
+      {
+        "name": "craft_only_without_k82_118",
+        "ok": true
+      },
+      {
+        "name": "missing_name_1",
+        "ok": true
+      },
+      {
+        "name": "recipe_items_all_known",
+        "ok": true
+      },
+      {
+        "name": "produced_by_relations_valid",
+        "ok": true
+      },
+      {
+        "name": "used_as_material_relations_valid",
+        "ok": true
+      },
+      {
+        "name": "base_stats_exact_id_only",
+        "ok": true
+      },
+      {
+        "name": "gap_audit_checks_pass",
+        "ok": true
+      },
+      {
+        "name": "dataset_items_keep_their_data",
+        "ok": true
+      }
+    ]
+  },
+  "equipment_gap_checks": {
+    "all_checks_pass": true,
+    "checks": [
+      {
+        "name": "gap_count_126",
+        "ok": true
+      },
+      {
+        "name": "gap_no_exact_k82",
+        "ok": true
+      },
+      {
+        "name": "gap_no_k79_matches",
+        "ok": true
+      },
+      {
+        "name": "gap_no_k81_matches",
+        "ok": true
+      },
+      {
+        "name": "gap_dataset_stats_null_126",
+        "ok": true
+      },
+      {
+        "name": "gap_guide_no_stats",
+        "ok": true
+      },
+      {
+        "name": "gap_nothing_recoverable",
+        "ok": true
+      },
+      {
+        "name": "gap_never_marked_recoverable",
+        "ok": true
+      }
+    ]
+  }
+}

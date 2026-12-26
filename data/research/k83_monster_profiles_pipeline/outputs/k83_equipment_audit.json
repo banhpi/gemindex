@@ -1,0 +1,2150 @@
+{
+  "schema": "k83.equipment_audit.v1",
+  "sources": {
+    "dataset": "data/gem_loot_finder.json",
+    "k82_web": "data/research/k82_equipment_base_stats_pipeline/web/k82_equipment_base_stats_web.json",
+    "k82_validation": "data/research/k82_equipment_base_stats_pipeline/outputs/validation_k82_equipment_base_stats.json",
+    "k81_output": "data/research/k81_equipment_sets_pipeline/outputs/k81_equipment_sets.json",
+    "k82_schema": "k82.equipment_base_stats.web.v1"
+  },
+  "counts": {
+    "dataset_equipment_items": 502,
+    "with_k82_row": 376,
+    "without_k82_row": 126,
+    "without_k82_row_by_category": {
+      "Armor": 16,
+      "Artifact": 10,
+      "Belt": 16,
+      "Earring": 13,
+      "Glove": 15,
+      "Necklace": 14,
+      "Ring": 13,
+      "Shoes": 12,
+      "Weapon": 17
+    },
+    "description_status": {
+      "description_en": 324,
+      "description_key_no_english": 52,
+      "missing_item_table_row": 126
+    },
+    "legacy_stats_nonnull": {
+      "atk": 0,
+      "def": 0,
+      "ar": 0,
+      "dr": 0
+    },
+    "all_dataset_equipment_legacy_stats_null": true,
+    "k82_equip_rows": 1350,
+    "k82_named_equip_rows": 1328,
+    "k82_unnamed_equip_rows": 22,
+    "k82_rows_without_set": 1125,
+    "k82_rows_with_set": 225,
+    "k82_equip_rows_not_in_dataset": 974,
+    "k82_dataset_join": {
+      "dataset_file": "data/gem_loot_finder.json",
+      "dataset_item_count": 1105,
+      "matched_equip_rows": 376,
+      "matched_set_rows": 79,
+      "matched_non_set_rows": 297,
+      "matched_unique_names": 376,
+      "set_rows_not_in_dataset": 146,
+      "equip_rows_not_in_dataset": 974
+    },
+    "sets_count": 28,
+    "set_pieces_total": 113,
+    "set_pieces_with_dataset_item": 79,
+    "set_pieces_without_dataset_item": 34,
+    "set_effect_rows": 98,
+    "active_set_effect_rows": 59,
+    "unattached_set_effect_ids": 16,
+    "unattached_set_effect_rows": 39,
+    "rows_with_duplicate_minor_types": 10,
+    "rows_with_unusual_main_value": 4,
+    "rows_with_different_set_variant_stats": 5,
+    "rows_with_enchant_raw_link": 763,
+    "rows_with_exclusive_option_raw_link": 38
+  },
+  "missing_equipment": [
+    {
+      "item_id": 4010110030,
+      "name_en": "Solid Staff",
+      "category": "Weapon",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010110031,
+      "name_en": "Sharp-edged Sword",
+      "category": "Weapon",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010110032,
+      "name_en": "Dull Axe",
+      "category": "Weapon",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010120030,
+      "name_en": "Prominent Lute",
+      "category": "Weapon",
+      "rarity": "Magic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010120031,
+      "name_en": "Criminal Crossbow",
+      "category": "Weapon",
+      "rarity": "Magic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010120032,
+      "name_en": "Sharp Axe",
+      "category": "Weapon",
+      "rarity": "Magic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010130030,
+      "name_en": "Justice Polearm",
+      "category": "Weapon",
+      "rarity": "Rare",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010130031,
+      "name_en": "Bloody Mary Staff",
+      "category": "Weapon",
+      "rarity": "Rare",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010140030,
+      "name_en": "Mithril Sword",
+      "category": "Weapon",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010140031,
+      "name_en": "General Dagger",
+      "category": "Weapon",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010150004,
+      "name_en": "Charlotte's Ambush",
+      "category": "Weapon",
+      "rarity": "Legendary",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010150005,
+      "name_en": "Fiat Lux",
+      "category": "Weapon",
+      "rarity": "Legendary",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010150032,
+      "name_en": "Shotgun With the Secrets of Nature",
+      "category": "Weapon",
+      "rarity": "Legendary",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010170008,
+      "name_en": "Unlimited Sword & Shield",
+      "category": "Weapon",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010170009,
+      "name_en": "Crusty Lute",
+      "category": "Weapon",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010170010,
+      "name_en": "Trickster Rifle",
+      "category": "Weapon",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010170011,
+      "name_en": "Cluster Staff",
+      "category": "Weapon",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010210030,
+      "name_en": "Clean Armor",
+      "category": "Armor",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010210031,
+      "name_en": "Neat Armor",
+      "category": "Armor",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010210032,
+      "name_en": "Soft Fabric Armor",
+      "category": "Armor",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010220030,
+      "name_en": "Memorial Leather Armor",
+      "category": "Armor",
+      "rarity": "Magic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010220031,
+      "name_en": "Agent Metal Armor",
+      "category": "Armor",
+      "rarity": "Magic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010220033,
+      "name_en": "Two Side Metal Armor",
+      "category": "Armor",
+      "rarity": "Magic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010230030,
+      "name_en": "Necessary Long Coat",
+      "category": "Armor",
+      "rarity": "Rare",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010230031,
+      "name_en": "Basic Sunset",
+      "category": "Armor",
+      "rarity": "Rare",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010250004,
+      "name_en": "Claude Leather Armor",
+      "category": "Armor",
+      "rarity": "Legendary",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010250005,
+      "name_en": "Supreme Dignite Metal Armor",
+      "category": "Armor",
+      "rarity": "Legendary",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010250032,
+      "name_en": "Light Cover Coat",
+      "category": "Armor",
+      "rarity": "Legendary",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010270008,
+      "name_en": "Unlimited Metal Armor",
+      "category": "Armor",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010270009,
+      "name_en": "Crusty Metal Armor",
+      "category": "Armor",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010270010,
+      "name_en": "Trickster Coat",
+      "category": "Armor",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010270011,
+      "name_en": "Cluster Coat",
+      "category": "Armor",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010270012,
+      "name_en": "Negative Coat",
+      "category": "Armor",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010310030,
+      "name_en": "Classic Belt",
+      "category": "Belt",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010310031,
+      "name_en": "Plain Belt",
+      "category": "Belt",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010310033,
+      "name_en": "Big Decoration Belt",
+      "category": "Belt",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010320030,
+      "name_en": "Dusty Belt",
+      "category": "Belt",
+      "rarity": "Magic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010320031,
+      "name_en": "Round Decoration Belt",
+      "category": "Belt",
+      "rarity": "Magic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010330030,
+      "name_en": "Merry Belt",
+      "category": "Belt",
+      "rarity": "Rare",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010330031,
+      "name_en": "Sandy Belt",
+      "category": "Belt",
+      "rarity": "Rare",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010330032,
+      "name_en": "Prophet's Belt",
+      "category": "Belt",
+      "rarity": "Rare",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010350004,
+      "name_en": "Abyss Arma Belt",
+      "category": "Belt",
+      "rarity": "Legendary",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010350005,
+      "name_en": "Quiritatio Belt of Wisdom",
+      "category": "Belt",
+      "rarity": "Legendary",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010350032,
+      "name_en": "Light Line Belt",
+      "category": "Belt",
+      "rarity": "Legendary",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010370008,
+      "name_en": "Unlimited Metal Belt",
+      "category": "Belt",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010370009,
+      "name_en": "Crusty Metal Belt",
+      "category": "Belt",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010370010,
+      "name_en": "Trickster Leather Belt",
+      "category": "Belt",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010370011,
+      "name_en": "Cluster Leather Belt",
+      "category": "Belt",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010370012,
+      "name_en": "Negative Leather Belt",
+      "category": "Belt",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010410030,
+      "name_en": "Neat Glove",
+      "category": "Glove",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010410031,
+      "name_en": "Classic Glove",
+      "category": "Glove",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010420030,
+      "name_en": "Field Glove",
+      "category": "Glove",
+      "rarity": "Magic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010420031,
+      "name_en": "Dusty Glove",
+      "category": "Glove",
+      "rarity": "Magic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010420033,
+      "name_en": "Deep Cover Gloves",
+      "category": "Glove",
+      "rarity": "Magic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010430030,
+      "name_en": "Nova Glove",
+      "category": "Glove",
+      "rarity": "Rare",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010430031,
+      "name_en": "Similler Glove",
+      "category": "Glove",
+      "rarity": "Rare",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010440030,
+      "name_en": "Crossing White Metal Gloves",
+      "category": "Glove",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010440031,
+      "name_en": "Two Side Velvet Gloves",
+      "category": "Glove",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010450032,
+      "name_en": "Light Line Gloves",
+      "category": "Glove",
+      "rarity": "Legendary",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010470008,
+      "name_en": "Unlimited Metal Glove",
+      "category": "Glove",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010470009,
+      "name_en": "Crusty Metal Glove",
+      "category": "Glove",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010470010,
+      "name_en": "Trickster Leather Glove",
+      "category": "Glove",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010470011,
+      "name_en": "Cluster Leather Glove",
+      "category": "Glove",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010470012,
+      "name_en": "Negative Leather Glove",
+      "category": "Glove",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010510030,
+      "name_en": "Plain Boots",
+      "category": "Shoes",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010510031,
+      "name_en": "Classic Boots",
+      "category": "Shoes",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010520030,
+      "name_en": "Prominent Boots",
+      "category": "Shoes",
+      "rarity": "Magic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010520031,
+      "name_en": "Trendy Boots",
+      "category": "Shoes",
+      "rarity": "Magic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010530030,
+      "name_en": "Holy Metal Boots",
+      "category": "Shoes",
+      "rarity": "Rare",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010530031,
+      "name_en": "Milky Way Boots",
+      "category": "Shoes",
+      "rarity": "Rare",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010550032,
+      "name_en": "Light Line Shoes",
+      "category": "Shoes",
+      "rarity": "Legendary",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010570008,
+      "name_en": "Unlimited Metal Boots",
+      "category": "Shoes",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010570009,
+      "name_en": "Crusty Metal Boots",
+      "category": "Shoes",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010570010,
+      "name_en": "Trickster Leather Boots",
+      "category": "Shoes",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010570011,
+      "name_en": "Cluster Leather Boots",
+      "category": "Shoes",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010570012,
+      "name_en": "Negative Leather Boots",
+      "category": "Shoes",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010610030,
+      "name_en": "Classic Earrings",
+      "category": "Earring",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010610031,
+      "name_en": "Bronze Earrings",
+      "category": "Earring",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010620030,
+      "name_en": "Black Pearl Earrings",
+      "category": "Earring",
+      "rarity": "Magic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010620031,
+      "name_en": "Black Emerald Earrings",
+      "category": "Earring",
+      "rarity": "Magic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010630030,
+      "name_en": "Moon Tile Earrings",
+      "category": "Earring",
+      "rarity": "Rare",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010630031,
+      "name_en": "Sun Tile Earrings",
+      "category": "Earring",
+      "rarity": "Rare",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010630033,
+      "name_en": "Glowing World Tree Earrings",
+      "category": "Earring",
+      "rarity": "Rare",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010650032,
+      "name_en": "Reina Earrings",
+      "category": "Earring",
+      "rarity": "Legendary",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010670008,
+      "name_en": "Unlimited Earrings",
+      "category": "Earring",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010670009,
+      "name_en": "Crusty Earrings",
+      "category": "Earring",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010670010,
+      "name_en": "Trickster Earrings",
+      "category": "Earring",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010670011,
+      "name_en": "Cluster Earrings",
+      "category": "Earring",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010670012,
+      "name_en": "Negative Earrings",
+      "category": "Earring",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010710030,
+      "name_en": "Long Chain Necklace",
+      "category": "Necklace",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010710031,
+      "name_en": "Classic Necklace",
+      "category": "Necklace",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010720030,
+      "name_en": "Symphonia Necklace",
+      "category": "Necklace",
+      "rarity": "Magic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010720031,
+      "name_en": "Mirror Necklace",
+      "category": "Necklace",
+      "rarity": "Magic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010730030,
+      "name_en": "Bone Tile Necklace",
+      "category": "Necklace",
+      "rarity": "Rare",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010730031,
+      "name_en": "Cross Tile Necklace",
+      "category": "Necklace",
+      "rarity": "Rare",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010730032,
+      "name_en": "Wheel of Fortune Necklace",
+      "category": "Necklace",
+      "rarity": "Rare",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010750005,
+      "name_en": "Claude Necklace",
+      "category": "Necklace",
+      "rarity": "Legendary",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010750032,
+      "name_en": "Raina Necklace",
+      "category": "Necklace",
+      "rarity": "Legendary",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010770008,
+      "name_en": "Unlimited Necklace",
+      "category": "Necklace",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010770009,
+      "name_en": "Crusty Necklace",
+      "category": "Necklace",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010770010,
+      "name_en": "Trickster Necklace",
+      "category": "Necklace",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010770011,
+      "name_en": "Cluster Necklace",
+      "category": "Necklace",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010770012,
+      "name_en": "Negative Necklace",
+      "category": "Necklace",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010810030,
+      "name_en": "Black Gemstone Ring",
+      "category": "Ring",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010810031,
+      "name_en": "Thin Ring",
+      "category": "Ring",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010820030,
+      "name_en": "Gold Ruby Ring",
+      "category": "Ring",
+      "rarity": "Magic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010820031,
+      "name_en": "Gold Sapphire Ring",
+      "category": "Ring",
+      "rarity": "Magic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010830030,
+      "name_en": "Holly Crystal Ring",
+      "category": "Ring",
+      "rarity": "Rare",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010830031,
+      "name_en": "Violia Ring",
+      "category": "Ring",
+      "rarity": "Rare",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010850003,
+      "name_en": "Auto Baron Ring",
+      "category": "Ring",
+      "rarity": "Legendary",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010850032,
+      "name_en": "Raina Ring",
+      "category": "Ring",
+      "rarity": "Legendary",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010870008,
+      "name_en": "Unlimited Ring",
+      "category": "Ring",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010870009,
+      "name_en": "Crusty Ring",
+      "category": "Ring",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010870010,
+      "name_en": "Trickster Ring",
+      "category": "Ring",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010870011,
+      "name_en": "Cluster Ring",
+      "category": "Ring",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010870012,
+      "name_en": "Negative Ring",
+      "category": "Ring",
+      "rarity": "Epic",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010910001,
+      "name_en": "Black Half-Cape",
+      "category": "Artifact",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010910002,
+      "name_en": "Golden Key",
+      "category": "Artifact",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010910003,
+      "name_en": "Glass Brooch",
+      "category": "Artifact",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010910004,
+      "name_en": "Opal Hand Ornament",
+      "category": "Artifact",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010910005,
+      "name_en": "Peridot Crown",
+      "category": "Artifact",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010910006,
+      "name_en": "Ruby-embellished Lace Cuffs",
+      "category": "Artifact",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010910007,
+      "name_en": "Black Ribbon Veil",
+      "category": "Artifact",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010910008,
+      "name_en": "Exquisite Half-Mask",
+      "category": "Artifact",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010910009,
+      "name_en": "Sapphire Hairpin",
+      "category": "Artifact",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    },
+    {
+      "item_id": 4010910010,
+      "name_en": "Orb With Constellations Within",
+      "category": "Artifact",
+      "rarity": "Normal",
+      "source_type": "Monster Drop",
+      "base_stats_status": "no_citemequiptable_row",
+      "description_status": "missing_item_table_row",
+      "reason": "No cItemEquipTable or cItemBasicTable row exists in PatchTable_latest.bin for this dataset item ID."
+    }
+  ],
+  "set_pieces_without_dataset_item": [
+    {
+      "set_index": 40000,
+      "set_label": "Light Sword",
+      "name": "Light Sword",
+      "primary_item_id": 4010160006,
+      "item_ids": [
+        4010160006
+      ],
+      "category": "Weapon"
+    },
+    {
+      "set_index": 40014,
+      "set_label": "Prophet's Bracelet",
+      "name": "Prophet's Bracelet",
+      "primary_item_id": 4010130015,
+      "item_ids": [
+        4010130015,
+        4010135015
+      ],
+      "category": "Weapon"
+    },
+    {
+      "set_index": 40019,
+      "set_label": "Bellatoris Set",
+      "name": "Bellatoris Belt",
+      "primary_item_id": 4010340009,
+      "item_ids": [
+        4010340009,
+        4010345009
+      ],
+      "category": "Belt"
+    },
+    {
+      "set_index": 40019,
+      "set_label": "Bellatoris Set",
+      "name": "Yellow Sapphire Ring",
+      "primary_item_id": 4010840009,
+      "item_ids": [
+        4010840009,
+        4010845009
+      ],
+      "category": "Ring"
+    },
+    {
+      "set_index": 40020,
+      "set_label": "Archbishop Set",
+      "name": "Archbishop’s Authority",
+      "primary_item_id": 4010170001,
+      "item_ids": [
+        4010170001,
+        4010175001
+      ],
+      "category": "Weapon"
+    },
+    {
+      "set_index": 40020,
+      "set_label": "Archbishop Set",
+      "name": "Archbishop’s Faith",
+      "primary_item_id": 4010570001,
+      "item_ids": [
+        4010570001,
+        4010575001
+      ],
+      "category": "Shoes"
+    },
+    {
+      "set_index": 40020,
+      "set_label": "Archbishop Set",
+      "name": "Archbishop's Example",
+      "primary_item_id": 4010670001,
+      "item_ids": [
+        4010670001,
+        4010675001
+      ],
+      "category": "Earring"
+    },
+    {
+      "set_index": 40020,
+      "set_label": "Archbishop Set",
+      "name": "Archbishop's Qualification",
+      "primary_item_id": 4010770001,
+      "item_ids": [
+        4010770001,
+        4010775001
+      ],
+      "category": "Necklace"
+    },
+    {
+      "set_index": 40020,
+      "set_label": "Archbishop Set",
+      "name": "Archbishop's Nobility",
+      "primary_item_id": 4010870001,
+      "item_ids": [
+        4010870001,
+        4010875001
+      ],
+      "category": "Ring"
+    },
+    {
+      "set_index": 40022,
+      "set_label": "Desire Set",
+      "name": "Burning Desire",
+      "primary_item_id": 4010170003,
+      "item_ids": [
+        4010170003,
+        4010175003
+      ],
+      "category": "Weapon"
+    },
+    {
+      "set_index": 40022,
+      "set_label": "Desire Set",
+      "name": "Repressed Desire",
+      "primary_item_id": 4010270003,
+      "item_ids": [
+        4010270003,
+        4010275003
+      ],
+      "category": "Armor"
+    },
+    {
+      "set_index": 40022,
+      "set_label": "Desire Set",
+      "name": "Sinful Desire",
+      "primary_item_id": 4010370003,
+      "item_ids": [
+        4010370003,
+        4010375003
+      ],
+      "category": "Belt"
+    },
+    {
+      "set_index": 40022,
+      "set_label": "Desire Set",
+      "name": "Hidden Desire",
+      "primary_item_id": 4010470003,
+      "item_ids": [
+        4010470003,
+        4010475003
+      ],
+      "category": "Glove"
+    },
+    {
+      "set_index": 40022,
+      "set_label": "Desire Set",
+      "name": "Leaked Desire",
+      "primary_item_id": 4010570003,
+      "item_ids": [
+        4010570003,
+        4010575003
+      ],
+      "category": "Shoes"
+    },
+    {
+      "set_index": 40023,
+      "set_label": "Chimera Set",
+      "name": "Chimera's Instinct",
+      "primary_item_id": 4010170004,
+      "item_ids": [
+        4010170004,
+        4010175004
+      ],
+      "category": "Weapon"
+    },
+    {
+      "set_index": 40023,
+      "set_label": "Chimera Set",
+      "name": "Chimera's Fighting Spirit",
+      "primary_item_id": 4010370004,
+      "item_ids": [
+        4010370004,
+        4010375004
+      ],
+      "category": "Belt"
+    },
+    {
+      "set_index": 40023,
+      "set_label": "Chimera Set",
+      "name": "Chimera's Power",
+      "primary_item_id": 4010470004,
+      "item_ids": [
+        4010470004,
+        4010475004
+      ],
+      "category": "Glove"
+    },
+    {
+      "set_index": 40023,
+      "set_label": "Chimera Set",
+      "name": "Chimera's Rest",
+      "primary_item_id": 4010570004,
+      "item_ids": [
+        4010570004,
+        4010575004
+      ],
+      "category": "Shoes"
+    },
+    {
+      "set_index": 40023,
+      "set_label": "Chimera Set",
+      "name": "Chimera's Nightmare",
+      "primary_item_id": 4010870004,
+      "item_ids": [
+        4010870004,
+        4010875004
+      ],
+      "category": "Ring"
+    },
+    {
+      "set_index": 40024,
+      "set_label": "Illusion Set",
+      "name": "Grand Illusion",
+      "primary_item_id": 4010170005,
+      "item_ids": [
+        4010170005,
+        4010175005
+      ],
+      "category": "Weapon"
+    },
+    {
+      "set_index": 40024,
+      "set_label": "Illusion Set",
+      "name": "Dark Illusion",
+      "primary_item_id": 4010270005,
+      "item_ids": [
+        4010270005,
+        4010275005
+      ],
+      "category": "Armor"
+    },
+    {
+      "set_index": 40024,
+      "set_label": "Illusion Set",
+      "name": "Terrifying Illusion",
+      "primary_item_id": 4010370005,
+      "item_ids": [
+        4010370005,
+        4010375005
+      ],
+      "category": "Belt"
+    },
+    {
+      "set_index": 40024,
+      "set_label": "Illusion Set",
+      "name": "Mysterious Illusion",
+      "primary_item_id": 4010770005,
+      "item_ids": [
+        4010770005,
+        4010775005
+      ],
+      "category": "Necklace"
+    },
+    {
+      "set_index": 40024,
+      "set_label": "Illusion Set",
+      "name": "Dazzling Welcome",
+      "primary_item_id": 4010870005,
+      "item_ids": [
+        4010870005,
+        4010875005
+      ],
+      "category": "Ring"
+    },
+    {
+      "set_index": 40037,
+      "set_label": "Paladino Spellbook",
+      "name": "Paladino Spellbook",
+      "primary_item_id": 4010160011,
+      "item_ids": [
+        4010160011,
+        4010165011
+      ],
+      "category": "Weapon"
+    },
+    {
+      "set_index": 40039,
+      "set_label": "Chronoveil Sword",
+      "name": "Chronoveil Sword",
+      "primary_item_id": 4010180002,
+      "item_ids": [
+        4010180002,
+        4010185002
+      ],
+      "category": "Weapon"
+    },
+    {
+      "set_index": 1040035,
+      "set_label": "Overlord Set",
+      "name": "Overlord's Weapon",
+      "primary_item_id": 4010170013,
+      "item_ids": [
+        4010170013,
+        4010175013
+      ],
+      "category": "Weapon"
+    },
+    {
+      "set_index": 1040035,
+      "set_label": "Overlord Set",
+      "name": "Overlord's Armor",
+      "primary_item_id": 4010270013,
+      "item_ids": [
+        4010270013,
+        4010275013
+      ],
+      "category": "Armor"
+    },
+    {
+      "set_index": 1040035,
+      "set_label": "Overlord Set",
+      "name": "Overlord's Belt",
+      "primary_item_id": 4010370013,
+      "item_ids": [
+        4010370013,
+        4010375013
+      ],
+      "category": "Belt"
+    },
+    {
+      "set_index": 1040035,
+      "set_label": "Overlord Set",
+      "name": "Overlord's Gloves",
+      "primary_item_id": 4010470013,
+      "item_ids": [
+        4010470013,
+        4010475013
+      ],
+      "category": "Glove"
+    },
+    {
+      "set_index": 1040035,
+      "set_label": "Overlord Set",
+      "name": "Overlord's Shoes",
+      "primary_item_id": 4010570013,
+      "item_ids": [
+        4010570013,
+        4010575013
+      ],
+      "category": "Shoes"
+    },
+    {
+      "set_index": 1040035,
+      "set_label": "Overlord Set",
+      "name": "Overlord's Earring",
+      "primary_item_id": 4010670013,
+      "item_ids": [
+        4010670013,
+        4010675013
+      ],
+      "category": "Earring"
+    },
+    {
+      "set_index": 1040035,
+      "set_label": "Overlord Set",
+      "name": "Overlord's Necklace",
+      "primary_item_id": 4010770013,
+      "item_ids": [
+        4010770013,
+        4010775013
+      ],
+      "category": "Necklace"
+    },
+    {
+      "set_index": 1040035,
+      "set_label": "Overlord Set",
+      "name": "Overlord's Ring",
+      "primary_item_id": 4010870013,
+      "item_ids": [
+        4010870013,
+        4010875013
+      ],
+      "category": "Ring"
+    }
+  ],
+  "k82_anomalies": {
+    "unnamed_equip_rows": {
+      "count": 22,
+      "all_have_no_set": true,
+      "sample": [
+        {
+          "row_index": 1259,
+          "item_index": 4011150001,
+          "name_key": "ITEM_NAME_EQUIP_ARCANE_LEGENDARY_00",
+          "set_index": 0
+        },
+        {
+          "row_index": 1263,
+          "item_index": 4011150031,
+          "name_key": "ITEM_NAME_EQUIP_ARCANE_LEGENDARY_31",
+          "set_index": 0
+        },
+        {
+          "row_index": 1266,
+          "item_index": 4011150062,
+          "name_key": "ITEM_NAME_EQUIP_ARCANE_LEGENDARY_62",
+          "set_index": 0
+        },
+        {
+          "row_index": 1267,
+          "item_index": 4011150064,
+          "name_key": "ITEM_NAME_EQUIP_ARCANE_LEGENDARY_64",
+          "set_index": 0
+        },
+        {
+          "row_index": 1268,
+          "item_index": 4011150068,
+          "name_key": "ITEM_NAME_EQUIP_ARCANE_LEGENDARY_68",
+          "set_index": 0
+        },
+        {
+          "row_index": 1272,
+          "item_index": 4011150144,
+          "name_key": "ITEM_NAME_EQUIP_ARCANE_LEGENDARY_144",
+          "set_index": 0
+        },
+        {
+          "row_index": 1273,
+          "item_index": 4011150999,
+          "name_key": "ITEM_NAME_EQUIP_ARCANE_LEGENDARY_4011150999",
+          "set_index": 0
+        },
+        {
+          "row_index": 1290,
+          "item_index": 4011160031,
+          "name_key": "ITEM_NAME_EQUIP_ARCANE_MYTHIC_31",
+          "set_index": 0
+        },
+        {
+          "row_index": 1293,
+          "item_index": 4011160062,
+          "name_key": "ITEM_NAME_EQUIP_ARCANE_MYTHIC_62",
+          "set_index": 0
+        },
+        {
+          "row_index": 1294,
+          "item_index": 4011160064,
+          "name_key": "ITEM_NAME_EQUIP_ARCANE_MYTHIC_64",
+          "set_index": 0
+        }
+      ]
+    },
+    "unusual_main_values": [
+      {
+        "row_index": 44,
+        "item_index": 4010119015,
+        "name": "Plain Bracelet",
+        "category": "Weapon",
+        "main_stat": "Attack Power 930181",
+        "main_value": 930181,
+        "base_stat_lines": [
+          "Attack Power 930181",
+          "Defense Negation +2000"
+        ]
+      },
+      {
+        "row_index": 156,
+        "item_index": 4010160006,
+        "name": "Light Sword",
+        "category": "Weapon",
+        "main_stat": "Attack Power 99999999",
+        "main_value": 99999999,
+        "base_stat_lines": [
+          "Attack Power 99999999",
+          "Attack Speed +7600",
+          "Accuracy +500",
+          "Accuracy +500",
+          "Accuracy +500"
+        ]
+      },
+      {
+        "row_index": 311,
+        "item_index": 4010260002,
+        "name": "Novice Leather Clothes",
+        "category": "Armor",
+        "main_stat": "Defense Power 99999",
+        "main_value": 99999,
+        "base_stat_lines": [
+          "Defense Power 99999",
+          "Critical +500",
+          "Critical +500",
+          "Critical +500",
+          "Critical +500"
+        ]
+      },
+      {
+        "row_index": 442,
+        "item_index": 4010360002,
+        "name": "Novice Belt",
+        "category": "Belt",
+        "main_stat": "Defense Power 14998",
+        "main_value": 14998,
+        "base_stat_lines": [
+          "Defense Power 14998",
+          "Critical +500",
+          "Critical +500",
+          "Critical +500",
+          "Critical +500"
+        ]
+      }
+    ],
+    "rows_with_duplicate_minor_types": [
+      {
+        "row_index": 156,
+        "item_index": 4010160006,
+        "name": "Light Sword",
+        "duplicate_types": [
+          25
+        ],
+        "base_stat_lines": [
+          "Attack Power 99999999",
+          "Attack Speed +7600",
+          "Accuracy +500",
+          "Accuracy +500",
+          "Accuracy +500"
+        ]
+      },
+      {
+        "row_index": 311,
+        "item_index": 4010260002,
+        "name": "Novice Leather Clothes",
+        "duplicate_types": [
+          49
+        ],
+        "base_stat_lines": [
+          "Defense Power 99999",
+          "Critical +500",
+          "Critical +500",
+          "Critical +500",
+          "Critical +500"
+        ]
+      },
+      {
+        "row_index": 416,
+        "item_index": 4010340001,
+        "name": "Ruincruger’s Strong Belt",
+        "duplicate_types": [
+          1
+        ],
+        "base_stat_lines": [
+          "Defense Power 54",
+          "Max HP +57",
+          "Max HP +57"
+        ]
+      },
+      {
+        "row_index": 421,
+        "item_index": 4010340006,
+        "name": "Le Noir Belt",
+        "duplicate_types": [
+          5
+        ],
+        "base_stat_lines": [
+          "Defense Power 63",
+          "Max SP +10",
+          "Max SP +10"
+        ]
+      },
+      {
+        "row_index": 426,
+        "item_index": 4010345001,
+        "name": "Ruincruger’s Strong Belt",
+        "duplicate_types": [
+          1
+        ],
+        "base_stat_lines": [
+          "Defense Power 54",
+          "Max HP +57",
+          "Max HP +57"
+        ]
+      },
+      {
+        "row_index": 431,
+        "item_index": 4010345006,
+        "name": "Le Noir Belt",
+        "duplicate_types": [
+          5
+        ],
+        "base_stat_lines": [
+          "Defense Power 63",
+          "Max SP +10",
+          "Max SP +10"
+        ]
+      },
+      {
+        "row_index": 442,
+        "item_index": 4010360002,
+        "name": "Novice Belt",
+        "duplicate_types": [
+          49
+        ],
+        "base_stat_lines": [
+          "Defense Power 14998",
+          "Critical +500",
+          "Critical +500",
+          "Critical +500",
+          "Critical +500"
+        ]
+      },
+      {
+        "row_index": 1191,
+        "item_index": 4011050004,
+        "name": "Emerald Grand Mecha Wings",
+        "duplicate_types": [
+          158
+        ],
+        "base_stat_lines": [
+          "Max HP 500",
+          "Attack Speed +15%",
+          "Max HP +280",
+          "PVP Skill Damage Resistance +15%",
+          "PVP Skill Damage Resistance +15%"
+        ]
+      },
+      {
+        "row_index": 1192,
+        "item_index": 4011050005,
+        "name": "Spinel Grand Mecha Wings",
+        "duplicate_types": [
+          158
+        ],
+        "base_stat_lines": [
+          "Attack Power 30",
+          "Attack Speed +15%",
+          "Attack Power +20",
+          "PVP Skill Damage Resistance +15%",
+          "PVP Skill Damage Resistance +15%"
+        ]
+      },
+      {
+        "row_index": 1195,
+        "item_index": 4011060001,
+        "name": "Horn of Baphomet",
+        "duplicate_types": [
+          158
+        ],
+        "base_stat_lines": [
+          "Attack Power 50",
+          "Attack Speed +20%",
+          "Attack Power +40",
+          "PVP Skill Damage Resistance +30%",
+          "PVP Skill Damage Resistance +30%",
+          "PvP Damage +8%"
+        ]
+      }
+    ],
+    "set_pieces_with_different_variant_stats": [
+      {
+        "set_index": 40002,
+        "set_label": "Consolidar Set",
+        "name": "Consolidar Magic Gloves",
+        "item_ids": [
+          4010420006,
+          4010425006
+        ],
+        "variants": [
+          {
+            "item_id": 4010420006,
+            "row_index": 489,
+            "offset": 46024372,
+            "base_stat_lines": [
+              "Defense Power 29",
+              "Critical Resistance +10"
+            ]
+          },
+          {
+            "item_id": 4010425006,
+            "row_index": 505,
+            "offset": 46027700,
+            "base_stat_lines": [
+              "Defense Power 29",
+              "Critical Resistance +1%"
+            ]
+          }
+        ]
+      },
+      {
+        "set_index": 40005,
+        "set_label": "Clarcana Set",
+        "name": "Clarcana Boots",
+        "item_ids": [
+          4010530006,
+          4010535006
+        ],
+        "variants": [
+          {
+            "item_id": 4010530006,
+            "row_index": 659,
+            "offset": 46059732,
+            "base_stat_lines": [
+              "Defense Power 45",
+              "Max SP +6",
+              "Critical Damage +54"
+            ]
+          },
+          {
+            "item_id": 4010535006,
+            "row_index": 677,
+            "offset": 46063476,
+            "base_stat_lines": [
+              "Defense Power 45",
+              "Max SP +6",
+              "Critical Damage +2%"
+            ]
+          }
+        ]
+      },
+      {
+        "set_index": 40009,
+        "set_label": "Ancient Ruler Set",
+        "name": "Ancient Ruler's Plate",
+        "item_ids": [
+          4010230017,
+          4010235017
+        ],
+        "variants": [
+          {
+            "item_id": 4010230017,
+            "row_index": 267,
+            "offset": 45978196,
+            "base_stat_lines": [
+              "Defense Power 63",
+              "Critical Resistance +1%",
+              "Max HP +69"
+            ]
+          },
+          {
+            "item_id": 4010235017,
+            "row_index": 285,
+            "offset": 45981940,
+            "base_stat_lines": [
+              "Defense Power 63",
+              "Critical Resistance +35%",
+              "Max HP +69"
+            ]
+          }
+        ]
+      },
+      {
+        "set_index": 40011,
+        "set_label": "Bahamar Set",
+        "name": "Bahamar Gloves",
+        "item_ids": [
+          4010430018,
+          4010435018
+        ],
+        "variants": [
+          {
+            "item_id": 4010430018,
+            "row_index": 533,
+            "offset": 46033524,
+            "base_stat_lines": [
+              "Defense Power 69",
+              "Status Effect Resistance +2%",
+              "Accuracy +3"
+            ]
+          },
+          {
+            "item_id": 4010435018,
+            "row_index": 551,
+            "offset": 46037268,
+            "base_stat_lines": [
+              "Defense Power 69",
+              "Status Effect Resistance +3%",
+              "Accuracy +3"
+            ]
+          }
+        ]
+      },
+      {
+        "set_index": 40012,
+        "set_label": "Basket Hilt Set",
+        "name": "Basket Hilt Coat",
+        "item_ids": [
+          4010230018,
+          4010235018
+        ],
+        "variants": [
+          {
+            "item_id": 4010230018,
+            "row_index": 268,
+            "offset": 45978404,
+            "base_stat_lines": [
+              "Defense Power 66",
+              "Defense Negation Resistance +2%",
+              "Max HP +73"
+            ]
+          },
+          {
+            "item_id": 4010235018,
+            "row_index": 286,
+            "offset": 45982148,
+            "base_stat_lines": [
+              "Defense Power 66",
+              "Defense Negation Resistance +63%",
+              "Max HP +73"
+            ]
+          }
+        ]
+      }
+    ],
+    "non_base_links_note": "Enchant/refine/price/exclusive/skill fields are preserved in other_table_fields for provenance and are not shown as base stats."
+  },
+  "samples": {
+    "tyrant_crossbow_4010140002": {
+      "in_dataset": true,
+      "k82_row_present": true,
+      "description": "A crossbow used by old rulers. There is a rumor that whoever obtains this crossbow will gain absolute power.",
+      "description_status": "description_en",
+      "base_stat_lines": [
+        "Attack Power 66",
+        "Critical Damage +8%",
+        "Evasion +10"
+      ]
+    },
+    "missing_glass_brooch_4010910003": {
+      "in_dataset": true,
+      "k82_row_present": false,
+      "description_status": "missing_item_table_row"
+    }
+  }
+}

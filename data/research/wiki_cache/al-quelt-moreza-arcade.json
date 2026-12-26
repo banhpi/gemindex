@@ -1,0 +1,828 @@
+{
+  "id": "m7",
+  "name": "Al Quelt Moreza Arcade",
+  "kind": "dungeon",
+  "area": "Cite de Reboldoeux",
+  "slug": "al-quelt-moreza-arcade",
+  "level_range": "25 ~ LV.28",
+  "region": "Cite de Reboldoeux",
+  "zone_images": [
+    "/img/mapzones/alqueltmorezadungeon2_01.webp"
+  ],
+  "art": "/img/maps/alqueltmorezadungeon2_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_HoundEater_Normal.webp",
+      "grade": "Normal",
+      "level": 27,
+      "internal_name": "MONSTER_NAME_42"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Heretic_Normal.webp",
+      "grade": "Elite",
+      "level": 27,
+      "internal_name": "MONSTER_NAME_56"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Fanatic_Normal.webp",
+      "grade": "Elite",
+      "level": 27,
+      "internal_name": "MONSTER_NAME_59"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Frenzy_Normal.webp",
+      "grade": "Elite",
+      "level": 27,
+      "internal_name": "MONSTER_NAME_62"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Masquerader_Normal.webp",
+      "grade": "Elite",
+      "level": 28,
+      "internal_name": "MONSTER_NAME_67"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_HoundEater_Normal.webp",
+      "grade": "Elite",
+      "level": 28,
+      "internal_name": "MONSTER_NAME_43"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_HuganoidSilkhat_FieldBoss.webp",
+      "grade": "Field Boss",
+      "level": 30,
+      "internal_name": "MONSTER_NAME_65"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Al Quelt Moreza Arcade Zone A",
+      "level_range": "25 ~ 25",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_46",
+          "name": "Vedanova Warrior",
+          "image": "/img/monsters/SPR_Icon_MON_VedanobahKnight_Normal.webp",
+          "level": 25,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010810004",
+            "4010710001",
+            "4010420002",
+            "4010630005",
+            "4020110001",
+            "4020510002",
+            "4020510003",
+            "4021210001",
+            "4070111003"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_57",
+          "name": "Rusty Heretic",
+          "image": "/img/monsters/SPR_Icon_MON_HereticRusty_Normal.webp",
+          "level": 25,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010610002",
+            "4010310004",
+            "4010830005",
+            "4020110001",
+            "4020510002",
+            "4020510003",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_60",
+          "name": "Rusty Fanatic",
+          "image": "/img/monsters/SPR_Icon_MON_FanaticRusty_Normal.webp",
+          "level": 25,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010510005",
+            "4010220004",
+            "4010330003",
+            "4010430005",
+            "4020110001",
+            "4050210001",
+            "4070110005",
+            "4070110006",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_63",
+          "name": "Rusty Frenzy",
+          "image": "/img/monsters/SPR_Icon_MON_FrenzyRusty_Normal.webp",
+          "level": 25,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070131002",
+            "4010710001",
+            "4010130005",
+            "4010370001",
+            "4020510001",
+            "4020510004",
+            "4050310001",
+            "4050410001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Al Quelt Moreza Arcade Zone B",
+      "level_range": "25 ~ 26",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_46",
+          "name": "Vedanova Warrior",
+          "image": "/img/monsters/SPR_Icon_MON_VedanobahKnight_Normal.webp",
+          "level": 25,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010810004",
+            "4010710001",
+            "4010420002",
+            "4010630005",
+            "4020110001",
+            "4020510002",
+            "4020510003",
+            "4021210001",
+            "4070111003"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_55",
+          "name": "Heretic",
+          "image": "/img/monsters/SPR_Icon_MON_Heretic_Normal.webp",
+          "level": 25,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010510004",
+            "4010210002",
+            "4010720003",
+            "4010830003",
+            "4020510002",
+            "4020510003",
+            "4050310001",
+            "4051810001",
+            "4070111003"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_58",
+          "name": "Fanatic",
+          "image": "/img/monsters/SPR_Icon_MON_Fanatic_Normal.webp",
+          "level": 25,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010410003",
+            "4010530005",
+            "4020110001",
+            "4020510001",
+            "4020510004",
+            "4050710001",
+            "4021210001",
+            "4070111001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_61",
+          "name": "Frenzy",
+          "image": "/img/monsters/SPR_Icon_MON_Frenzy_Normal.webp",
+          "level": 26,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010410002",
+            "4010510002",
+            "4010330005",
+            "4010270001",
+            "4020510001",
+            "4020510004",
+            "4050310001",
+            "4050410001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Al Quelt Moreza Arcade Zone C",
+      "level_range": "25 ~ 27",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_46",
+          "name": "Vedanova Warrior",
+          "image": "/img/monsters/SPR_Icon_MON_VedanobahKnight_Normal.webp",
+          "level": 25,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010810004",
+            "4010710001",
+            "4010420002",
+            "4010630005",
+            "4020110001",
+            "4020510002",
+            "4020510003",
+            "4021210001",
+            "4070111003"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_42",
+          "name": "Hound Eater",
+          "image": "/img/monsters/SPR_Icon_MON_HoundEater_Normal.webp",
+          "level": 27,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010110004",
+            "4010610004",
+            "4010830003",
+            "4020510001",
+            "4020510004",
+            "4050710001",
+            "4070110005",
+            "4070110006",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_66",
+          "name": "Mask Raider",
+          "image": "/img/monsters/SPR_Icon_MON_Masquerader_Normal.webp",
+          "level": 27,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070131002",
+            "4010710001",
+            "4010130005",
+            "4020110001",
+            "4020510002",
+            "4020510003",
+            "4050710001",
+            "4050410001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Al Quelt Moreza Arcade Zone D",
+      "level_range": "27 ~ 27",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_51",
+          "name": "Elite Zealot",
+          "image": "/img/monsters/SPR_Icon_MON_Zealot_Normal.webp",
+          "level": 27,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070111002",
+            "4010910008",
+            "4010320004",
+            "4010530005",
+            "4020510001",
+            "4020510004",
+            "4050710001",
+            "4051810001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_56",
+          "name": "Elite Heretic",
+          "image": "/img/monsters/SPR_Icon_MON_Heretic_Normal.webp",
+          "level": 27,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010110004",
+            "4010710003",
+            "4020110001",
+            "4020510002",
+            "4020510003",
+            "4050310001",
+            "4021210001",
+            "4051410001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_59",
+          "name": "Elite Fanatic",
+          "image": "/img/monsters/SPR_Icon_MON_Fanatic_Normal.webp",
+          "level": 27,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010410002",
+            "4010330005",
+            "4020110001",
+            "4020510002",
+            "4020510003",
+            "4050310001",
+            "4021210001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Al Quelt Moreza Arcade Zone E",
+      "level_range": "27 ~ 28",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_51",
+          "name": "Elite Zealot",
+          "image": "/img/monsters/SPR_Icon_MON_Zealot_Normal.webp",
+          "level": 27,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010910008",
+            "4010320004",
+            "4010530005",
+            "4020510001",
+            "4020510004",
+            "4050710001",
+            "4051810001",
+            "4070111002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_62",
+          "name": "Elite Frenzy",
+          "image": "/img/monsters/SPR_Icon_MON_Frenzy_Normal.webp",
+          "level": 27,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070111002",
+            "4051820001",
+            "4010710001",
+            "4010130005",
+            "4020110001",
+            "4020510002",
+            "4020510003",
+            "4050710001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_67",
+          "name": "Elite Mask Raider",
+          "image": "/img/monsters/SPR_Icon_MON_Masquerader_Normal.webp",
+          "level": 28,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010310004",
+            "4010510002",
+            "4010820002",
+            "4010470001",
+            "4020510001",
+            "4020510004",
+            "4050310001",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Al Quelt Moreza Arcade Zone F",
+      "level_range": "27 ~ 28",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_51",
+          "name": "Elite Zealot",
+          "image": "/img/monsters/SPR_Icon_MON_Zealot_Normal.webp",
+          "level": 27,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070111002",
+            "4010910008",
+            "4010320004",
+            "4010530005",
+            "4020510001",
+            "4020510004",
+            "4050710001",
+            "4051810001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_43",
+          "name": "Elite Hound Eater",
+          "image": "/img/monsters/SPR_Icon_MON_HoundEater_Normal.webp",
+          "level": 28,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010710003",
+            "4010710001",
+            "4010730005",
+            "4010470001",
+            "4020110001",
+            "4020510001",
+            "4020510004",
+            "4051810001",
+            "4051410001"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "internal_name": "MONSTER_NAME_65",
+      "name": "Silk Hat Giant",
+      "image": "/img/monsters/SPR_Icon_MON_HuganoidSilkhat_FieldBoss.webp",
+      "level": 30,
+      "type": "Field Boss",
+      "role": "boss"
+    }
+  ],
+  "drops": [
+    {
+      "item_id": "4010370001",
+      "item_name": "Archbishop’s Will",
+      "image": "/img/items/4010370001.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010270001",
+      "item_name": "Archbishop’s Dignity",
+      "image": "/img/items/4010270001.webp",
+      "zones": "Al Quelt Moreza Arcade Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010470001",
+      "item_name": "Archbishop’s Wish",
+      "image": "/img/items/4010470001.webp",
+      "zones": "Al Quelt Moreza Arcade Zone E, Al Quelt Moreza Arcade Zone F",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070131002",
+      "item_name": "Stance Book Piece",
+      "image": "/img/items/4070131002.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A, Al Quelt Moreza Arcade Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010630005",
+      "item_name": "Fighting Spirit of Argus",
+      "image": "/img/items/4010630005.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A, Al Quelt Moreza Arcade Zone B, Al Quelt Moreza Arcade Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010830005",
+      "item_name": "Crafted Bounty Hunter Ring",
+      "image": "/img/items/4010830005.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010330003",
+      "item_name": "Violet’s Shabby Belt",
+      "image": "/img/items/4010330003.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010430005",
+      "item_name": "Hard Bristia Gloves",
+      "image": "/img/items/4010430005.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010130005",
+      "item_name": "Pioneer's Bracelet",
+      "image": "/img/items/4010130005.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A, Al Quelt Moreza Arcade Zone C, Al Quelt Moreza Arcade Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010830003",
+      "item_name": "War God's Ring",
+      "image": "/img/items/4010830003.webp",
+      "zones": "Al Quelt Moreza Arcade Zone B, Al Quelt Moreza Arcade Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010530005",
+      "item_name": "Leather Boots of Artisan",
+      "image": "/img/items/4010530005.webp",
+      "zones": "Al Quelt Moreza Arcade Zone B, Al Quelt Moreza Arcade Zone D, Al Quelt Moreza Arcade Zone E, Al Quelt Moreza Arcade Zone F",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010330005",
+      "item_name": "Belt of Agile Contract",
+      "image": "/img/items/4010330005.webp",
+      "zones": "Al Quelt Moreza Arcade Zone B, Al Quelt Moreza Arcade Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730005",
+      "item_name": "Shabby Bounty Hunter Necklace",
+      "image": "/img/items/4010730005.webp",
+      "zones": "Al Quelt Moreza Arcade Zone F",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051820001",
+      "item_name": "Shiny Lupino's Egg",
+      "image": "/img/items/4051820001.webp",
+      "zones": "Al Quelt Moreza Arcade Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420002",
+      "item_name": "Mysterious Gloves of Nomadic Merchant",
+      "image": "/img/items/4010420002.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A, Al Quelt Moreza Arcade Zone B, Al Quelt Moreza Arcade Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220004",
+      "item_name": "Amoladera Long Coat",
+      "image": "/img/items/4010220004.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010720003",
+      "item_name": "Unique Crystal Necklace",
+      "image": "/img/items/4010720003.webp",
+      "zones": "Al Quelt Moreza Arcade Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010910008",
+      "item_name": "Exquisite Half-Mask",
+      "image": "/img/items/4010910008.webp",
+      "zones": "Al Quelt Moreza Arcade Zone D, Al Quelt Moreza Arcade Zone E, Al Quelt Moreza Arcade Zone F",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320004",
+      "item_name": "Simple Belt of Nomadic Merchant",
+      "image": "/img/items/4010320004.webp",
+      "zones": "Al Quelt Moreza Arcade Zone D, Al Quelt Moreza Arcade Zone E, Al Quelt Moreza Arcade Zone F",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820002",
+      "item_name": "Gloria Ring",
+      "image": "/img/items/4010820002.webp",
+      "zones": "Al Quelt Moreza Arcade Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010610002",
+      "item_name": "Blue Earring",
+      "image": "/img/items/4010610002.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310004",
+      "item_name": "Novice Belt",
+      "image": "/img/items/4010310004.webp",
+      "zones": "Al Quelt Moreza Arcade Zone E, Al Quelt Moreza Arcade Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810004",
+      "item_name": "Plain Ring",
+      "image": "/img/items/4010810004.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A, Al Quelt Moreza Arcade Zone B, Al Quelt Moreza Arcade Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110004",
+      "item_name": "Practice Lute",
+      "image": "/img/items/4010110004.webp",
+      "zones": "Al Quelt Moreza Arcade Zone C, Al Quelt Moreza Arcade Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510004",
+      "item_name": "Practice Boots",
+      "image": "/img/items/4010510004.webp",
+      "zones": "Al Quelt Moreza Arcade Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710003",
+      "item_name": "Angled Necklace",
+      "image": "/img/items/4010710003.webp",
+      "zones": "Al Quelt Moreza Arcade Zone D, Al Quelt Moreza Arcade Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111002",
+      "item_name": "Hatching Tonic",
+      "image": "/img/items/4070111002.webp",
+      "zones": "Al Quelt Moreza Arcade Zone E, Al Quelt Moreza Arcade Zone D, Al Quelt Moreza Arcade Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710001",
+      "item_name": "Oval Necklace",
+      "image": "/img/items/4010710001.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A, Al Quelt Moreza Arcade Zone B, Al Quelt Moreza Arcade Zone C, Al Quelt Moreza Arcade Zone E, Al Quelt Moreza Arcade Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110001",
+      "item_name": "Small HP Potion",
+      "image": "/img/items/4020110001.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A, Al Quelt Moreza Arcade Zone B, Al Quelt Moreza Arcade Zone C, Al Quelt Moreza Arcade Zone D, Al Quelt Moreza Arcade Zone E, Al Quelt Moreza Arcade Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020510002",
+      "item_name": "Rib Rack",
+      "image": "/img/items/4020510002.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A, Al Quelt Moreza Arcade Zone B, Al Quelt Moreza Arcade Zone C, Al Quelt Moreza Arcade Zone D, Al Quelt Moreza Arcade Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020510003",
+      "item_name": "Rootbeer",
+      "image": "/img/items/4020510003.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A, Al Quelt Moreza Arcade Zone B, Al Quelt Moreza Arcade Zone C, Al Quelt Moreza Arcade Zone D, Al Quelt Moreza Arcade Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4021210001",
+      "item_name": "Page EXP Card",
+      "image": "/img/items/4021210001.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A, Al Quelt Moreza Arcade Zone B, Al Quelt Moreza Arcade Zone C, Al Quelt Moreza Arcade Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111003",
+      "item_name": "Red Fluorite",
+      "image": "/img/items/4070111003.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A, Al Quelt Moreza Arcade Zone B, Al Quelt Moreza Arcade Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A, Al Quelt Moreza Arcade Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A, Al Quelt Moreza Arcade Zone C, Al Quelt Moreza Arcade Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A, Al Quelt Moreza Arcade Zone C, Al Quelt Moreza Arcade Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510005",
+      "item_name": "Tough Boots",
+      "image": "/img/items/4010510005.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020510001",
+      "item_name": "Pineapple",
+      "image": "/img/items/4020510001.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A, Al Quelt Moreza Arcade Zone B, Al Quelt Moreza Arcade Zone C, Al Quelt Moreza Arcade Zone D, Al Quelt Moreza Arcade Zone E, Al Quelt Moreza Arcade Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020510004",
+      "item_name": "Grilled Food",
+      "image": "/img/items/4020510004.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A, Al Quelt Moreza Arcade Zone B, Al Quelt Moreza Arcade Zone C, Al Quelt Moreza Arcade Zone D, Al Quelt Moreza Arcade Zone E, Al Quelt Moreza Arcade Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050310001",
+      "item_name": "Shiny Armor Enhance Stone",
+      "image": "/img/items/4050310001.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A, Al Quelt Moreza Arcade Zone B, Al Quelt Moreza Arcade Zone D, Al Quelt Moreza Arcade Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Al Quelt Moreza Arcade Zone A, Al Quelt Moreza Arcade Zone B, Al Quelt Moreza Arcade Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210002",
+      "item_name": "Practice Leather Armor",
+      "image": "/img/items/4010210002.webp",
+      "zones": "Al Quelt Moreza Arcade Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051810001",
+      "item_name": "Lupino's Egg",
+      "image": "/img/items/4051810001.webp",
+      "zones": "Al Quelt Moreza Arcade Zone B, Al Quelt Moreza Arcade Zone D, Al Quelt Moreza Arcade Zone E, Al Quelt Moreza Arcade Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410003",
+      "item_name": "Practice Gloves",
+      "image": "/img/items/4010410003.webp",
+      "zones": "Al Quelt Moreza Arcade Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "Al Quelt Moreza Arcade Zone B, Al Quelt Moreza Arcade Zone C, Al Quelt Moreza Arcade Zone D, Al Quelt Moreza Arcade Zone E, Al Quelt Moreza Arcade Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "Al Quelt Moreza Arcade Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410002",
+      "item_name": "Legion Gloves",
+      "image": "/img/items/4010410002.webp",
+      "zones": "Al Quelt Moreza Arcade Zone B, Al Quelt Moreza Arcade Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510002",
+      "item_name": "Legion Boots",
+      "image": "/img/items/4010510002.webp",
+      "zones": "Al Quelt Moreza Arcade Zone B, Al Quelt Moreza Arcade Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Al Quelt Moreza Arcade Zone B, Al Quelt Moreza Arcade Zone C, Al Quelt Moreza Arcade Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610004",
+      "item_name": "Wolf Stud Earring",
+      "image": "/img/items/4010610004.webp",
+      "zones": "Al Quelt Moreza Arcade Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410001",
+      "item_name": "Combat Book",
+      "image": "/img/items/4051410001.webp",
+      "zones": "Al Quelt Moreza Arcade Zone D, Al Quelt Moreza Arcade Zone F",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/al-quelt-moreza-arcade/",
+  "fetched_at": "2026-12-21T23:35:04.538969+00:00",
+  "world_key": "WORLD_ALQUELTMOREZADUNGEON2_01",
+  "fetch_status": "ok"
+}

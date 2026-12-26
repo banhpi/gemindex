@@ -1,0 +1,648 @@
+{
+  "id": "w31",
+  "name": "Desolate Cliff of Porto Bello",
+  "kind": "field",
+  "area": "",
+  "slug": "desolate-cliff-of-porto-bello",
+  "level_range": "65 ~ LV.69",
+  "region": "The Port of Coimbra",
+  "zone_images": [
+    "/img/mapzones/portobellobattle2_01.webp"
+  ],
+  "art": "/img/maps/portobellobattle2_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Tortoise_Normal.webp",
+      "grade": "Normal",
+      "level": 65,
+      "internal_name": "MONSTER_NAME_75"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_SkeletonSwordBGIce_Normal.webp",
+      "grade": "Normal",
+      "level": 65,
+      "internal_name": "MONSTER_NAME_139"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_TortoiseCannon_Normal.webp",
+      "grade": "Normal",
+      "level": 66,
+      "internal_name": "MONSTER_NAME_77"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_GaviDiGaviIce_Normal.webp",
+      "grade": "Normal",
+      "level": 67,
+      "internal_name": "MONSTER_NAME_122"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_ZebraEaterIce_Normal.webp",
+      "grade": "Normal",
+      "level": 66,
+      "internal_name": "MONSTER_NAME_179"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_AnchorLightning_Normal.webp",
+      "grade": "Normal",
+      "level": 67,
+      "internal_name": "MONSTER_NAME_110"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Sharffenberger_FieldBoss.webp",
+      "grade": "Field Boss",
+      "level": 69,
+      "internal_name": "MONSTER_NAME_247"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Desolate Cliff of Porto Bello Zone A",
+      "level_range": "65 ~ 65",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_139",
+          "name": "Ice Skeleton",
+          "image": "/img/monsters/SPR_Icon_MON_SkeletonSwordBGIce_Normal.webp",
+          "level": 65,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010910001",
+            "4010830009",
+            "4010810002",
+            "4010810007",
+            "4010110012",
+            "4010110013",
+            "4010620012",
+            "4050710001",
+            "4070130004",
+            "4070140011",
+            "4070111001",
+            "4070111002",
+            "4070111003",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_144",
+          "name": "Skeleton Soldier",
+          "image": "/img/monsters/SPR_Icon_MON_SkeletonAttacker_Normal.webp",
+          "level": 65,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070131002",
+            "4010840001",
+            "4010630010",
+            "4010330002",
+            "4010210011",
+            "4010510011",
+            "4010720012",
+            "4050410001",
+            "4070120016",
+            "4051830001",
+            "4020110002",
+            "4021220001",
+            "4051410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_75",
+          "name": "Stoneshell Turtle",
+          "image": "/img/monsters/SPR_Icon_MON_Tortoise_Normal.webp",
+          "level": 65,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070111002",
+            "4070140011",
+            "4010910001",
+            "4010830009",
+            "4010810002",
+            "4010810007",
+            "4010110012",
+            "4010110013",
+            "4010620012",
+            "4050710001",
+            "4070130004",
+            "4070111001",
+            "4070111003",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Desolate Cliff of Porto Bello Zone B",
+      "level_range": "65 ~ 67",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_144",
+          "name": "Skeleton Soldier",
+          "image": "/img/monsters/SPR_Icon_MON_SkeletonAttacker_Normal.webp",
+          "level": 65,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070131002",
+            "4010840001",
+            "4010630010",
+            "4010330002",
+            "4010210011",
+            "4010510011",
+            "4010720012",
+            "4050410001",
+            "4070120016",
+            "4051830001",
+            "4020110002",
+            "4021220001",
+            "4051410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_77",
+          "name": "Self-Propelled Turtle",
+          "image": "/img/monsters/SPR_Icon_MON_TortoiseCannon_Normal.webp",
+          "level": 66,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070111002",
+            "4070140011",
+            "4010910001",
+            "4010830009",
+            "4010810002",
+            "4010810007",
+            "4010110012",
+            "4010110013",
+            "4010620012",
+            "4050710001",
+            "4070130004",
+            "4070111001",
+            "4070111003",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_122",
+          "name": "Gabi Di Ice",
+          "image": "/img/monsters/SPR_Icon_MON_GaviDiGaviIce_Normal.webp",
+          "level": 67,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010910001",
+            "4010830010",
+            "4010330005",
+            "4010310011",
+            "4010410011",
+            "4010520012",
+            "4050210001",
+            "4070130003",
+            "4070140005",
+            "4021230001",
+            "4051410002",
+            "4070141002",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Desolate Cliff of Porto Bello Zone C",
+      "level_range": "66 ~ 67",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_140",
+          "name": "Skeleton Mage",
+          "image": "/img/monsters/SPR_Icon_MON_SkeletonMage_Normal.webp",
+          "level": 66,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070131002",
+            "4010840001",
+            "4010630010",
+            "4010330002",
+            "4010210011",
+            "4010510011",
+            "4010720012",
+            "4050410001",
+            "4070120016",
+            "4051830001",
+            "4020110002",
+            "4021220001",
+            "4051410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_179",
+          "name": "Freezing Zebra Eater",
+          "image": "/img/monsters/SPR_Icon_MON_ZebraEaterIce_Normal.webp",
+          "level": 66,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010910001",
+            "4010830010",
+            "4010330005",
+            "4010310011",
+            "4010410011",
+            "4010520012",
+            "4050210001",
+            "4070130003",
+            "4070140005",
+            "4021230001",
+            "4051410002",
+            "4070141002",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_110",
+          "name": "Steel Anchor",
+          "image": "/img/monsters/SPR_Icon_MON_AnchorLightning_Normal.webp",
+          "level": 67,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010910001",
+            "4010830010",
+            "4010330005",
+            "4010310011",
+            "4010410011",
+            "4010520012",
+            "4050210001",
+            "4070130003",
+            "4070140005",
+            "4021230001",
+            "4051410002",
+            "4070141002",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "internal_name": "MONSTER_NAME_247",
+      "name": "Captain Scharffenberger",
+      "image": "/img/monsters/SPR_Icon_MON_Sharffenberger_FieldBoss.webp",
+      "level": 69,
+      "type": "Field Boss",
+      "role": "boss"
+    }
+  ],
+  "drops": [
+    {
+      "item_id": "4070140011",
+      "item_name": "Orb of Fire Piece",
+      "image": "/img/items/4070140011.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010840001",
+      "item_name": "Shabby Evil Ring",
+      "image": "/img/items/4010840001.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140005",
+      "item_name": "Idge Armor Blueprint Piece",
+      "image": "/img/items/4070140005.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070141002",
+      "item_name": "Stance Book Piece (Scout)",
+      "image": "/img/items/4070141002.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070131002",
+      "item_name": "Stance Book Piece",
+      "image": "/img/items/4070131002.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010910001",
+      "item_name": "Black Half-Cape",
+      "image": "/img/items/4010910001.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010830009",
+      "item_name": "Enhanced War God's Ring",
+      "image": "/img/items/4010830009.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130004",
+      "item_name": "Relic Piece",
+      "image": "/img/items/4070130004.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010630010",
+      "item_name": "Courage of Argus",
+      "image": "/img/items/4010630010.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010330002",
+      "item_name": "Belt of Skillful Contract",
+      "image": "/img/items/4010330002.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051830001",
+      "item_name": "Gorgeous Lupino's Egg",
+      "image": "/img/items/4051830001.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010830010",
+      "item_name": "Cut Clown's Ring",
+      "image": "/img/items/4010830010.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010330005",
+      "item_name": "Belt of Agile Contract",
+      "image": "/img/items/4010330005.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130003",
+      "item_name": "Shiny Verdant Shard",
+      "image": "/img/items/4070130003.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4021230001",
+      "item_name": "Expert EXP Card",
+      "image": "/img/items/4021230001.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010620012",
+      "item_name": "High Quality Crystal Earring",
+      "image": "/img/items/4010620012.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010720012",
+      "item_name": "Experimental Magic Necklace",
+      "image": "/img/items/4010720012.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120016",
+      "item_name": "Chalcedony",
+      "image": "/img/items/4070120016.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4021220001",
+      "item_name": "Squire EXP Card",
+      "image": "/img/items/4021220001.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520012",
+      "item_name": "Gloria Boots",
+      "image": "/img/items/4010520012.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070111002",
+      "item_name": "Hatching Tonic",
+      "image": "/img/items/4070111002.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810002",
+      "item_name": "Round Ornament Ring",
+      "image": "/img/items/4010810002.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810007",
+      "item_name": "Circular Ornament Ring",
+      "image": "/img/items/4010810007.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110012",
+      "item_name": "Low-end Rifle",
+      "image": "/img/items/4010110012.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110013",
+      "item_name": "Practice Staff",
+      "image": "/img/items/4010110013.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111003",
+      "item_name": "Red Fluorite",
+      "image": "/img/items/4070111003.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110002",
+      "item_name": "Medium HP Potion",
+      "image": "/img/items/4020110002.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050310001",
+      "item_name": "Shiny Armor Enhance Stone",
+      "image": "/img/items/4050310001.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210011",
+      "item_name": "Low-end Metal Armor",
+      "image": "/img/items/4010210011.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510011",
+      "item_name": "Shabby Boots",
+      "image": "/img/items/4010510011.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410001",
+      "item_name": "Combat Book",
+      "image": "/img/items/4051410001.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone A, Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310011",
+      "item_name": "Old Belt",
+      "image": "/img/items/4010310011.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410011",
+      "item_name": "Sturdy Gloves",
+      "image": "/img/items/4010410011.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410002",
+      "item_name": "Book of Ancient Era",
+      "image": "/img/items/4051410002.webp",
+      "zones": "Desolate Cliff of Porto Bello Zone B, Desolate Cliff of Porto Bello Zone C",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/desolate-cliff-of-porto-bello/",
+  "fetched_at": "2026-12-21T23:35:18.957656+00:00",
+  "world_key": "WORLD_PORTOBELLOBATTLE2_01",
+  "fetch_status": "ok"
+}

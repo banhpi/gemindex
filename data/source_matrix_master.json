@@ -1,0 +1,267 @@
+[
+  {
+    "Domain": "Items",
+    "Schema Found": true,
+    "Rows Found": 1105,
+    "Population Found": "Identity, names, categories, rarity, icons, and drop projections populated; equipment set membership/bonuses are decoded in K81; equipment base stats are decoded in K82 for all 1,350 cItemEquipTable rows (1,350 main + 1,979 static minor = 3,329 lines; 376 rows match dataset item IDs); K83 audits item descriptions for all 1,105 dataset items and 6,583 cItemBasicTable rows (375 dataset items have English text; 300 name-key, 85 key without English, 345 no item table row) and equipment gaps (126/502 dataset equipment items have no cItemEquipTable/K82 row); gem_loot_finder.json stat/set/refine/enchant/exclusive placeholder fields remain null or empty. K85 decodes 156 cReinTable enhancement ladders (15 steps each, 2,340 rows), 15 cReinProTable rate sets (percent = units / 10,000 is INFERRED; raw units kept), 198 cUpgradeTable artifact upgrade recipes (not regular gear steps) and 1,266 K82 item links (75 ladders; 84 rows without REIN_INDEX; 81 unattached ladders). 1,498 distinct ability indexes are referenced (1,465 resolved, 33 missing kept raw); 38 K82 rows carry exclusive_select_index and the exclusive option tables are not decoded; 326 upgrade item IDs and cReinTable output 4070140032 lack local cItemBasicTable names.",
+    "Source Found": [
+      "data/gem_loot_finder.json",
+      "GEM_Loot_Info.xlsx",
+      "GEM_monster_drops(Monster drops).csv",
+      "data/phase9b_findings.md",
+      "data/phase11_relationship_completion.md",
+      "data/reports/K81_EQUIPMENT_SETS_FINDINGS.md",
+      "data/reports/K82_EQUIPMENT_BASE_STATS_FINDINGS.md",
+      "data/research/k82_equipment_base_stats_pipeline/outputs/k82_equipment_base_stats.json",
+      "data/research/k82_equipment_base_stats_pipeline/web/k82_equipment_base_stats_web.json",
+      "data/research/EQUIPMENT_DATA_UPDATE_GUIDE.md",
+      "data/research/k83_monster_profiles_pipeline/outputs/k83_item_audit.json",
+      "data/research/k83_monster_profiles_pipeline/outputs/k83_equipment_audit.json",
+      "data/research/k83_monster_profiles_pipeline/web/k83_monster_profiles_web.json",
+      "data/reports/K83_MONSTER_PROFILES_ITEM_AUDIT_FINDINGS.md",
+      "data/research/k84_hero_details_pipeline/README.md",
+      "data/research/k85_enhancement_pipeline/outputs/k85_enhancement.json",
+      "data/research/k85_enhancement_pipeline/web/k85_enhancement_web.json",
+      "data/reports/K84_HERO_DETAILS_AND_K85_ENHANCEMENT_FINDINGS.md"
+    ],
+    "Confidence": "High for identity and drop-facing data; high for equipment sets via K81, base stats via K82 and item/equipment description audits via K83; low for unpopulated per-item refine/enchant/exclusive values; high for K85 ladders/rates/upgrades as raw tables, medium for inferred rate percent scale and missing item names",
+    "Blocked By": [
+      "Per-item refine/enchant/exclusive value extraction (raw row links only)",
+      "Official set-name field (labels are derived from member names)",
+      "16 set-effect IDs have no equipment member rows",
+      "22 unnamed equipment rows (all non-set); 4 outlier main values kept raw; 5 set pieces differ between paired +5000 variants",
+      "146 set rows and 974 equipment rows are not in gem_loot_finder.json; 79 of 113 set pieces (79 rows) have a dataset item and item modal, while 34 pieces (67 rows) have none and use the set modal; the other 79 unmatched set rows are variant IDs of dataset-matched pieces",
+      "K83: 345/1,105 dataset items have no cItemBasicTable row; 300 description keys point to an item name and 85 have no English slot (6,1); 126/502 dataset equipment items have no cItemEquipTable/K82 row; all legacy atk/def/ar/dr fields are null",
+      "K85: 33 of 1,498 referenced ability indexes are missing from cReinAbilityTable (raw kept); 38 K82 rows have exclusive_select_index (cExclusiveOptionTable / cExclusiveReinAbilityTable not decoded)",
+      "K85: 326 cUpgradeTable item IDs and cReinTable output 4070140032 have no local cItemBasicTable row; rate percent scale is INFERRED"
+    ]
+  },
+  {
+    "Domain": "Sets",
+    "Schema Found": true,
+    "Rows Found": 28,
+    "Population Found": "28 equipment sets, 225 member item rows and 98 set-effect rows (59 active, 39 unattached across 16 extra SET_INDEX values) decoded from local PatchTable_latest.bin (K81). All 113 unique set pieces have base stats in K82; 5 pieces have different stats between paired +5000 variant IDs. Set labels are derived from shared member item-name words because the tables have no set-name field.",
+    "Source Found": [
+      "data/research/k81_equipment_sets_pipeline/outputs/k81_equipment_sets.json",
+      "data/research/k81_equipment_sets_pipeline/web/k81_equipment_sets_web.json",
+      "data/reports/K81_EQUIPMENT_SETS_FINDINGS.md",
+      "data/reports/K82_EQUIPMENT_BASE_STATS_FINDINGS.md",
+      "data/research/k82_equipment_base_stats_pipeline/outputs/k82_equipment_base_stats.json",
+      "data/research/EQUIPMENT_DATA_UPDATE_GUIDE.md",
+      "data/phase9b_findings.md",
+      "data/phase11_relationship_completion.md"
+    ],
+    "Confidence": "High for SET_INDEX/SET_KEY values, ability types/values and base stats; medium for derived labels",
+    "Blocked By": [
+      "No official set-name field in local tables",
+      "16 unattached set-effect IDs (no cItemEquipTable member row)",
+      "5 sets have bonus tiers above their unique piece count",
+      "Per-item refine/enchant/exclusive rows remain unextracted (base stats are in K82); 5 set pieces differ between paired +5000 variants"
+    ]
+  },
+  {
+    "Domain": "Monsters",
+    "Schema Found": true,
+    "Rows Found": {
+      "current_build_projection": 1303,
+      "earlier_identity_projection": 1202
+    },
+    "Population Found": "Monster identity, names, grades, drops, and sprite mappings are populated in different project projections. K83 decodes 1,298 native cMonsterBasicTable rows from local PatchTable_latest.bin with stats, level, grade, attack type and AI behaviour via cAICommonTable (618 Aggressive / 680 Non-aggressive by the local AI flag; 2 new Field Bosses); 4 direct boss description pairs cover 20 rows; 1,204/1,303 dataset monsters have a profile (99 missing, 94 native extra).",
+    "Source Found": [
+      "gem_entities.json",
+      "data/gem_loot_finder.json",
+      "data/reports/MONSTER_NAME_ID_MAPPING.md",
+      "data/reports/MONSTER_RELATIONSHIP_AUDIT.md",
+      "data/research/k83_monster_profiles_pipeline/outputs/k83_monster_profiles.json",
+      "data/research/k83_monster_profiles_pipeline/outputs/k83_ai_aggression_evidence.json",
+      "data/research/k83_monster_profiles_pipeline/web/k83_monster_profiles_web.json",
+      "data/reports/K83_MONSTER_PROFILES_ITEM_AUDIT_FINDINGS.md",
+      "docs/MONSTER_ITEM_EQUIPMENT_AUDIT_2026-12-25.md"
+    ],
+    "Confidence": "High for identifiers, identity relationships and native stats; medium for one reconciled universe count; medium for behaviour labels because runtime meaning of the local AI flag is unverified and third-party references differ",
+    "Blocked By": [
+      "Reconciliation of differing projections",
+      "Complete monster-to-map coverage",
+      "K83: 99/1,303 dataset monsters have no local cMonsterBasicTable row; per-level stat rows not decoded",
+      "K83: 6 English MONSTER_DESC_* keys have no local name-key partner; 1,179 rows point description key to the name key and 92 have missing text",
+      "K83: AGGRESSIVE_TYPE is a local AI table flag, not verified in-game aggression; all 18 Field Boss rows use AI 1 (Non-aggressive), and Wolf 10116 / Muertos Chief 220022 conflict with the third-party wiki Aggressive label; local assetdump AI code is stub-only (12,970 types loaded, 3 load errors, 0 IL references to field token 0x04008CA0; ZoneWorld target-search/sort and Item_Hud_Monster declarations exist but bodies are stubs), so runtime semantics need in-game tests or native IL2CPP code; 320 dataset grade mismatches remain audit evidence"
+    ]
+  },
+  {
+    "Domain": "Drops",
+    "Schema Found": true,
+    "Rows Found": 26064,
+    "Population Found": "Monster-to-item drop rows and inverse item drops_from projections are populated; codex-piece semantics remain separate.",
+    "Source Found": [
+      "GEM_monster_drops(Monster drops).csv",
+      "data/gem_loot_finder.json",
+      "data/phase7_findings.md",
+      "data/phase7_schema_join_map.json"
+    ],
+    "Confidence": "High",
+    "Blocked By": [
+      "Potential future replacement or reconciliation with native row payloads",
+      "Unverified source rows for some Monster Pieces"
+    ]
+  },
+  {
+    "Domain": "Maps",
+    "Schema Found": true,
+    "Rows Found": 63,
+    "Population Found": "Map identity, world keys, art, and 109 screenshot-verified monster-map links are populated; complete spawn rows are not.",
+    "Source Found": [
+      "data/gem_loot_finder.json",
+      "data/monster_map_exact.json",
+      "data/reports/TABLE_SCHEMA_TRACE.md",
+      "data/reports/MAP_UI_TRACE.md",
+      "data/phase11_relationship_completion.md"
+    ],
+    "Confidence": "High for schema and verified subset; medium for complete runtime architecture; low for full coverage",
+    "Blocked By": [
+      "Complete map-driven spawn-list row payloads",
+      "Exact TextAsset asset-key resolution",
+      "Unverified monster-map edges"
+    ]
+  },
+  {
+    "Domain": "Characters",
+    "Schema Found": true,
+    "Rows Found": 149,
+    "Population Found": "K78 decodes 149 roster hero codes (116 base-name groups, 266 stances, 1,028 active skill slots, 15,420 skill-level rows), including Collect heroes HELLGATEHUNTER (Hellgate Crocker, event reward) and GRANDIES2 (Berserker Grandis / Reckless Grandies). K84 joins K78 progression tables: 75 heroes have 150 cCharacterLevelTable stat/growth tier rows (74 heroes have no local stat row), 150 promotion rows (max levels 60/80) and 750 awakening rows (Retiff group 1 = 10 levels). Readable skill text covers 1,036 of 1,294 skills; 16 template placeholders in 9 spawn skills stay raw (7 missing slots plus 9 ID-like NONE-slot spawn references); only ms -> s is converted. Every skill level row also has per-level readable text: 12,460 of 15,686 rows readable, 19,875 all-level tokens (19,635 resolved, 240 unresolved across 135 levels).",
+    "Source Found": [
+      "data/character_system_discovery.md",
+      "data/character_phase1_join_map.md",
+      "data/character_asset_key_population.md",
+      "static/data/character_assets_preview.json",
+      "data/research/k78_hero_pipeline/outputs/k78_heroes.json",
+      "data/research/k78_hero_pipeline/web/k78_heroes_web.json",
+      "data/research/k84_hero_details_pipeline/outputs/k84_hero_details.json",
+      "data/research/k84_hero_details_pipeline/web/k84_hero_details_web.json",
+      "data/reports/K84_HERO_DETAILS_AND_K85_ENHANCEMENT_FINDINGS.md"
+    ],
+    "Confidence": "High for K78 roster/stances/skills and K84 stat/promotion/awakening joins; medium for readable skill text (raw Lv1 values, no damage formulas)",
+    "Blocked By": [
+      "K84: 74 roster heroes have no local cCharacterLevelTable row and stay empty",
+      "K84: 258 skills (212 active, 46 passive) have no English description template; 16 placeholders in 9 spawn skills stay raw (7 missing slots plus 9 NONE-slot spawn references)",
+      "K78: 10 heroes have no stance rows; 45 stances lack descriptions and local icon PNGs; 44 lack stance names; 176 active skill names are missing"
+    ]
+  },
+  {
+    "Domain": "Stances",
+    "Schema Found": true,
+    "Rows Found": 266,
+    "Population Found": "K78 decodes 266 stances and 1,028 active skill slots from local tables; 221 stances have a local icon PNG; 45 lack descriptions, 44 lack names, 189 lack a raw cStanceResourceTable row; cCharacterBasicStatus role ratings exist for 60 stances across 36 heroes. K84 adds readable passive/active skill text and all-level raw tables.",
+    "Source Found": [
+      "data/character_system_discovery.md",
+      "data/character_phase1_join_map.md",
+      "data/character_asset_key_population.md",
+      "data/research/k78_hero_pipeline/outputs/k78_heroes.json",
+      "data/research/k78_hero_pipeline/web/k78_heroes_web.json",
+      "data/research/k84_hero_details_pipeline/README.md"
+    ],
+    "Confidence": "High for decoded stance rows/links; medium for local icon coverage and raw-resource gaps",
+    "Blocked By": [
+      "45 stances have no local stance icon PNG and 189 have no raw cStanceResourceTable row (separate gaps)",
+      "45 stances lack descriptions, 44 lack names, 10 heroes have no stance rows"
+    ]
+  },
+  {
+    "Domain": "Skills",
+    "Schema Found": true,
+    "Rows Found": 1294,
+    "Population Found": "K78/K84: 1,294 skills = 1,028 active slots + 266 passive; 1,036 have readable Lv 1 text (816 active, 220 passive), 258 have no English template; 1,325 tokens: 1,309 resolved, 16 unresolved placeholders in 9 spawn skills; 209 verified ms -> s conversions; 15,686 skill level rows (12,460 with per-level readable text; 19,875 all-level tokens: 19,635 resolved, 240 unresolved across 135 levels) and 22,817 value rows. Raw values are kept; no damage or percent formulas are applied.",
+    "Source Found": [
+      "data/character_system_discovery.md",
+      "data/character_phase1_join_map.md",
+      "data/character_asset_key_population.md",
+      "data/research/k78_hero_pipeline/outputs/k78_heroes.json",
+      "data/research/k84_hero_details_pipeline/outputs/k84_hero_details.json",
+      "data/research/k84_hero_details_pipeline/web/k84_hero_details_web.json",
+      "data/reports/K84_HERO_DETAILS_AND_K85_ENHANCEMENT_FINDINGS.md"
+    ],
+    "Confidence": "High for raw ability values and template substitution; medium for ms -> s conversion (verified by template wording); no damage formulas",
+    "Blocked By": [
+      "258 skills have no English description template (212 active, 46 passive)",
+      "16 Lv1 placeholders in 9 spawn skills stay raw: 7 missing-slot tokens plus 9 ID-like NONE-slot spawn references (never printed as damage values)",
+      "Derived damage/percent formulas at a specific level are not proven and not shown"
+    ]
+  },
+  {
+    "Domain": "Localization",
+    "Schema Found": true,
+    "Rows Found": 0,
+    "Population Found": "Localization key schemas are verified; complete current locale row population is not in the project export.",
+    "Source Found": [
+      "data/character_system_discovery.md",
+      "data/character_phase1_join_map.md",
+      "data/reports/MONSTER_NAME_ID_MAPPING.md"
+    ],
+    "Confidence": "High for keyed schema; medium for locale availability across builds",
+    "Blocked By": [
+      "Build-gated locale availability",
+      "Populated string-table rows for the target catalog"
+    ]
+  },
+  {
+    "Domain": "Farm Finder (K87)",
+    "Schema Found": true,
+    "Rows Found": 384,
+    "Population Found": "Local derived ranking of 384 of 882 dataset Normal monsters by base EXP / max HP; 498 EXP-0 excluded, 0 HP-0; 304 with native K77 map, 80 without; 341 with drops, 43 without; 30 future rows above Lv 80. Ranking excludes spawn density, respawn speed, travel time and EXP buffs.",
+    "Source Found": [
+      "data/research/k83_monster_profiles_pipeline/web/k83_monster_profiles_web.json",
+      "data/map_spawn_regions.json",
+      "data/gem_loot_finder.json",
+      "data/research/k87_farm_finder_pipeline/outputs/k87_farm_finder.json",
+      "data/research/k87_farm_finder_pipeline/web/k87_farm_finder_web.json",
+      "data/reports/K87_K88_K89_FARM_BOSS_CRAFTED_FINDINGS.md"
+    ],
+    "Confidence": "High for counts, ratio formula and joins; ranking is not a full farming-rate estimate",
+    "Blocked By": [
+      "498 dataset Normal monsters have EXP 0 locally and cannot be ranked",
+      "80 ranked rows have no native K77 map row",
+      "Spawn density, respawn speed, travel time and EXP buffs are not included"
+    ]
+  },
+  {
+    "Domain": "Field Bosses + Immunity Decode (K88)",
+    "Schema Found": true,
+    "Rows Found": 18,
+    "Population Found": "18 Field Bosses with 19 native map entries, 19 spawn points (one per entry), 381 loot links and decoded immunity masks. All 18 use local AI 1 (Non-aggressive AI flag) and mask 4087 (0xFF7) = immune to Knockback, Knockdown, Stun, Hold, Frozen, Stone, Sleep, Paralyzed, Fear, Grab, Taming; not immune to Taunt. Enum bits VERIFIED from local eNetMezImmunityType.cs; set bit = immunity INFERRED. No timer or schedule fields. The 2026-12-26 PatchTable update adds 220015 Hollow Footman Captain (map 37, spawn 174) and 220016 Mighty Victor (map 39, spawn 151); both points are on land.",
+    "Source Found": [
+      "data/research/k83_monster_profiles_pipeline/web/k83_monster_profiles_web.json",
+      "data/map_spawn_regions.json",
+      "data/gem_loot_finder.json",
+      "assetdump/ExportedProject/Assets/Scripts/Assembly-CSharp/GEM/eNetMezImmunityType.cs",
+      "data/research/k88_field_bosses_pipeline/outputs/k88_field_bosses.json",
+      "data/research/k88_field_bosses_pipeline/web/k88_field_bosses_web.json",
+      "docs/AGGRESSIVE_TYPE_INGAME_CHECK_2026-12-25.md"
+    ],
+    "Confidence": "High for enum values, mask decode and map/spawn/loot counts; medium for set bit = immunity (AI methods are stubs); in-game aggression unverified",
+    "Blocked By": [
+      "AGGRESSIVE_TYPE in-game check not done (docs/AGGRESSIVE_TYPE_INGAME_CHECK_2026-12-25.md)",
+      "No external spawn-tables app URL in workspace; card links to in-app map modal",
+      "No boss timer data by design"
+    ]
+  },
+  {
+    "Domain": "Crafted Items + Equipment Gap Audit (K89)",
+    "Schema Found": true,
+    "Rows Found": 366,
+    "Population Found": "366 K79 crafted items: 48 in the dataset, 318 craft-only with cards/modals; 200 craft-only have exact-ID K82 base stats, 118 do not, 1 item has no name. Equipment gap audit: 126 of 502 dataset equipment items have no local base-stat row; 0 recoverable from inspected local tables, 12 items with same-name candidates, 24 with paired-ID candidates, 772 drop-source rows without base stats. Candidates are never copied.",
+    "Source Found": [
+      "data/research/k78_crafting_pipeline/web/k78_crafting_web.json",
+      "data/research/k82_equipment_base_stats_pipeline/web/k82_equipment_base_stats_web.json",
+      "data/research/k83_monster_profiles_pipeline/outputs/k83_equipment_audit.json",
+      "data/gem_loot_finder.json",
+      "data/research/k89_crafted_items_pipeline/outputs/k89_crafted_items.json",
+      "data/research/k89_crafted_items_pipeline/outputs/k89_equipment_gap_audit.json",
+      "data/research/k89_crafted_items_pipeline/web/k89_crafted_items_web.json"
+    ],
+    "Confidence": "High for exact-ID joins and gap audit; no stats copied across IDs",
+    "Blocked By": [
+      "126 equipment items have no exact-ID local cItemBasicTable/cItemEquipTable row",
+      "118 craft-only items have no exact-ID K82 base-stat row",
+      "Whether missing rows exist server-side is unproven"
+    ]
+  }
+]

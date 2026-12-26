@@ -1,0 +1,208 @@
+# ============================================================================
+# GemMiner / GEM Index - files kept out of the GitHub upload
+# ----------------------------------------------------------------------------
+# Kept: app source (server.py, static UI, Electron, Android, updater), runtime
+# data and icons, data build scripts, tests.
+# Left out: Markdown notes and reports, packaged builds (dist/), raw game
+# dumps, updater backups, research scratch folders, caches, signing keys and
+# local user state.
+# ============================================================================
+
+# ---- Markdown notes, guides and reports (every folder) ----
+*.md
+
+# ---- Packaged builds and release output ----
+dist/
+android/build/
+*.apk
+*.aab
+*.exe
+*.msi
+*.dmg
+*.AppImage
+*.deb
+*.rpm
+*.zip
+*.blockmap
+
+# ---- Dependencies, caches and logs ----
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.eslintcache
+*.log
+npm-debug.log*
+*.tmp
+*.bak
+*.orig
+*.rej
+*~
+
+# ---- Editor and OS junk ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# ---- Local assistant, chat and scratch files ----
+.clinerules
+.clineignore
+.freebuff/
+.cloud-attachments/
+/instructions.txt
+
+# ---- Local user state written by the app at run time ----
+# data/custom_spawns.json is the retired custom spawn-link file. The app no
+# longer reads it, so it stays out of the upload too (the local file is kept).
+/user_state.json
+/data/custom_spawns.json
+
+# ---- Keys and secrets ----
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+/android/keystore/
+
+# ---- Raw game dumps, patch tables and big binaries ----
+# Only one script file is needed from assetdump: the K88 immunity enum.
+/assetdump/*
+!/assetdump/ExportedProject/
+/assetdump/ExportedProject/*
+!/assetdump/ExportedProject/Assets/
+/assetdump/ExportedProject/Assets/*
+!/assetdump/ExportedProject/Assets/Scripts/
+/assetdump/ExportedProject/Assets/Scripts/*
+!/assetdump/ExportedProject/Assets/Scripts/Assembly-CSharp/
+/assetdump/ExportedProject/Assets/Scripts/Assembly-CSharp/*
+!/assetdump/ExportedProject/Assets/Scripts/Assembly-CSharp/GEM/
+/assetdump/ExportedProject/Assets/Scripts/Assembly-CSharp/GEM/*
+!/assetdump/ExportedProject/Assets/Scripts/Assembly-CSharp/GEM/eNetMezImmunityType.cs
+*.bin
+*.pak
+*.obb
+*.bnk
+*.wem
+*.bundle
+*.assets
+*.resource
+*.resS
+*.dll
+DownloadDatas/
+AssetBundles/
+StreamingAssets/
+raw_dump/
+extracted/
+*.db
+*.sqlite
+*.sqlite3
+
+# ---- Content updater working copies (backups, rollbacks, temp state) ----
+updater/patchfile_backups/
+updater/rollbacks/
+updater/state/
+
+# ---- Root scratch scripts and dev dumps (not used by the app) ----
+/_*
+/bundle_scan.json
+/gem_boss_timers.json
+/gem_sprite_map.json
+/table_search_results.json
+/build_sprite_map.py
+/catalog_probe.py
+/check_textasset*.py
+/config_xor_probe.py
+/create_unified_map.py
+/extract_big_textasset.py
+/extract_game_tables.py
+/find_cdn_endpoint.py
+/inspect_*.py
+/k6_*.py
+/k10_*.py
+/phase9a_probe*.py
+/scan_textasset_names.py
+/search_character_tables.py
+
+# ---- Dev scratch inside tools/ (keep the build, validate and update tools) ----
+/tools/_*
+/tools/snapshots/
+/tools/gem_capture/
+/tools/codex_*/
+/tools/phase13_capture_driver.ps1
+/tools/snapshot.ps1
+/tools/compare_snapshots.ps1
+
+# ---- prototypes ----
+/prototypes/
+
+# ---- data/: keep runtime data, build inputs and updater inputs only ----
+/data/*
+!/data/ability_type_map.json
+!/data/gem_loot_finder.json
+!/data/map_monster_spawn_audit.json
+!/data/map_spawn_regions.json
+!/data/monster_drop_coverage_audit.json
+!/data/monster_map_base_and_patch.json
+!/data/monster_map_complete.json
+!/data/monster_map_exact.json
+!/data/monster_map_gap_candidates.json
+!/data/monster_map_spawn_drop_verified.json
+!/data/patchtable_monster_drops_full.json
+!/data/patchtable_records_full.json
+!/data/patchtable_spawn_recovery_candidate.json
+!/data/source_matrix_master.json
+!/data/unknown_patch_map_candidates.json
+!/data/validation_report.json
+!/data/validation_report_k8.json
+!/data/character_visual_exports/
+/data/character_visual_exports/*
+!/data/character_visual_exports/asset_lookup.json
+!/data/character_visual_exports/manifest.json
+!/data/research/
+
+# data/research/: keep the web exports, the content-updater pipelines and
+# their inputs. All other research folders are local notes/probes.
+/data/research/*
+!/data/research/wiki_decoder.json
+!/data/research/wiki_decoder.pre_k66.json
+!/data/research/k70_corrected_spawns/
+!/data/research/k77_monster_map_pipeline/
+!/data/research/k78_crafting_pipeline/
+!/data/research/k78_hero_pipeline/
+!/data/research/k81_equipment_sets_pipeline/
+!/data/research/k82_equipment_base_stats_pipeline/
+!/data/research/k83_monster_profiles_pipeline/
+!/data/research/k84_hero_details_pipeline/
+!/data/research/k85_enhancement_pipeline/
+!/data/research/k87_farm_finder_pipeline/
+!/data/research/k88_field_bosses_pipeline/
+!/data/research/k89_crafted_items_pipeline/
+!/data/research/wiki_cache/
+
+# Extra inputs read by kept build and updater tools
+!/data/research/map_spawn_regions_2026-12-25/
+/data/research/map_spawn_regions_2026-12-25/*
+!/data/research/map_spawn_regions_2026-12-25/hound_quest_evidence.json
+!/data/research/map_spawn_regions_2026-12-25/bundle_zone_variants/
+!/data/research/native_drop_pipeline/
+/data/research/native_drop_pipeline/*
+!/data/research/native_drop_pipeline/native_drop_records.json
+
+# Heavy working folders inside the kept pipelines
+data/research/*/rollback/
+data/research/*/probes/
+data/research/k78_hero_pipeline/evidence/
+data/research/k78_hero_pipeline/reference_sheets/
+data/research/wiki_cache/*.html
+data/research/k70_corrected_spawns/_k70_explore.py
+data/research/k83_monster_profiles_pipeline/probe_ai_il.ps1
+data/research/k83_monster_profiles_pipeline/outputs/k83_ai_il_probe.txt

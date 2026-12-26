@@ -1,0 +1,1170 @@
+{
+  "id": "w33",
+  "name": "Thueringenwald",
+  "kind": "field",
+  "area": "",
+  "slug": "thueringenwald",
+  "level_range": "85 ~ LV.87",
+  "region": "City of Auch",
+  "zone_images": [
+    "/img/mapzones/auchbattle_01.webp"
+  ],
+  "art": "/img/maps/auchbattle_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Tortoise_Normal.webp",
+      "grade": "Normal",
+      "level": 85,
+      "internal_name": "MONSTER_NAME_188"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_SwampMonkeyDand_Normal.webp",
+      "grade": "Normal",
+      "level": 86,
+      "internal_name": "MONSTER_NAME_191"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_BuffaloGray_Normal.webp",
+      "grade": "Normal",
+      "level": 85,
+      "internal_name": "MONSTER_NAME_189"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_SwampMonsterkeyChry_Normal.webp",
+      "grade": "Normal",
+      "level": 86,
+      "internal_name": "MONSTER_NAME_192"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_BuffaloDark_Normal.webp",
+      "grade": "Normal",
+      "level": 85,
+      "internal_name": "MONSTER_NAME_190"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_SwampMonsterkeyGera_Normal.webp",
+      "grade": "Normal",
+      "level": 86,
+      "internal_name": "MONSTER_NAME_193"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_RogueBombAgent_Normal.webp",
+      "grade": "Normal",
+      "level": 86,
+      "internal_name": "MONSTER_NAME_34"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_SwampMonsterkeyHydra_Normal.webp",
+      "grade": "Normal",
+      "level": 86,
+      "internal_name": "MONSTER_NAME_194"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_BuffaloDark_Normal.webp",
+      "grade": "Elite",
+      "level": 87,
+      "internal_name": "MONSTER_NAME_195"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_SwampMonkeyDand_Normal.webp",
+      "grade": "Elite",
+      "level": 87,
+      "internal_name": "MONSTER_NAME_196"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_RogueBombAgent_Normal.webp",
+      "grade": "Elite",
+      "level": 87,
+      "internal_name": "MONSTER_NAME_197"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_BuffaloGray_Normal.webp",
+      "grade": "Elite",
+      "level": 87,
+      "internal_name": "MONSTER_NAME_198"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Thueringenwald Zone A",
+      "level_range": "85 ~ 86",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_188",
+          "name": "Violent Stoneshell Turtle",
+          "image": "/img/monsters/SPR_Icon_MON_Tortoise_Normal.webp",
+          "level": 85,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4051820001",
+            "4010750001",
+            "4020110003",
+            "4010230014",
+            "4010220013",
+            "4010220016",
+            "4010110003",
+            "4010110012",
+            "4051810001",
+            "4021230001",
+            "4051410001",
+            "4051410002",
+            "4070141002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_31",
+          "name": "Elite White Fur Wolf",
+          "image": "/img/monsters/SPR_Icon_MON_WolfWhite_Normal.webp",
+          "level": 85,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4010140014",
+            "4010330011",
+            "4010520011",
+            "4010620006",
+            "4010610003",
+            "4050710001",
+            "4050210001",
+            "4070120002",
+            "4070120003",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_191",
+          "name": "Dandelion Pond Monkey",
+          "image": "/img/monsters/SPR_Icon_MON_SwampMonkeyDand_Normal.webp",
+          "level": 86,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070131002",
+            "4010740004",
+            "4010330011",
+            "4010120015",
+            "4010220007",
+            "4010610008",
+            "4010910005",
+            "4070140006",
+            "4051810001",
+            "4051820001",
+            "4070141002",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Thueringenwald Zone B",
+      "level_range": "85 ~ 86",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_189",
+          "name": "Gray Buffalo",
+          "image": "/img/monsters/SPR_Icon_MON_BuffaloGray_Normal.webp",
+          "level": 85,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4051820001",
+            "4010840002",
+            "4010230014",
+            "4010220013",
+            "4010220016",
+            "4010110003",
+            "4010110012",
+            "4051810001",
+            "4021230001",
+            "4051410001",
+            "4051410002",
+            "4070141002",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_31",
+          "name": "Elite White Fur Wolf",
+          "image": "/img/monsters/SPR_Icon_MON_WolfWhite_Normal.webp",
+          "level": 85,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4010140014",
+            "4010330011",
+            "4010520011",
+            "4010620006",
+            "4010610003",
+            "4050710001",
+            "4050210001",
+            "4070120002",
+            "4070120003",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_192",
+          "name": "Wild Chrysanthemum Pond Monkey",
+          "image": "/img/monsters/SPR_Icon_MON_SwampMonsterkeyChry_Normal.webp",
+          "level": 86,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070131002",
+            "4010740006",
+            "4010330011",
+            "4010120015",
+            "4010220007",
+            "4010610008",
+            "4010910005",
+            "4070140006",
+            "4051810001",
+            "4051820001",
+            "4070141002",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Thueringenwald Zone C",
+      "level_range": "85 ~ 86",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_190",
+          "name": "Black Buffalo",
+          "image": "/img/monsters/SPR_Icon_MON_BuffaloDark_Normal.webp",
+          "level": 85,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4051820001",
+            "4010840006",
+            "4010230014",
+            "4010220013",
+            "4010220016",
+            "4010110003",
+            "4010110012",
+            "4051810001",
+            "4021230001",
+            "4051410001",
+            "4051410002",
+            "4070141002",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_31",
+          "name": "Elite White Fur Wolf",
+          "image": "/img/monsters/SPR_Icon_MON_WolfWhite_Normal.webp",
+          "level": 85,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4010140014",
+            "4010330011",
+            "4010520011",
+            "4010620006",
+            "4010610003",
+            "4050710001",
+            "4050210001",
+            "4070120002",
+            "4070120003",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_193",
+          "name": "Geranium Pond Monkey",
+          "image": "/img/monsters/SPR_Icon_MON_SwampMonsterkeyGera_Normal.webp",
+          "level": 86,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070111002",
+            "4010240006",
+            "4010630005",
+            "4010320014",
+            "4010420002",
+            "4010310013",
+            "4010510005",
+            "4070140005",
+            "4051840001",
+            "4020110003",
+            "4070111001",
+            "4070111003",
+            "4050410001",
+            "4021230001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Thueringenwald Zone D",
+      "level_range": "86 ~ 86",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_194",
+          "name": "Hydrangea Pond Monkey",
+          "image": "/img/monsters/SPR_Icon_MON_SwampMonsterkeyHydra_Normal.webp",
+          "level": 86,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070111002",
+            "4010240006",
+            "4010630005",
+            "4010320014",
+            "4010420002",
+            "4010310013",
+            "4010510005",
+            "4070140005",
+            "4051840001",
+            "4020110003",
+            "4070111001",
+            "4070111003",
+            "4050410001",
+            "4021230001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_34",
+          "name": "Dynamiter",
+          "image": "/img/monsters/SPR_Icon_MON_RogueBombAgent_Normal.webp",
+          "level": 86,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010240006",
+            "4010530010",
+            "4010420008",
+            "4010420011",
+            "4010110015",
+            "4010210009",
+            "4010910003",
+            "4070140004",
+            "4051830001",
+            "4020110003",
+            "4070210212",
+            "4070140005",
+            "4070120016",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_85",
+          "name": "Little Bear",
+          "image": "/img/monsters/SPR_Icon_MON_Bear_Normal.webp",
+          "level": 86,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4010150003",
+            "4020110003",
+            "4010330011",
+            "4010520011",
+            "4010620006",
+            "4010610003",
+            "4050710001",
+            "4050210001",
+            "4070120002",
+            "4070120003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Thueringenwald Zone E",
+      "level_range": "86 ~ 87",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_85",
+          "name": "Little Bear",
+          "image": "/img/monsters/SPR_Icon_MON_Bear_Normal.webp",
+          "level": 86,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4010150003",
+            "4020110003",
+            "4010330011",
+            "4010520011",
+            "4010620006",
+            "4010610003",
+            "4050710001",
+            "4050210001",
+            "4070120002",
+            "4070120003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_195",
+          "name": "Elite Black Buffalo",
+          "image": "/img/monsters/SPR_Icon_MON_BuffaloDark_Normal.webp",
+          "level": 87,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010240006",
+            "4010530010",
+            "4010420008",
+            "4010420011",
+            "4010110015",
+            "4010210009",
+            "4010910003",
+            "4070140004",
+            "4051830001",
+            "4020110003",
+            "4070210212",
+            "4070140005",
+            "4070120016",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_196",
+          "name": "Elite Dandelion Pond Monkey",
+          "image": "/img/monsters/SPR_Icon_MON_SwampMonkeyDand_Normal.webp",
+          "level": 87,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070140011",
+            "4070140012",
+            "4010240006",
+            "4010530014",
+            "4010420014",
+            "4010520006",
+            "4010110008",
+            "4010510007",
+            "4070120016",
+            "4070130003",
+            "4070130004",
+            "4070210211",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Thueringenwald Zone F",
+      "level_range": "86 ~ 87",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_85",
+          "name": "Little Bear",
+          "image": "/img/monsters/SPR_Icon_MON_Bear_Normal.webp",
+          "level": 86,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010150003",
+            "4020110003",
+            "4010330011",
+            "4010520011",
+            "4010620006",
+            "4010610003",
+            "4050710001",
+            "4050210001",
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070120002",
+            "4070120003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_197",
+          "name": "Elite Dynamiter",
+          "image": "/img/monsters/SPR_Icon_MON_RogueBombAgent_Normal.webp",
+          "level": 87,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070140011",
+            "4070140012",
+            "4010240006",
+            "4010530014",
+            "4010420014",
+            "4010520006",
+            "4010110008",
+            "4010510007",
+            "4070120016",
+            "4070130003",
+            "4070130004",
+            "4070210211",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_198",
+          "name": "Elite Gray Buffalo",
+          "image": "/img/monsters/SPR_Icon_MON_BuffaloGray_Normal.webp",
+          "level": 87,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4010140013",
+            "4010330011",
+            "4010520011",
+            "4010620006",
+            "4010610003",
+            "4050710001",
+            "4050210001",
+            "4070120002",
+            "4070120003",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [],
+  "drops": [
+    {
+      "item_id": "4010750001",
+      "item_name": "Quiritatio Necklace of Pledge",
+      "image": "/img/items/4010750001.webp",
+      "zones": "Thueringenwald Zone A",
+      "rarity": "legendary"
+    },
+    {
+      "item_id": "4010150003",
+      "item_name": "Charlotte's Endurance",
+      "image": "/img/items/4010150003.webp",
+      "zones": "Thueringenwald Zone D, Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "legendary"
+    },
+    {
+      "item_id": "4070140011",
+      "item_name": "Orb of Fire Piece",
+      "image": "/img/items/4070140011.webp",
+      "zones": "Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140012",
+      "item_name": "Orb of Ice Piece",
+      "image": "/img/items/4070140012.webp",
+      "zones": "Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070141002",
+      "item_name": "Stance Book Piece (Scout)",
+      "image": "/img/items/4070141002.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010140014",
+      "item_name": "Ghost Supporter Book",
+      "image": "/img/items/4010140014.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010740004",
+      "item_name": "Vivace Necklace",
+      "image": "/img/items/4010740004.webp",
+      "zones": "Thueringenwald Zone A",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140006",
+      "item_name": "Idge Accessory Blueprint Piece",
+      "image": "/img/items/4070140006.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010840002",
+      "item_name": "Ancient Martial God’s Ring",
+      "image": "/img/items/4010840002.webp",
+      "zones": "Thueringenwald Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010740006",
+      "item_name": "Checkmate Necklace",
+      "image": "/img/items/4010740006.webp",
+      "zones": "Thueringenwald Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010840006",
+      "item_name": "Le Noir Ring",
+      "image": "/img/items/4010840006.webp",
+      "zones": "Thueringenwald Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010240006",
+      "item_name": "Vivace Coat",
+      "image": "/img/items/4010240006.webp",
+      "zones": "Thueringenwald Zone C, Thueringenwald Zone D, Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140005",
+      "item_name": "Idge Armor Blueprint Piece",
+      "image": "/img/items/4070140005.webp",
+      "zones": "Thueringenwald Zone C, Thueringenwald Zone D, Thueringenwald Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4051840001",
+      "item_name": "Brilliant Lupino's Egg",
+      "image": "/img/items/4051840001.webp",
+      "zones": "Thueringenwald Zone C, Thueringenwald Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140004",
+      "item_name": "Idge Weapon Blueprint Piece",
+      "image": "/img/items/4070140004.webp",
+      "zones": "Thueringenwald Zone D, Thueringenwald Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010140013",
+      "item_name": "Bloody Divine Staff",
+      "image": "/img/items/4010140013.webp",
+      "zones": "Thueringenwald Zone F",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070131002",
+      "item_name": "Stance Book Piece",
+      "image": "/img/items/4070131002.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010230014",
+      "item_name": "White Croma Coat",
+      "image": "/img/items/4010230014.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4021230001",
+      "item_name": "Expert EXP Card",
+      "image": "/img/items/4021230001.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C, Thueringenwald Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010330011",
+      "item_name": "Elite Bristia Belt",
+      "image": "/img/items/4010330011.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C, Thueringenwald Zone D, Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010910005",
+      "item_name": "Peridot Crown",
+      "image": "/img/items/4010910005.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010630005",
+      "item_name": "Fighting Spirit of Argus",
+      "image": "/img/items/4010630005.webp",
+      "zones": "Thueringenwald Zone C, Thueringenwald Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010530010",
+      "item_name": "Divine Metal Boots",
+      "image": "/img/items/4010530010.webp",
+      "zones": "Thueringenwald Zone D, Thueringenwald Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010910003",
+      "item_name": "Glass Brooch",
+      "image": "/img/items/4010910003.webp",
+      "zones": "Thueringenwald Zone D, Thueringenwald Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051830001",
+      "item_name": "Gorgeous Lupino's Egg",
+      "image": "/img/items/4051830001.webp",
+      "zones": "Thueringenwald Zone D, Thueringenwald Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010530014",
+      "item_name": "Desapio Boots",
+      "image": "/img/items/4010530014.webp",
+      "zones": "Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130003",
+      "item_name": "Shiny Verdant Shard",
+      "image": "/img/items/4070130003.webp",
+      "zones": "Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130004",
+      "item_name": "Relic Piece",
+      "image": "/img/items/4070130004.webp",
+      "zones": "Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051820001",
+      "item_name": "Shiny Lupino's Egg",
+      "image": "/img/items/4051820001.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220013",
+      "item_name": "Alegrias",
+      "image": "/img/items/4010220013.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220016",
+      "item_name": "Amoladera Scale Armor",
+      "image": "/img/items/4010220016.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520011",
+      "item_name": "Experimental Magic Boots",
+      "image": "/img/items/4010520011.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C, Thueringenwald Zone D, Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620006",
+      "item_name": "Light Breeze Earrings of Nomadic Merchant",
+      "image": "/img/items/4010620006.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C, Thueringenwald Zone D, Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120002",
+      "item_name": "Satin",
+      "image": "/img/items/4070120002.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C, Thueringenwald Zone D, Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120003",
+      "item_name": "Ingot",
+      "image": "/img/items/4070120003.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C, Thueringenwald Zone D, Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010120015",
+      "item_name": "Orb of Fighting Spirit",
+      "image": "/img/items/4010120015.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220007",
+      "item_name": "Pioneer Scale Armor",
+      "image": "/img/items/4010220007.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320014",
+      "item_name": "Belt of Magician",
+      "image": "/img/items/4010320014.webp",
+      "zones": "Thueringenwald Zone C, Thueringenwald Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420002",
+      "item_name": "Mysterious Gloves of Nomadic Merchant",
+      "image": "/img/items/4010420002.webp",
+      "zones": "Thueringenwald Zone C, Thueringenwald Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420008",
+      "item_name": "Pioneer Metal Gloves",
+      "image": "/img/items/4010420008.webp",
+      "zones": "Thueringenwald Zone D, Thueringenwald Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420011",
+      "item_name": "Elite Magic Gloves",
+      "image": "/img/items/4010420011.webp",
+      "zones": "Thueringenwald Zone D, Thueringenwald Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120016",
+      "item_name": "Chalcedony",
+      "image": "/img/items/4070120016.webp",
+      "zones": "Thueringenwald Zone D, Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420014",
+      "item_name": "Charming Gloves of Nomadic Merchant",
+      "image": "/img/items/4010420014.webp",
+      "zones": "Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520006",
+      "item_name": "Armonia Boots",
+      "image": "/img/items/4010520006.webp",
+      "zones": "Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070110010",
+      "item_name": "Refined Talt",
+      "image": "/img/items/4070110010.webp",
+      "zones": "Thueringenwald Zone F, Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C, Thueringenwald Zone D, Thueringenwald Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110011",
+      "item_name": "Refined Wood",
+      "image": "/img/items/4070110011.webp",
+      "zones": "Thueringenwald Zone F, Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C, Thueringenwald Zone D, Thueringenwald Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110012",
+      "item_name": "Refined Gemstone",
+      "image": "/img/items/4070110012.webp",
+      "zones": "Thueringenwald Zone F, Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C, Thueringenwald Zone D, Thueringenwald Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111002",
+      "item_name": "Hatching Tonic",
+      "image": "/img/items/4070111002.webp",
+      "zones": "Thueringenwald Zone C, Thueringenwald Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110003",
+      "item_name": "Large HP Potion",
+      "image": "/img/items/4020110003.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C, Thueringenwald Zone D, Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110003",
+      "item_name": "Light Staff",
+      "image": "/img/items/4010110003.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110012",
+      "item_name": "Low-end Rifle",
+      "image": "/img/items/4010110012.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051810001",
+      "item_name": "Lupino's Egg",
+      "image": "/img/items/4051810001.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410001",
+      "item_name": "Combat Book",
+      "image": "/img/items/4051410001.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410002",
+      "item_name": "Book of Ancient Era",
+      "image": "/img/items/4051410002.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C, Thueringenwald Zone D, Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050310001",
+      "item_name": "Shiny Armor Enhance Stone",
+      "image": "/img/items/4050310001.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C, Thueringenwald Zone D, Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C, Thueringenwald Zone D, Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C, Thueringenwald Zone D, Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C, Thueringenwald Zone D, Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C, Thueringenwald Zone D, Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610003",
+      "item_name": "Round Earring",
+      "image": "/img/items/4010610003.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C, Thueringenwald Zone D, Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C, Thueringenwald Zone D, Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B, Thueringenwald Zone C, Thueringenwald Zone D, Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610008",
+      "item_name": "Gold Pearl Earring",
+      "image": "/img/items/4010610008.webp",
+      "zones": "Thueringenwald Zone A, Thueringenwald Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310013",
+      "item_name": "Sturdy Belt",
+      "image": "/img/items/4010310013.webp",
+      "zones": "Thueringenwald Zone C, Thueringenwald Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510005",
+      "item_name": "Tough Boots",
+      "image": "/img/items/4010510005.webp",
+      "zones": "Thueringenwald Zone C, Thueringenwald Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "Thueringenwald Zone C, Thueringenwald Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111003",
+      "item_name": "Red Fluorite",
+      "image": "/img/items/4070111003.webp",
+      "zones": "Thueringenwald Zone C, Thueringenwald Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110015",
+      "item_name": "Plain Bracelet",
+      "image": "/img/items/4010110015.webp",
+      "zones": "Thueringenwald Zone D, Thueringenwald Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210009",
+      "item_name": "Novice Leather Tunic",
+      "image": "/img/items/4010210009.webp",
+      "zones": "Thueringenwald Zone D, Thueringenwald Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070210212",
+      "item_name": "Gold Bar",
+      "image": "/img/items/4070210212.webp",
+      "zones": "Thueringenwald Zone D, Thueringenwald Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110008",
+      "item_name": "Plain Staff",
+      "image": "/img/items/4010110008.webp",
+      "zones": "Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510007",
+      "item_name": "Pioneer Support Boots",
+      "image": "/img/items/4010510007.webp",
+      "zones": "Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070210211",
+      "item_name": "Silver Bar",
+      "image": "/img/items/4070210211.webp",
+      "zones": "Thueringenwald Zone E, Thueringenwald Zone F",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/thueringenwald/",
+  "fetched_at": "2026-12-21T23:35:28.004366+00:00",
+  "world_key": "WORLD_AUCHBATTLE_01",
+  "fetch_status": "ok"
+}

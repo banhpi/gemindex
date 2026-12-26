@@ -1,0 +1,848 @@
+{
+  "id": "w32",
+  "name": "Old Port of Coimbra",
+  "kind": "field",
+  "area": "",
+  "slug": "old-port-of-coimbra",
+  "level_range": "68 ~ LV.72",
+  "region": "The Port of Coimbra",
+  "zone_images": [
+    "/img/mapzones/coimbrabattle2_01.webp"
+  ],
+  "art": "/img/maps/coimbrabattle2_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_EscudoPecher_Normal.webp",
+      "grade": "Normal",
+      "level": 68,
+      "internal_name": "MONSTER_NAME_149"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_SkeletonAttacker_Normal.webp",
+      "grade": "Normal",
+      "level": 68,
+      "internal_name": "MONSTER_NAME_144"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_SkeletonMage_Normal.webp",
+      "grade": "Normal",
+      "level": 69,
+      "internal_name": "MONSTER_NAME_140"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_SkeletonDefender_Normal.webp",
+      "grade": "Normal",
+      "level": 70,
+      "internal_name": "MONSTER_NAME_142"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_SkeletonWarrior_Normal.webp",
+      "grade": "Normal",
+      "level": 71,
+      "internal_name": "MONSTER_NAME_143"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_SkeletonAttacker_Normal.webp",
+      "grade": "Elite",
+      "level": 69,
+      "internal_name": "MONSTER_NAME_180"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_SkeletonDefender_Normal.webp",
+      "grade": "Elite",
+      "level": 71,
+      "internal_name": "MONSTER_NAME_181"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_SkeletonWarrior_Normal.webp",
+      "grade": "Elite",
+      "level": 72,
+      "internal_name": "MONSTER_NAME_182"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Old Port of Coimbra Zone A",
+      "level_range": "68 ~ 68",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_110",
+          "name": "Steel Anchor",
+          "image": "/img/monsters/SPR_Icon_MON_AnchorLightning_Normal.webp",
+          "level": 68,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110010",
+            "4010630013",
+            "4010810011",
+            "4010810006",
+            "4010820012",
+            "4010720013",
+            "4010640006",
+            "4010910010",
+            "4050710001",
+            "4070140006",
+            "4051810001",
+            "4051830001",
+            "4020110002",
+            "4070120001",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_144",
+          "name": "Skeleton Soldier",
+          "image": "/img/monsters/SPR_Icon_MON_SkeletonAttacker_Normal.webp",
+          "level": 68,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010630011",
+            "4010210013",
+            "4010310013",
+            "4010320011",
+            "4010220011",
+            "4010120012",
+            "4010140013",
+            "4050210001",
+            "4070110011",
+            "4070110012",
+            "4070120002",
+            "4070140012",
+            "4021230001",
+            "4070210212",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_149",
+          "name": "Escudo Peche",
+          "image": "/img/monsters/SPR_Icon_MON_EscudoPecher_Normal.webp",
+          "level": 68,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110011",
+            "4070110012",
+            "4070140012",
+            "4010630011",
+            "4010210013",
+            "4010310013",
+            "4010320011",
+            "4010220011",
+            "4010120012",
+            "4010140013",
+            "4050210001",
+            "4070120002",
+            "4021230001",
+            "4070210212",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Old Port of Coimbra Zone B",
+      "level_range": "68 ~ 70",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_110",
+          "name": "Steel Anchor",
+          "image": "/img/monsters/SPR_Icon_MON_AnchorLightning_Normal.webp",
+          "level": 68,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010630013",
+            "4010810011",
+            "4010810006",
+            "4010820012",
+            "4010720013",
+            "4010640006",
+            "4010910010",
+            "4050710001",
+            "4070140006",
+            "4051810001",
+            "4051830001",
+            "4020110002",
+            "4070110010",
+            "4070120001",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_140",
+          "name": "Skeleton Mage",
+          "image": "/img/monsters/SPR_Icon_MON_SkeletonMage_Normal.webp",
+          "level": 69,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110011",
+            "4070110012",
+            "4070140012",
+            "4010630011",
+            "4010210013",
+            "4010310013",
+            "4010320011",
+            "4010220011",
+            "4010120012",
+            "4010140013",
+            "4050210001",
+            "4070120002",
+            "4021230001",
+            "4070210212",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_142",
+          "name": "Skeleton Defender",
+          "image": "/img/monsters/SPR_Icon_MON_SkeletonDefender_Normal.webp",
+          "level": 70,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110010",
+            "4070140013",
+            "4010630001",
+            "4010410013",
+            "4010410003",
+            "4010710011",
+            "4010710002",
+            "4010420011",
+            "4010470005",
+            "4050410001",
+            "4070110011",
+            "4070110012",
+            "4070120003",
+            "4070111001",
+            "4051410001",
+            "4020110003",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Old Port of Coimbra Zone C",
+      "level_range": "69 ~ 71",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_180",
+          "name": "Elite Skeleton Soldier",
+          "image": "/img/monsters/SPR_Icon_MON_SkeletonAttacker_Normal.webp",
+          "level": 69,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010610002",
+            "4070131002",
+            "4051820001",
+            "4010630001",
+            "4010510013",
+            "4010510008",
+            "4010610011",
+            "4010520011",
+            "4010540002",
+            "4050710001",
+            "4070140005",
+            "4051810001",
+            "4070210212",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_138",
+          "name": "Elite Pirate Milu",
+          "image": "/img/monsters/SPR_Icon_MON_Milhou_Normal.webp",
+          "level": 71,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010630013",
+            "4010810011",
+            "4010810006",
+            "4010820012",
+            "4010720013",
+            "4010640006",
+            "4010910010",
+            "4050710001",
+            "4070140006",
+            "4051810001",
+            "4051830001",
+            "4020110002",
+            "4070110010",
+            "4070120001",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_143",
+          "name": "Skeleton Attacker",
+          "image": "/img/monsters/SPR_Icon_MON_SkeletonWarrior_Normal.webp",
+          "level": 71,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070140013",
+            "4010630001",
+            "4010410013",
+            "4010410003",
+            "4010710011",
+            "4010710002",
+            "4010420011",
+            "4010470005",
+            "4050410001",
+            "4070120003",
+            "4070111001",
+            "4051410001",
+            "4020110003",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Old Port of Coimbra Zone D",
+      "level_range": "71 ~ 72",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_138",
+          "name": "Elite Pirate Milu",
+          "image": "/img/monsters/SPR_Icon_MON_Milhou_Normal.webp",
+          "level": 71,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070110010",
+            "4010630013",
+            "4010810011",
+            "4010810006",
+            "4010820012",
+            "4010720013",
+            "4010640006",
+            "4010910010",
+            "4050710001",
+            "4070140006",
+            "4051810001",
+            "4051830001",
+            "4020110002",
+            "4070120001",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_181",
+          "name": "Elite Skeleton Defender",
+          "image": "/img/monsters/SPR_Icon_MON_SkeletonDefender_Normal.webp",
+          "level": 71,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010610002",
+            "4070131002",
+            "4051820001",
+            "4010630001",
+            "4010510013",
+            "4010510008",
+            "4010610011",
+            "4010520011",
+            "4010540002",
+            "4050710001",
+            "4070140005",
+            "4051810001",
+            "4070210212",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_182",
+          "name": "Elite Skeleton Attacker",
+          "image": "/img/monsters/SPR_Icon_MON_SkeletonWarrior_Normal.webp",
+          "level": 72,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010630001",
+            "4010510013",
+            "4010510008",
+            "4010610011",
+            "4010610002",
+            "4010520011",
+            "4010540002",
+            "4050710001",
+            "4070140005",
+            "4051810001",
+            "4051820001",
+            "4070131002",
+            "4070210212",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [],
+  "drops": [
+    {
+      "item_id": "4070140012",
+      "item_name": "Orb of Ice Piece",
+      "image": "/img/items/4070140012.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140013",
+      "item_name": "Orb of Lightning Piece",
+      "image": "/img/items/4070140013.webp",
+      "zones": "Old Port of Coimbra Zone B, Old Port of Coimbra Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010640006",
+      "item_name": "Stalemate Earring",
+      "image": "/img/items/4010640006.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140006",
+      "item_name": "Idge Accessory Blueprint Piece",
+      "image": "/img/items/4070140006.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010140013",
+      "item_name": "Bloody Divine Staff",
+      "image": "/img/items/4010140013.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010470005",
+      "item_name": "Beautiful Illusion",
+      "image": "/img/items/4010470005.webp",
+      "zones": "Old Port of Coimbra Zone B, Old Port of Coimbra Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010540002",
+      "item_name": "Divino's Steel Leather Boots",
+      "image": "/img/items/4010540002.webp",
+      "zones": "Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140005",
+      "item_name": "Idge Armor Blueprint Piece",
+      "image": "/img/items/4070140005.webp",
+      "zones": "Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070131002",
+      "item_name": "Stance Book Piece",
+      "image": "/img/items/4070131002.webp",
+      "zones": "Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010630013",
+      "item_name": "Divine Earring",
+      "image": "/img/items/4010630013.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051830001",
+      "item_name": "Gorgeous Lupino's Egg",
+      "image": "/img/items/4051830001.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010630011",
+      "item_name": "Charisma of Reydeavaricia",
+      "image": "/img/items/4010630011.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4021230001",
+      "item_name": "Expert EXP Card",
+      "image": "/img/items/4021230001.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010630001",
+      "item_name": "Will of Argus",
+      "image": "/img/items/4010630001.webp",
+      "zones": "Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051820001",
+      "item_name": "Shiny Lupino's Egg",
+      "image": "/img/items/4051820001.webp",
+      "zones": "Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820012",
+      "item_name": "Chosen Ring of Nomadic Merchant",
+      "image": "/img/items/4010820012.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010720013",
+      "item_name": "Exquisite Necklace of Nomadic Merchant",
+      "image": "/img/items/4010720013.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010910010",
+      "item_name": "Orb With Constellations Within",
+      "image": "/img/items/4010910010.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120001",
+      "item_name": "Etretanium",
+      "image": "/img/items/4070120001.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320011",
+      "item_name": "Elite Magic Belt",
+      "image": "/img/items/4010320011.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220011",
+      "item_name": "Amoladera Leather Armor",
+      "image": "/img/items/4010220011.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010120012",
+      "item_name": "Battle Crossbow",
+      "image": "/img/items/4010120012.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120002",
+      "item_name": "Satin",
+      "image": "/img/items/4070120002.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420011",
+      "item_name": "Elite Magic Gloves",
+      "image": "/img/items/4010420011.webp",
+      "zones": "Old Port of Coimbra Zone B, Old Port of Coimbra Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120003",
+      "item_name": "Ingot",
+      "image": "/img/items/4070120003.webp",
+      "zones": "Old Port of Coimbra Zone B, Old Port of Coimbra Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520011",
+      "item_name": "Experimental Magic Boots",
+      "image": "/img/items/4010520011.webp",
+      "zones": "Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010610002",
+      "item_name": "Blue Earring",
+      "image": "/img/items/4010610002.webp",
+      "zones": "Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110010",
+      "item_name": "Refined Talt",
+      "image": "/img/items/4070110010.webp",
+      "zones": "Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone A, Old Port of Coimbra Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110011",
+      "item_name": "Refined Wood",
+      "image": "/img/items/4070110011.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B, Old Port of Coimbra Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110012",
+      "item_name": "Refined Gemstone",
+      "image": "/img/items/4070110012.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B, Old Port of Coimbra Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810011",
+      "item_name": "Circular Silver Ring",
+      "image": "/img/items/4010810011.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810006",
+      "item_name": "Angled Ring",
+      "image": "/img/items/4010810006.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051810001",
+      "item_name": "Lupino's Egg",
+      "image": "/img/items/4051810001.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110002",
+      "item_name": "Medium HP Potion",
+      "image": "/img/items/4020110002.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050310001",
+      "item_name": "Shiny Armor Enhance Stone",
+      "image": "/img/items/4050310001.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210013",
+      "item_name": "Shabby Leather Armor",
+      "image": "/img/items/4010210013.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310013",
+      "item_name": "Sturdy Belt",
+      "image": "/img/items/4010310013.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070210212",
+      "item_name": "Gold Bar",
+      "image": "/img/items/4070210212.webp",
+      "zones": "Old Port of Coimbra Zone A, Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410013",
+      "item_name": "Shabby Gloves",
+      "image": "/img/items/4010410013.webp",
+      "zones": "Old Port of Coimbra Zone B, Old Port of Coimbra Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410003",
+      "item_name": "Practice Gloves",
+      "image": "/img/items/4010410003.webp",
+      "zones": "Old Port of Coimbra Zone B, Old Port of Coimbra Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710011",
+      "item_name": "Golden Necklace",
+      "image": "/img/items/4010710011.webp",
+      "zones": "Old Port of Coimbra Zone B, Old Port of Coimbra Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710002",
+      "item_name": "Silver Necklace",
+      "image": "/img/items/4010710002.webp",
+      "zones": "Old Port of Coimbra Zone B, Old Port of Coimbra Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "Old Port of Coimbra Zone B, Old Port of Coimbra Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410001",
+      "item_name": "Combat Book",
+      "image": "/img/items/4051410001.webp",
+      "zones": "Old Port of Coimbra Zone B, Old Port of Coimbra Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110003",
+      "item_name": "Large HP Potion",
+      "image": "/img/items/4020110003.webp",
+      "zones": "Old Port of Coimbra Zone B, Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510013",
+      "item_name": "Sturdy Boots",
+      "image": "/img/items/4010510013.webp",
+      "zones": "Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510008",
+      "item_name": "Training Boots",
+      "image": "/img/items/4010510008.webp",
+      "zones": "Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610011",
+      "item_name": "Thick Ring Earring",
+      "image": "/img/items/4010610011.webp",
+      "zones": "Old Port of Coimbra Zone C, Old Port of Coimbra Zone D",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/old-port-of-coimbra/",
+  "fetched_at": "2026-12-21T23:35:25.323995+00:00",
+  "world_key": "WORLD_COIMBRABATTLE2_01",
+  "fetch_status": "ok"
+}

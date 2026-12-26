@@ -1,0 +1,200 @@
+{
+  "schema": "k84.skill_readability.v1",
+  "source": {
+    "heroes": "data/research/k78_hero_pipeline/outputs/k78_heroes.json",
+    "heroes_sha256": "8903c9b9d735bcb30e878d49b81c99b5fedc13c33e54d8c816b1544a651de594",
+    "progression": "data/research/k78_hero_pipeline/outputs/k78_progression.json",
+    "progression_sha256": "46cfa757bd6f4f2bb964060e16a1ea2807acb58b48fcf522e5c5adbf7aeb1ab0",
+    "patch_table_sha256": "d37ebf8a3c9af1bc25e901eea70602a86b3f521faea891382b236ebed37a3959"
+  },
+  "counts": {
+    "skills_total": 1294,
+    "active_skills": 1028,
+    "active_skills_with_desc_template": 816,
+    "active_skills_missing_desc_template": 212,
+    "passive_skills": 266,
+    "passive_skills_with_desc_template": 220,
+    "skills_with_desc_template": 1036,
+    "skills_with_readable_desc": 1036,
+    "skills_missing_desc_template": 258,
+    "placeholder_tokens_total": 1325,
+    "placeholder_tokens_resolved": 1309,
+    "placeholder_tokens_unresolved": 16,
+    "milliseconds_to_seconds_conversions": 209,
+    "skills_with_unresolved_tokens": 9,
+    "skill_level_rows": 15686,
+    "skill_value_rows": 22817,
+    "description_conflicts": 0,
+    "skill_levels_with_readable_desc": 12460,
+    "skill_levels_missing_desc_template": 3226,
+    "level_placeholder_tokens_total": 19875,
+    "level_placeholder_tokens_resolved": 19635,
+    "level_placeholder_tokens_unresolved": 240,
+    "level_milliseconds_to_seconds_conversions": 3135,
+    "skill_levels_with_unresolved_tokens": 135,
+    "skills_with_unresolved_level_tokens": 7
+  },
+  "notes": [
+    "Only active stance skills carry ABILITY_s_v placeholders; passive stance skills are plain text.",
+    "Top-level readable, substitutions, unresolved_tokens and placeholder counts describe Lv 1. Each skill level row also carries readable, substitutions and unresolved_tokens rendered from the same local template with that level's ability values.",
+    "ABILITY_s_v tokens are filled from the same skill level row: ability slot s, ability_type_value_0v.",
+    "The only unit conversion is ms -> seconds for ABILITY_s_5 when the template text after the token says 'seconds' (10000 -> 10).",
+    "Damage, chance and percentage scaling formulas are not applied; UI values are raw table values.",
+    "Spawn/summon skills (SealSheaveGround_Spawn, Palude_Spawn) reference ability slots 2-4 that have no Lv1 ability rows; their template tokens stay raw and are listed in unresolved_token_examples.",
+    "Spawn skills also put an ID-like spawn reference (>=1000000) in a NONE-coded slot; those template tokens stay raw instead of printing the ID as a damage value.",
+    "Color tags (<color=#...>) are removed in readable text; inner text is kept."
+  ],
+  "unresolved_token_examples": [
+    {
+      "skill_index": 3100900400,
+      "code": "TornadoHolding_Spawn",
+      "unresolved": [
+        {
+          "token": "ABILITY_1_1",
+          "slot": 1,
+          "value_index": 1,
+          "reason": "ability slot code NONE with an ID-like value (>=1000000, spawn reference); raw token kept"
+        }
+      ]
+    },
+    {
+      "skill_index": 3101000300,
+      "code": "FlameGround_Spawn",
+      "unresolved": [
+        {
+          "token": "ABILITY_1_1",
+          "slot": 1,
+          "value_index": 1,
+          "reason": "ability slot code NONE with an ID-like value (>=1000000, spawn reference); raw token kept"
+        }
+      ]
+    },
+    {
+      "skill_index": 3103200300,
+      "code": "FlameGround_Spawn",
+      "unresolved": [
+        {
+          "token": "ABILITY_1_1",
+          "slot": 1,
+          "value_index": 1,
+          "reason": "ability slot code NONE with an ID-like value (>=1000000, spawn reference); raw token kept"
+        }
+      ]
+    },
+    {
+      "skill_index": 3108470300,
+      "code": "FlameGround_Spawn",
+      "unresolved": [
+        {
+          "token": "ABILITY_1_1",
+          "slot": 1,
+          "value_index": 1,
+          "reason": "ability slot code NONE with an ID-like value (>=1000000, spawn reference); raw token kept"
+        }
+      ]
+    },
+    {
+      "skill_index": 3108414400,
+      "code": "NaturalDisaster_Spawn",
+      "unresolved": [
+        {
+          "token": "ABILITY_1_1",
+          "slot": 1,
+          "value_index": 1,
+          "reason": "ability slot code NONE with an ID-like value (>=1000000, spawn reference); raw token kept"
+        }
+      ]
+    },
+    {
+      "skill_index": 3108418400,
+      "code": "SealSheaveGround_Spawn",
+      "unresolved": [
+        {
+          "token": "ABILITY_1_1",
+          "slot": 1,
+          "value_index": 1,
+          "reason": "ability slot code NONE with an ID-like value (>=1000000, spawn reference); raw token kept"
+        },
+        {
+          "token": "ABILITY_2_1",
+          "slot": 2,
+          "value_index": 1,
+          "reason": "no matching ability slot/value at this level"
+        },
+        {
+          "token": "ABILITY_3_1",
+          "slot": 3,
+          "value_index": 1,
+          "reason": "no matching ability slot/value at this level"
+        },
+        {
+          "token": "ABILITY_4_1",
+          "slot": 4,
+          "value_index": 1,
+          "reason": "no matching ability slot/value at this level"
+        },
+        {
+          "token": "ABILITY_2_5",
+          "slot": 2,
+          "value_index": 5,
+          "reason": "no matching ability slot/value at this level"
+        }
+      ]
+    },
+    {
+      "skill_index": 3108690200,
+      "code": "NapalmStrike_Spawn",
+      "unresolved": [
+        {
+          "token": "ABILITY_1_1",
+          "slot": 1,
+          "value_index": 1,
+          "reason": "ability slot code NONE with an ID-like value (>=1000000, spawn reference); raw token kept"
+        }
+      ]
+    },
+    {
+      "skill_index": 3108419300,
+      "code": "BlizzardSweeper_Spawn",
+      "unresolved": [
+        {
+          "token": "ABILITY_1_1",
+          "slot": 1,
+          "value_index": 1,
+          "reason": "ability slot code NONE with an ID-like value (>=1000000, spawn reference); raw token kept"
+        }
+      ]
+    },
+    {
+      "skill_index": 3108550300,
+      "code": "Palude_Spawn",
+      "unresolved": [
+        {
+          "token": "ABILITY_1_1",
+          "slot": 1,
+          "value_index": 1,
+          "reason": "ability slot code NONE with an ID-like value (>=1000000, spawn reference); raw token kept"
+        },
+        {
+          "token": "ABILITY_2_1",
+          "slot": 2,
+          "value_index": 1,
+          "reason": "no matching ability slot/value at this level"
+        },
+        {
+          "token": "ABILITY_3_1",
+          "slot": 3,
+          "value_index": 1,
+          "reason": "no matching ability slot/value at this level"
+        },
+        {
+          "token": "ABILITY_2_5",
+          "slot": 2,
+          "value_index": 5,
+          "reason": "no matching ability slot/value at this level"
+        }
+      ]
+    }
+  ],
+  "description_conflict_examples": []
+}

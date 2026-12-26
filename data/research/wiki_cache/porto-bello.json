@@ -1,0 +1,624 @@
+{
+  "id": "w25",
+  "name": "Porto Bello",
+  "kind": "dungeon",
+  "area": "",
+  "slug": "porto-bello",
+  "level_range": "54 ~ LV.59",
+  "region": "The Port of Coimbra",
+  "zone_images": [
+    "/img/mapzones/portobellofield_01.webp"
+  ],
+  "art": "/img/maps/portobellofield_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Merman_Normal.webp",
+      "grade": "Elite",
+      "level": 54,
+      "internal_name": "MONSTER_NAME_112"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_CaskOctopus_Elite.webp",
+      "grade": "Elite",
+      "level": 54,
+      "internal_name": "MONSTER_NAME_97"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Imanon_Normal.webp",
+      "grade": "Elite",
+      "level": 55,
+      "internal_name": "MONSTER_NAME_116"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_CaseOctopus_Elite.webp",
+      "grade": "Elite",
+      "level": 55,
+      "internal_name": "MONSTER_NAME_95"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_GaviDiGavi_Normal.webp",
+      "grade": "Elite",
+      "level": 56,
+      "internal_name": "MONSTER_NAME_120"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_OctopusKing_Normal.webp",
+      "grade": "Elite",
+      "level": 55,
+      "internal_name": "MONSTER_NAME_99"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Porto Bello Zone A",
+      "level_range": "54 ~ 54",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_112",
+          "name": "Elite Merman",
+          "image": "/img/monsters/SPR_Icon_MON_Merman_Normal.webp",
+          "level": 54,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010430001",
+            "4070110010",
+            "4010430007",
+            "4010420002",
+            "4010410008",
+            "4010410007",
+            "4010830002",
+            "4010840004",
+            "4010130005",
+            "4050710001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070210211",
+            "4070111001",
+            "4070111003",
+            "4020110002",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_136",
+          "name": "Elite Pirate Sepuilveda",
+          "image": "/img/monsters/SPR_Icon_MON_Sepulveda_Normal.webp",
+          "level": 54,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010720004",
+            "4070110012",
+            "4051820001",
+            "4010430007",
+            "4010530005",
+            "4010510007",
+            "4010710007",
+            "4010820006",
+            "4010740001",
+            "4050410001",
+            "4070110004",
+            "4070110005",
+            "4070110006",
+            "4070120016",
+            "4051810001",
+            "4051830001",
+            "4020110002",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_97",
+          "name": "Elite Kegged Octopus",
+          "image": "/img/monsters/SPR_Icon_MON_CaskOctopus_Elite.webp",
+          "level": 54,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010130002",
+            "4010430001",
+            "4010430007",
+            "4010420002",
+            "4010410008",
+            "4010410007",
+            "4010830002",
+            "4010840004",
+            "4050710001",
+            "4070110010",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070210211",
+            "4070111001",
+            "4070111003",
+            "4020110002",
+            "4021210001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Porto Bello Zone B",
+      "level_range": "54 ~ 55",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_136",
+          "name": "Elite Pirate Sepuilveda",
+          "image": "/img/monsters/SPR_Icon_MON_Sepulveda_Normal.webp",
+          "level": 54,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010720004",
+            "4070110012",
+            "4051820001",
+            "4010430007",
+            "4010530005",
+            "4010510007",
+            "4010710007",
+            "4010820006",
+            "4010740001",
+            "4050410001",
+            "4070110004",
+            "4070110005",
+            "4070110006",
+            "4070120016",
+            "4051810001",
+            "4051830001",
+            "4020110002",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_116",
+          "name": "Elite Imagnon",
+          "image": "/img/monsters/SPR_Icon_MON_Imanon_Normal.webp",
+          "level": 55,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070110011",
+            "4010430001",
+            "4010540002",
+            "4010610006",
+            "4010810007",
+            "4010620002",
+            "4010110010",
+            "4010110003",
+            "4010120007",
+            "4050210001",
+            "4070110004",
+            "4070110005",
+            "4070110006",
+            "4021220001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070210211",
+            "4020110002",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_95",
+          "name": "Elite Boxed Octopus",
+          "image": "/img/monsters/SPR_Icon_MON_CaseOctopus_Elite.webp",
+          "level": 55,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010430001",
+            "4010130002",
+            "4070110010",
+            "4010430007",
+            "4010420002",
+            "4010410008",
+            "4010410007",
+            "4010830002",
+            "4010840004",
+            "4050710001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070210211",
+            "4070111001",
+            "4070111003",
+            "4020110002",
+            "4021210001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Porto Bello Zone C",
+      "level_range": "55 ~ 56",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_99",
+          "name": "Elite King Octopus",
+          "image": "/img/monsters/SPR_Icon_MON_OctopusKing_Normal.webp",
+          "level": 55,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010720004",
+            "4070110012",
+            "4051820001",
+            "4010430007",
+            "4010530005",
+            "4010510007",
+            "4010710007",
+            "4010820006",
+            "4010740001",
+            "4050410001",
+            "4070110004",
+            "4070110005",
+            "4070110006",
+            "4070120016",
+            "4051810001",
+            "4051830001",
+            "4020110002",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_120",
+          "name": "Elite Gabi Di Gabi",
+          "image": "/img/monsters/SPR_Icon_MON_GaviDiGavi_Normal.webp",
+          "level": 56,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010430001",
+            "4070110011",
+            "4010540002",
+            "4010610006",
+            "4010810007",
+            "4010620002",
+            "4010110010",
+            "4010110003",
+            "4010120007",
+            "4050210001",
+            "4070110004",
+            "4070110005",
+            "4070110006",
+            "4021220001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070210211",
+            "4020110002",
+            "4021210001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Porto Bello Zone D",
+      "level_range": "55 ~ 55",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_99",
+          "name": "Elite King Octopus",
+          "image": "/img/monsters/SPR_Icon_MON_OctopusKing_Normal.webp",
+          "level": 55,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010720004",
+            "4070110012",
+            "4051820001",
+            "4010430007",
+            "4010530005",
+            "4010510007",
+            "4010710007",
+            "4010820006",
+            "4010740001",
+            "4050410001",
+            "4070110004",
+            "4070110005",
+            "4070110006",
+            "4070120016",
+            "4051810001",
+            "4051830001",
+            "4020110002",
+            "4021210001"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [],
+  "drops": [
+    {
+      "item_id": "4010840004",
+      "item_name": "Vivace Ring",
+      "image": "/img/items/4010840004.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010740001",
+      "item_name": "Bellator Necklace",
+      "image": "/img/items/4010740001.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B, Porto Bello Zone C, Porto Bello Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010540002",
+      "item_name": "Divino's Steel Leather Boots",
+      "image": "/img/items/4010540002.webp",
+      "zones": "Porto Bello Zone B, Porto Bello Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010430001",
+      "item_name": "Violet's Shabby Gloves",
+      "image": "/img/items/4010430001.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B, Porto Bello Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010130002",
+      "item_name": "Barkir Shotgun",
+      "image": "/img/items/4010130002.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010430007",
+      "item_name": "Ifrit Gloves",
+      "image": "/img/items/4010430007.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B, Porto Bello Zone C, Porto Bello Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010830002",
+      "item_name": "Violet’s Shabby Ring",
+      "image": "/img/items/4010830002.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010130005",
+      "item_name": "Pioneer's Bracelet",
+      "image": "/img/items/4010130005.webp",
+      "zones": "Porto Bello Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010530005",
+      "item_name": "Leather Boots of Artisan",
+      "image": "/img/items/4010530005.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B, Porto Bello Zone C, Porto Bello Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051830001",
+      "item_name": "Gorgeous Lupino's Egg",
+      "image": "/img/items/4051830001.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B, Porto Bello Zone C, Porto Bello Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010720004",
+      "item_name": "Pioneer Magic Necklace",
+      "image": "/img/items/4010720004.webp",
+      "zones": "Porto Bello Zone C, Porto Bello Zone D, Porto Bello Zone A, Porto Bello Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4051820001",
+      "item_name": "Shiny Lupino's Egg",
+      "image": "/img/items/4051820001.webp",
+      "zones": "Porto Bello Zone C, Porto Bello Zone D, Porto Bello Zone A, Porto Bello Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420002",
+      "item_name": "Mysterious Gloves of Nomadic Merchant",
+      "image": "/img/items/4010420002.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820006",
+      "item_name": "Refined Crystal Ring",
+      "image": "/img/items/4010820006.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B, Porto Bello Zone C, Porto Bello Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120016",
+      "item_name": "Chalcedony",
+      "image": "/img/items/4070120016.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B, Porto Bello Zone C, Porto Bello Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620002",
+      "item_name": "Experimental Magic Earring",
+      "image": "/img/items/4010620002.webp",
+      "zones": "Porto Bello Zone B, Porto Bello Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010120007",
+      "item_name": "Crescemento Shotgun",
+      "image": "/img/items/4010120007.webp",
+      "zones": "Porto Bello Zone B, Porto Bello Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4021220001",
+      "item_name": "Squire EXP Card",
+      "image": "/img/items/4021220001.webp",
+      "zones": "Porto Bello Zone B, Porto Bello Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070110010",
+      "item_name": "Refined Talt",
+      "image": "/img/items/4070110010.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110011",
+      "item_name": "Refined Wood",
+      "image": "/img/items/4070110011.webp",
+      "zones": "Porto Bello Zone B, Porto Bello Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110012",
+      "item_name": "Refined Gemstone",
+      "image": "/img/items/4070110012.webp",
+      "zones": "Porto Bello Zone C, Porto Bello Zone D, Porto Bello Zone A, Porto Bello Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410008",
+      "item_name": "Light Gloves",
+      "image": "/img/items/4010410008.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410007",
+      "item_name": "Refined Gloves",
+      "image": "/img/items/4010410007.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B, Porto Bello Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070210211",
+      "item_name": "Silver Bar",
+      "image": "/img/items/4070210211.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B, Porto Bello Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111003",
+      "item_name": "Red Fluorite",
+      "image": "/img/items/4070111003.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110002",
+      "item_name": "Medium HP Potion",
+      "image": "/img/items/4020110002.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B, Porto Bello Zone C, Porto Bello Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4021210001",
+      "item_name": "Page EXP Card",
+      "image": "/img/items/4021210001.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B, Porto Bello Zone C, Porto Bello Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510007",
+      "item_name": "Pioneer Support Boots",
+      "image": "/img/items/4010510007.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B, Porto Bello Zone C, Porto Bello Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710007",
+      "item_name": "Round Necklace",
+      "image": "/img/items/4010710007.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B, Porto Bello Zone C, Porto Bello Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B, Porto Bello Zone C, Porto Bello Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B, Porto Bello Zone C, Porto Bello Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B, Porto Bello Zone C, Porto Bello Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B, Porto Bello Zone C, Porto Bello Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051810001",
+      "item_name": "Lupino's Egg",
+      "image": "/img/items/4051810001.webp",
+      "zones": "Porto Bello Zone A, Porto Bello Zone B, Porto Bello Zone C, Porto Bello Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610006",
+      "item_name": "Blue Gem Earring",
+      "image": "/img/items/4010610006.webp",
+      "zones": "Porto Bello Zone B, Porto Bello Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810007",
+      "item_name": "Circular Ornament Ring",
+      "image": "/img/items/4010810007.webp",
+      "zones": "Porto Bello Zone B, Porto Bello Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110010",
+      "item_name": "Low-End Orb",
+      "image": "/img/items/4010110010.webp",
+      "zones": "Porto Bello Zone B, Porto Bello Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110003",
+      "item_name": "Light Staff",
+      "image": "/img/items/4010110003.webp",
+      "zones": "Porto Bello Zone B, Porto Bello Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "Porto Bello Zone B, Porto Bello Zone C",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/porto-bello/",
+  "fetched_at": "2026-12-21T23:35:23.529694+00:00",
+  "world_key": "WORLD_PORTOBELLOFIELD_01",
+  "fetch_status": "ok"
+}

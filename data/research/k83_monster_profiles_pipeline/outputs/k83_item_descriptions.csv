@@ -1,0 +1,1122 @@
+item_id,name_en,type,category,in_item_basic_table,name_key,desc_key,description_status,has_description,description
+4070710002,Hornet,Etc,Monster Piece,True,MONSTER_NAME_2,MONSTER_NAME_2,description_is_name_key,False,
+4070110004,Talt,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_TALT_01,ITEM_DESC_ETC_MATERIAL_TALT_01,description_key_no_english,False,
+4020110001,Small HP Potion,Consumable,HP Potion,True,ITEM_NAME_CONS_POTION_4020110001,ITEM_DESC_CONS_POTION_4020110001,description_en,True,Medication that slightly recovers the team’s HP
+4010310004,Novice Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_NORMAL_01,ITEM_DESC_EQUIP_BELT_NORMAL_01,description_en,True,"A belt great for beginners to wear. It fits comfortably, allowing easy use."
+4010210002,Practice Leather Armor,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_NORMAL_09,ITEM_DESC_EQUIP_ARMOR_NORMAL_09,description_en,True,"A leather armor that someone manufactured as practice. Perhaps the creator is still inexperienced, since the finishing touches are poor."
+4070710001,Cockatrice,Etc,Monster Piece,True,MONSTER_NAME_1,MONSTER_NAME_1,description_is_name_key,False,
+4010210001,Training Metal Armor,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_NORMAL_12,ITEM_DESC_EQUIP_ARMOR_NORMAL_12,description_en,True,"Metal armor mainly worn for training by pioneers. It looks frayed, perhaps due to traces left from training sessions."
+4010110002,Light Rifle,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_NORMAL_03,ITEM_DESC_EQUIP_WEAPON_NORMAL_03,description_en,True,A good rifle for beginners to use. It is light in weight and can be used comfortably.
+4010110003,Light Staff,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_NORMAL_10,ITEM_DESC_EQUIP_WEAPON_NORMAL_10,description_en,True,A staff that is easy for beginners to use. It is light in weight and can be used comfortably.
+4010110001,Light Sword,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_NORMAL_01,ITEM_DESC_EQUIP_WEAPON_NORMAL_01,description_key_no_english,False,
+4021210001,Page EXP Card,Consumable,EXP Item,True,ITEM_NAME_CONSUME_EXP_ITEM_4021010001,ITEM_DESC_CONSUME_EXP_ITEM_4021010001,description_key_no_english,False,
+4070711372,Golden Phobitan,Etc,Monster Piece,True,MONSTER_NAME_260,MONSTER_NAME_260,description_is_name_key,False,
+4010310002,Plain Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_NORMAL_08,ITEM_DESC_EQUIP_BELT_NORMAL_08,description_en,True,"A plain belt that can be found everywhere. Still, it doesn’t feel too bad on your waist."
+4070711229,Honey Spider,Etc,Monster Piece,True,MONSTER_NAME_73,MONSTER_NAME_73,description_is_name_key,False,
+4070711232,Elite Honey Spider,Etc,Monster Piece,True,MONSTER_NAME_74,MONSTER_NAME_74,description_is_name_key,False,
+4010410002,Legion Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_NORMAL_03,ITEM_DESC_EQUIP_GLOVE_NORMAL_03,description_en,True,Prototype gloves that were planned to be distributed to the Special Forces Legion. This is the most basic version.
+4010710002,Silver Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_NORMAL_09,ITEM_DESC_EQUIP_NECKLACE_NORMAL_09,description_en,True,"A necklace that shines silver. It’s plain, but that means it can be worn without any pressure."
+4070710010,Mandradora,Etc,Monster Piece,True,MONSTER_NAME_10,MONSTER_NAME_10,description_is_name_key,False,
+4070710006,Wild Boar,Etc,Monster Piece,True,MONSTER_NAME_6,MONSTER_NAME_6,description_is_name_key,False,
+4070710015,Elite Cockatrice,Etc,Monster Piece,True,MONSTER_NAME_15,MONSTER_NAME_15,description_is_name_key,False,
+4070110006,Gemstone,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_ORE_01,ITEM_DESC_ETC_MATERIAL_ORE_01,description_key_no_english,False,
+4070710013,Elite Hornet,Etc,Monster Piece,True,MONSTER_NAME_13,MONSTER_NAME_13,description_is_name_key,False,
+4070710016,Grassland Crocodile,Etc,Monster Piece,True,MONSTER_NAME_16,MONSTER_NAME_16,description_is_name_key,False,
+4010310001,Shabby Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_NORMAL_11,ITEM_DESC_EQUIP_BELT_NORMAL_11,description_en,True,"A shabby belt that show signs of age. Still, it’s better than nothing."
+4010810002,Round Ornament Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_NORMAL_06,ITEM_DESC_EQUIP_RING_NORMAL_06,description_key_no_english,False,
+4010820002,Gloria Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_MAGIC_06,ITEM_DESC_EQUIP_RING_MAGIC_06,description_en,True,A ring manufactured with high-quality material. Only pioneers who have accomplished great feats may wear this.
+4010710003,Angled Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_NORMAL_08,ITEM_DESC_EQUIP_NECKLACE_NORMAL_08,description_key_no_english,False,
+4010620003,Gloria Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_MAGIC_12,ITEM_DESC_EQUIP_EARRING_MAGIC_12,description_en,True,Earrings manufactured with high-quality material. Only pioneers who have accomplished great feats may wear this.
+4010120001,Elite Iron Shield,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_RARE_05,ITEM_DESC_EQUIP_WEAPON_RARE_05,description_en,True,A shield used with a sword. It defends physical attack from the enemy and allows you to be ready for a counterattack at any time.
+4070710022,Scythe Dragonfly,Etc,Monster Piece,True,MONSTER_NAME_22,MONSTER_NAME_22,description_is_name_key,False,
+4010410003,Practice Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_NORMAL_05,ITEM_DESC_EQUIP_GLOVE_NORMAL_05,description_en,True,"Gloves that someone manufactured as practice. Perhaps the creator is still inexperienced, since the finishing touches are poor."
+4020510004,Grilled Food,Consumable,Food,True,ITEM_NAME_CONS_FOOD_4020310004,ITEM_DESC_CONS_FOOD_4020310004,description_key_no_english,False,
+4010420002,Mysterious Gloves of Nomadic Merchant,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_MAGIC_10,ITEM_DESC_EQUIP_GLOVE_MAGIC_10,description_en,True,"Gloves that a nomadic merchant had difficulty obtaining. A mysterious power lies within, giving off a strange aura."
+4010720002,Latent Necklace of Nomadic Merchant,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_MAGIC_11,ITEM_DESC_EQUIP_NECKLACE_MAGIC_11,description_en,True,A necklace that a nomadic merchant had difficulty obtaining. It was manufactured with the utmost care to even the smallest detail. Its potential value is immeasurable.
+4070710034,Dynamiter,Etc,Monster Piece,True,MONSTER_NAME_34,MONSTER_NAME_34,description_is_name_key,False,
+4070710026,Gray Fur Wolf,Etc,Monster Piece,True,MONSTER_NAME_26,MONSTER_NAME_26,description_is_name_key,False,
+4070110005,Wood,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_WOOD_01,ITEM_DESC_ETC_MATERIAL_WOOD_01,description_en,True,Wood that has been processed for ease of use. It looks like it can be made into an something.
+4010510002,Legion Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_NORMAL_03,ITEM_DESC_EQUIP_SHOES_NORMAL_03,description_en,True,Prototype boots that were planned to be distributed to the Special Forces Legion. This is the most basic version.
+4070710024,Green Dragonfly,Etc,Monster Piece,True,MONSTER_NAME_24,MONSTER_NAME_24,description_is_name_key,False,
+4010910003,Glass Brooch,Equipment,Artifact,False,,,missing_item_table_row,False,
+4070710027,Elite Gray Fur Wolf,Etc,Monster Piece,True,MONSTER_NAME_27,MONSTER_NAME_27,description_is_name_key,False,
+4010610002,Blue Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_NORMAL_05,ITEM_DESC_EQUIP_EARRING_NORMAL_05,description_en,True,Earrings manufactured with blue gemstones. They’re a common design.
+4070710018,Leaping Croc,Etc,Monster Piece,True,MONSTER_NAME_18,MONSTER_NAME_18,description_is_name_key,False,
+4020510003,Rootbeer,Consumable,Food,True,ITEM_NAME_CONS_FOOD_4020310003,ITEM_DESC_CONS_FOOD_4020310003,description_en,True,"This drink increases [HP Recovery, SP Recovery] Stats for {0} upon use."
+4010310003,Firm Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_NORMAL_05,ITEM_DESC_EQUIP_BELT_NORMAL_05,description_en,True,A belt manufactured with firm leather. Thick and sturdy.
+4070710011,Mandrelira,Etc,Monster Piece,True,MONSTER_NAME_11,MONSTER_NAME_11,description_is_name_key,False,
+4010210003,Novice Shirt,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_NORMAL_03,ITEM_DESC_EQUIP_ARMOR_NORMAL_03,description_en,True,A great shirt for beginners to wear. It is made of light fabric and is comfortable to wear.
+4020510001,Pineapple,Consumable,Food,True,ITEM_NAME_CONS_FOOD_4020310001,ITEM_DESC_CONS_FOOD_4020310001,description_key_no_english,False,
+4070710033,Republican,Etc,Monster Piece,True,MONSTER_NAME_33,MONSTER_NAME_33,description_is_name_key,False,
+4070710007,Striped Sabre Boar,Etc,Monster Piece,True,MONSTER_NAME_7,MONSTER_NAME_7,description_is_name_key,False,
+4070710021,Striped Sabre Boar Leader,Etc,Monster Piece,True,MONSTER_NAME_21,MONSTER_NAME_21,description_is_name_key,False,
+4010910002,Golden Key,Equipment,Artifact,False,,,missing_item_table_row,False,
+4070710017,Elite Grassland Crocodile,Etc,Monster Piece,True,MONSTER_NAME_17,MONSTER_NAME_17,description_is_name_key,False,
+4070710012,Elite Mandrelira,Etc,Monster Piece,True,MONSTER_NAME_12,MONSTER_NAME_12,description_is_name_key,False,
+4020510002,Rib Rack,Consumable,Food,True,ITEM_NAME_CONS_FOOD_4020310002,ITEM_DESC_CONS_FOOD_4020310002,description_en,True,"This food increases [Max HP, Max SP] Stats for {0} upon use."
+4070710020,Elite Striped Sabre Boar,Etc,Monster Piece,True,MONSTER_NAME_20,MONSTER_NAME_20,description_is_name_key,False,
+4070710003,Tiger Hornet,Etc,Monster Piece,True,MONSTER_NAME_3,MONSTER_NAME_3,description_is_name_key,False,
+4070710014,Elite Tiger Hornet,Etc,Monster Piece,True,MONSTER_NAME_14,MONSTER_NAME_14,description_is_name_key,False,
+4010210004,Light Leather Armor,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_NORMAL_04,ITEM_DESC_EQUIP_ARMOR_NORMAL_04,description_en,True,A leather armor manufactured of light and thin fabric. It is made of well-ventilated fabric and is cool.
+4010810003,Shiny Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_NORMAL_12,ITEM_DESC_EQUIP_RING_NORMAL_12,description_key_no_english,False,
+4010320002,Unique Belt of Nomadic Merchant,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_MAGIC_10,ITEM_DESC_EQUIP_BELT_MAGIC_10,description_en,True,A belt that a nomadic merchant had difficulty obtaining. It’s popular due to its unique design.
+4010620002,Experimental Magic Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_MAGIC_08,ITEM_DESC_EQUIP_EARRING_MAGIC_08,description_en,True,"Earring whose performance has been improved through magical processing. Although it is still in the experimental stage, the effect is still excellent."
+4010430002,Gloves of Sealed Magic,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_RARE_13,ITEM_DESC_EQUIP_GLOVE_RARE_13,description_en,True,"Gloves in which dangerous power is sealed. That power can be controlled for the time being, but if the day comes when it escapes control, it will yield terrible results."
+4010520004,Experimental Legion Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_MAGIC_08,ITEM_DESC_EQUIP_SHOES_MAGIC_08,description_en,True,Boots that were planned to be distributed to the Special Forces Legion. This is a version that has gone through a step of development.
+4010310005,Low-end Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_NORMAL_13,ITEM_DESC_EQUIP_BELT_NORMAL_13,description_en,True,A belt distributed to pioneers for ease of use. Anyone should have one.
+4010410005,Tough Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_NORMAL_10,ITEM_DESC_EQUIP_GLOVE_NORMAL_10,description_en,True,"Gloves made using tough leather. They seem like they have been used for quite some time, but they’re still in good shape."
+4010720003,Unique Crystal Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_MAGIC_14,ITEM_DESC_EQUIP_NECKLACE_MAGIC_14,description_en,True,A necklace manufactured from glittering crystals. It’s popular due to its unique design.
+4010120004,Pioneer Main-Gauche,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_MAGIC_09,ITEM_DESC_EQUIP_WEAPON_MAGIC_09,description_en,True,A dagger manufactured to be convenient for use by Pioneers. It is an weapon that anyone can easily get used to.
+4010610003,Round Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_NORMAL_09,ITEM_DESC_EQUIP_EARRING_NORMAL_09,description_key_no_english,False,
+4010410001,Novice Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_NORMAL_01,ITEM_DESC_EQUIP_GLOVE_NORMAL_01,description_en,True,"Gloves great for beginners to wear. They fit comfortably, allowing easy use."
+4010510004,Practice Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_NORMAL_07,ITEM_DESC_EQUIP_SHOES_NORMAL_07,description_en,True,"Boots that someone manufactured as practice. Perhaps the creator is still inexperienced, since the finishing touches are poor."
+4010910004,Opal Hand Ornament,Equipment,Artifact,False,,,missing_item_table_row,False,
+4070410001,Bronze Bar,Etc,Miscellaneous Item,True,ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008,ITEM_DESC_ETC_MISCELLANEOUS_ITEM_4070410008,description_en,True,You can acquire some Vis by selling it.
+4070720001,Hill Giant,Etc,Monster Piece,True,MONSTER_NAME_32,MONSTER_NAME_32,description_is_name_key,False,
+4051810001,Lupino's Egg,Resource,Pet Incubation Egg,True,ITEM_NAME_RESOURCE_PET_INCUBATION_EGG_4051710001,ITEM_DESC_RESOURCE_PET_INCUBATION_EGG_4051710001,description_en,True,"An egg that Lupino owned.
+When hatched, you can acquire 1 random Normal Pet."
+4070410002,Silver Bar,Etc,Miscellaneous Item,True,ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410009,ITEM_DESC_ETC_MISCELLANEOUS_ITEM_4070410009,description_key_no_english,False,
+4050310001,Shiny Armor Enhance Stone,Resource,Armor Enhance Stone,True,ITEM_NAME_RESO_DEFENSE_REIN_STONE_4050310001,ITEM_DESC_RESO_DEFENSE_REIN_STONE_4050310001,description_key_no_english,False,
+4050410001,Shiny Accessory Enhance Stone,Resource,Accessory Enhance Stone,True,ITEM_NAME_RESO_ACCESSARY_REIN_STONE_4050410011,ITEM_DESC_RESO_ACCESSARY_REIN_STONE_4050410011,description_key_no_english,False,
+4070111002,Hatching Tonic,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_4070111002,ITEM_DESC_ETC_MATERIAL_4070111002,description_key_no_english,False,
+4010310012,Mass-produced Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_NORMAL_10,ITEM_DESC_EQUIP_BELT_NORMAL_10,description_en,True,Mass-produced gloves distributed to pioneers for ease of use. Anyone should have a pair.
+4010510012,Mass-produced Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_NORMAL_12,ITEM_DESC_EQUIP_SHOES_NORMAL_12,description_en,True,Mass-produced boots distributed to pioneers for ease of use. Anyone should have a pair.
+4010410012,Mass-produced Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_NORMAL_07,ITEM_DESC_EQUIP_GLOVE_NORMAL_07,description_en,True,Mass-produced gloves distributed to pioneers for ease of use. Anyone should have a pair.
+4010210012,Mass-produced Leather Armor,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_NORMAL_13,ITEM_DESC_EQUIP_ARMOR_NORMAL_13,description_en,True,Mass-produced leather armor distributed to pioneers for ease of use. It is a design that can be commonly seen everywhere.
+4070111004,Piece of Silk,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_SILK_01,ITEM_DESC_ETC_MATERIAL_SILK_01,description_en,True,"A piece of cloth used by the legendary tailor Andre.
+These are leftover pieces that can be used as cloth.
+Can be acquired by dismantling a Normal Wing."
+4050710001,Fortification Chip,Resource,Enchant Stone,True,ITEM_NAME_RESO_ENCHANT_STONE_4050410001,ITEM_DESC_RESO_ENCHANT_STONE_4050410001,description_key_no_english,False,
+4050210001,Shiny Weapon Enhance Stone,Resource,Weapon Enhance Stone,True,ITEM_NAME_RESO_WEAPON_REIN_STONE_4050210001,ITEM_DESC_RESO_WEAPON_REIN_STONE_4050210001,description_key_no_english,False,
+4070111001,Hatching Catalyst,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_4070111001,ITEM_DESC_ETC_MATERIAL_4070111001,description_key_no_english,False,
+4070121001,Shiny Piece of Silk,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_SILK_02,ITEM_DESC_ETC_MATERIAL_SILK_02,description_en,True,"A piece of cloth used by the legendary tailor Andre.
+It is a bit old, but it looks like it can be used to make everyday clothes through repairs.
+Can be acquired by dismantling a Magic Wing."
+4070111003,Red Fluorite,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_4070111003,ITEM_DESC_ETC_MATERIAL_4070111003,description_key_no_english,False,
+4070130501,Constellation Sphere (Cite de Reboldoeux),Etc,Material,True,ITEM_NAME_ETC_MATERIAL_PIONEER_04,ITEM_DESC_ETC_MATERIAL_PIONEER_04,description_en,True,A sphere with ornately drawn constellations. Material used for enhancing high-grade Cite de Reboldoeux Pioneering.
+101,Vis,Currency,Currency,True,ITEM_NAME_CURR_VIS,ITEM_DESC_CURR_VIS,description_key_no_english,False,
+4020919103,Auch Field Boss Fragment Selection Box,Consumable,Choice Box,True,ITEM_NAME_CONS_CHOICE_BOX_4020919103,ITEM_DESC_CONS_CHOICE_BOX_4020919103,description_en,True,"Use to select Field Boss Pieces from Auch or Vis. (If the selected pieces exceed the maximum amount you can hold, any excess will be lost.)"
+4020919102,Coimbra Field Boss Fragment Selection Box,Consumable,Choice Box,True,ITEM_NAME_CONS_CHOICE_BOX_4020919102,ITEM_DESC_CONS_CHOICE_BOX_4020919102,description_en,True,"Use to select Field Boss Pieces from Coimbra or Vis. (If the selected pieces exceed the maximum amount you can hold, any excess will be lost.)"
+4020919101,Reboldoeux Field Boss Fragment Selection Box,Consumable,Choice Box,True,ITEM_NAME_CONS_CHOICE_BOX_4020919101,ITEM_DESC_CONS_CHOICE_BOX_4020919101,description_en,True,"Use to select Field Boss Pieces from Reboldoeux or Vis. (If the selected pieces exceed the maximum amount you can hold, any excess will be lost.)"
+4053010302,Bloodstone of the Oath,Resource,Potential Reoption Stone,False,,,missing_item_table_row,False,
+4053010202,Flashstone of Hit,Resource,Potential Reoption Stone,False,,,missing_item_table_row,False,
+4053010402,Providence's Magic Stone,Resource,Potential Reoption Stone,False,,,missing_item_table_row,False,
+4053010502,The Whirlwind Of Senses,Resource,Potential Reoption Stone,False,,,missing_item_table_row,False,
+4053010102,Wrathful Fighting Stone,Resource,Potential Reoption Stone,False,,,missing_item_table_row,False,
+4070710040,Zebra Eater,Etc,Monster Piece,True,MONSTER_NAME_40,MONSTER_NAME_40,description_is_name_key,False,
+4010710004,Plain Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_NORMAL_10,ITEM_DESC_EQUIP_NECKLACE_NORMAL_10,description_key_no_english,False,
+4010110004,Practice Lute,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_NORMAL_12,ITEM_DESC_EQUIP_WEAPON_NORMAL_12,description_en,True,"A lute mainly used by pioneers for practice. It is very worn, probably due to traces of practice."
+4010220002,Leather Tunic,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_MAGIC_05,ITEM_DESC_EQUIP_ARMOR_MAGIC_05,description_en,True,Leather armor manufactured with high-quality leather. It’s a stable fit thanks to its design that wraps around the wearer’s lower waist.
+4010820003,Yellow Morningstar Ring of Nomadic Merchant,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_MAGIC_10,ITEM_DESC_EQUIP_RING_MAGIC_10,description_en,True,A ring that a nomadic merchant had difficulty obtaining. It holds light like that of a yellow morning star.
+4010230002,White Croma Long Coat,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_RARE_11,ITEM_DESC_EQUIP_ARMOR_RARE_11,description_en,True,"A long coat imbued with the pure, innocent power. Only those with an unspoiled and pure heart can wear this coat."
+4070710041,Elite Zebra Eater,Etc,Monster Piece,True,MONSTER_NAME_41,MONSTER_NAME_41,description_is_name_key,False,
+4010470001,Archbishop’s Wish,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_REBOLDOEUX_01,ITEM_DESC_EQUIP_GLOVE_REBOLDOEUX_01,description_en,True,A necklace that embodies the wishes of an archbishop. The wearer can feel the earnest wishes it carries.
+4070710035,Hell Hound,Etc,Monster Piece,True,MONSTER_NAME_35,MONSTER_NAME_35,description_is_name_key,False,
+4010420003,Armonia Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_MAGIC_13,ITEM_DESC_EQUIP_GLOVE_MAGIC_13,description_key_no_english,False,
+4070710008,Marcus,Etc,Monster Piece,True,MONSTER_NAME_8,MONSTER_NAME_8,description_is_name_key,False,
+4070710044,Vedanova,Etc,Monster Piece,True,MONSTER_NAME_44,MONSTER_NAME_44,description_is_name_key,False,
+4070710042,Hound Eater,Etc,Monster Piece,True,MONSTER_NAME_42,MONSTER_NAME_42,description_is_name_key,False,
+4010730005,Shabby Bounty Hunter Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_RARE_04,ITEM_DESC_EQUIP_NECKLACE_RARE_04,description_en,True,"A necklace provided by Bounty Hunter. It looks quite worn, as if it has been worn for a long time."
+4070710028,Red Fur Wolf,Etc,Monster Piece,True,MONSTER_NAME_28,MONSTER_NAME_28,description_is_name_key,False,
+4010210005,Light Leather Tunic,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_NORMAL_05,ITEM_DESC_EQUIP_ARMOR_NORMAL_05,description_en,True,A leather tunic crafted of light and thin fabric. It is crafted of well-ventilated fabric and is cool.
+4010910009,Sapphire Hairpin,Equipment,Artifact,False,,,missing_item_table_row,False,
+4070710004,Sabre Boar,Etc,Monster Piece,True,MONSTER_NAME_4,MONSTER_NAME_4,description_is_name_key,False,
+4010810001,Silver Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_NORMAL_02,ITEM_DESC_EQUIP_RING_NORMAL_02,description_en,True,"A ring that shines silver. It’s plain, but that means it can be worn without any pressure."
+4010610005,Skull Stud Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_NORMAL_02,ITEM_DESC_EQUIP_EARRING_NORMAL_02,description_key_no_english,False,
+4010520003,Deep Down Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_MAGIC_07,ITEM_DESC_EQUIP_SHOES_MAGIC_07,description_en,True,Customized boots manufactured to fit the wearer. It’s a stable fit thanks to its design that wraps around the wearer’s ankles.
+4010530002,Boots of Contract,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_RARE_10,ITEM_DESC_EQUIP_SHOES_RARE_10,description_en,True,"Boots with a dangerous aura. It is said that the boots will resonate with the wearer’s soul, allowing them to move as one."
+4010230003,Schvarlier Armor,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_RARE_02,ITEM_DESC_EQUIP_ARMOR_RARE_02,description_en,True,Lighter and more comfortable to wear than basic metal armor. It’s suitable for those who need both Attack Speed and Defense Power.
+4070710030,White Fur Wolf,Etc,Monster Piece,True,MONSTER_NAME_30,MONSTER_NAME_30,description_is_name_key,False,
+4010710005,Mysterious Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_NORMAL_11,ITEM_DESC_EQUIP_NECKLACE_NORMAL_11,description_key_no_english,False,
+4010330002,Belt of Skillful Contract,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_RARE_05,ITEM_DESC_EQUIP_BELT_RARE_05,description_en,True,A belt that grants the wearer proficient skills. It forms a soul contract with the wearer.
+4070710083,Little Komodo,Etc,Monster Piece,True,MONSTER_NAME_83,MONSTER_NAME_83,description_is_name_key,False,
+4010630005,Fighting Spirit of Argus,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_RARE_06,ITEM_DESC_EQUIP_EARRING_RARE_06,description_en,True,Earrings that contain the fighting spirit of Argus. The wearer inherits that fighting spirit as they battle.
+4070710079,Skeleton,Etc,Monster Piece,True,MONSTER_NAME_79,MONSTER_NAME_79,description_is_name_key,False,
+4010630002,Violet’s Shabby Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_RARE_10,ITEM_DESC_EQUIP_EARRING_RARE_10,description_en,True,"Earrings that Violet is working on to carry out her vision. Perhaps because she spent longer time on them, they look worn."
+4070710081,Skeleton Leader,Etc,Monster Piece,True,MONSTER_NAME_81,MONSTER_NAME_81,description_is_name_key,False,
+4070710043,Elite Hound Eater,Etc,Monster Piece,True,MONSTER_NAME_43,MONSTER_NAME_43,description_is_name_key,False,
+4010320003,Tough Belt of Nomadic Merchant,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_MAGIC_11,ITEM_DESC_EQUIP_BELT_MAGIC_11,description_en,True,"A belt that a nomadic merchant had difficulty obtaining. Very tough and sturdy, it can be used for a long time."
+4010130001,Pole-axe,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_RARE_01,ITEM_DESC_EQUIP_WEAPON_RARE_01,description_en,True,A polearm equipped with a sharp blade. It helps you to combat more destructively and powerfully on the battlefield.
+4070710029,Elite Red Fur Wolf,Etc,Monster Piece,True,MONSTER_NAME_29,MONSTER_NAME_29,description_is_name_key,False,
+4010730002,Violet’s Shabby Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_RARE_09,ITEM_DESC_EQUIP_NECKLACE_RARE_09,description_en,True,"A necklace that Violet is working on to carry out her vision. Perhaps because she spent longer time on it, it looks worn."
+4070710005,Elite Sabre Boar,Etc,Monster Piece,True,MONSTER_NAME_5,MONSTER_NAME_5,description_is_name_key,False,
+4010120002,Hunting Crossbow,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_MAGIC_03,ITEM_DESC_EQUIP_WEAPON_MAGIC_03,description_en,True,A crossbow specialized for hunting. It is a powerful weapon that penetrates the enemy's armor.
+4070710080,Elite Skeleton,Etc,Monster Piece,True,MONSTER_NAME_80,MONSTER_NAME_80,description_is_name_key,False,
+4070120001,Etretanium,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_ETRETANIUM_01,ITEM_DESC_ETC_MATERIAL_ETRETANIUM_01,description_key_no_english,False,
+4070710031,Elite White Fur Wolf,Etc,Monster Piece,True,MONSTER_NAME_31,MONSTER_NAME_31,description_is_name_key,False,
+4021220001,Squire EXP Card,Consumable,EXP Item,True,ITEM_NAME_CONSUME_EXP_ITEM_4021020001,ITEM_DESC_CONSUME_EXP_ITEM_4021020001,description_key_no_english,False,
+4010420004,Hard-leather Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_MAGIC_16,ITEM_DESC_EQUIP_GLOVE_MAGIC_16,description_en,True,Gloves manufactured with very thick and sturdy leather. Reliable when it comes to protecting the wearer’s hands.
+4010120003,Spiritual Staff,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_MAGIC_06,ITEM_DESC_EQUIP_WEAPON_MAGIC_06,description_en,True,A staff that assists in using spirit power. It contains a mysterious energy.
+4010820004,Beginner Course Complete Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_MAGIC_09,ITEM_DESC_EQUIP_RING_MAGIC_09,description_en,True,A ring given to celebrate completing the beginner course. It is an item with symbolic meaning.
+4010720004,Pioneer Magic Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_MAGIC_03,ITEM_DESC_EQUIP_NECKLACE_MAGIC_03,description_en,True,A necklace whose performance has been improved through magical processing. It was specially manufactured by the Mainland for pioneers to aid in combat.
+4010910010,Orb With Constellations Within,Equipment,Artifact,False,,,missing_item_table_row,False,
+4010510001,Novice Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_NORMAL_01,ITEM_DESC_EQUIP_SHOES_NORMAL_01,description_en,True,"Boots great for beginners to wear. They fit comfortably, allowing easy use."
+4010430003,Gloves of Contract,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_RARE_10,ITEM_DESC_EQUIP_GLOVE_RARE_10,description_en,True,"Gloves with a dangerous aura. It is said that the gloves will resonate with the wearer’s soul, allowing them to move as one."
+4010620004,Elite Magic Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_MAGIC_07,ITEM_DESC_EQUIP_EARRING_MAGIC_07,description_en,True,Earrings with improved performance through magical processing. Helps the wearer fight more easily.
+4010270001,Archbishop’s Dignity,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_REBOLDOEUX_01,ITEM_DESC_EQUIP_ARMOR_REBOLDOEUX_01,description_en,True,A belt that symbolizes the dignity of an archbishop. The wearer inherits the dignity that befits the belt.
+4010110005,Low-level Bracelet,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_NORMAL_20,ITEM_DESC_EQUIP_WEAPON_NORMAL_20,description_en,True,A bracelet distributed to settlers for ease of use. It is an weapon that all settlers would have at least one.
+4010220003,Pioneer Support Coat,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_MAGIC_09,ITEM_DESC_EQUIP_ARMOR_MAGIC_09,description_en,True,A coat refined and distributed to pioneers by the Mainland. Manufactured with thick and high-quality fabric.
+4010410004,Plain Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_NORMAL_08,ITEM_DESC_EQUIP_GLOVE_NORMAL_08,description_en,True,"Plain gloves that can be found everywhere. Still, they don’t feel too bad on your hands."
+4010370001,Archbishop’s Will,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_REBOLDOEUX_01,ITEM_DESC_EQUIP_BELT_REBOLDOEUX_01,description_en,True,A staff that symbolizes the will of an archbishop. The wearer inherits the will that befits the staff.
+4010910005,Peridot Crown,Equipment,Artifact,False,,,missing_item_table_row,False,
+4070710052,Rusty Zealot,Etc,Monster Piece,True,MONSTER_NAME_52,MONSTER_NAME_52,description_is_name_key,False,
+4010510003,Firm Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_NORMAL_05,ITEM_DESC_EQUIP_SHOES_NORMAL_05,description_en,True,Boots manufactured with firm leather. Thick and sturdy.
+4070710048,Vedanova Rog,Etc,Monster Piece,True,MONSTER_NAME_48,MONSTER_NAME_48,description_is_name_key,False,
+4010810004,Plain Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_NORMAL_11,ITEM_DESC_EQUIP_RING_NORMAL_11,description_key_no_english,False,
+4010610004,Wolf Stud Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_NORMAL_11,ITEM_DESC_EQUIP_EARRING_NORMAL_11,description_key_no_english,False,
+4070710046,Vedanova Warrior,Etc,Monster Piece,True,MONSTER_NAME_46,MONSTER_NAME_46,description_is_name_key,False,
+4070710038,Elite Marcus,Etc,Monster Piece,True,MONSTER_NAME_38,MONSTER_NAME_38,description_is_name_key,False,
+4070710045,Elite Vedanova,Etc,Monster Piece,True,MONSTER_NAME_45,MONSTER_NAME_45,description_is_name_key,False,
+4070710049,Elite Vedanova Rog,Etc,Monster Piece,True,MONSTER_NAME_49,MONSTER_NAME_49,description_is_name_key,False,
+4010510005,Tough Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_NORMAL_10,ITEM_DESC_EQUIP_SHOES_NORMAL_10,description_en,True,"Boots made using tough leather. They seem like they have been used for quite some time, but they’re still in good shape."
+4010810005,Beautiful Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_NORMAL_08,ITEM_DESC_EQUIP_RING_NORMAL_08,description_key_no_english,False,
+4010730003,Crafted Bounty Hunter Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_RARE_06,ITEM_DESC_EQUIP_NECKLACE_RARE_06,description_key_no_english,False,
+4010140002,Tyrant Crossbow,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_EPIC_08,ITEM_DESC_EQUIP_WEAPON_EPIC_08,description_en,True,A crossbow used by old rulers. There is a rumor that whoever obtains this crossbow will gain absolute power.
+4070710055,Heretic,Etc,Monster Piece,True,MONSTER_NAME_55,MONSTER_NAME_55,description_is_name_key,False,
+4010520002,Pioneer Leather Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_MAGIC_04,ITEM_DESC_EQUIP_SHOES_MAGIC_04,description_en,True,"Leather boots to aid Pioneers in combat, specially manufactured by the Mainland. Very tough."
+4010610001,Plain Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_NORMAL_01,ITEM_DESC_EQUIP_EARRING_NORMAL_01,description_key_no_english,False,
+4010130002,Barkir Shotgun,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_RARE_08,ITEM_DESC_EQUIP_WEAPON_RARE_08,description_en,True,A shotgun made using a notorious mineral. There is a story that it awakens the inner desire and desire to win.
+4070710057,Rusty Heretic,Etc,Monster Piece,True,MONSTER_NAME_57,MONSTER_NAME_57,description_is_name_key,False,
+4010320004,Simple Belt of Nomadic Merchant,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_MAGIC_12,ITEM_DESC_EQUIP_BELT_MAGIC_12,description_en,True,"A belt that a nomadic merchant had difficulty obtaining. Light and comfortable, making it comfortable to wear."
+4010530003,Boots of Sealed Magic,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_RARE_13,ITEM_DESC_EQUIP_SHOES_RARE_13,description_en,True,"Boots in which dangerous power is sealed. That power can be controlled for the time being, but if the day comes when it escapes control, it will yield terrible results."
+4010230005,Ignis Leather Armor,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_RARE_14,ITEM_DESC_EQUIP_ARMOR_RARE_14,description_en,True,"Magical leather armor imbued with the flames of hellfire. As the burning flames lay judgement to sinners, those who have committed sins cannot wear this armor."
+4010430005,Hard Bristia Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_RARE_18,ITEM_DESC_EQUIP_GLOVE_RARE_18,description_en,True,"Gloves worn by the Bristia army during the Three Years' War. Not only are they sturdy, but they also have great historical value."
+4010830002,Violet’s Shabby Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_RARE_08,ITEM_DESC_EQUIP_RING_RARE_08,description_en,True,"A ring that Violet is working on to carry out her vision. Perhaps because she spent longer time on it, it looks worn."
+4010910007,Black Ribbon Veil,Equipment,Artifact,False,,,missing_item_table_row,False,
+4070710050,Zealot,Etc,Monster Piece,True,MONSTER_NAME_50,MONSTER_NAME_50,description_is_name_key,False,
+4010630003,Luck of Reydeavaricia,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_RARE_12,ITEM_DESC_EQUIP_EARRING_RARE_12,description_en,True,Earrings that embody the innate luck of the Reydeavaricia. Today feels like a lucky day.
+4070720002,Cerbera,Etc,Monster Piece,True,MONSTER_NAME_39,MONSTER_NAME_39,description_is_name_key,False,
+4010220006,Consolidar Leather Armor,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_MAGIC_08,ITEM_DESC_EQUIP_ARMOR_MAGIC_08,description_en,True,Leather armor manufactured with highly elastic leather. It is made to fit the wearer’s body and can perfectly cover any body type.
+4010420006,Consolidar Magic Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_MAGIC_03,ITEM_DESC_EQUIP_GLOVE_MAGIC_03,description_en,True,"Gloves with improved performance through magical processing. Although they are still in the experimental stage, the effect is still excellent."
+4070710058,Fanatic,Etc,Monster Piece,True,MONSTER_NAME_58,MONSTER_NAME_58,description_is_name_key,False,
+4010530005,Leather Boots of Artisan,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_RARE_15,ITEM_DESC_EQUIP_SHOES_RARE_15,description_en,True,"Leather boots made with great care by a renowned craftsman. Light and sturdy, they can be used for a long time."
+4010830003,War God's Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_RARE_14,ITEM_DESC_EQUIP_RING_RARE_14,description_en,True,A special ring with the power of the War God sealed inside. The divine protection of the War God protects the wearer.
+4010330003,Violet’s Shabby Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_RARE_10,ITEM_DESC_EQUIP_BELT_RARE_10,description_en,True,"A belt that Violet is working on to carry out her vision. Perhaps because she spent longer time on it, it looks worn."
+4070710060,Rusty Fanatic,Etc,Monster Piece,True,MONSTER_NAME_60,MONSTER_NAME_60,description_is_name_key,False,
+4010220004,Amoladera Long Coat,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_MAGIC_12,ITEM_DESC_EQUIP_ARMOR_MAGIC_12,description_en,True,A long coat with a gorgeous design. Popular among enthusiasts due to its fancy yet exquisite embroidery.
+4010830005,Crafted Bounty Hunter Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_RARE_06,ITEM_DESC_EQUIP_RING_RARE_06,description_key_no_english,False,
+4070710063,Rusty Frenzy,Etc,Monster Piece,True,MONSTER_NAME_63,MONSTER_NAME_63,description_is_name_key,False,
+4010710001,Oval Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_NORMAL_03,ITEM_DESC_EQUIP_NECKLACE_NORMAL_03,description_key_no_english,False,
+4010130005,Pioneer's Bracelet,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_RARE_20,ITEM_DESC_EQUIP_WEAPON_RARE_20,description_en,True,A bracelet used by a pioneer. You have to have a certain sense of responsibility to use this.
+4070710056,Elite Heretic,Etc,Monster Piece,True,MONSTER_NAME_56,MONSTER_NAME_56,description_is_name_key,False,
+4070710051,Elite Zealot,Etc,Monster Piece,True,MONSTER_NAME_51,MONSTER_NAME_51,description_is_name_key,False,
+4070710061,Frenzy,Etc,Monster Piece,True,MONSTER_NAME_61,MONSTER_NAME_61,description_is_name_key,False,
+4010330005,Belt of Agile Contract,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_RARE_04,ITEM_DESC_EQUIP_BELT_RARE_04,description_en,True,A belt that grants the wearer an astute attitude. It forms a soul contract with the wearer.
+4070710059,Elite Fanatic,Etc,Monster Piece,True,MONSTER_NAME_59,MONSTER_NAME_59,description_is_name_key,False,
+4070710062,Elite Frenzy,Etc,Monster Piece,True,MONSTER_NAME_62,MONSTER_NAME_62,description_is_name_key,False,
+4010910008,Exquisite Half-Mask,Equipment,Artifact,False,,,missing_item_table_row,False,
+4070710066,Mask Raider,Etc,Monster Piece,True,MONSTER_NAME_66,MONSTER_NAME_66,description_is_name_key,False,
+4070720003,Bird's Nest Head Giant,Etc,Monster Piece,True,MONSTER_NAME_64,MONSTER_NAME_64,description_is_name_key,False,
+4010520009,Boots of Magician,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_MAGIC_12,ITEM_DESC_EQUIP_SHOES_MAGIC_12,description_en,True,Boots that had once been used by a magician. It feels as though your agility improves upon wearing it.
+4010420010,Gloves of Magician,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_MAGIC_05,ITEM_DESC_EQUIP_GLOVE_MAGIC_05,description_en,True,Gloves that had once been used by a magician. It feels as though your dexterity improves upon wearing it.
+4070710067,Elite Mask Raider,Etc,Monster Piece,True,MONSTER_NAME_67,MONSTER_NAME_67,description_is_name_key,False,
+4070710085,Little Bear,Etc,Monster Piece,True,MONSTER_NAME_85,MONSTER_NAME_85,description_is_name_key,False,
+4010810006,Angled Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_NORMAL_04,ITEM_DESC_EQUIP_RING_NORMAL_04,description_key_no_english,False,
+4010620006,Light Breeze Earrings of Nomadic Merchant,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_MAGIC_04,ITEM_DESC_EQUIP_EARRING_MAGIC_04,description_key_no_english,False,
+4010120006,Broadsword,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_MAGIC_01,ITEM_DESC_EQUIP_WEAPON_MAGIC_01,description_en,True,"A sharp sword with a heavy feel. Although it is difficult to handle with one hand, it boasts high damage."
+4010330007,Bounty Hunter Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_RARE_11,ITEM_DESC_EQUIP_BELT_RARE_11,description_en,True,"A belt provided by Bounty Hunter. It has been enchanted with a special magic, making it always look as good as new."
+4070110011,Refined Wood,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_WOOD_02,ITEM_DESC_ETC_MATERIAL_WOOD_02,description_en,True,Wood that has been elaborately refined. It looks like it can be used as material to make items of better quality.
+4010630006,Shadow of Abyss,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_RARE_02,ITEM_DESC_EQUIP_EARRING_RARE_02,description_en,True,Earrings that hold the shadow of the abyss. Only those with a strong will can wear them.
+4010830006,Violet's Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_RARE_07,ITEM_DESC_EQUIP_RING_RARE_07,description_en,True,A ring that Violet is working on to carry out her vision. The potential it holds is so vast that it cannot yet be fully grasped.
+4010140012,Crime Shotgun,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_EPIC_06,ITEM_DESC_EQUIP_WEAPON_EPIC_06,description_en,True,"A weapon that embodies the curse of a fallen angel. The moment the trigger is pulled, destructive power is unleashed and catastrophe occurs."
+4010320006,Elite Hard Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_MAGIC_14,ITEM_DESC_EQUIP_BELT_MAGIC_14,description_en,True,A belt manufactured with very thick and sturdy leather. Reliable when it comes to protecting the wearer’s waist.
+4010510006,Light Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_NORMAL_02,ITEM_DESC_EQUIP_SHOES_NORMAL_02,description_en,True,"Boots manufactured with light and thin leather. They fit lightly on the wearer’s legs, making it easy to move while wearing them."
+4010310006,Practice Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_NORMAL_07,ITEM_DESC_EQUIP_BELT_NORMAL_07,description_en,True,"A belt that someone manufactured as practice. Perhaps the creator is still inexperienced, since the finishing touches are poor."
+4010820006,Refined Crystal Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_MAGIC_07,ITEM_DESC_EQUIP_RING_MAGIC_07,description_en,True,A ring manufactured from glittering crystals. It’s popular due to its sophisticated design.
+4010240002,Di Pericolo Plate,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_EPIC_02,ITEM_DESC_EQUIP_ARMOR_EPIC_02,description_en,True,"Metal armor manufactured with materiel of the highest quality, boasting great durability and Defense Power. It protects the wearer's body and mind from danger. It will not allow anyone to get hurt."
+4010220007,Pioneer Scale Armor,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_MAGIC_01,ITEM_DESC_EQUIP_ARMOR_MAGIC_01,description_en,True,"Armor manufactured for pioneers to use conveniently. Manufactured with thick and sturdy steel, it boasts high Defense Power."
+4010720006,Victoria Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_MAGIC_05,ITEM_DESC_EQUIP_NECKLACE_MAGIC_05,description_en,True,A necklace manufactured with high-quality material. A master craftsman made it step by step with a wish for victory.
+4010230007,Le Scarce Plate,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_RARE_05,ITEM_DESC_EQUIP_ARMOR_RARE_05,description_en,True,A suit manufactured with both leather and metal. It retains both comfort and Defense Power. It is particularly excellent in terms of mobility.
+4010640001,Crescendo Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_EPIC_03,ITEM_DESC_EQUIP_EARRING_EPIC_03,description_key_no_english,False,
+4020110002,Medium HP Potion,Consumable,HP Potion,True,ITEM_NAME_CONS_POTION_4020110002,ITEM_DESC_CONS_POTION_4020110002,description_key_no_english,False,
+4070710069,Brown Buffalo,Etc,Monster Piece,True,MONSTER_NAME_69,MONSTER_NAME_69,description_is_name_key,False,
+4010610006,Blue Gem Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_NORMAL_06,ITEM_DESC_EQUIP_EARRING_NORMAL_06,description_en,True,Earrings decorated with blue gems. They’re an item that has recently began to garner popularity.
+4010520006,Armonia Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_MAGIC_13,ITEM_DESC_EQUIP_SHOES_MAGIC_13,description_key_no_english,False,
+4010210006,Plain Leather Armor,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_NORMAL_06,ITEM_DESC_EQUIP_ARMOR_NORMAL_06,description_en,True,A leather armor with a plain design. It is a design that can be commonly seen everywhere.
+4010430007,Ifrit Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_RARE_02,ITEM_DESC_EQUIP_GLOVE_RARE_02,description_en,True,Gloves imbued with the power of flame. It is said that the wearer will gain the power of flame that purifies evil.
+4070110012,Refined Gemstone,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_ORE_02,ITEM_DESC_ETC_MATERIAL_ORE_02,description_en,True,A gemstone that has been elaborately refined. It looks like it can be used as material to make items of better quality.
+401,Title Contribution,Currency,Currency,True,ITEM_NAME_CURR_PEERAGE_POINT,ITEM_DESC_CURR_PEERAGE_POINT,description_en,True,"It is a Title Contribution.
+This can be acquired by defeat monster and progressing through content. Title Buffs are given depending on the Contribution points."
+4020713006,Leon's Ordinary Material Bundle Box,Consumable,Random Box,True,ITEM_NAME_CONS_RANDOM_BOX_4020713006,ITEM_DESC_CONS_RANDOM_BOX_4020713006,description_en,True,An ordinary material chest that grants materials needed for crafting. Obtainable in Rion Dungeon.
+4010410007,Refined Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_NORMAL_13,ITEM_DESC_EQUIP_GLOVE_NORMAL_13,description_en,True,Gloves made in a popular design. Gives a sophisticated feel.
+4010110007,Light Crossbow,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_NORMAL_08,ITEM_DESC_EQUIP_WEAPON_NORMAL_08,description_en,True,A crossbow that is great for beginners to use. It is light in weight and can be used comfortably.
+4010220008,Hard-leather Armor,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_MAGIC_06,ITEM_DESC_EQUIP_ARMOR_MAGIC_06,description_en,True,"Leather armor made of sturdy, high-quality leather. It may feel a little tight as it was manufactured with multiple layers of thick leather."
+4010330009,Gold Leather Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_RARE_19,ITEM_DESC_EQUIP_BELT_RARE_19,description_en,True,A customized belt manufactured to fit the wearer. It retains both a sense of stability and a sophisticated design.
+4010830008,Clown's Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_RARE_12,ITEM_DESC_EQUIP_RING_RARE_12,description_en,True,"A ring with the power of clowns sealed inside. Although it is said to hold special powers, nothing is known about those powers."
+4010670003,Blooming desire,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_COIMBRA_01,ITEM_DESC_EQUIP_EARRING_COIMBRA_01,description_key_no_english,False,
+4010610007,Red Gem Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_NORMAL_10,ITEM_DESC_EQUIP_EARRING_NORMAL_10,description_key_no_english,False,
+4010220001,Consolidar Metal Armor,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_MAGIC_04,ITEM_DESC_EQUIP_ARMOR_MAGIC_04,description_en,True,"Customized armor manufactured to fit the wearer. Manufactured with thick and sturdy steel, it boasts high Defense Power."
+4010620007,Deep Sea Earrings of Nomadic Merchant,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_MAGIC_05,ITEM_DESC_EQUIP_EARRING_MAGIC_05,description_en,True,Earrings that a nomadic merchant had difficulty obtaining. They make the wearer feel at ease.
+4070710071,Rajim Lam,Etc,Monster Piece,True,MONSTER_NAME_71,MONSTER_NAME_71,description_is_name_key,False,
+4010420007,Beginner Course Complete Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_MAGIC_01,ITEM_DESC_EQUIP_GLOVE_MAGIC_01,description_en,True,Gloves given to celebrate completing the beginner course. It is an item with symbolic meaning.
+4010530007,Divine Leather Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_RARE_17,ITEM_DESC_EQUIP_SHOES_RARE_17,description_en,True,Leather boots that hold divine power. They were manufactured with leather blessed with divine power.
+4010130008,Judge’s Staff,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_RARE_14,ITEM_DESC_EQUIP_WEAPON_RARE_14,description_en,True,"A staff used by one judge. Using this, the owner’s decision-making power may get even better."
+4070110010,Refined Talt,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_TALT_02,ITEM_DESC_ETC_MATERIAL_TALT_02,description_en,True,Talt that has been elaborately refined. It looks like it can be used as material to make items of better quality.
+4010840001,Shabby Evil Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_EPIC_09,ITEM_DESC_EQUIP_RING_EPIC_09,description_en,True,"A ring manufactured from the condensed power of resentment and curses that wander the world. It holds great power, but the wearer must beware not to get swallowed by it."
+4070720004,Silk Hat Giant,Etc,Monster Piece,True,MONSTER_NAME_65,MONSTER_NAME_65,description_is_name_key,False,
+4010220012,Wallon Robe,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_MAGIC_16,ITEM_DESC_EQUIP_ARMOR_MAGIC_16,description_key_no_english,False,
+4010820011,Impressive Ring of Nomadic Merchant,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_MAGIC_11,ITEM_DESC_EQUIP_RING_MAGIC_11,description_en,True,A ring that a nomadic merchant had difficulty obtaining. Its design is unique even among other rings.
+4010620011,Wallon Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_MAGIC_13,ITEM_DESC_EQUIP_EARRING_MAGIC_13,description_key_no_english,False,
+4010720011,Wallon Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_MAGIC_09,ITEM_DESC_EQUIP_NECKLACE_MAGIC_09,description_key_no_english,False,
+4010120011,Long Spear,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_MAGIC_13,ITEM_DESC_EQUIP_WEAPON_MAGIC_13,description_en,True,A polearm manufactured longer than a typical polearm. It helps you have a more advantageous combat.
+4010410006,Old Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_NORMAL_12,ITEM_DESC_EQUIP_GLOVE_NORMAL_12,description_en,True,"Old gloves that show signs of age. Still, it’s better than nothing."
+4010730006,Hope of Desapio,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_RARE_13,ITEM_DESC_EQUIP_NECKLACE_RARE_13,description_en,True,A necklace that contains someone's hope. The wearer inherits that hope and continues the dream.
+4010210007,Novice Leather Clothes,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_NORMAL_01,ITEM_DESC_EQUIP_ARMOR_NORMAL_01,description_en,True,A leather clothing suitable for beginners. It is made of light fabric and is comfortable to wear.
+4010810007,Circular Ornament Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_NORMAL_01,ITEM_DESC_EQUIP_RING_NORMAL_01,description_key_no_english,False,
+4010730008,Faith of Desapio,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_RARE_15,ITEM_DESC_EQUIP_NECKLACE_RARE_15,description_en,True,A necklace that contains someone's faith. The wearer inherits that faith.
+4010510007,Pioneer Support Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_NORMAL_04,ITEM_DESC_EQUIP_SHOES_NORMAL_04,description_en,True,Boots manufactured for Pioneers by the Mainland. Not bad to keep.
+4010720007,Special Necklace of Nomadic Merchant,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_MAGIC_13,ITEM_DESC_EQUIP_NECKLACE_MAGIC_13,description_en,True,A necklace that a nomadic merchant had difficulty obtaining. It is said that it is an item that the nomadic merchant specially cherishes.
+4010130009,Renaissance Lute,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_RARE_06,ITEM_DESC_EQUIP_WEAPON_RARE_06,description_en,True,A lute that can play magical melodies. It seems like the melodies can give the gift of rest to those who listen.
+4010840002,Ancient Martial God’s Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_EPIC_02,ITEM_DESC_EQUIP_RING_EPIC_02,description_en,True,A ring with the power of the ancient Martial God sealed inside. It’s imbued with a special power that grants fiery bravery unto the wearer.
+4070710070,Elite Brown Buffalo,Etc,Monster Piece,True,MONSTER_NAME_70,MONSTER_NAME_70,description_is_name_key,False,
+4010710006,Gorgeous Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_NORMAL_12,ITEM_DESC_EQUIP_NECKLACE_NORMAL_12,description_key_no_english,False,
+4010820007,Mysterious Crystal Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_MAGIC_15,ITEM_DESC_EQUIP_RING_MAGIC_15,description_en,True,A ring manufactured from glittering crystals. It sparkles with a mysterious light that changes according to angle.
+4010120007,Crescemento Shotgun,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_MAGIC_10,ITEM_DESC_EQUIP_WEAPON_MAGIC_10,description_key_no_english,False,
+4010230009,Violet Crescendo,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_RARE_18,ITEM_DESC_EQUIP_ARMOR_RARE_18,description_en,True,"Armor that fits the wearer's body type. It helps maintain the wearer’s body line perfectly, maximizing mobility and agility."
+4070710072,Elite Rajim Lam,Etc,Monster Piece,True,MONSTER_NAME_72,MONSTER_NAME_72,description_is_name_key,False,
+4010140001,Kobolt Bone Sabre,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_EPIC_07,ITEM_DESC_EQUIP_WEAPON_EPIC_07,description_en,True,A saber manufactured from bones used by dwarves. It is said to have the power to block curses and protect the owner's soul.
+4010520007,High-quality Leather Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_MAGIC_15,ITEM_DESC_EQUIP_SHOES_MAGIC_15,description_en,True,"Boots made of high-quality leather. Manufactured with several layers of thick leather, they are quite sturdy."
+4070710119,Phobitan,Etc,Monster Piece,True,MONSTER_NAME_153,MONSTER_NAME_153,description_is_name_key,False,
+4010210008,Training Metal Vest,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_NORMAL_08,ITEM_DESC_EQUIP_ARMOR_NORMAL_08,description_en,True,"A vest mainly worn for training by pioneers. It looks frayed, perhaps due to traces left from training sessions."
+4010320001,Refined Belt of Nomadic Merchant,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_MAGIC_09,ITEM_DESC_EQUIP_BELT_MAGIC_09,description_en,True,"A belt that a nomadic merchant had difficulty obtaining. Although its design is fairly common, it also means that it is highly preferred."
+4010330010,Divine Leather Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_RARE_15,ITEM_DESC_EQUIP_BELT_RARE_15,description_en,True,A leather belt that holds divine power. It was manufactured with leather blessed with divine power.
+4010310007,Legion Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_NORMAL_03,ITEM_DESC_EQUIP_BELT_NORMAL_03,description_en,True,A prototype belt that was planned to be distributed to the Special Forces Legion. This is the most basic form.
+4010520010,Elite Magic Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_MAGIC_02,ITEM_DESC_EQUIP_SHOES_MAGIC_02,description_en,True,Boots with improved performance through magical processing. Helps the wearer fight more easily.
+4010120009,Musician Lute,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_MAGIC_12,ITEM_DESC_EQUIP_WEAPON_MAGIC_12,description_en,True,A lute that can play sweet melodies. It seems like it could bring peace to the battlefield.
+4010530010,Divine Metal Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_RARE_16,ITEM_DESC_EQUIP_SHOES_RARE_16,description_en,True,"Metal boots that hold divine power. Manufactured with armonium, which has maintained its holy powers even after becoming corrupted by abyssal powers."
+4010730009,Violet's Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_RARE_08,ITEM_DESC_EQUIP_NECKLACE_RARE_08,description_en,True,A necklace that Violet is working on to carry out her vision. The potential it holds is so vast that it cannot yet be fully grasped.
+4010770003,Excessive Desire,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_COIMBRA_01,ITEM_DESC_EQUIP_NECKLACE_COIMBRA_01,description_key_no_english,False,
+4070710121,Elite Phobitan,Etc,Monster Piece,True,MONSTER_NAME_154,MONSTER_NAME_154,description_is_name_key,False,
+4010410008,Light Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_NORMAL_02,ITEM_DESC_EQUIP_GLOVE_NORMAL_02,description_en,True,"Gloves manufactured with light and thin leather. They fit lightly on the wearer’s hands, making it easy to move while wearing them."
+4010320007,High Quality Leather Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_MAGIC_15,ITEM_DESC_EQUIP_BELT_MAGIC_15,description_en,True,"A belt made of high-quality leather. Manufactured with several layers of thick leather, it is quite sturdy."
+4070710124,Little Jumeau Plaque Eton,Etc,Monster Piece,True,MONSTER_NAME_156,MONSTER_NAME_156,description_is_name_key,False,
+4010510008,Training Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_NORMAL_06,ITEM_DESC_EQUIP_SHOES_NORMAL_06,description_en,True,"Boots mainly worn for training by pioneers. They look frayed, perhaps due to traces left from training sessions."
+4010110008,Plain Staff,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_NORMAL_22,ITEM_DESC_EQUIP_WEAPON_NORMAL_22,description_key_no_english,False,
+4010220010,Pioneer Metal Armor,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_MAGIC_03,ITEM_DESC_EQUIP_ARMOR_MAGIC_03,description_en,True,"Armor manufactured for pioneers to use conveniently. Manufactured with thick and sturdy steel, it boasts high Defense Power."
+4070710122,Little Jumeau Plaque Rouge,Etc,Monster Piece,True,MONSTER_NAME_155,MONSTER_NAME_155,description_is_name_key,False,
+4010430010,Mystic Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_RARE_04,ITEM_DESC_EQUIP_GLOVE_RARE_04,description_en,True,Gloves that amplify the wearer's powers. It is a strange item whose origins are unknown.
+4070710125,Little Jumeau Plaque Noir,Etc,Monster Piece,True,MONSTER_NAME_86,MONSTER_NAME_86,description_is_name_key,False,
+4010230010,Elite Redingote,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_RARE_06,ITEM_DESC_EQUIP_ARMOR_RARE_06,description_en,True,An armor that focuses on style rather than efficiency. It certainly maximizes the beauty of the wearer.
+4010610008,Gold Pearl Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_NORMAL_03,ITEM_DESC_EQUIP_EARRING_NORMAL_03,description_key_no_english,False,
+4010620009,Beginner Course Complete Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_MAGIC_15,ITEM_DESC_EQUIP_EARRING_MAGIC_15,description_en,True,Earrings given to celebrate completing the beginner course. It is an item with symbolic meaning.
+4010630009,Pilgrim's Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_RARE_14,ITEM_DESC_EQUIP_EARRING_RARE_14,description_en,True,Earrings worn by a pilgrim. They seem to improve the wearer’s sense of judgement.
+4010130010,Elite of de Rivera,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_RARE_21,ITEM_DESC_EQUIP_WEAPON_RARE_21,description_en,True,An orb that awakens free will. It is an weapon that can only be used by those who have faced their true self.
+4010110009,Parrying Dagger,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_MAGIC_07,ITEM_DESC_EQUIP_WEAPON_MAGIC_07,description_en,True,A dagger with a good blade standing. It has a structure that allows it to easily parry the opponent's attack.
+4010720001,Gloria Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_MAGIC_06,ITEM_DESC_EQUIP_NECKLACE_MAGIC_06,description_en,True,A necklace manufactured with high-quality material. Only pioneers who have accomplished great feats may wear this.
+4010340002,Angelus Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_EPIC_06,ITEM_DESC_EQUIP_BELT_EPIC_06,description_en,True,A belt said to have been worn by a great warrior. Lights up the flames of the wearer’s fighting spirit.
+4010240004,Experimental Coat,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_EPIC_05,ITEM_DESC_EQUIP_ARMOR_EPIC_05,description_en,True,"A coat with an experimental design that combines colorful accessories and unconventional decorations. Surprisingly, it is said to be popular among enthusiasts. In addition, it is said that the multiple layers of fabric and accessories have greatly increased the its Defense Power."
+4070710127,Phobitan Rogue,Etc,Monster Piece,True,MONSTER_NAME_159,MONSTER_NAME_159,description_is_name_key,False,
+4010210009,Novice Leather Tunic,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_NORMAL_02,ITEM_DESC_EQUIP_ARMOR_NORMAL_02,description_en,True,A leather tunic that is great for beginners to wear. It is made of light fabric and is comfortable to wear.
+4010320009,Tough Leather Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_MAGIC_17,ITEM_DESC_EQUIP_BELT_MAGIC_17,description_en,True,"A belt made of stylish leather. Manufactured with several layers of thick leather, it is quite sturdy."
+4010140006,Atlas' Strength,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_EPIC_11_1,ITEM_DESC_EQUIP_WEAPON_EPIC_11_1,description_en,True,"A shield imbued with the power of Atlas, the master of the earth. It inherits that strength and boldness and makes it possible to overcome human limitations."
+4010310008,Pioneer Support Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_NORMAL_04,ITEM_DESC_EQUIP_BELT_NORMAL_04,description_en,True,A belt manufactured for Pioneers by the Mainland. Not bad to keep.
+4010120010,Rivera Bracelet,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_MAGIC_21,ITEM_DESC_EQUIP_WEAPON_MAGIC_21,description_key_no_english,False,
+4010310009,Light Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_NORMAL_02,ITEM_DESC_EQUIP_BELT_NORMAL_02,description_en,True,"A belt manufactured with light and thin leather. It fits lightly on the wearer’s legs, making it easy to move while wearing it."
+4070710128,Phobitan Knight,Etc,Monster Piece,True,MONSTER_NAME_160,MONSTER_NAME_160,description_is_name_key,False,
+4070710132,Elite Phobitan Rogue,Etc,Monster Piece,True,MONSTER_NAME_158,MONSTER_NAME_158,description_is_name_key,False,
+4010420001,Experimental Legion Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_MAGIC_08,ITEM_DESC_EQUIP_GLOVE_MAGIC_08,description_en,True,Gloves that were planned to be distributed to the Special Forces Legion. This is a version that has gone through a step of development.
+4010870003,Brilliant Desire,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_COIMBRA_01,ITEM_DESC_EQUIP_RING_COIMBRA_01,description_en,True,A ring manufactured from ornate gold. It makes the wearer's desires shine even brighter.
+4070710137,Fire Komodo,Etc,Monster Piece,True,MONSTER_NAME_164,MONSTER_NAME_164,description_is_name_key,False,
+4010710008,Brass Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_NORMAL_02,ITEM_DESC_EQUIP_NECKLACE_NORMAL_02,description_en,True,"A necklace manufactured with brass. It’s plain, but that means it can be worn without any pressure."
+4010710007,Round Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_NORMAL_05,ITEM_DESC_EQUIP_NECKLACE_NORMAL_05,description_key_no_english,False,
+4010720009,Eccentric Necklace of Nomadic Merchant,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_MAGIC_12,ITEM_DESC_EQUIP_NECKLACE_MAGIC_12,description_en,True,A necklace that a nomadic merchant had difficulty obtaining. It’s popular among enthusiasts due to its unique design.
+4010820009,Elite Magic Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_MAGIC_01,ITEM_DESC_EQUIP_RING_MAGIC_01,description_en,True,A ring with improved performance through magical processing. Helps the wearer fight more easily.
+4010720010,High Quality Crystal Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_MAGIC_08,ITEM_DESC_EQUIP_NECKLACE_MAGIC_08,description_en,True,A necklace manufactured from glittering crystals. It glitters with a brilliant light.
+4010830010,Cut Clown's Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_RARE_13,ITEM_DESC_EQUIP_RING_RARE_13,description_key_no_english,False,
+4010830009,Enhanced War God's Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_RARE_15,ITEM_DESC_EQUIP_RING_RARE_15,description_en,True,A special ring with the power of the War God sealed inside. The enhanced protection of the War God protects the wearer.
+4010110010,Low-End Orb,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_NORMAL_23,ITEM_DESC_EQUIP_WEAPON_NORMAL_23,description_en,True,An orb distributed to settlers for ease of use. It is an weapon that all settlers would have at least one.
+4010340004,Demoness Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_EPIC_08,ITEM_DESC_EQUIP_BELT_EPIC_08,description_en,True,"A belt said to hold the power of Demons. Withstanding the power makes you a hero, but getting defeated by it will make you fall."
+4070710138,Stone Gargoyle,Etc,Monster Piece,True,MONSTER_NAME_163,MONSTER_NAME_163,description_is_name_key,False,
+4010820010,High Quality Ruby Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_MAGIC_08,ITEM_DESC_EQUIP_RING_MAGIC_08,description_key_no_english,False,
+4010420008,Pioneer Metal Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_MAGIC_04,ITEM_DESC_EQUIP_GLOVE_MAGIC_04,description_en,True,"Metal gloves to aid Pioneers in combat, specially manufactured by the Mainland. Very sturdy."
+4070710141,Elite Stone Gargoyle,Etc,Monster Piece,True,MONSTER_NAME_162,MONSTER_NAME_162,description_is_name_key,False,
+4010610009,White Pearl Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_NORMAL_07,ITEM_DESC_EQUIP_EARRING_NORMAL_07,description_key_no_english,False,
+4010620010,Thunder Lightning Earrings of Nomadic Merchant,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_MAGIC_06,ITEM_DESC_EQUIP_EARRING_MAGIC_06,description_key_no_english,False,
+4010630010,Courage of Argus,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_RARE_08,ITEM_DESC_EQUIP_EARRING_RARE_08,description_en,True,Earrings that contain the bravery of Argus. The wearer inherits that bravery.
+4010730010,Cut Bounty Hunter Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_RARE_05,ITEM_DESC_EQUIP_NECKLACE_RARE_05,description_en,True,A necklace provided by Bounty Hunter. The power it’s imbued with has been processed to make it easier for the wearer to wield.
+4070710139,Lesser Gargoyle,Etc,Monster Piece,True,MONSTER_NAME_167,MONSTER_NAME_167,description_is_name_key,False,
+4070710140,Winged Gargoyle,Etc,Monster Piece,True,MONSTER_NAME_168,MONSTER_NAME_168,description_is_name_key,False,
+4010520001,Beginner Course Complete Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_MAGIC_01,ITEM_DESC_EQUIP_SHOES_MAGIC_01,description_en,True,Boots given to celebrate completing the beginner course. It is an item with symbolic meaning.
+4010710009,Gold Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_NORMAL_01,ITEM_DESC_EQUIP_NECKLACE_NORMAL_01,description_en,True,"A necklace that shines gold. It’s plain, but that means it can be worn without any pressure."
+4010410009,Pioneer Support Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_NORMAL_04,ITEM_DESC_EQUIP_GLOVE_NORMAL_04,description_en,True,Gloves manufactured for Pioneers by the Mainland. Not bad to keep.
+4010510009,Plain Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_NORMAL_08,ITEM_DESC_EQUIP_SHOES_NORMAL_08,description_en,True,"Plain boots that can be found everywhere. Still, they don’t feel too bad on your feet."
+4010440004,Animalis Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_EPIC_05,ITEM_DESC_EQUIP_GLOVE_EPIC_05,description_en,True,"Gloves that embody the power of an animal that exists only in legends. Nothing about them is known, be it their shape or the power they hold."
+4070710143,Elite Lesser Gargoyle,Etc,Monster Piece,True,MONSTER_NAME_166,MONSTER_NAME_166,description_is_name_key,False,
+4070710142,Elite Winged Gargoyle,Etc,Monster Piece,True,MONSTER_NAME_165,MONSTER_NAME_165,description_is_name_key,False,
+4070710145,Demon,Etc,Monster Piece,True,MONSTER_NAME_171,MONSTER_NAME_171,description_is_name_key,False,
+4070710147,Novar,Etc,Monster Piece,True,MONSTER_NAME_88,MONSTER_NAME_88,description_is_name_key,False,
+4010320010,Beginner Course Complete Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_MAGIC_01,ITEM_DESC_EQUIP_BELT_MAGIC_01,description_en,True,A belt given to celebrate completing the beginner course. It is an item with symbolic meaning.
+4010640002,Le Blanc Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_EPIC_05,ITEM_DESC_EQUIP_EARRING_EPIC_05,description_en,True,Earrings manufactured with condensed Dark Power. They allow the wearer to manipulate Dark Power at will.
+4070710148,Elite Demon,Etc,Monster Piece,True,MONSTER_NAME_170,MONSTER_NAME_170,description_is_name_key,False,
+4070710149,Elite Novar,Etc,Monster Piece,True,MONSTER_NAME_89,MONSTER_NAME_89,description_is_name_key,False,
+4020711998,Field Boss Loot Chest,Consumable,Random Box,True,ITEM_NAME_CONS_RANDOM_BOX_4020510998,ITEM_DESC_CONS_RANDOM_BOX_4020510998,description_key_no_english,False,
+4070720005,Phobitan Chieftain,Etc,Monster Piece,True,MONSTER_NAME_146,MONSTER_NAME_146,description_is_name_key,False,
+4070110502,Constellation Chart (The Port of Coimbra),Etc,Material,True,ITEM_NAME_ETC_MATERIAL_PIONEER_02,ITEM_DESC_ETC_MATERIAL_PIONEER_02,description_key_no_english,False,
+4010330006,Clarcana Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_RARE_06,ITEM_DESC_EQUIP_BELT_RARE_06,description_en,True,A neat belt with well-defined angles. It is also the most exquisite armor that only high-ranking Pioneers may wear.
+4010530006,Clarcana Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_RARE_03,ITEM_DESC_EQUIP_SHOES_RARE_03,description_en,True,Neat boots with well-defined angles. They are also the most exquisite armor that only high-ranking Pioneers may wear.
+4010430006,Clarcana Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_RARE_14,ITEM_DESC_EQUIP_GLOVE_RARE_14,description_en,True,Neat gloves with well-defined angles. They are also the most exquisite armor that only high-ranking Pioneers may wear.
+4010230006,Elite Clarcana,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_RARE_09,ITEM_DESC_EQUIP_ARMOR_RARE_09,description_en,True,A neat uniform with well-defined angles. It is also the most exquisite armor that only high-ranking Pioneers may wear.
+4070120003,Ingot,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_INGOT_01,ITEM_DESC_ETC_MATERIAL_INGOT_01,description_en,True,An ingot processed to be used as material. What metal it consists of is unknown.
+4070120002,Satin,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_SATIN_01,ITEM_DESC_ETC_MATERIAL_SATIN_01,description_key_no_english,False,
+4070130502,Constellation Compass (The Port of Coimbra),Etc,Material,True,ITEM_NAME_ETC_MATERIAL_PIONEER_05,ITEM_DESC_ETC_MATERIAL_PIONEER_05,description_en,True,A compass with ornately carved constellations. Material used for enhancing high-grade The Port of Coimbra Pioneering.
+4010810008,Gold Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_NORMAL_03,ITEM_DESC_EQUIP_RING_NORMAL_03,description_en,True,"A ring that shines gold. It’s plain, but that means it can be worn without any pressure."
+4010810009,Ornate Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_NORMAL_07,ITEM_DESC_EQUIP_RING_NORMAL_07,description_key_no_english,False,
+4010620001,Black Volcano Earrings of Nomadic Merchant,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_MAGIC_02,ITEM_DESC_EQUIP_EARRING_MAGIC_02,description_en,True,Earrings that a nomadic merchant had difficulty obtaining. They carry an aura of deep darkness.
+4070710151,Rufus Faux,Etc,Monster Piece,True,MONSTER_NAME_173,MONSTER_NAME_173,description_is_name_key,False,
+4070710154,Elite Rufus Faux,Etc,Monster Piece,True,MONSTER_NAME_172,MONSTER_NAME_172,description_is_name_key,False,
+4070710153,Jumeau Plaque Rouge,Etc,Monster Piece,True,MONSTER_NAME_174,MONSTER_NAME_174,description_is_name_key,False,
+4070720006,Pollux,Etc,Monster Piece,True,MONSTER_NAME_147,MONSTER_NAME_147,description_is_name_key,False,
+4010530009,Evil Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_RARE_09,ITEM_DESC_EQUIP_SHOES_RARE_09,description_en,True,"Boots that had been enhanced as a result to Montoro’s experiments. However, no one knows what side effects they may be hiding..."
+4010430009,Evil Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_RARE_16,ITEM_DESC_EQUIP_GLOVE_RARE_16,description_en,True,"Gloves that had been enhanced as a result to Montoro’s experiments. However, no one knows what side effects they may be hiding..."
+4010630008,Evil Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_RARE_03,ITEM_DESC_EQUIP_EARRING_RARE_03,description_en,True,"Earrings that had been enhanced as a result to Montoro’s experiments. However, no one knows what side effects they may be hiding..."
+4070710155,Visage Rouge,Etc,Monster Piece,True,MONSTER_NAME_90,MONSTER_NAME_90,description_is_name_key,False,
+4070710156,Elite Visage Rouge,Etc,Monster Piece,True,MONSTER_NAME_91,MONSTER_NAME_91,description_is_name_key,False,
+4070710157,Jumeau Plaque Eton,Etc,Monster Piece,True,MONSTER_NAME_175,MONSTER_NAME_175,description_is_name_key,False,
+4070710159,Jumeau Plaque Noir,Etc,Monster Piece,True,MONSTER_NAME_87,MONSTER_NAME_87,description_is_name_key,False,
+4070710158,Visage Noir,Etc,Monster Piece,True,MONSTER_NAME_92,MONSTER_NAME_92,description_is_name_key,False,
+4070710160,Elite Visage Noir,Etc,Monster Piece,True,MONSTER_NAME_93,MONSTER_NAME_93,description_is_name_key,False,
+4020713007,Leon's Rare Material Bundle Box,Consumable,Random Box,True,ITEM_NAME_CONS_RANDOM_BOX_4020713007,ITEM_DESC_CONS_RANDOM_BOX_4020713007,description_en,True,A rare material chest that grants materials needed for crafting. Obtainable in Rion Dungeon.
+4020713104,Leon's Ordinary Blueprint Bundle Box,Consumable,Random Box,True,ITEM_NAME_CONS_RANDOM_BOX_4020713104,ITEM_DESC_CONS_RANDOM_BOX_4020713104,description_en,True,An ordinary blueprint chest that grants materials needed to craft blueprints. Obtainable in Rion Dungeon.
+4010530001,Violet's Shabby Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_RARE_01,ITEM_DESC_EQUIP_SHOES_RARE_01,description_en,True,"Boots that Violet is working on to carry out her vision. Perhaps because she spent longer time on them, they look worn."
+4070710162,Elite Pirate Bandelier,Etc,Monster Piece,True,MONSTER_NAME_133,MONSTER_NAME_133,description_is_name_key,False,
+4010540001,Stalemate Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_EPIC_01,ITEM_DESC_EQUIP_SHOES_EPIC_01,description_en,True,Boots that keep the wearer calm. It helps the wearer make the best judgment in any situation.
+4070720007,Castor,Etc,Monster Piece,True,MONSTER_NAME_148,MONSTER_NAME_148,description_is_name_key,False,
+4010330013,Amoladera Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_RARE_09,ITEM_DESC_EQUIP_BELT_RARE_09,description_en,True,A luxurious belt passed down from ancient times. This belt is rumored to have been worn by a legendary Pioneer. The integrity of the rumor cannot be proved since too much time has passed.
+4010230013,Amoladera Sunset,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_RARE_17,ITEM_DESC_EQUIP_ARMOR_RARE_17,description_en,True,Luxurious armor passed down from ancient times. This attire is rumored to have been worn by a legendary Pioneer. Though the integrity of the rumor cannot be proved since too much time has passed...
+4010730012,Amoladera Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_RARE_02,ITEM_DESC_EQUIP_NECKLACE_RARE_02,description_en,True,A luxurious necklace passed down from ancient times. This item is rumored to have been worn by a legendary Pioneer. Though the integrity of the rumor cannot be proved since too much time has passed...
+4070710163,Elite Pirate Sepuilveda,Etc,Monster Piece,True,MONSTER_NAME_136,MONSTER_NAME_136,description_is_name_key,False,
+4070710164,Elite Pirate Milu,Etc,Monster Piece,True,MONSTER_NAME_138,MONSTER_NAME_138,description_is_name_key,False,
+4010440002,Le Noir Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_EPIC_03,ITEM_DESC_EQUIP_GLOVE_EPIC_03,description_en,True,Gloves manufactured with condensed Dark Power. They allow the wearer to manipulate Dark Power at will.
+4070710166,Elite Boxed Octopus,Etc,Monster Piece,True,MONSTER_NAME_95,MONSTER_NAME_95,description_is_name_key,False,
+4070710165,Elite Kegged Octopus,Etc,Monster Piece,True,MONSTER_NAME_97,MONSTER_NAME_97,description_is_name_key,False,
+4010430001,Violet's Shabby Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_RARE_11,ITEM_DESC_EQUIP_GLOVE_RARE_11,description_en,True,"Gloves that Violet is working on to carry out her vision. Perhaps because she spent longer time on them, they look worn."
+4010840004,Vivace Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_EPIC_03,ITEM_DESC_EQUIP_RING_EPIC_03,description_en,True,A ring that amplifies inner passion even further. Stimulates the wearer's fighting and challenging spirit.
+4070710167,Elite Merman,Etc,Monster Piece,True,MONSTER_NAME_112,MONSTER_NAME_112,description_is_name_key,False,
+4010740001,Bellator Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_EPIC_06,ITEM_DESC_EQUIP_NECKLACE_EPIC_06,description_en,True,A necklace said to have been worn by a great warrior. Grants the wearer great bravery.
+4070710169,Elite Imagnon,Etc,Monster Piece,True,MONSTER_NAME_116,MONSTER_NAME_116,description_is_name_key,False,
+4010540002,Divino's Steel Leather Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_EPIC_02,ITEM_DESC_EQUIP_SHOES_EPIC_02,description_en,True,Boots made by smelting Divino's steel leather. They perfectly protect the wearer’s legs.
+4070710172,Elite King Octopus,Etc,Monster Piece,True,MONSTER_NAME_99,MONSTER_NAME_99,description_is_name_key,False,
+4070710171,Elite Gabi Di Gabi,Etc,Monster Piece,True,MONSTER_NAME_120,MONSTER_NAME_120,description_is_name_key,False,
+4010540004,Nymph Windia Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_EPIC_05,ITEM_DESC_EQUIP_SHOES_EPIC_05,description_en,True,"Boots imbued with the power of the wind. Because they are so light, the wearer’s movements become swifter than if they were barefoot."
+4010770004,Chimera's Greed,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_COIMBRA_02,ITEM_DESC_EQUIP_NECKLACE_COIMBRA_02,description_en,True,Armor imbued with greed of a Chimera. The wearer suffers from its endless greed.
+4070710173,Merman,Etc,Monster Piece,True,MONSTER_NAME_111,MONSTER_NAME_111,description_is_name_key,False,
+4010130003,Elite Staff De Savio,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_RARE_03,ITEM_DESC_EQUIP_WEAPON_RARE_03,description_en,True,Staff that makes the user's will stronger. It is a magic weapon specialized in offensive magic.
+4010640004,Decrescendo Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_EPIC_04,ITEM_DESC_EQUIP_EARRING_EPIC_04,description_key_no_english,False,
+4070710176,Elite Corpse Half Fish Man,Etc,Monster Piece,True,MONSTER_NAME_114,MONSTER_NAME_114,description_is_name_key,False,
+4010740002,Stalemate Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_EPIC_07,ITEM_DESC_EQUIP_NECKLACE_EPIC_07,description_en,True,A necklace that keeps the wearer calm. It helps the wearer make the best judgment in any situation.
+4070710178,Elite Scarlet Claw,Etc,Monster Piece,True,MONSTER_NAME_104,MONSTER_NAME_104,description_is_name_key,False,
+4010270004,Chimera's Protection,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_COIMBRA_02,ITEM_DESC_EQUIP_ARMOR_COIMBRA_02,description_en,True,A belt imbued with the protection of a Chimera. The wearer can protect themselves from danger under the protection of the Chimera.
+4070710181,Elite Dread Anchor,Etc,Monster Piece,True,MONSTER_NAME_109,MONSTER_NAME_109,description_is_name_key,False,
+4010230001,White Consolidar,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_RARE_16,ITEM_DESC_EQUIP_ARMOR_RARE_16,description_en,True,A formal attire with an elegant and dignified style. It feels as though you automatically straighten your back and walk with your head held high upon wearing this.
+4070710179,Elite Nojiyar,Etc,Monster Piece,True,MONSTER_NAME_130,MONSTER_NAME_130,description_is_name_key,False,
+4010740004,Vivace Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_EPIC_03,ITEM_DESC_EQUIP_NECKLACE_EPIC_03,description_en,True,A necklace that amplifies inner passion even further. Stimulates the wearer's fighting and challenging spirit.
+4070711373,Wolf,Etc,Monster Piece,True,MONSTER_NAME_9,MONSTER_NAME_9,description_is_name_key,False,
+4010340006,Le Noir Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_EPIC_05,ITEM_DESC_EQUIP_BELT_EPIC_05,description_en,True,A belt manufactured with condensed Dark Power. They allow the wearer to manipulate Dark Power at will.
+4070710236,Doggy Panzer,Etc,Monster Piece,True,MONSTER_NAME_202,MONSTER_NAME_202,description_is_name_key,False,
+4070710182,Elite Abyss Claw,Etc,Monster Piece,True,MONSTER_NAME_106,MONSTER_NAME_106,description_is_name_key,False,
+4070711374,Jacquin Komodo,Etc,Monster Piece,True,MONSTER_NAME_82,MONSTER_NAME_82,description_is_name_key,False,
+4010440006,Despacito Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_EPIC_09,ITEM_DESC_EQUIP_GLOVE_EPIC_09,description_en,True,Mystical gloves that calm the mind. They lead the wearer to the right path.
+4010870002,Andre's Lesson,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_REBOLDOEUX_02,ITEM_DESC_EQUIP_RING_REBOLDOEUX_02,description_en,True,"A ring imbued with the lesson of the renowned designer Andre.
+The wearer might gain an understanding of Andre’s lesson."
+4070720008,Merman Chieftain,Etc,Monster Piece,True,MONSTER_NAME_239,MONSTER_NAME_239,description_is_name_key,False,
+4070130003,Shiny Verdant Shard,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_SHINY_CRYSTAL,ITEM_DESC_ETC_MATERIAL_SHINY_CRYSTAL,description_en,True,A crystal that shines with a mysterious color. It looks like it can be used as Material for various items.
+4070130001,Aidanium Piece,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_AIDANIUM_01,ITEM_DESC_ETC_MATERIAL_AIDANIUM_01,description_en,True,"A piece of Aidanium, a gemstone discovered in the New Continent. It looks suitable to be used as material."
+4010330015,Gracie Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_RARE_02,ITEM_DESC_EQUIP_BELT_RARE_02,description_en,True,"A belt of blessing bestowed directly by the church. Wherever the wearer goes, God's grace will follow."
+4010530016,Gracie Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_RARE_05,ITEM_DESC_EQUIP_SHOES_RARE_05,description_en,True,"Boots of blessing bestowed directly by the church. Wherever the wearer goes, God's grace will follow."
+4010430016,Gracie Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_RARE_09,ITEM_DESC_EQUIP_GLOVE_RARE_09,description_en,True,"Gloves of blessing bestowed directly by the church. Wherever the wearer goes, God's grace will follow."
+4010230016,Graciegote,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_RARE_07,ITEM_DESC_EQUIP_ARMOR_RARE_07,description_en,True,"A coat of blessing bestowed directly by the church. Wherever the wearer goes, God's grace will follow."
+4051510001,Stance Book,Resource,Stance Unlock Item,True,ITEM_NAME_RESO_STANCE_UNRESTRICTION_ITEM_4051410001,ITEM_DESC_RESO_STANCE_UNRESTRICTION_ITEM_4051410001,description_key_no_english,False,
+4020710351,Stance Book Chest (Scout),Consumable,Random Box,False,,,missing_item_table_row,False,
+4070710237,Doggy Bomber,Etc,Monster Piece,True,MONSTER_NAME_203,MONSTER_NAME_203,description_is_name_key,False,
+4010110011,Light Polearm,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_NORMAL_06,ITEM_DESC_EQUIP_WEAPON_NORMAL_06,description_key_no_english,False,
+4010540006,Decrescendo Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_EPIC_08,ITEM_DESC_EQUIP_SHOES_EPIC_08,description_en,True,Boots of stability that calm evil hearts. Calms and purifies the chaos within.
+4010330001,Belt of Strong Contract,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_RARE_01,ITEM_DESC_EQUIP_BELT_RARE_01,description_en,True,A belt that grants the wearer tough power. It forms a soul contract with the wearer.
+4070710184,Elite Fajiyar,Etc,Monster Piece,True,MONSTER_NAME_127,MONSTER_NAME_127,description_is_name_key,False,
+4010670004,Chimera's Charge,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_COIMBRA_02,ITEM_DESC_EQUIP_EARRING_COIMBRA_02,description_en,True,Armor imbued with the power of a charging Chimera. The wearer will lose all fear as they charge into the front lines.
+4070711349,Rion Black Bear,Etc,Monster Piece,True,MONSTER_NAME_252,MONSTER_NAME_252,description_is_name_key,False,
+4070711351,Elite Jacquin Komodo,Etc,Monster Piece,True,MONSTER_NAME_253,MONSTER_NAME_253,description_is_name_key,False,
+4070710186,Elite Zabi Di Gabi,Etc,Monster Piece,True,MONSTER_NAME_125,MONSTER_NAME_125,description_is_name_key,False,
+4070710202,Ice Skeleton,Etc,Monster Piece,True,MONSTER_NAME_139,MONSTER_NAME_139,description_is_name_key,False,
+4010620012,High Quality Crystal Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_MAGIC_14,ITEM_DESC_EQUIP_EARRING_MAGIC_14,description_en,True,Earring manufactured from glittering crystals. It glitters with a brilliant light.
+4010110012,Low-end Rifle,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_NORMAL_05,ITEM_DESC_EQUIP_WEAPON_NORMAL_05,description_en,True,A shotgun distributed to settlers for ease of use. It is an weapon that Anyone settlers have at least one.
+4010110013,Practice Staff,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_NORMAL_11,ITEM_DESC_EQUIP_WEAPON_NORMAL_11,description_en,True,"A staff mainly used by pioneers during training. It is very worn, probably due to traces of training."
+4010910001,Black Half-Cape,Equipment,Artifact,False,,,missing_item_table_row,False,
+4010210011,Low-end Metal Armor,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_NORMAL_11,ITEM_DESC_EQUIP_ARMOR_NORMAL_11,description_en,True,Metal armor distributed to pioneers for ease of use. Any settler should have one.
+4010510011,Shabby Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_NORMAL_11,ITEM_DESC_EQUIP_SHOES_NORMAL_11,description_key_no_english,False,
+4010720012,Experimental Magic Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_MAGIC_02,ITEM_DESC_EQUIP_NECKLACE_MAGIC_02,description_en,True,"A necklace with improved performance through magical processing. Although it is still in the experimental stage, the effect is still excellent."
+4070710192,Stoneshell Turtle,Etc,Monster Piece,True,MONSTER_NAME_101,MONSTER_NAME_101,description_is_name_key,False,
+4070711352,Turrydog,Etc,Monster Piece,True,MONSTER_NAME_250062,MONSTER_NAME_250062,description_is_name_key,False,
+4010570002,Andre’s Talent,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_REBOLDOEUX_02,ITEM_DESC_EQUIP_SHOES_REBOLDOEUX_02,description_en,True,Gloves that highlight the talents of the renowned designer Andre. The wearer might inherit Andre’s talents.
+4070710187,Elite Dumagnon,Etc,Monster Piece,True,MONSTER_NAME_118,MONSTER_NAME_118,description_is_name_key,False,
+4070711354,Flame Cockatrice,Etc,Monster Piece,True,MONSTER_NAME_255,MONSTER_NAME_255,description_is_name_key,False,
+4010370002,Andre's Experience,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_REBOLDOEUX_02,ITEM_DESC_EQUIP_BELT_REBOLDOEUX_02,description_en,True,A sword imbued with the experience of the renowned designer Andre. The wielder might inherit Andre’s practical experience.
+4070710205,Freezing Zebra Eater,Etc,Monster Piece,True,MONSTER_NAME_179,MONSTER_NAME_179,description_is_name_key,False,
+4010520012,Gloria Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_MAGIC_05,ITEM_DESC_EQUIP_SHOES_MAGIC_05,description_en,True,Boots manufactured with high-quality material. Only pioneers who have accomplished great feats may wear this.
+4010310011,Old Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_NORMAL_12,ITEM_DESC_EQUIP_BELT_NORMAL_12,description_en,True,"An old belt that show signs of age. Still, it’s better than nothing."
+4010410011,Sturdy Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_NORMAL_09,ITEM_DESC_EQUIP_GLOVE_NORMAL_09,description_key_no_english,False,
+4070711355,Ice Cockatrice,Etc,Monster Piece,True,MONSTER_NAME_256,MONSTER_NAME_256,description_is_name_key,False,
+4010140011,Dullahan Claymore,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_EPIC_10,ITEM_DESC_EQUIP_WEAPON_EPIC_10,description_en,True,A sword filled with the souls of knights who ended their lives on the battlefield. Anyone who obtains this weapon will want to continue fighting until their life expires.
+4070711353,Lightning Cockatrice,Etc,Monster Piece,True,MONSTER_NAME_254,MONSTER_NAME_254,description_is_name_key,False,
+4070720009,Nojiyar Captain,Etc,Monster Piece,True,MONSTER_NAME_131,MONSTER_NAME_131,description_is_name_key,False,
+4010230017,Ancient Ruler's Plate,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_RARE_04,ITEM_DESC_EQUIP_ARMOR_RARE_04,description_en,True,Armor said to have been used by an ancient ruler. It is said that the owner of these gloves had power beyond human.
+4010630014,Ancient Ruler’s Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_RARE_07,ITEM_DESC_EQUIP_EARRING_RARE_07,description_en,True,Earrings said to have been used by an ancient ruler. It is said that the owner of these gloves had power beyond human.
+4010430017,Ancient Ruler’s Earrings,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_RARE_07,ITEM_DESC_EQUIP_GLOVE_RARE_07,description_en,True,Gloves said to have been used by an ancient ruler. It is said that the owner of these gloves had power beyond human.
+4070710189,Self-Propelled Turtle,Etc,Monster Piece,True,MONSTER_NAME_77,MONSTER_NAME_77,description_is_name_key,False,
+4070711357,Crying Croc,Etc,Monster Piece,True,MONSTER_NAME_257,MONSTER_NAME_257,description_is_name_key,False,
+4070711356,Elite Lightning Cockatrice,Etc,Monster Piece,True,MONSTER_NAME_261,MONSTER_NAME_261,description_is_name_key,False,
+4070710204,Gabi Di Ice,Etc,Monster Piece,True,MONSTER_NAME_122,MONSTER_NAME_122,description_is_name_key,False,
+4070710206,Steel Anchor,Etc,Monster Piece,True,MONSTER_NAME_110,MONSTER_NAME_110,description_is_name_key,False,
+4070710190,Corrupted Stoneshell Turtle,Etc,Monster Piece,True,MONSTER_NAME_102,MONSTER_NAME_102,description_is_name_key,False,
+4010320012,Experimental Magic Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_MAGIC_03,ITEM_DESC_EQUIP_BELT_MAGIC_03,description_en,True,"A belt with improved performance through magical processing. Although it is still in the experimental stage, the effect is still excellent."
+4010820001,Pioneer Magic Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_MAGIC_03,ITEM_DESC_EQUIP_RING_MAGIC_03,description_en,True,A ring whose performance has been improved through magical processing. It was specially manufactured by the Mainland for pioneers to aid in combat.
+4010110014,Low-end Drum,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_NORMAL_24,ITEM_DESC_EQUIP_WEAPON_NORMAL_24,description_en,True,A drum distributed to settlers for ease of use. It is an weapon that all settlers would have at least one.
+4010230011,Crimal Metallic Suit,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_RARE_03,ITEM_DESC_EQUIP_ARMOR_RARE_03,description_en,True,"An improved metal suit designed to be easier to move in compared to regular metal armor. Of course, it doesn’t miss out on Defense Power."
+4010740006,Checkmate Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_EPIC_01,ITEM_DESC_EQUIP_NECKLACE_EPIC_01,description_en,True,A necklace that keeps the wearer collected. It helps the wearer make the best judgment in any situation.
+4010220013,Alegrias,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_MAGIC_13,ITEM_DESC_EQUIP_ARMOR_MAGIC_13,description_en,True,"A formal attire manufactured with fancy, high-quality fabric. Its stylishness helps the wearer stay glamorous and stylish even in combat."
+4010710012,Diamond Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_NORMAL_06,ITEM_DESC_EQUIP_NECKLACE_NORMAL_06,description_key_no_english,False,
+4010610012,Yellow Square Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_NORMAL_08,ITEM_DESC_EQUIP_EARRING_NORMAL_08,description_key_no_english,False,
+4010330011,Elite Bristia Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_RARE_13,ITEM_DESC_EQUIP_BELT_RARE_13,description_en,True,"A belt worn by the Bristia army during the Three Years' War. Not only is it sturdy, but it also has great historical value."
+4010530011,Mystic Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_RARE_04,ITEM_DESC_EQUIP_SHOES_RARE_04,description_en,True,Boots that amplify the wearer's powers. It is a strange item whose origins are unknown.
+4010140014,Ghost Supporter Book,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_EPIC_22,ITEM_DESC_EQUIP_WEAPON_EPIC_22,description_en,True,"A drum filled with the souls of knights who ended their lives on the battlefield. Only by resisting the whispers of the soul, you can handle this drum."
+4070710207,Escudo Peche,Etc,Monster Piece,True,MONSTER_NAME_149,MONSTER_NAME_149,description_is_name_key,False,
+4010210013,Shabby Leather Armor,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_NORMAL_07,ITEM_DESC_EQUIP_ARMOR_NORMAL_07,description_key_no_english,False,
+4010310013,Sturdy Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_NORMAL_09,ITEM_DESC_EQUIP_BELT_NORMAL_09,description_key_no_english,False,
+4010120012,Battle Crossbow,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_MAGIC_14,ITEM_DESC_EQUIP_WEAPON_MAGIC_14,description_en,True,Light and sturdy crossbow. Helps attack in agile on the battlefield.
+4010630011,Charisma of Reydeavaricia,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_RARE_11,ITEM_DESC_EQUIP_EARRING_RARE_11,description_en,True,Earrings that embody the ungovernable charisma of the Reydeavaricia. It emanates charisma.
+4010220011,Amoladera Leather Armor,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_MAGIC_07,ITEM_DESC_EQUIP_ARMOR_MAGIC_07,description_en,True,"Leather armor manufactured with high-quality leather. Because it was manufactured with expensive leather, it does not wear easily."
+4010320011,Elite Magic Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_MAGIC_02,ITEM_DESC_EQUIP_BELT_MAGIC_02,description_en,True,A belt with improved performance through magical processing. Helps the wearer fight more easily.
+4010140013,Bloody Divine Staff,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_EPIC_03_02,ITEM_DESC_EQUIP_WEAPON_EPIC_03_02,description_en,True,"A staff that possessed divine power, but is now stained bloody red. If you become too greedy, you will become part of this staff and be absorbed."
+4070711359,Grassland Plain Phobitan,Etc,Monster Piece,True,MONSTER_NAME_259,MONSTER_NAME_259,description_is_name_key,False,
+4070711376,Rhesus Gargoyle,Etc,Monster Piece,True,MONSTER_NAME_258,MONSTER_NAME_258,description_is_name_key,False,
+4070710208,Skeleton Soldier,Etc,Monster Piece,True,MONSTER_NAME_144,MONSTER_NAME_144,description_is_name_key,False,
+4010810011,Circular Silver Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_NORMAL_09,ITEM_DESC_EQUIP_RING_NORMAL_09,description_en,True,"A circular ring that shines silver. It’s plain, but that means it can be worn without any pressure."
+4010630013,Divine Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_RARE_13,ITEM_DESC_EQUIP_EARRING_RARE_13,description_en,True,"Earrings that hold divine power. Manufactured with armonium, which has maintained its holy powers even after becoming corrupted by abyssal powers."
+4010820012,Chosen Ring of Nomadic Merchant,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_MAGIC_13,ITEM_DESC_EQUIP_RING_MAGIC_13,description_en,True,A ring that a nomadic merchant had difficulty obtaining. It is said that it is an item that the nomadic merchant specially cherishes.
+4010720013,Exquisite Necklace of Nomadic Merchant,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_MAGIC_10,ITEM_DESC_EQUIP_NECKLACE_MAGIC_10,description_en,True,A necklace that a nomadic merchant had difficulty obtaining. It was manufactured with the utmost care to even the smallest detail.
+4010640006,Stalemate Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_EPIC_01,ITEM_DESC_EQUIP_EARRING_EPIC_01,description_en,True,Earrings that keep the wearer calm. It helps the wearer make the best judgment in any situation.
+4070720020,Big Cockatrice,Etc,Monster Piece,True,MONSTER_NAME_220020,MONSTER_NAME_220020,description_is_name_key,False,
+4070110501,Constellation Map (Cite de Reboldoeux),Etc,Material,True,ITEM_NAME_ETC_MATERIAL_PIONEER_01,ITEM_DESC_ETC_MATERIAL_PIONEER_01,description_key_no_english,False,
+4070720019,Captain Scharffenberger,Etc,Monster Piece,True,MONSTER_NAME_247,MONSTER_NAME_247,description_is_name_key,False,
+4010330018,Basket Hilt Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_RARE_03,ITEM_DESC_EQUIP_BELT_RARE_03,description_en,True,A belt blessed with light. It is an item that can only be worn by the purest of people who have not committed any sins.
+4010230018,Basket Hilt Coat,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_RARE_13,ITEM_DESC_EQUIP_ARMOR_RARE_13,description_en,True,A coat blessed with light. It is an item that can only be worn by the purest of people who have not committed any sins.
+4010130013,Elite Staff De Perito,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_RARE_04,ITEM_DESC_EQUIP_WEAPON_RARE_04,description_en,True,A staff that keeps unstable magical power stable. Inner peace will be with you.
+4070710212,Elite Skeleton Soldier,Etc,Monster Piece,True,MONSTER_NAME_180,MONSTER_NAME_180,description_is_name_key,False,
+4010520011,Experimental Magic Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_MAGIC_03,ITEM_DESC_EQUIP_SHOES_MAGIC_03,description_en,True,"Boots with improved performance through magical processing. Although they are still in the experimental stage, the effect is still excellent."
+4010510013,Sturdy Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_NORMAL_09,ITEM_DESC_EQUIP_SHOES_NORMAL_09,description_key_no_english,False,
+4010610011,Thick Ring Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_NORMAL_04,ITEM_DESC_EQUIP_EARRING_NORMAL_04,description_en,True,Earrings shaped like thick rings. They’re a popular item.
+4010630001,Will of Argus,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_RARE_04,ITEM_DESC_EQUIP_EARRING_RARE_04,description_en,True,Earrings that contain the will of Argus. The wearer inherits that will.
+4070720010,Fajiyar Captain,Etc,Monster Piece,True,MONSTER_NAME_128,MONSTER_NAME_128,description_is_name_key,False,
+4010330017,Belt of Amplified Contract,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_RARE_07,ITEM_DESC_EQUIP_BELT_RARE_07,description_en,True,A belt that grants the wearer amplified power. It forms a soul contract with the wearer.
+4010530017,Boots of Amplified Contract,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_RARE_02,ITEM_DESC_EQUIP_SHOES_RARE_02,description_en,True,Boots that grant the wearer amplified power. They form a soul contract with the wearer.
+4010730015,Necklace of Amplified Contract,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_RARE_11,ITEM_DESC_EQUIP_NECKLACE_RARE_11,description_en,True,A necklace that grants the wearer amplified power. Forms a soul contract with the wearer.
+4070710209,Skeleton Mage,Etc,Monster Piece,True,MONSTER_NAME_140,MONSTER_NAME_140,description_is_name_key,False,
+4070710191,Steel Self-Propelled Turtle,Etc,Monster Piece,True,MONSTER_NAME_78,MONSTER_NAME_78,description_is_name_key,False,
+4010420014,Charming Gloves of Nomadic Merchant,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_MAGIC_11,ITEM_DESC_EQUIP_GLOVE_MAGIC_11,description_en,True,Gloves that a nomadic merchant had difficulty obtaining. They are a very popular item due to their sophisticated design.
+4010430011,Gloves of Ancient Magician,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_RARE_06,ITEM_DESC_EQUIP_GLOVE_RARE_06,description_en,True,Gloves of a rumored magician who had been active since ancient times. The wearer will gain agility and dexterity beyond imagination.
+4010120013,Staff De Savio,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_MAGIC_04,ITEM_DESC_EQUIP_WEAPON_MAGIC_04,description_en,True,A staff that assists you in using magic efficiently. It boasts stable power.
+4010840006,Le Noir Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_EPIC_04,ITEM_DESC_EQUIP_RING_EPIC_04,description_en,True,A ring crafted with condensed Dark Power. They allow the wearer to manipulate Dark Power at will.
+4020110003,Large HP Potion,Consumable,HP Potion,True,ITEM_NAME_CONS_POTION_4020110003,ITEM_DESC_CONS_POTION_4020110003,description_key_no_english,False,
+4020713008,Leon's Precious Materials Bundle Box,Consumable,Random Box,True,ITEM_NAME_CONS_RANDOM_BOX_4020713008,ITEM_DESC_CONS_RANDOM_BOX_4020713008,description_en,True,A precious material chest that grants materials needed for crafting. Obtainable in Rion Dungeon.
+4010810012,Brass Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_NORMAL_10,ITEM_DESC_EQUIP_RING_NORMAL_10,description_en,True,"A ring that shines brazen. It’s plain, but that means it can be worn without any pressure."
+4010110015,Plain Bracelet,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_NORMAL_25,ITEM_DESC_EQUIP_WEAPON_NORMAL_25,description_key_no_english,False,
+4010730001,Bounty Hunter Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_RARE_03,ITEM_DESC_EQUIP_NECKLACE_RARE_03,description_en,True,A necklace provided by Bounty Hunter. It’s enchanted with a special magic that enhances the wearer’s power.
+4010720015,Elite Magic Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_MAGIC_01,ITEM_DESC_EQUIP_NECKLACE_MAGIC_01,description_en,True,A necklace with improved performance through magical processing. Helps the wearer fight more easily.
+4010820013,Victoria Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_MAGIC_05,ITEM_DESC_EQUIP_RING_MAGIC_05,description_en,True,A ring manufactured with high-quality material. A master craftsman made it step by step with a wish for victory.
+4070110701,Normal Page Promotion Scroll Piece,Etc,Material,False,,,missing_item_table_row,False,
+4070110702,Recruit Page Promotion Scroll Piece,Etc,Material,False,,,missing_item_table_row,False,
+4070110703,Scout Page Promotion Scroll Piece,Etc,Material,False,,,missing_item_table_row,False,
+4010410013,Shabby Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_NORMAL_11,ITEM_DESC_EQUIP_GLOVE_NORMAL_11,description_key_no_english,False,
+4010730013,Violet’s Cut Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_RARE_10,ITEM_DESC_EQUIP_NECKLACE_RARE_10,description_en,True,"A necklace that Violet is working on to carry out her vision. Perhaps because of the painstaking workmanship, it holds a somewhat stable power."
+4010420012,Marina Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_MAGIC_07,ITEM_DESC_EQUIP_GLOVE_MAGIC_07,description_en,True,Customized gloves manufactured to fit the wearer. It’s a stable fit thanks to its design that wraps around the wearer’s wrists.
+4010420013,Sturdy Gloves of Nomadic Merchant,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_MAGIC_09,ITEM_DESC_EQUIP_GLOVE_MAGIC_09,description_en,True,"Gloves that a nomadic merchant had difficulty obtaining. Perhaps because they are made of high-quality leather, they are tough and sturdy."
+4010130012,Elite El Loco,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_RARE_09,ITEM_DESC_EQUIP_WEAPON_RARE_09,description_en,True,A crossbow with the power of the sun. It is said that there is the power to guide the owner to the right place no matter where you are.
+4070710210,Skeleton Defender,Etc,Monster Piece,True,MONSTER_NAME_142,MONSTER_NAME_142,description_is_name_key,False,
+4010420011,Elite Magic Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_MAGIC_02,ITEM_DESC_EQUIP_GLOVE_MAGIC_02,description_en,True,Gloves with improved performance through magical processing. Helps the wearer fight more easily.
+4010710011,Golden Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_NORMAL_07,ITEM_DESC_EQUIP_NECKLACE_NORMAL_07,description_key_no_english,False,
+4010470005,Beautiful Illusion,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_AUCH_01,ITEM_DESC_EQUIP_GLOVE_AUCH_01,description_en,True,A necklace imbued with the beautiful illusion of a doctor. It shows the wearer an illusion of their most beautiful memories.
+4070710220,Dandelion Pond Monkey,Etc,Monster Piece,True,MONSTER_NAME_191,MONSTER_NAME_191,description_is_name_key,False,
+4010830001,Shabby Bounty Hunter Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_RARE_04,ITEM_DESC_EQUIP_RING_RARE_04,description_key_no_english,False,
+4010820015,Experimental Magic Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_MAGIC_02,ITEM_DESC_EQUIP_RING_MAGIC_02,description_en,True,"A ring with improved performance through magical processing. Although it is still in the experimental stage, the effect is still excellent."
+4010120015,Orb of Fighting Spirit,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_MAGIC_22,ITEM_DESC_EQUIP_WEAPON_MAGIC_22,description_en,True,"An orb imbued with magical power that awakens the user's fighting spirit. If you wear it, your courage may rise."
+4010430014,Bounty Hunter Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_RARE_12,ITEM_DESC_EQUIP_GLOVE_RARE_12,description_en,True,"Gloves provided by Bounty Hunter. They were enchanted with a special magic, making them always look as good as new."
+4010220014,Elite Long Coat,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_MAGIC_17,ITEM_DESC_EQUIP_ARMOR_MAGIC_17,description_en,True,A long coat manufactured with high-quality material. Only pioneers who have accomplished great feats may wear this.
+4010520013,Pioneer Support Magic Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_MAGIC_06,ITEM_DESC_EQUIP_SHOES_MAGIC_06,description_en,True,Boots with improved performance through magical processing. They’re an item distributed to pioneers.
+4010140015,Call of Chaos,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_EPIC_23,ITEM_DESC_EQUIP_WEAPON_EPIC_23,description_en,True,An orb that condenses the power leaking out of chaos. You’d better not seek to know more about this power.
+4070710213,Elite Skeleton Defender,Etc,Monster Piece,True,MONSTER_NAME_181,MONSTER_NAME_181,description_is_name_key,False,
+4010430012,Gloves of Pledge,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_RARE_03,ITEM_DESC_EQUIP_GLOVE_RARE_03,description_en,True,"Gloves with a mysterious aura. It is said that the gloves will resonate with the wearer’s soul, allowing them to move as one."
+4010830012,Violet’s Cut Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_RARE_09,ITEM_DESC_EQUIP_RING_RARE_09,description_en,True,"A ring that Violet is working on to carry out her vision. Perhaps because of the painstaking workmanship, it holds a somewhat stable power."
+4010320014,Belt of Magician,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_MAGIC_05,ITEM_DESC_EQUIP_BELT_MAGIC_05,description_en,True,A belt that had once been used by a magician. It feels as though your charm improves upon wearing it.
+4010520015,Eccentric Boots of Nomadic Merchant,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_MAGIC_11,ITEM_DESC_EQUIP_SHOES_MAGIC_11,description_en,True,Boots that a nomadic merchant had difficulty obtaining. They are a very popular item due to their unique design.
+4070710211,Skeleton Attacker,Etc,Monster Piece,True,MONSTER_NAME_143,MONSTER_NAME_143,description_is_name_key,False,
+4070720011,Balanche,Etc,Monster Piece,True,MONSTER_NAME_240,MONSTER_NAME_240,description_is_name_key,False,
+4010530018,Bahamar Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_RARE_11,ITEM_DESC_EQUIP_SHOES_RARE_11,description_en,True,Boots that carry the mysterious air of Bahamar. The wearer will discover the secrets hidden in Bahamar and the truth beyond.
+4010430018,Bahamar Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_RARE_01,ITEM_DESC_EQUIP_GLOVE_RARE_01,description_en,True,Gloves that carry the mysterious air of Bahamar. The wearer will discover the secrets hidden in Bahamar and the truth beyond.
+4010830014,Bahamar Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_RARE_11,ITEM_DESC_EQUIP_RING_RARE_11,description_en,True,A ring that carries the mysterious air of Bahamar. The wearer will discover the secrets hidden in Bahamar and the truth beyond.
+4070710226,Elite Dandelion Pond Monkey,Etc,Monster Piece,True,MONSTER_NAME_196,MONSTER_NAME_196,description_is_name_key,False,
+4070710227,Elite Dynamiter,Etc,Monster Piece,True,MONSTER_NAME_197,MONSTER_NAME_197,description_is_name_key,False,
+4070710214,Elite Skeleton Attacker,Etc,Monster Piece,True,MONSTER_NAME_182,MONSTER_NAME_182,description_is_name_key,False,
+4070710243,Hammer Picker,Etc,Monster Piece,True,MONSTER_NAME_207,MONSTER_NAME_207,description_is_name_key,False,
+4010230014,White Croma Coat,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_RARE_12,ITEM_DESC_EQUIP_ARMOR_RARE_12,description_en,True,"A coat imbued with the pure, innocent power. Only those with an unspoiled and pure heart can wear this coat."
+4010620013,Pioneer Magic Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_MAGIC_09,ITEM_DESC_EQUIP_EARRING_MAGIC_09,description_en,True,Earring whose performance has been improved through magical processing. They were specially manufactured by the Mainland for pioneers to aid in combat.
+4010670005,Rampaging Illusion,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_AUCH_01,ITEM_DESC_EQUIP_EARRING_AUCH_01,description_en,True,Boots imbued with the rampaging illusions of a doctor. It will take a lot of power and effort to wield this illusion.
+4070710241,Smashshipper,Etc,Monster Piece,True,MONSTER_NAME_205,MONSTER_NAME_205,description_is_name_key,False,
+4070711404,Cursed Undead Gunner,Etc,Monster Piece,True,MONSTER_NAME_263,MONSTER_NAME_263,description_is_name_key,False,
+4070711403,Cursed Undead Soldier,Etc,Monster Piece,True,MONSTER_NAME_262,MONSTER_NAME_262,description_is_name_key,False,
+4070710244,Elite Hammer Picker,Etc,Monster Piece,True,MONSTER_NAME_208,MONSTER_NAME_208,description_is_name_key,False,
+4070710242,Elite Smashshipper,Etc,Monster Piece,True,MONSTER_NAME_206,MONSTER_NAME_206,description_is_name_key,False,
+4010420016,Elite Hard Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_MAGIC_14,ITEM_DESC_EQUIP_GLOVE_MAGIC_14,description_en,True,Gloves manufactured with very thick and sturdy leather. Reliable when it comes to protecting the wearer’s hands.
+4010140004,Experimental Lute,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_EPIC_04,ITEM_DESC_EQUIP_WEAPON_EPIC_04,description_en,True,"A lute that combines extravagant decorations and unconventional tones, a very bold attempt. It is said to be sold at a high price due to its great hot among enthusiasts."
+4070710247,Gehcos,Etc,Monster Piece,True,MONSTER_NAME_210,MONSTER_NAME_210,description_is_name_key,False,
+4010570005,Violent Illusion,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_AUCH_01,ITEM_DESC_EQUIP_SHOES_AUCH_01,description_en,True,Gloves imbued with the violent illusions of a doctor. The wearer must remain focused to avoid being controlled by the illusion.
+4070410101,Ether,Etc,Miscellaneous Item,True,ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410101,ITEM_DESC_ETC_MISCELLANEOUS_ITEM_4070410101,description_en,True,You can get it by killing monsters that roam the Land of the Dead at dusk and night.
+4010170006,Wrath of the Dead,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_LOSTOLDOS_01,ITEM_DESC_EQUIP_WEAPON_LOSTOLDOS_01,description_en,True,A dagger filled with the wrath of the dead wandering the earth. Its owner may fight using the wrath as a mainspring.
+4010670006,Binge of the Dead,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_LOSTOLDOS_01,ITEM_DESC_EQUIP_EARRING_LOSTOLDOS_01,description_en,True,"An earring imbued the incantation of the dead wandering the earth. When you wear it, your soul resonates with him."
+4010770006,Memory of the Dead,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_LOSTOLDOS_01,ITEM_DESC_EQUIP_NECKLACE_LOSTOLDOS_01,description_en,True,"A Necklace filled with the memories of the dead wandering the earth. When you wear it, you will inherit his memories."
+4010870006,Remains of the Dead,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_LOSTOLDOS_01,ITEM_DESC_EQUIP_RING_LOSTOLDOS_01,description_en,True,"A Ring that is a keepsake of the dead wandering the earth. When you wear it, you may feel somehow sad."
+4010370006,Curse of the Dead,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_LOSTOLDOS_01,ITEM_DESC_EQUIP_BELT_LOSTOLDOS_01,description_en,True,"A belt containing the curse of the dead wandering the earth. When you wear it, you may obtain his cursed power."
+4010270006,Soul of the Dead,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_LOSTOLDOS_01,ITEM_DESC_EQUIP_ARMOR_LOSTOLDOS_01,description_en,True,"An armor containing the vengeful spirit of the dead wandering the earth. When you wear it, you may feel his earnestness."
+4010570006,Steps of the Dead,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_LOSTOLDOS_01,ITEM_DESC_EQUIP_SHOES_LOSTOLDOS_01,description_en,True,"Boots symbolizing the steps of the dead wandering the earth. When you wear it, you can feel every single step he has taken."
+4010470006,Touch of the Dead,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_LOSTOLDOS_01,ITEM_DESC_EQUIP_GLOVE_LOSTOLDOS_01,description_en,True,"Gloves that feel the touch of the dead wandering the earth. When you wear it, you can move smoothly following his touch."
+4070710251,Elite Gehcos,Etc,Monster Piece,True,MONSTER_NAME_214,MONSTER_NAME_214,description_is_name_key,False,
+4010620015,Victoria Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_MAGIC_11,ITEM_DESC_EQUIP_EARRING_MAGIC_11,description_en,True,Earrings manufactured with high-quality material. A master craftsman made them step by step with a wish for victory.
+4070710248,Haunted Candle,Etc,Monster Piece,True,MONSTER_NAME_211,MONSTER_NAME_211,description_is_name_key,False,
+4070711405,Muertos La Fighter,Etc,Monster Piece,True,MONSTER_NAME_264,MONSTER_NAME_264,description_is_name_key,False,
+4070711407,Muertos La Musketeer,Etc,Monster Piece,True,MONSTER_NAME_266,MONSTER_NAME_266,description_is_name_key,False,
+4070711411,Muertos La Wizard,Etc,Monster Piece,True,MONSTER_NAME_270,MONSTER_NAME_270,description_is_name_key,False,
+4070711409,Muertos Ra Warlock,Etc,Monster Piece,True,MONSTER_NAME_268,MONSTER_NAME_268,description_is_name_key,False,
+4070710252,Elite Haunted Candle,Etc,Monster Piece,True,MONSTER_NAME_215,MONSTER_NAME_215,description_is_name_key,False,
+4070710250,Hermit,Etc,Monster Piece,True,MONSTER_NAME_213,MONSTER_NAME_213,description_is_name_key,False,
+4070711406,Muertos El Fighter,Etc,Monster Piece,True,MONSTER_NAME_265,MONSTER_NAME_265,description_is_name_key,False,
+4070711408,Muertos El Musketeer,Etc,Monster Piece,True,MONSTER_NAME_267,MONSTER_NAME_267,description_is_name_key,False,
+4070711410,Muertos El Warlock,Etc,Monster Piece,True,MONSTER_NAME_269,MONSTER_NAME_269,description_is_name_key,False,
+4070711412,Muertos El Wizard,Etc,Monster Piece,True,MONSTER_NAME_271,MONSTER_NAME_271,description_is_name_key,False,
+4051820001,Shiny Lupino's Egg,Resource,Pet Incubation Egg,True,ITEM_NAME_RESOURCE_PET_INCUBATION_EGG_4051720001,ITEM_DESC_RESOURCE_PET_INCUBATION_EGG_4051720001,description_en,True,"An egg that Lupino owned.
+When hatched, you can acquire 1 random Normal - Magic Pet."
+4070720012,Sunflower Pond Monkey,Etc,Monster Piece,True,MONSTER_NAME_209,MONSTER_NAME_209,description_is_name_key,False,
+4021230001,Expert EXP Card,Consumable,EXP Item,True,ITEM_NAME_CONSUME_EXP_ITEM_4021030001,ITEM_DESC_CONSUME_EXP_ITEM_4021030001,description_key_no_english,False,
+4070110503,Constellation Dice (City of Auch),Etc,Material,True,ITEM_NAME_ETC_MATERIAL_PIONEER_03,ITEM_DESC_ETC_MATERIAL_PIONEER_03,description_key_no_english,False,
+4010630016,Observer's Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_RARE_17,ITEM_DESC_EQUIP_EARRING_RARE_17,description_en,True,Earrings worn by an observer. They seem to grant the wearer keener observation skills.
+4010730016,Observer's Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_RARE_16,ITEM_DESC_EQUIP_NECKLACE_RARE_16,description_en,True,A necklace worn by an observer. It seems to grant the wearer keener observation skills.
+4010830015,Observer's Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_RARE_02,ITEM_DESC_EQUIP_RING_RARE_02,description_en,True,A ring worn by an observer. It seems to grant the wearer keener observation skills.
+4070130503,Constellation Pendulum (City of Auch),Etc,Material,True,ITEM_NAME_ETC_MATERIAL_PIONEER_06,ITEM_DESC_ETC_MATERIAL_PIONEER_06,description_en,True,A pendulum with ornately carved constellations. Material used for enhancing high-grade City of Auch Pioneering.
+4070150020,Destruction Spirit Stone,Etc,Material,False,,,missing_item_table_row,False,
+4070150007,Soul Stone,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_SOUL_STONE_01,ITEM_DESC_ETC_MATERIAL_SOUL_STONE_01,description_key_no_english,False,
+4070150008,Flame Stone,Etc,Material,False,,,missing_item_table_row,False,
+4070150010,Frost Stone,Etc,Material,False,,,missing_item_table_row,False,
+4070150012,Lightning Stone,Etc,Material,False,,,missing_item_table_row,False,
+4070150014,Psychokinesis Stone,Etc,Material,False,,,missing_item_table_row,False,
+4070710249,Wild Dog,Etc,Monster Piece,True,MONSTER_NAME_212,MONSTER_NAME_212,description_is_name_key,False,
+4010530012,Shabby Boots of Ancient Mercenary,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_RARE_07,ITEM_DESC_EQUIP_SHOES_RARE_07,description_en,True,Boots of a rumored mercenary who had been active since ancient times. The wearer will gain reflexes and agility beyond imagination.
+4010220016,Amoladera Scale Armor,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_MAGIC_02,ITEM_DESC_EQUIP_ARMOR_MAGIC_02,description_en,True,Armor manufactured with thick and sturdy steel. It is highly durable and does not rust even when handled roughly.
+4010340001,Ruincruger’s Strong Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_EPIC_04,ITEM_DESC_EQUIP_BELT_EPIC_04,description_en,True,A belt manufactured using Ruincruger’s tough leather. It firmly holds the wearer’s waist and protects it.
+4070710254,Walter,Etc,Monster Piece,True,MONSTER_NAME_216,MONSTER_NAME_216,description_is_name_key,False,
+4070710255,Burning Walter,Etc,Monster Piece,True,MONSTER_NAME_217,MONSTER_NAME_217,description_is_name_key,False,
+4010240001,Camisa De Soldado,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_EPIC_01,ITEM_DESC_EQUIP_ARMOR_EPIC_01,description_en,True,"Uniform designed by the famous fashion designer Andre. The greatest garment that retains both mobility and a sense of design. Perhaps because of this, it seems to have the power to naturally attract the attention of others."
+4070710257,Electric Walter,Etc,Monster Piece,True,MONSTER_NAME_219,MONSTER_NAME_219,description_is_name_key,False,
+4070711413,Elite Muertos La Fighter,Etc,Monster Piece,True,MONSTER_NAME_272,MONSTER_NAME_272,description_is_name_key,False,
+4070711415,Elite Muertos La Musketeer,Etc,Monster Piece,True,MONSTER_NAME_274,MONSTER_NAME_274,description_is_name_key,False,
+4070711421,Elite Muertos La Scout,Etc,Monster Piece,True,MONSTER_NAME_280,MONSTER_NAME_280,description_is_name_key,False,
+4070711417,Elite Muertos La Warlock,Etc,Monster Piece,True,MONSTER_NAME_276,MONSTER_NAME_276,description_is_name_key,False,
+4070711419,Elite Muertos La Wizard,Etc,Monster Piece,True,MONSTER_NAME_278,MONSTER_NAME_278,description_is_name_key,False,
+4070710261,Elite Walter,Etc,Monster Piece,True,MONSTER_NAME_223,MONSTER_NAME_223,description_is_name_key,False,
+4010530014,Desapio Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_RARE_08,ITEM_DESC_EQUIP_SHOES_RARE_08,description_en,True,Boots of unwavering passion and challenging spirit. They strengthen the wearer’s will.
+4070710256,Freezing Walter,Etc,Monster Piece,True,MONSTER_NAME_218,MONSTER_NAME_218,description_is_name_key,False,
+4070710258,Lloyd,Etc,Monster Piece,True,MONSTER_NAME_220,MONSTER_NAME_220,description_is_name_key,False,
+4010250001,Divine Robe,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_LEGENDARY_03,ITEM_DESC_EQUIP_ARMOR_LEGENDARY_03,description_en,True,"A sacred robe with a special blessing. Enchanted with the church's powerful protection, it protects the wearer as though they’re in a sanctuary."
+4070710278,Burning Elena,Etc,Monster Piece,True,MONSTER_NAME_234,MONSTER_NAME_234,description_is_name_key,False,
+4070710265,Elena,Etc,Monster Piece,True,MONSTER_NAME_226,MONSTER_NAME_226,description_is_name_key,False,
+4010650001,Claude Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_LEGENDARY_01,ITEM_DESC_EQUIP_EARRING_LEGENDARY_01,description_en,True,Earrings manufactured with the recipe of the famous blacksmith Claude Baudez. They boast outstanding capabilities that are incomparable to other accessories.
+4010440001,Decrescendo Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_EPIC_01,ITEM_DESC_EQUIP_GLOVE_EPIC_01,description_en,True,Gloves of stability that calm evil hearts. They quieten the darkness within and lead the wearer to the right path.
+4070710263,Elite Lloyd,Etc,Monster Piece,True,MONSTER_NAME_225,MONSTER_NAME_225,description_is_name_key,False,
+4070711414,Elite Muertos El Fighter,Etc,Monster Piece,True,MONSTER_NAME_273,MONSTER_NAME_273,description_is_name_key,False,
+4070711416,Elite Muertos El Musketeer,Etc,Monster Piece,True,MONSTER_NAME_275,MONSTER_NAME_275,description_is_name_key,False,
+4070711422,Elite Muertos El Scout,Etc,Monster Piece,True,MONSTER_NAME_281,MONSTER_NAME_281,description_is_name_key,False,
+4070711418,Elite Muertos El Warlock,Etc,Monster Piece,True,MONSTER_NAME_277,MONSTER_NAME_277,description_is_name_key,False,
+4070711420,Elite Muertos El Wizard,Etc,Monster Piece,True,MONSTER_NAME_279,MONSTER_NAME_279,description_is_name_key,False,
+4070710276,Haunted Book,Etc,Monster Piece,True,MONSTER_NAME_232,MONSTER_NAME_232,description_is_name_key,False,
+4010350001,Claude Leather Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_LEGENDARY_01,ITEM_DESC_EQUIP_BELT_LEGENDARY_01,description_en,True,A belt manufactured with the recipe of the famous blacksmith Claude Baudez. It boasts excellent Defense Power beyond compare.
+4070710260,Hollow Footman,Etc,Monster Piece,True,MONSTER_NAME_222,MONSTER_NAME_222,description_is_name_key,False,
+4070710233,Lightning Skeleton,Etc,Monster Piece,True,MONSTER_NAME_199,MONSTER_NAME_199,description_is_name_key,False,
+4070710234,Lightning Zebra Eater,Etc,Monster Piece,True,MONSTER_NAME_200,MONSTER_NAME_200,description_is_name_key,False,
+4010850001,Oscuras' Absolute Ring,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_LEGENDARY_01,ITEM_DESC_EQUIP_RING_LEGENDARY_01,description_en,True,"A powerful ring imbued with the magic of Oscuras, the ruler of the abyss. Withstanding the power makes you a hero, but getting defeated by it will make you fall."
+4070710259,Sasha,Etc,Monster Piece,True,MONSTER_NAME_221,MONSTER_NAME_221,description_is_name_key,False,
+4010330014,Hard-leather Belt,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_RARE_17,ITEM_DESC_EQUIP_BELT_RARE_17,description_key_no_english,False,
+4010910006,Ruby-embellished Lace Cuffs,Equipment,Artifact,False,,,missing_item_table_row,False,
+4070710219,Black Buffalo,Etc,Monster Piece,True,MONSTER_NAME_190,MONSTER_NAME_190,description_is_name_key,False,
+4070710238,Demonische,Etc,Monster Piece,True,MONSTER_NAME_204,MONSTER_NAME_204,description_is_name_key,False,
+4070710225,Elite Black Buffalo,Etc,Monster Piece,True,MONSTER_NAME_195,MONSTER_NAME_195,description_is_name_key,False,
+4070710228,Elite Gray Buffalo,Etc,Monster Piece,True,MONSTER_NAME_198,MONSTER_NAME_198,description_is_name_key,False,
+4070710235,Gabi di Light,Etc,Monster Piece,True,MONSTER_NAME_201,MONSTER_NAME_201,description_is_name_key,False,
+4070710222,Geranium Pond Monkey,Etc,Monster Piece,True,MONSTER_NAME_193,MONSTER_NAME_193,description_is_name_key,False,
+4070710218,Gray Buffalo,Etc,Monster Piece,True,MONSTER_NAME_189,MONSTER_NAME_189,description_is_name_key,False,
+4070710223,Hydrangea Pond Monkey,Etc,Monster Piece,True,MONSTER_NAME_194,MONSTER_NAME_194,description_is_name_key,False,
+4070710217,Violent Stoneshell Turtle,Etc,Monster Piece,True,MONSTER_NAME_188,MONSTER_NAME_188,description_is_name_key,False,
+4070710221,Wild Chrysanthemum Pond Monkey,Etc,Monster Piece,True,MONSTER_NAME_192,MONSTER_NAME_192,description_is_name_key,False,
+4070711782,Abandoned Elgum,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711783,Abandoned Elminor,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711785,Brutal Musescargo Eaton,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711784,The Ghost of the Snowy Mountains,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070720034,Mad Escudo Prepper,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070720033,Swamp Spider King Crab,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070720036,Wraith of the Pirate Captain,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070720037,Butcher Crocodile,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070720038,Shadow Grim Reaper,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070720039,The Specter of the Avalanche,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070110003,Crystal,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_CRYSTAL_01,ITEM_DESC_ETC_MATERIAL_CRYSTAL_01,description_key_no_english,False,
+4020719011,Lower Arcane Chest,Consumable,Random Box,True,ITEM_NAME_CONS_RANDOM_BOX_4020719011,ITEM_DESC_CONS_RANDOM_BOX_4020719011,description_key_no_english,False,
+4070720030,Sabre Tiger,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070720031,Sorakotomi,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070110032,Fiery Ore,Etc,Material,False,,,missing_item_table_row,False,
+4020712011,Aidanium Supply Box,Consumable,Random Box,True,ITEM_NAME_CONS_RANDOM_BOX_4020712011,ITEM_DESC_CONS_RANDOM_BOX_4020712011,description_en,True,"When used, grants Aidanium Fragments and has a low chance to obtain Aidanium."
+4070410003,Gold Bar,Etc,Miscellaneous Item,True,ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410010,ITEM_DESC_ETC_MISCELLANEOUS_ITEM_4070410010,description_en,True,You can acquire huge amount of Vis by selling it.
+4070130004,Relic Piece,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_PIECE_OF_ANCIENT,ITEM_DESC_ETC_MATERIAL_PIECE_OF_ANCIENT,description_en,True,An ancient fragment of a relic. How much value would the relic have?
+4070120016,Chalcedony,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_CHALCEDONY,ITEM_DESC_ETC_MATERIAL_CHALCEDONY,description_en,True,Chalcedony that has a mysterious hue. It seems like it will look beautiful if processed well.
+4050710002,Fortification Chip (High Level),Resource,Enchant Stone,True,ITEM_NAME_RESO_ENCHANT_STONE_4050410002,ITEM_DESC_RESO_ENCHANT_STONE_4050410002,description_en,True,"A chip that can fortification equipment. Compared to an Fortification Chip, good additional effects are achieved with a high rate."
+4070140005,Idge Armor Blueprint Piece,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_DEFENSPIECE_MASTERPIECE_01,ITEM_DESC_ETC_MATERIAL_DEFENSPIECE_MASTERPIECE_01,description_en,True,An armor blueprint created by Idge herself. It looks like you need to gather pieces to make moderate armor.
+4051830001,Gorgeous Lupino's Egg,Resource,Pet Incubation Egg,True,ITEM_NAME_RESOURCE_PET_INCUBATION_EGG_4051730001,ITEM_DESC_RESOURCE_PET_INCUBATION_EGG_4051730001,description_en,True,"An egg that Lupino owned.
+When hatched, you can acquire 1 random Normal - Rare Pet."
+4070140006,Idge Accessory Blueprint Piece,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_ACCESSORYPIECE_MASTERPIECE_01,ITEM_DESC_ETC_MATERIAL_ACCESSORYPIECE_MASTERPIECE_01,description_en,True,An accessory blueprint created by Idge herself. It looks like you need to gather pieces to make an ordinary accessory.
+4070131001,Colorful Piece of Silk,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_SILK_03,ITEM_DESC_ETC_MATERIAL_SILK_03,description_en,True,"A piece of cloth used by the legendary tailor Andre.
+It looks like it can be used to make clothes for the Squad through repairs.
+Can be acquired by dismantling a Rare Wing."
+4070140004,Idge Weapon Blueprint Piece,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_WEPPONPIECE_MASTERPIECE_01,ITEM_DESC_ETC_MATERIAL_WEPPONPIECE_MASTERPIECE_01,description_en,True,A weapon blueprint created by Idge herself. It looks like you need to gather pieces to make a useful weapon.
+4070150005,Claude Armor Blueprint Piece,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_DEFENSPIECE_MASTERPIECE_02,ITEM_DESC_ETC_MATERIAL_DEFENSPIECE_MASTERPIECE_02,description_en,True,An armor blueprint created by Claude himself. It looks like you need to gather pieces to make high-quality armor.
+4070150006,Claude Accessory Blueprint Piece,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_ACCESSORYPIECE_MASTERPIECE_02,ITEM_DESC_ETC_MATERIAL_ACCESSORYPIECE_MASTERPIECE_02,description_en,True,An accessory blueprint created by Claude himself. It looks like you need to gather pieces to make a beautiful accessory.
+4070141001,Brilliant Piece of Silk,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_SILK_04,ITEM_DESC_ETC_MATERIAL_SILK_04,description_en,True,"A piece of cloth used by the legendary tailor Andre.
+It is a piece of cloth made of good material. It seems like it can be used to make various clothes.
+Can be acquired by dismantling an Epic Wing."
+4070150004,Claude Weapon Blueprint Piece,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_WEPPONPIECE_MASTERPIECE_02,ITEM_DESC_ETC_MATERIAL_WEPPONPIECE_MASTERPIECE_02,description_en,True,A weapon blueprint created by Claude himself. It looks like you need to gather pieces to make an elaborate weapon.
+4051840001,Brilliant Lupino's Egg,Resource,Pet Incubation Egg,True,ITEM_NAME_RESOURCE_PET_INCUBATION_EGG_4051740001,ITEM_DESC_RESOURCE_PET_INCUBATION_EGG_4051740001,description_en,True,"An egg that Lupino owned.
+When hatched, you can acquire 1 random Magic - Epic Pet."
+4070140011,Orb of Fire Piece,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_PIECE_OF_ORB_01,ITEM_DESC_ETC_MATERIAL_PIECE_OF_ORB_01,description_en,True,A piece of an orb that is imbued with the power of fire. Gather pieces to manufacture an Orb of Fire.
+4070140012,Orb of Ice Piece,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_PIECE_OF_ORB_02,ITEM_DESC_ETC_MATERIAL_PIECE_OF_ORB_02,description_en,True,A piece of an orb that is imbued with the power of ice. Gather pieces to manufacture an Orb of Ice.
+4070140013,Orb of Lightning Piece,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_PIECE_OF_ORB_03,ITEM_DESC_ETC_MATERIAL_PIECE_OF_ORB_03,description_en,True,A piece of an orb that is imbued with the power of lightning. Gather pieces to manufacture an Orb of Lightning.
+4070140014,Orb of Psychokinesis Piece,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_PIECE_OF_ORB_04,ITEM_DESC_ETC_MATERIAL_PIECE_OF_ORB_04,description_en,True,A piece of an orb that is imbued with the power of psychokinesis. Gather pieces to manufacture an Orb of Psychokinesis.
+4070151001,Legendary Piece of Silk,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_SILK_05,ITEM_DESC_ETC_MATERIAL_SILK_05,description_en,True,"A piece of cloth used by the legendary tailor Andre.
+It is a piece of good quality cloth used by nobles. It seems like it can be used to make various clothes.
+Can be acquired by dismantling a Legendary Wing."
+4051840011,Ustiur's Egg (4-pack),Resource,Pet Incubation Egg,False,,,missing_item_table_row,False,
+4010170007,Fear of the Immortal,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_LOSTOLDOS_02,ITEM_DESC_EQUIP_WEAPON_LOSTOLDOS_02,description_en,True,A great sword imbued with the fear of an immortal who is neither completely dead nor alive. Its owner may use the fear as his weapon to fight.
+4010470007,Gesture of the Immortal,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_LOSTOLDOS_02,ITEM_DESC_EQUIP_GLOVE_LOSTOLDOS_02,description_en,True,"A glove that symbolizes the hand gestures of an immortal who is neither completely dead nor alive. When you wear it, you can move smoothly following his hand gestures."
+4010570007,Lingering of the Immortal,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_LOSTOLDOS_02,ITEM_DESC_EQUIP_SHOES_LOSTOLDOS_02,description_en,True,"Boots imbued the lingering feelings of an immortal who is neither completely dead nor alive. When you wear it, you will feel his regrets."
+4010370007,Tenacity of the Immortal,Equipment,Belt,True,ITEM_NAME_EQUIP_BELT_LOSTOLDOS_02,ITEM_DESC_EQUIP_BELT_LOSTOLDOS_02,description_en,True,"A belt imbued with the obsession of an immortal who is neither completely dead nor alive. When you wear it, you will inherit persistent tenacity."
+4010270007,Will of the Immortal,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_LOSTOLDOS_02,ITEM_DESC_EQUIP_ARMOR_LOSTOLDOS_02,description_en,True,"An armor containing the will of an immortal who is neither completely dead nor alive. When you wear it, you will inherit his strong will."
+4010770007,Breath of the Immortal,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_LOSTOLDOS_02,ITEM_DESC_EQUIP_NECKLACE_LOSTOLDOS_02,description_en,True,"A Necklace imbued the breath of an immortal who is neither completely dead nor alive. When you wear it, you will inherit his breath."
+4010870007,Desire of the Immortal,Equipment,Ring,True,ITEM_NAME_EQUIP_RING_LOSTOLDOS_02,ITEM_DESC_EQUIP_RING_LOSTOLDOS_02,description_en,True,"An earring filled with the desires of an immortal who is neither completely dead nor alive. When you wear it, you will inherit his desires."
+4010670007,Wish of the Immortal,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_LOSTOLDOS_02,ITEM_DESC_EQUIP_EARRING_LOSTOLDOS_02,description_en,True,"An earring filled with the wish of an immortal who is neither completely dead nor alive. When you wear it, you will realize what he wished."
+4070710271,Crown Lloyd,Etc,Monster Piece,True,MONSTER_NAME_230,MONSTER_NAME_230,description_is_name_key,False,
+4070710280,Electric Elena,Etc,Monster Piece,True,MONSTER_NAME_236,MONSTER_NAME_236,description_is_name_key,False,
+4070710282,Elite Elena,Etc,Monster Piece,True,MONSTER_NAME_238,MONSTER_NAME_238,description_is_name_key,False,
+4070710262,Elite Hollow Footman,Etc,Monster Piece,True,MONSTER_NAME_224,MONSTER_NAME_224,description_is_name_key,False,
+4070710281,Elite Sasha,Etc,Monster Piece,True,MONSTER_NAME_237,MONSTER_NAME_237,description_is_name_key,False,
+4070710279,Freezing Elena,Etc,Monster Piece,True,MONSTER_NAME_235,MONSTER_NAME_235,description_is_name_key,False,
+4070710270,Gouraig,Etc,Monster Piece,True,MONSTER_NAME_229,MONSTER_NAME_229,description_is_name_key,False,
+4070710277,Haunted Desk,Etc,Monster Piece,True,MONSTER_NAME_233,MONSTER_NAME_233,description_is_name_key,False,
+4070710272,Lady Sasha,Etc,Monster Piece,True,MONSTER_NAME_231,MONSTER_NAME_231,description_is_name_key,False,
+4070710268,Paig,Etc,Monster Piece,True,MONSTER_NAME_227,MONSTER_NAME_227,description_is_name_key,False,
+4070710269,Wight,Etc,Monster Piece,True,MONSTER_NAME_228,MONSTER_NAME_228,description_is_name_key,False,
+4070720024,Dragon Head,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070720014,Gevars,Etc,Monster Piece,True,MONSTER_NAME_242,MONSTER_NAME_242,description_is_name_key,False,
+4070720025,Jabberwock Captain,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070720022,Violent Gehcos,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070720028,Violent Ghostbaron,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070720023,Violent Jacquin Bear,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070720026,Vladimir,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070720027,Weird Knight,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4010450001,Ogjeff's Black Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_LEGENDARY_01,ITEM_DESC_EQUIP_GLOVE_LEGENDARY_01,description_en,True,Gloves imbued with Ogzef's agility. They grant the wearer speed that surpasses human limitations.
+4020713009,Leon's Exclusive Material Bundle Box,Consumable,Random Box,True,ITEM_NAME_CONS_RANDOM_BOX_4020713009,ITEM_DESC_CONS_RANDOM_BOX_4020713009,description_en,True,An exquisite material chest that grants materials needed for crafting. Obtainable in Rion Dungeon.
+4070110033,Crystal Ore,Etc,Material,False,,,missing_item_table_row,False,
+4070720015,Hollow Footman Captain,Etc,Monster Piece,True,MONSTER_NAME_243,MONSTER_NAME_243,description_is_name_key,False,
+4070720016,Mighty Victor,Etc,Monster Piece,True,MONSTER_NAME_244,MONSTER_NAME_244,description_is_name_key,False,
+4070110035,Magic Mineral Ore,Etc,Material,False,,,missing_item_table_row,False,
+4070711537,Ankylosaurus,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711561,Apatosaurus,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711530,Arov,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711550,Bumblebee,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711529,Dingo,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711551,Dinodon,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711583,Electric Skeleton Executioner,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711593,Electric Skeleton General,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711573,Electric Skeleton Warrior,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711534,Elite Arov,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711533,Elite Dingo,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711545,Elite Erifmav,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711555,Elite Gavirus,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711535,Elite Gimlet,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711554,Elite Grassland Velociraptor,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711544,Elite Jungle Velociraptor,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711596,Elite Schaal Raptor,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711576,Elite Skeleton Executioner,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711595,Elite Skeleton General,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711585,Elite Skeleton Gunman,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711594,Elite Skeleton Gunman Officer,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711584,Elite Skeleton Madman,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711565,Elite Skeleton Raptor,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711574,Elite Skeleton Spearman,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711575,Elite Skeleton Warrior,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711566,Elite Stegosaurus,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711553,Elite Unrifmav,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711540,Erifmav,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711580,Flame Skeleton Executioner,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711590,Flame Skeleton General,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711570,Flame Skeleton Warrior,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711552,Gavirus,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711558,Giant Hornet,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711564,Giganotosaurus,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711531,Gimlet,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711582,Glacial Skeleton Executioner,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711592,Glacial Skeleton General,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711572,Glacial Skeleton Warrior,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711549,Grassland Velociraptor,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711528,Honeybee,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711539,Jungle Delcron Raptor,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711532,Jungle Velociraptor,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711589,Schaal Raptor,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711579,Skeleton Executioner,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711588,Skeleton General,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711591,Skeleton Gunman,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711581,Skeleton Pikeman,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711559,Skeleton Raptor,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711571,Skeleton Spearmen,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711569,Skeleton Warrior,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711560,Stegosaurus,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711543,Tentaceratops,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711541,Triceratops,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711562,Tyrannosaurus Rex,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711548,Unrifmav,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711781,Abandoned Elbride,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711780,Abandoned Elnugad,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711736,Abyss Elgum,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711718,Angry Big Bear,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711689,Barrier Mecos,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711745,Beast Elboom,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711767,Beast Musescargo Eaton,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711744,Berserker Elbride,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711726,Bigfoot,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711735,Blizzard Eligo,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711749,Crazy Elgum,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711769,Daemon Elgum,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711748,Devil Eldum,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711730,Eaglehead,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711716,Elbiot,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711737,Elboom,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711746,Elbrid,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711773,Elbrid the Usurper,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711739,Eldum,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711741,Elgum,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711713,Eligo,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711696,Elite Barrier Mecos,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711734,Elite Bigfoot,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711721,Elite Elbiot,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711751,Elite Elboom,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711752,Elite Elbrid,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711761,Elite Eldum,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711760,Elite Elgum,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711720,Elite Eligo,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711771,Elite Elminor,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711770,Elite Elnugard,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711709,Elite Elsinos,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711698,Elite Grim Reaper,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711733,Elite Katovic Bear,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711687,Elite Kragen,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711697,Elite Monegasque,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711686,Elite Oannes,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711688,Elite Plateau Anchor,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711710,Elite Snow Wolf,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711722,Elite white-furred snow monkey,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711765,Elminor,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711778,Elminor the Invader,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711764,Elnugad,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711776,Elnugad the Plunderer,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711701,Elsinos,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711705,Eltart,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711715,Ferocious Snowy Polar Bear,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711691,Frost Mecos,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711750,Frost Skeleton General,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711754,Frost Skeleton Twin Swordsman,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711743,Frozen Rufus,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711711,Ghost Grim Reaper,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711747,Ghosts of the Snowfield,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711725,Gorilla Elbiot,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711692,Grim Reaper,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711753,Groandoric the Marauder,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711685,Highland anchor,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711717,Howling Eltart,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711729,Ice Rufus,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711759,Ice Skeleton Twin Swordsman,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711757,Ice Skeleton Warrior,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711695,Jumo Plaque,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711728,Katovic Bear,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711682,Kraken,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711738,Mad Jumo Plaque,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711690,Monet's Garm,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711740,Murderer Groandoric,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711755,Mystic Eldum,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711772,Necro Eldum,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711683,Oannes,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711684,Octopus,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711756,Phantom Elgum,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711723,Predator Snow Wolf,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711768,Savage Elbrid,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711762,Shark Elboom,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711775,Sharp Elbride,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711742,Skeletons in the Snowfield,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711779,Slayer Eldum,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711703,Snow Wolf,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711708,Snowfield Rajim Ram,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711704,Snowy polar bear,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711731,Storm Valkyrie,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711702,Terridog,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711693,The Cursed Monet Garm,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711724,The Exiled Valkyrie,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711719,The Ghost of Glacier Water,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711732,The Ghost of the Elite Blizzard,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711758,The Hijacker Elbrid,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711766,The Specter of Heavy Snow,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711727,The Specter of the Blizzard,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711707,The Violent Elsinos,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711700,The White Bear of the Ice Horse,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711699,Undead Anchor,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711774,Vice Elgum,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711706,Violent Snowy Polar Bear,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711694,Visage,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711712,White-furred Snow Monkey,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711714,White-haired Snow Monkey,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4070711777,Wizard Elboom,Etc,Monster Piece,False,,,missing_item_table_row,False,
+4010550001,Croix Schvarlier Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_LEGENDARY_02,ITEM_DESC_EQUIP_SHOES_LEGENDARY_02,description_en,True,"Boots passed down from generation to generation in a ducal family. The power sealed within grants it tremendous power, but that also proves it dangerous."
+4010150001,Vernier Le Noir Shield,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_LEGENDARY_01_01,ITEM_DESC_EQUIP_WEAPON_LEGENDARY_01_01,description_en,True,"A luxuriously decorated shield of darkness. It completely assimilates the user into darkness, making even their presence disappear."
+4010440008,Blue Serpent Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_EPIC_06,ITEM_DESC_EQUIP_GLOVE_EPIC_06,description_en,True,Gloves manufactured by processing the bones of a mysterious blue sea snake that appears in the inland sea of the New Continent. They are light and comfortable to wear.
+4010740008,Blue Serpent Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_EPIC_08,ITEM_DESC_EQUIP_NECKLACE_EPIC_08,description_en,True,A necklace manufactured by processing the bones of a mysterious blue sea snake that appears in the inland seas of the New Continent. It is light and comfortable to wear.
+4010540009,Ignis Chaos Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_EPIC_03,ITEM_DESC_EQUIP_SHOES_EPIC_03,description_en,True,Magic boots imbued with the power of fire. They help the wearer fight without pause on the battlefield like an unquenchable fire.
+4010440009,Ignis Chaos Gloves,Equipment,Glove,True,ITEM_NAME_EQUIP_GLOVE_EPIC_07,ITEM_DESC_EQUIP_GLOVE_EPIC_07,description_en,True,Magic gloves imbued with the power of fire. They help the wearer fight without pause on the battlefield like an unquenchable fire.
+4010740009,Bellatoris Necklace,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_EPIC_04,ITEM_DESC_EQUIP_NECKLACE_EPIC_04,description_en,True,A necklace said to have been worn by a great warrior. Grants the wearer great bravery.
+4010640008,Ignis Chaos Earring,Equipment,Earring,True,ITEM_NAME_EQUIP_EARRING_EPIC_08,ITEM_DESC_EQUIP_EARRING_EPIC_08,description_en,True,Magic earrings imbued with the power of fire. They help the wearer fight without pause on the battlefield like an unquenchable fire.
+4010750001,Quiritatio Necklace of Pledge,Equipment,Necklace,True,ITEM_NAME_EQUIP_NECKLACE_LEGENDARY_01,ITEM_DESC_EQUIP_NECKLACE_LEGENDARY_01,description_en,True,A necklace worn by the guardians of Quiritatio. Only those who can endure that sense of responsibility and duty will be able to wield this power.
+4010240006,Vivace Coat,Equipment,Armor,True,ITEM_NAME_EQUIP_ARMOR_EPIC_07,ITEM_DESC_EQUIP_ARMOR_EPIC_07,description_en,True,"Despite its flashy design, it is made of light and comfortable material, allowing for free and fast movement. It helps the wearer engage in combat with dance-like movements."
+4010150003,Charlotte's Endurance,Equipment,Weapon,True,ITEM_NAME_EQUIP_WEAPON_LEGENDARY_03,ITEM_DESC_EQUIP_WEAPON_LEGENDARY_03,description_en,True,"A staff imbued with the power of Shallot, the master of fire. When the owner calms down his burning desires and faces himself with patience, he will be able to see his true Self."
+4070711425,Jacquin Bear,Etc,Monster Piece,True,MONSTER_NAME_344,MONSTER_NAME_344,description_is_name_key,False,
+4010210030,Clean Armor,Equipment,Armor,False,,,missing_item_table_row,False,
+4010420031,Dusty Glove,Equipment,Glove,False,,,missing_item_table_row,False,
+4010130031,Bloody Mary Staff,Equipment,Weapon,False,,,missing_item_table_row,False,
+4010670010,Trickster Earrings,Equipment,Earring,False,,,missing_item_table_row,False,
+4070711427,Jacquin Wild Dog,Etc,Monster Piece,True,MONSTER_NAME_346,MONSTER_NAME_346,description_is_name_key,False,
+4010220030,Memorial Leather Armor,Equipment,Armor,False,,,missing_item_table_row,False,
+4010430031,Similler Glove,Equipment,Glove,False,,,missing_item_table_row,False,
+4070711435,Puppy Bomber,Etc,Monster Piece,True,MONSTER_NAME_355,MONSTER_NAME_355,description_is_name_key,False,
+4010610030,Classic Earrings,Equipment,Earring,False,,,missing_item_table_row,False,
+4010720030,Symphonia Necklace,Equipment,Necklace,False,,,missing_item_table_row,False,
+4010330030,Merry Belt,Equipment,Belt,False,,,missing_item_table_row,False,
+4010270012,Negative Coat,Equipment,Armor,False,,,missing_item_table_row,False,
+4070711433,Puppy Panzer,Etc,Monster Piece,True,MONSTER_NAME_353,MONSTER_NAME_353,description_is_name_key,False,
+4010320030,Dusty Belt,Equipment,Belt,False,,,missing_item_table_row,False,
+4010130030,Justice Polearm,Equipment,Weapon,False,,,missing_item_table_row,False,
+4010150004,Charlotte's Ambush,Equipment,Weapon,False,,,missing_item_table_row,False,
+4070711437,Crazy Hound Eater,Etc,Monster Piece,True,MONSTER_NAME_357,MONSTER_NAME_357,description_is_name_key,False,
+4010410031,Classic Glove,Equipment,Glove,False,,,missing_item_table_row,False,
+4010770009,Crusty Necklace,Equipment,Necklace,False,,,missing_item_table_row,False,
+4010320031,Round Decoration Belt,Equipment,Belt,False,,,missing_item_table_row,False,
+4070711428,Elite Jacquin Bear,Etc,Monster Piece,True,MONSTER_NAME_347,MONSTER_NAME_347,description_is_name_key,False,
+4010410030,Neat Glove,Equipment,Glove,False,,,missing_item_table_row,False,
+4010420030,Field Glove,Equipment,Glove,False,,,missing_item_table_row,False,
+4010870011,Cluster Ring,Equipment,Ring,False,,,missing_item_table_row,False,
+4070711429,Elite Jacquin Grizzly,Etc,Monster Piece,True,MONSTER_NAME_348,MONSTER_NAME_348,description_is_name_key,False,
+4010510031,Classic Boots,Equipment,Shoes,False,,,missing_item_table_row,False,
+4010220031,Agent Metal Armor,Equipment,Armor,False,,,missing_item_table_row,False,
+4010230030,Necessary Long Coat,Equipment,Armor,False,,,missing_item_table_row,False,
+4070711426,Jacquin Grizzly,Etc,Monster Piece,True,MONSTER_NAME_345,MONSTER_NAME_345,description_is_name_key,False,
+4070711436,Sehcos,Etc,Monster Piece,True,MONSTER_NAME_356,MONSTER_NAME_356,description_is_name_key,False,
+4070711434,Zehcos,Etc,Monster Piece,True,MONSTER_NAME_354,MONSTER_NAME_354,description_is_name_key,False,
+4070711452,Cold-blooded Komodo,Etc,Monster Piece,True,MONSTER_NAME_373,MONSTER_NAME_373,description_is_name_key,False,
+4010310030,Classic Belt,Equipment,Belt,False,,,missing_item_table_row,False,
+4010120031,Criminal Crossbow,Equipment,Weapon,False,,,missing_item_table_row,False,
+4010530031,Milky Way Boots,Equipment,Shoes,False,,,missing_item_table_row,False,
+4010570009,Crusty Metal Boots,Equipment,Shoes,False,,,missing_item_table_row,False,
+4070711444,Dufsteen,Etc,Monster Piece,True,MONSTER_NAME_365,MONSTER_NAME_365,description_is_name_key,False,
+4010210031,Neat Armor,Equipment,Armor,False,,,missing_item_table_row,False,
+4010530030,Holy Metal Boots,Equipment,Shoes,False,,,missing_item_table_row,False,
+4010870012,Negative Ring,Equipment,Ring,False,,,missing_item_table_row,False,
+4070711430,Elite Jacquin Wild Dog,Etc,Monster Piece,True,MONSTER_NAME_349,MONSTER_NAME_349,description_is_name_key,False,
+4070711441,Ghostbaron,Etc,Monster Piece,True,MONSTER_NAME_362,MONSTER_NAME_362,description_is_name_key,False,
+4010670008,Unlimited Earrings,Equipment,Earring,False,,,missing_item_table_row,False,
+4070711461,Jacquin Noisy Dog,Etc,Monster Piece,True,MONSTER_NAME_383,MONSTER_NAME_383,description_is_name_key,False,
+4010720031,Mirror Necklace,Equipment,Necklace,False,,,missing_item_table_row,False,
+4010770010,Trickster Necklace,Equipment,Necklace,False,,,missing_item_table_row,False,
+4070711458,Markov,Etc,Monster Piece,True,MONSTER_NAME_380,MONSTER_NAME_380,description_is_name_key,False,
+4010310031,Plain Belt,Equipment,Belt,False,,,missing_item_table_row,False,
+4010510030,Plain Boots,Equipment,Shoes,False,,,missing_item_table_row,False,
+4010230031,Basic Sunset,Equipment,Armor,False,,,missing_item_table_row,False,
+4010370012,Negative Leather Belt,Equipment,Belt,False,,,missing_item_table_row,False,
+4070711438,Mehcos,Etc,Monster Piece,True,MONSTER_NAME_358,MONSTER_NAME_358,description_is_name_key,False,
+4070720021,Muertos Chief,Etc,Monster Piece,True,MONSTER_NAME_282,MONSTER_NAME_282,description_is_name_key,False,
+4070711446,Archbold,Etc,Monster Piece,True,MONSTER_NAME_367,MONSTER_NAME_367,description_is_name_key,False,
+4010610031,Bronze Earrings,Equipment,Earring,False,,,missing_item_table_row,False,
+4010250005,Supreme Dignite Metal Armor,Equipment,Armor,False,,,missing_item_table_row,False,
+4070711447,Elite Ghostbaron,Etc,Monster Piece,True,MONSTER_NAME_368,MONSTER_NAME_368,description_is_name_key,False,
+4070711455,Elite Ghostbaronia,Etc,Monster Piece,True,MONSTER_NAME_376,MONSTER_NAME_376,description_is_name_key,False,
+4010670009,Crusty Earrings,Equipment,Earring,False,,,missing_item_table_row,False,
+4070711462,Furious Komodo,Etc,Monster Piece,True,MONSTER_NAME_384,MONSTER_NAME_384,description_is_name_key,False,
+4070711450,Ghostbaronia,Etc,Monster Piece,True,MONSTER_NAME_371,MONSTER_NAME_371,description_is_name_key,False,
+4010850003,Auto Baron Ring,Equipment,Ring,False,,,missing_item_table_row,False,
+4070711445,Groandorick,Etc,Monster Piece,True,MONSTER_NAME_366,MONSTER_NAME_366,description_is_name_key,False,
+4070711442,Harrower,Etc,Monster Piece,True,MONSTER_NAME_363,MONSTER_NAME_363,description_is_name_key,False,
+4070711459,Unruly Komodo,Etc,Monster Piece,True,MONSTER_NAME_381,MONSTER_NAME_381,description_is_name_key,False,
+4070711443,Vanzesti,Etc,Monster Piece,True,MONSTER_NAME_364,MONSTER_NAME_364,description_is_name_key,False,
+4070711451,Vicious Markov,Etc,Monster Piece,True,MONSTER_NAME_372,MONSTER_NAME_372,description_is_name_key,False,
+4070711454,Vicious Serikov,Etc,Monster Piece,True,MONSTER_NAME_375,MONSTER_NAME_375,description_is_name_key,False,
+4070711453,Vicious Zarkov,Etc,Monster Piece,True,MONSTER_NAME_374,MONSTER_NAME_374,description_is_name_key,False,
+4070711460,Zarkov,Etc,Monster Piece,True,MONSTER_NAME_382,MONSTER_NAME_382,description_is_name_key,False,
+4010830030,Holly Crystal Ring,Equipment,Ring,False,,,missing_item_table_row,False,
+4010630030,Moon Tile Earrings,Equipment,Earring,False,,,missing_item_table_row,False,
+4070711463,Elite Jacquin Noisy Dog,Etc,Monster Piece,True,MONSTER_NAME_385,MONSTER_NAME_385,description_is_name_key,False,
+4010830031,Violia Ring,Equipment,Ring,False,,,missing_item_table_row,False,
+4070711470,Musescargo Rouge,Etc,Monster Piece,True,MONSTER_NAME_392,MONSTER_NAME_392,description_is_name_key,False,
+4010810030,Black Gemstone Ring,Equipment,Ring,False,,,missing_item_table_row,False,
+4010820030,Gold Ruby Ring,Equipment,Ring,False,,,missing_item_table_row,False,
+4010770011,Cluster Necklace,Equipment,Necklace,False,,,missing_item_table_row,False,
+4070711468,Rusty Jabberwock,Etc,Monster Piece,True,MONSTER_NAME_390,MONSTER_NAME_390,description_is_name_key,False,
+4010470009,Crusty Metal Glove,Equipment,Glove,False,,,missing_item_table_row,False,
+4010470012,Negative Leather Glove,Equipment,Glove,False,,,missing_item_table_row,False,
+4070711466,Rusty Musescargo Rouge,Etc,Monster Piece,True,MONSTER_NAME_388,MONSTER_NAME_388,description_is_name_key,False,
+4070711467,Twin Head,Etc,Monster Piece,True,MONSTER_NAME_389,MONSTER_NAME_389,description_is_name_key,False,
+4070711471,Ghostly Father,Etc,Monster Piece,True,MONSTER_NAME_393,MONSTER_NAME_393,description_is_name_key,False,
+4070711469,Iron Maiden,Etc,Monster Piece,True,MONSTER_NAME_391,MONSTER_NAME_391,description_is_name_key,False,
+4070711472,Jabberwock,Etc,Monster Piece,True,MONSTER_NAME_394,MONSTER_NAME_394,description_is_name_key,False,
+4010270011,Cluster Coat,Equipment,Armor,False,,,missing_item_table_row,False,
+4010810031,Thin Ring,Equipment,Ring,False,,,missing_item_table_row,False,
+4010630031,Sun Tile Earrings,Equipment,Earring,False,,,missing_item_table_row,False,
+4010370011,Cluster Leather Belt,Equipment,Belt,False,,,missing_item_table_row,False,
+4010370009,Crusty Metal Belt,Equipment,Belt,False,,,missing_item_table_row,False,
+4010370010,Trickster Leather Belt,Equipment,Belt,False,,,missing_item_table_row,False,
+4010370008,Unlimited Metal Belt,Equipment,Belt,False,,,missing_item_table_row,False,
+4010550003,Queeny Tula’s Bloody Boots,Equipment,Shoes,True,ITEM_NAME_EQUIP_SHOES_LEGENDARY_03,ITEM_DESC_EQUIP_SHOES_LEGENDARY_03,description_en,True,"Boots soaked in Queeny Tula’s blood. To wield great power, one must be prepared to endure great curses."
+4010270009,Crusty Metal Armor,Equipment,Armor,False,,,missing_item_table_row,False,
+4010270010,Trickster Coat,Equipment,Armor,False,,,missing_item_table_row,False,
+4010270008,Unlimited Metal Armor,Equipment,Armor,False,,,missing_item_table_row,False,
+4070711475,Elite Metal Maiden,Etc,Monster Piece,True,MONSTER_NAME_397,MONSTER_NAME_397,description_is_name_key,False,
+4070711474,Elite Musescargo Rouge,Etc,Monster Piece,True,MONSTER_NAME_396,MONSTER_NAME_396,description_is_name_key,False,
+4070711473,Elite Twin Head,Etc,Monster Piece,True,MONSTER_NAME_395,MONSTER_NAME_395,description_is_name_key,False,
+4070711479,Metal Maiden,Etc,Monster Piece,True,MONSTER_NAME_402,MONSTER_NAME_402,description_is_name_key,False,
+4010770012,Negative Necklace,Equipment,Necklace,False,,,missing_item_table_row,False,
+4010820031,Gold Sapphire Ring,Equipment,Ring,False,,,missing_item_table_row,False,
+4070711497,Capella,Etc,Monster Piece,True,MONSTER_NAME_422,MONSTER_NAME_422,description_is_name_key,False,
+4010570010,Trickster Leather Boots,Equipment,Shoes,False,,,missing_item_table_row,False,
+4010470010,Trickster Leather Glove,Equipment,Glove,False,,,missing_item_table_row,False,
+4070711520,Forgotten Eygle Chevalier Attacker,Etc,Monster Piece,True,MONSTER_NAME_451,MONSTER_NAME_451,description_is_name_key,False,
+4070711518,Forgotten Musescargo,Etc,Monster Piece,True,MONSTER_NAME_450,MONSTER_NAME_450,description_is_name_key,False,
+4010570011,Cluster Leather Boots,Equipment,Shoes,False,,,missing_item_table_row,False,
+4010570008,Unlimited Metal Boots,Equipment,Shoes,False,,,missing_item_table_row,False,
+4010120030,Prominent Lute,Equipment,Weapon,False,,,missing_item_table_row,False,
+4070711480,Ghostly Finder,Etc,Monster Piece,True,MONSTER_NAME_403,MONSTER_NAME_403,description_is_name_key,False,
+4010570012,Negative Leather Boots,Equipment,Shoes,False,,,missing_item_table_row,False,
+4070711501,Rusty Eygle Chevalier Gunner,Etc,Monster Piece,True,MONSTER_NAME_426,MONSTER_NAME_426,description_is_name_key,False,
+4010470008,Unlimited Metal Glove,Equipment,Glove,False,,,missing_item_table_row,False,
+4070711478,Rusty Jabberwalker,Etc,Monster Piece,True,MONSTER_NAME_401,MONSTER_NAME_401,description_is_name_key,False,
+4070711482,Elite Iron Maiden,Etc,Monster Piece,True,MONSTER_NAME_405,MONSTER_NAME_405,description_is_name_key,False,
+4010170011,Cluster Staff,Equipment,Weapon,False,,,missing_item_table_row,False,
+4070711481,Jabberwalker,Etc,Monster Piece,True,MONSTER_NAME_404,MONSTER_NAME_404,description_is_name_key,False,
+4070711488,Jabberwocky,Etc,Monster Piece,True,MONSTER_NAME_412,MONSTER_NAME_412,description_is_name_key,False,
+4010710030,Long Chain Necklace,Equipment,Necklace,False,,,missing_item_table_row,False,
+4010470011,Cluster Leather Glove,Equipment,Glove,False,,,missing_item_table_row,False,
+4010870008,Unlimited Ring,Equipment,Ring,False,,,missing_item_table_row,False,
+4010620030,Black Pearl Earrings,Equipment,Earring,False,,,missing_item_table_row,False,
+4070711485,Rusty Musescargo Ethan,Etc,Monster Piece,True,MONSTER_NAME_409,MONSTER_NAME_409,description_is_name_key,False,
+4010770008,Unlimited Necklace,Equipment,Necklace,False,,,missing_item_table_row,False,
+4010710031,Classic Necklace,Equipment,Necklace,False,,,missing_item_table_row,False,
+4010730031,Cross Tile Necklace,Equipment,Necklace,False,,,missing_item_table_row,False,
+4070711486,Carriotier,Etc,Monster Piece,True,MONSTER_NAME_410,MONSTER_NAME_410,description_is_name_key,False,
+4010730030,Bone Tile Necklace,Equipment,Necklace,False,,,missing_item_table_row,False,
+4010250004,Claude Leather Armor,Equipment,Armor,False,,,missing_item_table_row,False,
+4070711490,Ghosty Father,Etc,Monster Piece,True,MONSTER_NAME_414,MONSTER_NAME_414,description_is_name_key,False,
+4070711489,Musescargo Ethan,Etc,Monster Piece,True,MONSTER_NAME_413,MONSTER_NAME_413,description_is_name_key,False,
+4070711487,Dusty Musescargo Noir,Etc,Monster Piece,True,MONSTER_NAME_411,MONSTER_NAME_411,description_is_name_key,False,
+4070711492,Elite Carriotier,Etc,Monster Piece,True,MONSTER_NAME_416,MONSTER_NAME_416,description_is_name_key,False,
+4070711491,Elite Musescargo Ethan,Etc,Monster Piece,True,MONSTER_NAME_415,MONSTER_NAME_415,description_is_name_key,False,
+4010350004,Abyss Arma Belt,Equipment,Belt,False,,,missing_item_table_row,False,
+4010620031,Black Emerald Earrings,Equipment,Earring,False,,,missing_item_table_row,False,
+4070711498,Musescargo Noir,Etc,Monster Piece,True,MONSTER_NAME_423,MONSTER_NAME_423,description_is_name_key,False,
+4010110030,Solid Staff,Equipment,Weapon,False,,,missing_item_table_row,False,
+4010870009,Crusty Ring,Equipment,Ring,False,,,missing_item_table_row,False,
+4070711495,Rusty Musescargo Noir,Etc,Monster Piece,True,MONSTER_NAME_420,MONSTER_NAME_420,description_is_name_key,False,
+4010670012,Negative Earrings,Equipment,Earring,False,,,missing_item_table_row,False,
+4070711500,Ghostly Friseur,Etc,Monster Piece,True,MONSTER_NAME_425,MONSTER_NAME_425,description_is_name_key,False,
+4010750005,Claude Necklace,Equipment,Necklace,False,,,missing_item_table_row,False,
+4070711496,Rusty Eygle Chevalier Attacker,Etc,Monster Piece,True,MONSTER_NAME_421,MONSTER_NAME_421,description_is_name_key,False,
+4070711499,Rusty Eygle Chevalier Defender,Etc,Monster Piece,True,MONSTER_NAME_424,MONSTER_NAME_424,description_is_name_key,False,
+4010520030,Prominent Boots,Equipment,Shoes,False,,,missing_item_table_row,False,
+4010150005,Fiat Lux,Equipment,Weapon,False,,,missing_item_table_row,False,
+4010330031,Sandy Belt,Equipment,Belt,False,,,missing_item_table_row,False,
+4020110006,Superior HP Recovery Potion,Consumable,HP Potion,False,,,missing_item_table_row,False,
+4020713010,Leon's Brilliant Material Bundle Box,Consumable,Random Box,True,ITEM_NAME_CONS_RANDOM_BOX_4020713010,ITEM_DESC_CONS_RANDOM_BOX_4020713010,description_en,True,A radiant material chest that grants materials needed for crafting. Obtainable in Rion Dungeon.
+4010310033,Big Decoration Belt,Equipment,Belt,False,,,missing_item_table_row,False,
+4020713502,Leon's Rare Gold Ingot Bundle Box,Consumable,Random Box,True,ITEM_NAME_CONS_RANDOM_BOX_4020713502,ITEM_DESC_CONS_RANDOM_BOX_4020713502,description_en,True,An exquisite gold bar chest that can be sold for a large amount of Vis. Obtainable in Rion Dungeon.
+4020713402,Leon's Exclusive Pet Bundle Box,Consumable,Random Box,True,ITEM_NAME_CONS_RANDOM_BOX_4020713402,ITEM_DESC_CONS_RANDOM_BOX_4020713402,description_en,True,An exquisite pet chest that grants materials needed to hatch pets. Obtainable in Rion Dungeon.
+4010630033,Glowing World Tree Earrings,Equipment,Earring,False,,,missing_item_table_row,False,
+4010420033,Deep Cover Gloves,Equipment,Glove,False,,,missing_item_table_row,False,
+4070110704,Normal Squire Promotion Scroll Piece,Etc,Material,False,,,missing_item_table_row,False,
+4070110707,Normal Veteran Promotion Scroll Piece,Etc,Material,False,,,missing_item_table_row,False,
+4070110705,Recruit Squire Promotion Scroll Piece,Etc,Material,False,,,missing_item_table_row,False,
+4070110708,Recruit Veteran Promotion Scroll Piece,Etc,Material,False,,,missing_item_table_row,False,
+4070110706,Scout Squire Promotion Scroll Piece,Etc,Material,False,,,missing_item_table_row,False,
+4070110709,Scout Veteran Promotion Scroll Piece,Etc,Material,False,,,missing_item_table_row,False,
+4070110710,General Expert Advancement Scroll Fragment,Etc,Material,False,,,missing_item_table_row,False,
+4070110711,Recruitment Expert Advancement Scroll Fragment,Etc,Material,False,,,missing_item_table_row,False,
+4070110713,[Common] Master Advancement Scroll Fragment,Etc,Material,False,,,missing_item_table_row,False,
+4070110712,Scout Expert Advancement Scroll Fragment,Etc,Material,False,,,missing_item_table_row,False,
+4070110714,[Recruit] Master Advancement Scroll Fragment,Etc,Material,False,,,missing_item_table_row,False,
+4070110715,[Scout] Master Advancement Scroll Fragment,Etc,Material,False,,,missing_item_table_row,False,
+4070140017,Milky Way's Blessing (Auch),Etc,Material,True,ITEM_NAME_ETC_MATERIAL_PIONEER_DECLINE_PREVENTION_03,ITEM_DESC_ETC_MATERIAL_PIONEER_DECLINE_PREVENTION_03,description_key_no_english,False,
+4070140020,Milky Way's Blessing (Bahamar),Etc,Material,False,,,missing_item_table_row,False,
+4070140015,Milky Way's Blessing (Cite de Reboldoeux),Etc,Material,True,ITEM_NAME_ETC_MATERIAL_PIONEER_DECLINE_PREVENTION_01,ITEM_DESC_ETC_MATERIAL_PIONEER_DECLINE_PREVENTION_01,description_key_no_english,False,
+4070140016,Milky Way's Blessing (The Port of Coimbra),Etc,Material,True,ITEM_NAME_ETC_MATERIAL_PIONEER_DECLINE_PREVENTION_02,ITEM_DESC_ETC_MATERIAL_PIONEER_DECLINE_PREVENTION_02,description_key_no_english,False,
+4070140018,Milky Way's Blessing (Ustiur),Etc,Material,False,,,missing_item_table_row,False,
+4010140031,General Dagger,Equipment,Weapon,False,,,missing_item_table_row,False,
+4010140030,Mithril Sword,Equipment,Weapon,False,,,missing_item_table_row,False,
+4020771026,Katovic ~ Errak Monster Fragment Random Box,Consumable,Random Box,False,,,missing_item_table_row,False,
+4071111014,Dragon Egg,Etc,Material,False,,,missing_item_table_row,False,
+4070110009,Refined Crystal,Etc,Material,True,ITEM_NAME_ETC_MATERIAL_CRYSTAL_02,ITEM_DESC_ETC_MATERIAL_CRYSTAL_02,description_key_no_english,False,
+4020719012,Intermediate Arcane Chest,Consumable,Random Box,True,ITEM_NAME_CONS_RANDOM_BOX_4020719012,ITEM_DESC_CONS_RANDOM_BOX_4020719012,description_key_no_english,False,
+4010170008,Unlimited Sword & Shield,Equipment,Weapon,False,,,missing_item_table_row,False,
+4010210032,Soft Fabric Armor,Equipment,Armor,False,,,missing_item_table_row,False,
+4010730032,Wheel of Fortune Necklace,Equipment,Necklace,False,,,missing_item_table_row,False,
+4010120032,Sharp Axe,Equipment,Weapon,False,,,missing_item_table_row,False,
+4010440030,Crossing White Metal Gloves,Equipment,Glove,False,,,missing_item_table_row,False,
+4010440031,Two Side Velvet Gloves,Equipment,Glove,False,,,missing_item_table_row,False,
+4070110034,Dark Ore,Etc,Material,False,,,missing_item_table_row,False,
+4070711506,Dusty Eygle Chevalier Attacker,Etc,Monster Piece,True,MONSTER_NAME_432,MONSTER_NAME_432,description_is_name_key,False,
+4010670011,Cluster Earrings,Equipment,Earring,False,,,missing_item_table_row,False,
+4070711507,Dusty Eygle Chevalier Defender,Etc,Monster Piece,True,MONSTER_NAME_433,MONSTER_NAME_433,description_is_name_key,False,
+4010520031,Trendy Boots,Equipment,Shoes,False,,,missing_item_table_row,False,
+4070711509,Dusty Eygle Chevalier Gunner,Etc,Monster Piece,True,MONSTER_NAME_435,MONSTER_NAME_435,description_is_name_key,False,
+4010110031,Sharp-edged Sword,Equipment,Weapon,False,,,missing_item_table_row,False,
+4010430030,Nova Glove,Equipment,Glove,False,,,missing_item_table_row,False,
+4010170009,Crusty Lute,Equipment,Weapon,False,,,missing_item_table_row,False,
+4070711503,Elite Capella,Etc,Monster Piece,True,MONSTER_NAME_428,MONSTER_NAME_428,description_is_name_key,False,
+4070711502,Elite Musescargo Noir,Etc,Monster Piece,True,MONSTER_NAME_427,MONSTER_NAME_427,description_is_name_key,False,
+4020771023,Reboldoeux ~ Coimbra Monster Fragment Random Box,Consumable,Random Box,False,,,missing_item_table_row,False,
+4070141002,Stance Book Piece (Scout),Etc,Material,False,,,missing_item_table_row,False,
+4070711514,Eygle Chevalier Gunner,Etc,Monster Piece,True,MONSTER_NAME_440,MONSTER_NAME_440,description_is_name_key,False,
+4070711522,Forgotten Jabberwock,Etc,Monster Piece,True,MONSTER_NAME_452,MONSTER_NAME_452,description_is_name_key,False,
+4070711524,Forgotten Twin Head,Etc,Monster Piece,True,MONSTER_NAME_453,MONSTER_NAME_453,description_is_name_key,False,
+4010170010,Trickster Rifle,Equipment,Weapon,False,,,missing_item_table_row,False,
+4070150018,Breath of Grassland,Etc,Material,False,,,missing_item_table_row,False,
+4070150016,Dew of Life,Etc,Material,False,,,missing_item_table_row,False,
+4070150017,Ocean's Tears,Etc,Material,False,,,missing_item_table_row,False,
+4070150019,Griffin's Feather,Etc,Material,False,,,missing_item_table_row,False,
+4070711511,Ghostly Flammer,Etc,Monster Piece,True,MONSTER_NAME_437,MONSTER_NAME_437,description_is_name_key,False,
+4010870010,Trickster Ring,Equipment,Ring,False,,,missing_item_table_row,False,
+4070110031,Glance Ore,Etc,Material,False,,,missing_item_table_row,False,
+4020771025,Ustur ~ Bahamar Monster Fragment Random Box,Consumable,Random Box,False,,,missing_item_table_row,False,
+4020771024,Auch ~ Los Toldos Monster Fragment Random Box,Consumable,Random Box,False,,,missing_item_table_row,False,
+4010110032,Dull Axe,Equipment,Weapon,False,,,missing_item_table_row,False,
+4010330032,Prophet's Belt,Equipment,Belt,False,,,missing_item_table_row,False,
+4010220033,Two Side Metal Armor,Equipment,Armor,False,,,missing_item_table_row,False,
+4010350005,Quiritatio Belt of Wisdom,Equipment,Belt,False,,,missing_item_table_row,False,
+4010250032,Light Cover Coat,Equipment,Armor,False,,,missing_item_table_row,False,
+4010350032,Light Line Belt,Equipment,Belt,False,,,missing_item_table_row,False,
+4010450032,Light Line Gloves,Equipment,Glove,False,,,missing_item_table_row,False,
+4010550032,Light Line Shoes,Equipment,Shoes,False,,,missing_item_table_row,False,
+4010750032,Raina Necklace,Equipment,Necklace,False,,,missing_item_table_row,False,
+4010850032,Raina Ring,Equipment,Ring,False,,,missing_item_table_row,False,
+4010650032,Reina Earrings,Equipment,Earring,False,,,missing_item_table_row,False,
+4010150032,Shotgun With the Secrets of Nature,Equipment,Weapon,False,,,missing_item_table_row,False,
+4020771043,Castilla Monster Fragment Random Box,Consumable,Random Box,False,,,missing_item_table_row,False,

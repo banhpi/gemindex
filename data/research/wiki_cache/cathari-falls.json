@@ -1,0 +1,762 @@
+{
+  "id": "m10",
+  "name": "Cathari Falls",
+  "kind": "field",
+  "area": "Cite de Reboldoeux",
+  "slug": "cathari-falls",
+  "level_range": "16 ~ LV.19",
+  "region": "Cite de Reboldoeux",
+  "zone_images": [
+    "/img/mapzones/alqueltmorezabattle_01.webp"
+  ],
+  "art": "/img/maps/alqueltmorezabattle_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_HoundEater_Normal.webp",
+      "grade": "Normal",
+      "level": 16,
+      "internal_name": "MONSTER_NAME_42"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_WolfCrimson_Normal.webp",
+      "grade": "Normal",
+      "level": 16,
+      "internal_name": "MONSTER_NAME_28"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_SaberBoar_Elite.webp",
+      "grade": "Normal",
+      "level": 16,
+      "internal_name": "MONSTER_NAME_4"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_WolfWhite_Normal.webp",
+      "grade": "Normal",
+      "level": 16,
+      "internal_name": "MONSTER_NAME_30"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Comodo_Normal.webp",
+      "grade": "Normal",
+      "level": 17,
+      "internal_name": "MONSTER_NAME_83"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Skeleton_Normal.webp",
+      "grade": "Normal",
+      "level": 17,
+      "internal_name": "MONSTER_NAME_79"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Skeleton_Normal.webp",
+      "grade": "Elite",
+      "level": 17,
+      "internal_name": "MONSTER_NAME_81"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_HoundEater_Normal.webp",
+      "grade": "Elite",
+      "level": 18,
+      "internal_name": "MONSTER_NAME_43"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_SaberBoar_Elite.webp",
+      "grade": "Elite",
+      "level": 18,
+      "internal_name": "MONSTER_NAME_5"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_WolfCrimson_Normal.webp",
+      "grade": "Elite",
+      "level": 18,
+      "internal_name": "MONSTER_NAME_29"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_WolfWhite_Normal.webp",
+      "grade": "Elite",
+      "level": 19,
+      "internal_name": "MONSTER_NAME_31"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Skeleton_Normal.webp",
+      "grade": "Elite",
+      "level": 19,
+      "internal_name": "MONSTER_NAME_80"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Cathari Falls Zone A",
+      "level_range": "16 ~ 16",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_28",
+          "name": "Red Fur Wolf",
+          "image": "/img/monsters/SPR_Icon_MON_WolfCrimson_Normal.webp",
+          "level": 16,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010210005",
+            "4010310005",
+            "4010910009",
+            "4070110005",
+            "4070110006",
+            "4021210001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070111001",
+            "4050310001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_3",
+          "name": "Tiger Hornet",
+          "image": "/img/monsters/SPR_Icon_MON_TigerHornet_Normal.webp",
+          "level": 16,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010530002",
+            "4010520003",
+            "4010610005",
+            "4010230003",
+            "4070120003",
+            "4070141002",
+            "4050310001",
+            "4070110004",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_42",
+          "name": "Hound Eater",
+          "image": "/img/monsters/SPR_Icon_MON_HoundEater_Normal.webp",
+          "level": 16,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010420003",
+            "4010210003",
+            "4010730005",
+            "4021210001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4051410001",
+            "4070110004",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cathari Falls Zone B",
+      "level_range": "16 ~ 16",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_3",
+          "name": "Tiger Hornet",
+          "image": "/img/monsters/SPR_Icon_MON_TigerHornet_Normal.webp",
+          "level": 16,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010530002",
+            "4010520003",
+            "4010610005",
+            "4010230003",
+            "4070120003",
+            "4070141002",
+            "4050310001",
+            "4070110004",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_30",
+          "name": "White Fur Wolf",
+          "image": "/img/monsters/SPR_Icon_MON_WolfWhite_Normal.webp",
+          "level": 16,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070111002",
+            "4010710005",
+            "4010910009",
+            "4070110005",
+            "4070110006",
+            "4021210001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4050310001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_4",
+          "name": "Sabre Boar",
+          "image": "/img/monsters/SPR_Icon_MON_SaberBoar_Elite.webp",
+          "level": 16,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010420003",
+            "4010810001",
+            "4010420002",
+            "4070110004",
+            "4070110005",
+            "4021210001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4051410001",
+            "4050710001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cathari Falls Zone C",
+      "level_range": "16 ~ 17",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_3",
+          "name": "Tiger Hornet",
+          "image": "/img/monsters/SPR_Icon_MON_TigerHornet_Normal.webp",
+          "level": 16,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010530002",
+            "4010520003",
+            "4010610005",
+            "4010230003",
+            "4070120003",
+            "4070141002",
+            "4050310001",
+            "4070110004",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_79",
+          "name": "Skeleton",
+          "image": "/img/monsters/SPR_Icon_MON_Skeleton_Normal.webp",
+          "level": 17,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010210004",
+            "4010630002",
+            "4070131002",
+            "4070130004",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_83",
+          "name": "Little Komodo",
+          "image": "/img/monsters/SPR_Icon_MON_Comodo_Normal.webp",
+          "level": 17,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010210004",
+            "4010410003",
+            "4010630005",
+            "4070110004",
+            "4070110005",
+            "4070120002",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4050410001",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cathari Falls Zone D",
+      "level_range": "17 ~ 18",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_81",
+          "name": "Skeleton Leader",
+          "image": "/img/monsters/SPR_Icon_MON_Skeleton_Normal.webp",
+          "level": 17,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010810001",
+            "4010410003",
+            "4070110004",
+            "4070110005",
+            "4021210001",
+            "4070141002",
+            "4050710001",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_85",
+          "name": "Little Bear",
+          "image": "/img/monsters/SPR_Icon_MON_Bear_Normal.webp",
+          "level": 17,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010510004",
+            "4010810001",
+            "4010330002",
+            "4070120001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4050710001",
+            "4050410001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_43",
+          "name": "Elite Hound Eater",
+          "image": "/img/monsters/SPR_Icon_MON_HoundEater_Normal.webp",
+          "level": 18,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010320003",
+            "4070131002",
+            "4051820001",
+            "4010130001",
+            "4070111003",
+            "4070110004",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cathari Falls Zone E",
+      "level_range": "17 ~ 18",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_85",
+          "name": "Little Bear",
+          "image": "/img/monsters/SPR_Icon_MON_Bear_Normal.webp",
+          "level": 17,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010510004",
+            "4010810001",
+            "4010330002",
+            "4070120001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4050710001",
+            "4050410001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_29",
+          "name": "Elite Red Fur Wolf",
+          "image": "/img/monsters/SPR_Icon_MON_WolfCrimson_Normal.webp",
+          "level": 18,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010210005",
+            "4010730002",
+            "4021210001",
+            "4070111001",
+            "4051410001",
+            "4050310001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_5",
+          "name": "Elite Sabre Boar",
+          "image": "/img/monsters/SPR_Icon_MON_SaberBoar_Elite.webp",
+          "level": 18,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010120002",
+            "4010310005",
+            "4070110004",
+            "4070110005",
+            "4021210001",
+            "4070111001",
+            "4051410001",
+            "4050210001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cathari Falls Zone F",
+      "level_range": "17 ~ 19",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_85",
+          "name": "Little Bear",
+          "image": "/img/monsters/SPR_Icon_MON_Bear_Normal.webp",
+          "level": 17,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010510004",
+            "4010810001",
+            "4010330002",
+            "4070120001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4050710001",
+            "4050410001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_31",
+          "name": "Elite White Fur Wolf",
+          "image": "/img/monsters/SPR_Icon_MON_WolfWhite_Normal.webp",
+          "level": 19,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010120002",
+            "4010210003",
+            "4070111002",
+            "4070110004",
+            "4070110006",
+            "4021210001",
+            "4051410001",
+            "4050210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_80",
+          "name": "Elite Skeleton",
+          "image": "/img/monsters/SPR_Icon_MON_Skeleton_Normal.webp",
+          "level": 19,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010310003",
+            "4070131002",
+            "4010120002",
+            "4070110004",
+            "4070110006",
+            "4070120001",
+            "4050410001"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [],
+  "drops": [
+    {
+      "item_id": "4070141002",
+      "item_name": "Stance Book Piece (Scout)",
+      "image": "/img/items/4070141002.webp",
+      "zones": "Cathari Falls Zone A, Cathari Falls Zone B, Cathari Falls Zone C, Cathari Falls Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010630002",
+      "item_name": "Violet’s Shabby Earring",
+      "image": "/img/items/4010630002.webp",
+      "zones": "Cathari Falls Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010530002",
+      "item_name": "Boots of Contract",
+      "image": "/img/items/4010530002.webp",
+      "zones": "Cathari Falls Zone A, Cathari Falls Zone B, Cathari Falls Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070131002",
+      "item_name": "Stance Book Piece",
+      "image": "/img/items/4070131002.webp",
+      "zones": "Cathari Falls Zone D, Cathari Falls Zone C, Cathari Falls Zone F",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010230003",
+      "item_name": "Schvarlier Armor",
+      "image": "/img/items/4010230003.webp",
+      "zones": "Cathari Falls Zone A, Cathari Falls Zone B, Cathari Falls Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730005",
+      "item_name": "Shabby Bounty Hunter Necklace",
+      "image": "/img/items/4010730005.webp",
+      "zones": "Cathari Falls Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130004",
+      "item_name": "Relic Piece",
+      "image": "/img/items/4070130004.webp",
+      "zones": "Cathari Falls Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010630005",
+      "item_name": "Fighting Spirit of Argus",
+      "image": "/img/items/4010630005.webp",
+      "zones": "Cathari Falls Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010330002",
+      "item_name": "Belt of Skillful Contract",
+      "image": "/img/items/4010330002.webp",
+      "zones": "Cathari Falls Zone D, Cathari Falls Zone E, Cathari Falls Zone F",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010130001",
+      "item_name": "Pole-axe",
+      "image": "/img/items/4010130001.webp",
+      "zones": "Cathari Falls Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730002",
+      "item_name": "Violet’s Shabby Necklace",
+      "image": "/img/items/4010730002.webp",
+      "zones": "Cathari Falls Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010420003",
+      "item_name": "Armonia Gloves",
+      "image": "/img/items/4010420003.webp",
+      "zones": "Cathari Falls Zone B, Cathari Falls Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010120002",
+      "item_name": "Hunting Crossbow",
+      "image": "/img/items/4010120002.webp",
+      "zones": "Cathari Falls Zone E, Cathari Falls Zone F",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320003",
+      "item_name": "Tough Belt of Nomadic Merchant",
+      "image": "/img/items/4010320003.webp",
+      "zones": "Cathari Falls Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4051820001",
+      "item_name": "Shiny Lupino's Egg",
+      "image": "/img/items/4051820001.webp",
+      "zones": "Cathari Falls Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010910009",
+      "item_name": "Sapphire Hairpin",
+      "image": "/img/items/4010910009.webp",
+      "zones": "Cathari Falls Zone A, Cathari Falls Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520003",
+      "item_name": "Deep Down Boots",
+      "image": "/img/items/4010520003.webp",
+      "zones": "Cathari Falls Zone A, Cathari Falls Zone B, Cathari Falls Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120003",
+      "item_name": "Ingot",
+      "image": "/img/items/4070120003.webp",
+      "zones": "Cathari Falls Zone A, Cathari Falls Zone B, Cathari Falls Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420002",
+      "item_name": "Mysterious Gloves of Nomadic Merchant",
+      "image": "/img/items/4010420002.webp",
+      "zones": "Cathari Falls Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120002",
+      "item_name": "Satin",
+      "image": "/img/items/4070120002.webp",
+      "zones": "Cathari Falls Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120001",
+      "item_name": "Etretanium",
+      "image": "/img/items/4070120001.webp",
+      "zones": "Cathari Falls Zone D, Cathari Falls Zone E, Cathari Falls Zone F",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010210003",
+      "item_name": "Novice Shirt",
+      "image": "/img/items/4010210003.webp",
+      "zones": "Cathari Falls Zone F, Cathari Falls Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210004",
+      "item_name": "Light Leather Armor",
+      "image": "/img/items/4010210004.webp",
+      "zones": "Cathari Falls Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510004",
+      "item_name": "Practice Boots",
+      "image": "/img/items/4010510004.webp",
+      "zones": "Cathari Falls Zone D, Cathari Falls Zone E, Cathari Falls Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310003",
+      "item_name": "Firm Belt",
+      "image": "/img/items/4010310003.webp",
+      "zones": "Cathari Falls Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210005",
+      "item_name": "Light Leather Tunic",
+      "image": "/img/items/4010210005.webp",
+      "zones": "Cathari Falls Zone A, Cathari Falls Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111002",
+      "item_name": "Hatching Tonic",
+      "image": "/img/items/4070111002.webp",
+      "zones": "Cathari Falls Zone B, Cathari Falls Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310005",
+      "item_name": "Low-end Belt",
+      "image": "/img/items/4010310005.webp",
+      "zones": "Cathari Falls Zone A, Cathari Falls Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Cathari Falls Zone A, Cathari Falls Zone B, Cathari Falls Zone C, Cathari Falls Zone D, Cathari Falls Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Cathari Falls Zone A, Cathari Falls Zone B, Cathari Falls Zone C, Cathari Falls Zone D, Cathari Falls Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4021210001",
+      "item_name": "Page EXP Card",
+      "image": "/img/items/4021210001.webp",
+      "zones": "Cathari Falls Zone A, Cathari Falls Zone B, Cathari Falls Zone D, Cathari Falls Zone E, Cathari Falls Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Cathari Falls Zone A, Cathari Falls Zone B, Cathari Falls Zone C, Cathari Falls Zone D, Cathari Falls Zone E, Cathari Falls Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "Cathari Falls Zone A, Cathari Falls Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050310001",
+      "item_name": "Shiny Armor Enhance Stone",
+      "image": "/img/items/4050310001.webp",
+      "zones": "Cathari Falls Zone A, Cathari Falls Zone B, Cathari Falls Zone C, Cathari Falls Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610005",
+      "item_name": "Skull Stud Earring",
+      "image": "/img/items/4010610005.webp",
+      "zones": "Cathari Falls Zone A, Cathari Falls Zone B, Cathari Falls Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Cathari Falls Zone A, Cathari Falls Zone B, Cathari Falls Zone C, Cathari Falls Zone D, Cathari Falls Zone E, Cathari Falls Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410001",
+      "item_name": "Combat Book",
+      "image": "/img/items/4051410001.webp",
+      "zones": "Cathari Falls Zone A, Cathari Falls Zone B, Cathari Falls Zone E, Cathari Falls Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710005",
+      "item_name": "Mysterious Necklace",
+      "image": "/img/items/4010710005.webp",
+      "zones": "Cathari Falls Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810001",
+      "item_name": "Silver Ring",
+      "image": "/img/items/4010810001.webp",
+      "zones": "Cathari Falls Zone B, Cathari Falls Zone D, Cathari Falls Zone E, Cathari Falls Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "Cathari Falls Zone B, Cathari Falls Zone D, Cathari Falls Zone E, Cathari Falls Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410003",
+      "item_name": "Practice Gloves",
+      "image": "/img/items/4010410003.webp",
+      "zones": "Cathari Falls Zone C, Cathari Falls Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Cathari Falls Zone C, Cathari Falls Zone D, Cathari Falls Zone E, Cathari Falls Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111003",
+      "item_name": "Red Fluorite",
+      "image": "/img/items/4070111003.webp",
+      "zones": "Cathari Falls Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "Cathari Falls Zone E, Cathari Falls Zone F",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/cathari-falls/",
+  "fetched_at": "2026-12-21T23:35:06.391635+00:00",
+  "world_key": "WORLD_ALQUELTMOREZABATTLE_01",
+  "fetch_status": "ok"
+}

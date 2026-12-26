@@ -1,0 +1,697 @@
+{
+  "id": "m45",
+  "name": "Vegas Javier",
+  "kind": "field",
+  "area": "Cite de Reboldoeux",
+  "slug": "vegas-javier",
+  "level_range": "64 ~ LV.68",
+  "region": "Cite de Reboldoeux",
+  "zone_images": [
+    "/img/mapzones/reboldoeuxbattle6_01.webp"
+  ],
+  "art": "/img/maps/reboldoeuxbattle6_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_CrocFire_Normal.webp",
+      "grade": "Normal",
+      "level": 67,
+      "internal_name": "MONSTER_NAME_257"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_GargoyleLesserFire_Normal.webp",
+      "grade": "Normal",
+      "level": 68,
+      "internal_name": "MONSTER_NAME_258"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_PhobitanSolid_Normal.webp",
+      "grade": "Elite",
+      "level": 68,
+      "internal_name": "MONSTER_NAME_259"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Vegas Javier Zone A",
+      "level_range": "64 ~ 68",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_203",
+          "name": "Doggy Bomber",
+          "image": "/img/monsters/SPR_Icon_MON_DoggyBomber_Normal.webp",
+          "level": 64,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010820004",
+            "4070110012",
+            "4070131002",
+            "4010440006",
+            "4010510004",
+            "4010510006",
+            "4010320002",
+            "4010220010",
+            "4010630003",
+            "4010870002",
+            "4070140004",
+            "4070140005",
+            "4070140006",
+            "4021220001",
+            "4070140014",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_257",
+          "name": "Crying Croc",
+          "image": "/img/monsters/SPR_Icon_MON_CrocFire_Normal.webp",
+          "level": 67,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4010270001",
+            "4010540006",
+            "4010410002",
+            "4010410005",
+            "4010520010",
+            "4010610004",
+            "4010810009",
+            "4050710001",
+            "4070120001",
+            "4021220001",
+            "4021230001",
+            "4070111001",
+            "4070111003",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_258",
+          "name": "Rhesus Gargoyle",
+          "image": "/img/monsters/SPR_Icon_MON_GargoyleLesserFire_Normal.webp",
+          "level": 68,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010570002",
+            "4010540006",
+            "4010410002",
+            "4010410005",
+            "4010520010",
+            "4010710006",
+            "4010810009",
+            "4050710001",
+            "4070110010",
+            "4070110011",
+            "4070120001",
+            "4021220001",
+            "4021230001",
+            "4070111001",
+            "4070111003",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Vegas Javier Zone B",
+      "level_range": "64 ~ 68",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_203",
+          "name": "Doggy Bomber",
+          "image": "/img/monsters/SPR_Icon_MON_DoggyBomber_Normal.webp",
+          "level": 64,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010820004",
+            "4070110012",
+            "4070131002",
+            "4010440006",
+            "4010510004",
+            "4010510006",
+            "4010320002",
+            "4010220010",
+            "4010630003",
+            "4010870002",
+            "4070140004",
+            "4070140005",
+            "4070140006",
+            "4021220001",
+            "4070140014",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_258",
+          "name": "Rhesus Gargoyle",
+          "image": "/img/monsters/SPR_Icon_MON_GargoyleLesserFire_Normal.webp",
+          "level": 68,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4010570002",
+            "4010540006",
+            "4010410002",
+            "4010410005",
+            "4010520010",
+            "4010710006",
+            "4010810009",
+            "4050710001",
+            "4070120001",
+            "4021220001",
+            "4021230001",
+            "4070111001",
+            "4070111003",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_259",
+          "name": "Grassland Plain Phobitan",
+          "image": "/img/monsters/SPR_Icon_MON_PhobitanSolid_Normal.webp",
+          "level": 68,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010540006",
+            "4010410002",
+            "4010410005",
+            "4010520010",
+            "4010610006",
+            "4010810009",
+            "4050710001",
+            "4070110010",
+            "4070110011",
+            "4070120001",
+            "4021220001",
+            "4021230001",
+            "4070111001",
+            "4070111003",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Vegas Javier Zone C",
+      "level_range": "65 ~ 68",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_250062",
+          "name": "Turrydog",
+          "image": "/img/monsters/SPR_Icon_MON_Turrydog_Normal.webp",
+          "level": 65,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010420003",
+            "4010820004",
+            "4070110012",
+            "4070131002",
+            "4010140012",
+            "4010570002",
+            "4010410007",
+            "4010120009",
+            "4010120010",
+            "4010630002",
+            "4051830001",
+            "4020110002",
+            "4070111002",
+            "4070111003",
+            "4070120003",
+            "4070120016",
+            "4070130003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_257",
+          "name": "Crying Croc",
+          "image": "/img/monsters/SPR_Icon_MON_CrocFire_Normal.webp",
+          "level": 67,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4010270001",
+            "4010540006",
+            "4010410002",
+            "4010410005",
+            "4010520010",
+            "4010610004",
+            "4010810009",
+            "4050710001",
+            "4070120001",
+            "4021220001",
+            "4021230001",
+            "4070111001",
+            "4070111003",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_259",
+          "name": "Grassland Plain Phobitan",
+          "image": "/img/monsters/SPR_Icon_MON_PhobitanSolid_Normal.webp",
+          "level": 68,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010540006",
+            "4010410002",
+            "4010410005",
+            "4010520010",
+            "4010610006",
+            "4010810009",
+            "4050710001",
+            "4070110010",
+            "4070110011",
+            "4070120001",
+            "4021220001",
+            "4021230001",
+            "4070111001",
+            "4070111003",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [],
+  "drops": [
+    {
+      "item_id": "4010440006",
+      "item_name": "Despacito Gloves",
+      "image": "/img/items/4010440006.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010870002",
+      "item_name": "Andre's Lesson",
+      "image": "/img/items/4010870002.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140004",
+      "item_name": "Idge Weapon Blueprint Piece",
+      "image": "/img/items/4070140004.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140005",
+      "item_name": "Idge Armor Blueprint Piece",
+      "image": "/img/items/4070140005.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140006",
+      "item_name": "Idge Accessory Blueprint Piece",
+      "image": "/img/items/4070140006.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140014",
+      "item_name": "Orb of Psychokinesis Piece",
+      "image": "/img/items/4070140014.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010270001",
+      "item_name": "Archbishop’s Dignity",
+      "image": "/img/items/4010270001.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010540006",
+      "item_name": "Decrescendo Boots",
+      "image": "/img/items/4010540006.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010570002",
+      "item_name": "Andre’s Talent",
+      "image": "/img/items/4010570002.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010140012",
+      "item_name": "Crime Shotgun",
+      "image": "/img/items/4010140012.webp",
+      "zones": "Vegas Javier Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070131002",
+      "item_name": "Stance Book Piece",
+      "image": "/img/items/4070131002.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010630003",
+      "item_name": "Luck of Reydeavaricia",
+      "image": "/img/items/4010630003.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4021230001",
+      "item_name": "Expert EXP Card",
+      "image": "/img/items/4021230001.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010630002",
+      "item_name": "Violet’s Shabby Earring",
+      "image": "/img/items/4010630002.webp",
+      "zones": "Vegas Javier Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051830001",
+      "item_name": "Gorgeous Lupino's Egg",
+      "image": "/img/items/4051830001.webp",
+      "zones": "Vegas Javier Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130003",
+      "item_name": "Shiny Verdant Shard",
+      "image": "/img/items/4070130003.webp",
+      "zones": "Vegas Javier Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010420003",
+      "item_name": "Armonia Gloves",
+      "image": "/img/items/4010420003.webp",
+      "zones": "Vegas Javier Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820004",
+      "item_name": "Beginner Course Complete Ring",
+      "image": "/img/items/4010820004.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320002",
+      "item_name": "Unique Belt of Nomadic Merchant",
+      "image": "/img/items/4010320002.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220010",
+      "item_name": "Pioneer Metal Armor",
+      "image": "/img/items/4010220010.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4021220001",
+      "item_name": "Squire EXP Card",
+      "image": "/img/items/4021220001.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520010",
+      "item_name": "Elite Magic Boots",
+      "image": "/img/items/4010520010.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120001",
+      "item_name": "Etretanium",
+      "image": "/img/items/4070120001.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010120009",
+      "item_name": "Musician Lute",
+      "image": "/img/items/4010120009.webp",
+      "zones": "Vegas Javier Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010120010",
+      "item_name": "Rivera Bracelet",
+      "image": "/img/items/4010120010.webp",
+      "zones": "Vegas Javier Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120003",
+      "item_name": "Ingot",
+      "image": "/img/items/4070120003.webp",
+      "zones": "Vegas Javier Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120016",
+      "item_name": "Chalcedony",
+      "image": "/img/items/4070120016.webp",
+      "zones": "Vegas Javier Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070110010",
+      "item_name": "Refined Talt",
+      "image": "/img/items/4070110010.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone C, Vegas Javier Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110011",
+      "item_name": "Refined Wood",
+      "image": "/img/items/4070110011.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone C, Vegas Javier Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110012",
+      "item_name": "Refined Gemstone",
+      "image": "/img/items/4070110012.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510004",
+      "item_name": "Practice Boots",
+      "image": "/img/items/4010510004.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510006",
+      "item_name": "Light Boots",
+      "image": "/img/items/4010510006.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110002",
+      "item_name": "Medium HP Potion",
+      "image": "/img/items/4020110002.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050310001",
+      "item_name": "Shiny Armor Enhance Stone",
+      "image": "/img/items/4050310001.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410002",
+      "item_name": "Legion Gloves",
+      "image": "/img/items/4010410002.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410005",
+      "item_name": "Tough Gloves",
+      "image": "/img/items/4010410005.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610004",
+      "item_name": "Wolf Stud Earring",
+      "image": "/img/items/4010610004.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810009",
+      "item_name": "Ornate Ring",
+      "image": "/img/items/4010810009.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111003",
+      "item_name": "Red Fluorite",
+      "image": "/img/items/4070111003.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710006",
+      "item_name": "Gorgeous Necklace",
+      "image": "/img/items/4010710006.webp",
+      "zones": "Vegas Javier Zone A, Vegas Javier Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610006",
+      "item_name": "Blue Gem Earring",
+      "image": "/img/items/4010610006.webp",
+      "zones": "Vegas Javier Zone B, Vegas Javier Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410007",
+      "item_name": "Refined Gloves",
+      "image": "/img/items/4010410007.webp",
+      "zones": "Vegas Javier Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111002",
+      "item_name": "Hatching Tonic",
+      "image": "/img/items/4070111002.webp",
+      "zones": "Vegas Javier Zone C",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/vegas-javier/",
+  "fetched_at": "2026-12-21T23:35:09.089994+00:00",
+  "world_key": "WORLD_REBOLDOEUXBATTLE6_01",
+  "fetch_status": "ok"
+}

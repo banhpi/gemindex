@@ -1,0 +1,37 @@
+{
+  "id": "cPortoBelloStCatrinaBallroom",
+  "name": "Porto Bello, St. Catrina Ballroom",
+  "kind": "field",
+  "area": "",
+  "slug": "porto-bello-st-catrina-ballroom",
+  "level_range": "70 ~ LV.70",
+  "region": "The Port of Coimbra",
+  "zone_images": [
+    "/img/mapzones/portobelloboss_01.webp"
+  ],
+  "art": "/img/maps/portobelloboss_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Chimera_MainBoss.webp",
+      "grade": "Dungeon boss",
+      "level": 70,
+      "internal_name": "MONSTER_NAME_183"
+    }
+  ],
+  "zones": [],
+  "bosses": [
+    {
+      "internal_name": "MONSTER_NAME_183",
+      "name": "Chimera",
+      "image": "/img/monsters/SPR_Icon_MON_Chimera_MainBoss.webp",
+      "level": 70,
+      "type": "Dungeon boss",
+      "role": "boss"
+    }
+  ],
+  "drops": [],
+  "wiki_url": "https://gemobile.wiki/en/maps/porto-bello-st-catrina-ballroom/",
+  "fetched_at": "2026-12-21T23:35:19.887820+00:00",
+  "world_key": "WORLD_PORTOBELLOBOSS_01",
+  "fetch_status": "ok"
+}

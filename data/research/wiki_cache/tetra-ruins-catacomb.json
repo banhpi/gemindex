@@ -1,0 +1,838 @@
+{
+  "id": "cTetraRuinsCatacomb",
+  "name": "Tetra Ruins, Catacomb",
+  "kind": "field",
+  "area": "",
+  "slug": "tetra-ruins-catacomb",
+  "level_range": "42 ~ LV.45",
+  "region": "Cite de Reboldoeux",
+  "zone_images": [
+    "/img/mapzones/tetradungeon2_01.webp"
+  ],
+  "art": "/img/maps/tetradungeon2_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_LesserGargoyle_Normal.webp",
+      "grade": "Normal",
+      "level": 42,
+      "internal_name": "MONSTER_NAME_167"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Demon_Normal.webp",
+      "grade": "Normal",
+      "level": 44,
+      "internal_name": "MONSTER_NAME_171"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_LesserGargoyle_Normal.webp",
+      "grade": "Elite",
+      "level": 43,
+      "internal_name": "MONSTER_NAME_166"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Nevare_Normal.webp",
+      "grade": "Normal",
+      "level": 44,
+      "internal_name": "MONSTER_NAME_88"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Demon_Normal.webp",
+      "grade": "Elite",
+      "level": 45,
+      "internal_name": "MONSTER_NAME_170"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Nevare_Normal.webp",
+      "grade": "Elite",
+      "level": 45,
+      "internal_name": "MONSTER_NAME_89"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Pollux_FieldBoss.webp",
+      "grade": "Field Boss",
+      "level": 47,
+      "internal_name": "MONSTER_NAME_147"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Tetra Ruins, Catacomb Zone A",
+      "level_range": "42 ~ 44",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_163",
+          "name": "Stone Gargoyle",
+          "image": "/img/monsters/SPR_Icon_MON_StoneGargoyle_Normal.webp",
+          "level": 42,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010610002",
+            "4070131002",
+            "4010520001",
+            "4010520010",
+            "4010230010",
+            "4010230005",
+            "4010440004",
+            "4010510009",
+            "4010510005",
+            "4010610007",
+            "4010910009",
+            "4050710001",
+            "4070140005",
+            "4070141002",
+            "4070111003",
+            "4070210211",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_167",
+          "name": "Lesser Gargoyle",
+          "image": "/img/monsters/SPR_Icon_MON_LesserGargoyle_Normal.webp",
+          "level": 42,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010210004",
+            "4010220003",
+            "4070110010",
+            "4070110011",
+            "4010520001",
+            "4010210006",
+            "4010410009",
+            "4010220008",
+            "4010330009",
+            "4010340004",
+            "4010710009",
+            "4010710006",
+            "4010720007",
+            "4050210001",
+            "4070110004",
+            "4070110005",
+            "4070110006",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4070111001",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_171",
+          "name": "Demon",
+          "image": "/img/monsters/SPR_Icon_MON_Demon_Normal.webp",
+          "level": 44,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010520001",
+            "4010210006",
+            "4010210004",
+            "4010410009",
+            "4010220008",
+            "4010220003",
+            "4010330009",
+            "4010340004",
+            "4010710009",
+            "4010710006",
+            "4010720007",
+            "4050210001",
+            "4070110004",
+            "4070110005",
+            "4070110006",
+            "4070110010",
+            "4070110011",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4070111001",
+            "4020110002",
+            "4021210001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tetra Ruins, Catacomb Zone B",
+      "level_range": "42 ~ 44",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_163",
+          "name": "Stone Gargoyle",
+          "image": "/img/monsters/SPR_Icon_MON_StoneGargoyle_Normal.webp",
+          "level": 42,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010610002",
+            "4070131002",
+            "4010520001",
+            "4010520010",
+            "4010230010",
+            "4010230005",
+            "4010440004",
+            "4010510009",
+            "4010510005",
+            "4010610007",
+            "4010910009",
+            "4050710001",
+            "4070140005",
+            "4070141002",
+            "4070111003",
+            "4070210211",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_166",
+          "name": "Elite Lesser Gargoyle",
+          "image": "/img/monsters/SPR_Icon_MON_LesserGargoyle_Normal.webp",
+          "level": 43,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010210004",
+            "4010220003",
+            "4070110010",
+            "4070110011",
+            "4010420002",
+            "4010710007",
+            "4010710008",
+            "4010720009",
+            "4010720010",
+            "4010820009",
+            "4010830009",
+            "4010830010",
+            "4010910002",
+            "4050710001",
+            "4070140006",
+            "4021210001",
+            "4021220001",
+            "4070111001",
+            "4070111002",
+            "4070111003",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070210211",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_88",
+          "name": "Novar",
+          "image": "/img/monsters/SPR_Icon_MON_Nevare_Normal.webp",
+          "level": 44,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010310004",
+            "4010320003",
+            "4010420004",
+            "4070111002",
+            "4070140012",
+            "4010230010",
+            "4010230005",
+            "4010310006",
+            "4010320010",
+            "4010620007",
+            "4010620004",
+            "4010630006",
+            "4010640002",
+            "4050410001",
+            "4070140005",
+            "4051410001",
+            "4051410002",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4020110002",
+            "4021210001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tetra Ruins, Catacomb Zone C",
+      "level_range": "42 ~ 45",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_163",
+          "name": "Stone Gargoyle",
+          "image": "/img/monsters/SPR_Icon_MON_StoneGargoyle_Normal.webp",
+          "level": 42,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010610002",
+            "4070131002",
+            "4010520001",
+            "4010520010",
+            "4010230010",
+            "4010230005",
+            "4010440004",
+            "4010510009",
+            "4010510005",
+            "4010610007",
+            "4010910009",
+            "4050710001",
+            "4070140005",
+            "4070141002",
+            "4070111003",
+            "4070210211",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_170",
+          "name": "Elite Demon",
+          "image": "/img/monsters/SPR_Icon_MON_Demon_Normal.webp",
+          "level": 45,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010310004",
+            "4010320003",
+            "4010420004",
+            "4070111002",
+            "4070140012",
+            "4010230010",
+            "4010230005",
+            "4010310006",
+            "4010320010",
+            "4010620007",
+            "4010620004",
+            "4010630006",
+            "4010640002",
+            "4050410001",
+            "4070140005",
+            "4051410001",
+            "4051410002",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4020110002",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_173",
+          "name": "Rufus Faux",
+          "image": "/img/monsters/SPR_Icon_MON_RufusFaux_Normal.webp",
+          "level": 45,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010520001",
+            "4010520010",
+            "4010230010",
+            "4010230005",
+            "4010440004",
+            "4010510009",
+            "4010510005",
+            "4010610007",
+            "4010610002",
+            "4010910009",
+            "4050710001",
+            "4070140005",
+            "4070131002",
+            "4070141002",
+            "4070111003",
+            "4070210211",
+            "4020110002",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_89",
+          "name": "Elite Novar",
+          "image": "/img/monsters/SPR_Icon_MON_Nevare_Normal.webp",
+          "level": 45,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010230010",
+            "4010230005",
+            "4010310006",
+            "4010310004",
+            "4010320010",
+            "4010320003",
+            "4010420004",
+            "4010620007",
+            "4010620004",
+            "4010630006",
+            "4010640002",
+            "4050410001",
+            "4070140012",
+            "4070140005",
+            "4051410001",
+            "4051410002",
+            "4070111002",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4020110002",
+            "4021210001"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "internal_name": "MONSTER_NAME_147",
+      "name": "Pollux",
+      "image": "/img/monsters/SPR_Icon_MON_Pollux_FieldBoss.webp",
+      "level": 47,
+      "type": "Field Boss",
+      "role": "boss"
+    }
+  ],
+  "drops": [
+    {
+      "item_id": "4070140012",
+      "item_name": "Orb of Ice Piece",
+      "image": "/img/items/4070140012.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B, Catacomb Zone C, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010440004",
+      "item_name": "Animalis Gloves",
+      "image": "/img/items/4010440004.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140005",
+      "item_name": "Idge Armor Blueprint Piece",
+      "image": "/img/items/4070140005.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070141002",
+      "item_name": "Stance Book Piece (Scout)",
+      "image": "/img/items/4070141002.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010340004",
+      "item_name": "Demoness Belt",
+      "image": "/img/items/4010340004.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140006",
+      "item_name": "Idge Accessory Blueprint Piece",
+      "image": "/img/items/4070140006.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010640002",
+      "item_name": "Le Blanc Earring",
+      "image": "/img/items/4010640002.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070131002",
+      "item_name": "Stance Book Piece",
+      "image": "/img/items/4070131002.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Catacomb Zone B, Catacomb Zone C, Tetra Ruins, Catacomb Zone A, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010230010",
+      "item_name": "Elite Redingote",
+      "image": "/img/items/4010230010.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010230005",
+      "item_name": "Ignis Leather Armor",
+      "image": "/img/items/4010230005.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010330009",
+      "item_name": "Gold Leather Belt",
+      "image": "/img/items/4010330009.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010830009",
+      "item_name": "Enhanced War God's Ring",
+      "image": "/img/items/4010830009.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010830010",
+      "item_name": "Cut Clown's Ring",
+      "image": "/img/items/4010830010.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010910002",
+      "item_name": "Golden Key",
+      "image": "/img/items/4010910002.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010630006",
+      "item_name": "Shadow of Abyss",
+      "image": "/img/items/4010630006.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010320003",
+      "item_name": "Tough Belt of Nomadic Merchant",
+      "image": "/img/items/4010320003.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B, Catacomb Zone C, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220003",
+      "item_name": "Pioneer Support Coat",
+      "image": "/img/items/4010220003.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Catacomb Zone B, Tetra Ruins, Catacomb Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420004",
+      "item_name": "Hard-leather Gloves",
+      "image": "/img/items/4010420004.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B, Catacomb Zone C, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520001",
+      "item_name": "Beginner Course Complete Boots",
+      "image": "/img/items/4010520001.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520010",
+      "item_name": "Elite Magic Boots",
+      "image": "/img/items/4010520010.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010910009",
+      "item_name": "Sapphire Hairpin",
+      "image": "/img/items/4010910009.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220008",
+      "item_name": "Hard-leather Armor",
+      "image": "/img/items/4010220008.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010720007",
+      "item_name": "Special Necklace of Nomadic Merchant",
+      "image": "/img/items/4010720007.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120001",
+      "item_name": "Etretanium",
+      "image": "/img/items/4070120001.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120002",
+      "item_name": "Satin",
+      "image": "/img/items/4070120002.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120003",
+      "item_name": "Ingot",
+      "image": "/img/items/4070120003.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420002",
+      "item_name": "Mysterious Gloves of Nomadic Merchant",
+      "image": "/img/items/4010420002.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010720009",
+      "item_name": "Eccentric Necklace of Nomadic Merchant",
+      "image": "/img/items/4010720009.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010720010",
+      "item_name": "High Quality Crystal Necklace",
+      "image": "/img/items/4010720010.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820009",
+      "item_name": "Elite Magic Ring",
+      "image": "/img/items/4010820009.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4021220001",
+      "item_name": "Squire EXP Card",
+      "image": "/img/items/4021220001.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320010",
+      "item_name": "Beginner Course Complete Belt",
+      "image": "/img/items/4010320010.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620007",
+      "item_name": "Deep Sea Earrings of Nomadic Merchant",
+      "image": "/img/items/4010620007.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620004",
+      "item_name": "Elite Magic Earring",
+      "image": "/img/items/4010620004.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010610002",
+      "item_name": "Blue Earring",
+      "image": "/img/items/4010610002.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Catacomb Zone B, Catacomb Zone C, Tetra Ruins, Catacomb Zone A, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310004",
+      "item_name": "Novice Belt",
+      "image": "/img/items/4010310004.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B, Catacomb Zone C, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210004",
+      "item_name": "Light Leather Armor",
+      "image": "/img/items/4010210004.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Catacomb Zone B, Tetra Ruins, Catacomb Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110010",
+      "item_name": "Refined Talt",
+      "image": "/img/items/4070110010.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Catacomb Zone B, Tetra Ruins, Catacomb Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110011",
+      "item_name": "Refined Wood",
+      "image": "/img/items/4070110011.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Catacomb Zone B, Tetra Ruins, Catacomb Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111002",
+      "item_name": "Hatching Tonic",
+      "image": "/img/items/4070111002.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B, Catacomb Zone C, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510009",
+      "item_name": "Plain Boots",
+      "image": "/img/items/4010510009.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510005",
+      "item_name": "Tough Boots",
+      "image": "/img/items/4010510005.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610007",
+      "item_name": "Red Gem Earring",
+      "image": "/img/items/4010610007.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111003",
+      "item_name": "Red Fluorite",
+      "image": "/img/items/4070111003.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070210211",
+      "item_name": "Silver Bar",
+      "image": "/img/items/4070210211.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110002",
+      "item_name": "Medium HP Potion",
+      "image": "/img/items/4020110002.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210006",
+      "item_name": "Plain Leather Armor",
+      "image": "/img/items/4010210006.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410009",
+      "item_name": "Pioneer Support Gloves",
+      "image": "/img/items/4010410009.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710009",
+      "item_name": "Gold Necklace",
+      "image": "/img/items/4010710009.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710006",
+      "item_name": "Gorgeous Necklace",
+      "image": "/img/items/4010710006.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Tetra Ruins, Catacomb Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4021210001",
+      "item_name": "Page EXP Card",
+      "image": "/img/items/4021210001.webp",
+      "zones": "Tetra Ruins, Catacomb Zone A, Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710007",
+      "item_name": "Round Necklace",
+      "image": "/img/items/4010710007.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710008",
+      "item_name": "Brass Necklace",
+      "image": "/img/items/4010710008.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310006",
+      "item_name": "Practice Belt",
+      "image": "/img/items/4010310006.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410001",
+      "item_name": "Combat Book",
+      "image": "/img/items/4051410001.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410002",
+      "item_name": "Book of Ancient Era",
+      "image": "/img/items/4051410002.webp",
+      "zones": "Tetra Ruins, Catacomb Zone B, Tetra Ruins, Catacomb Zone C",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/tetra-ruins-catacomb/",
+  "fetched_at": "2026-12-21T23:35:14.472840+00:00",
+  "world_key": "WORLD_TETRADUNGEON2_01",
+  "fetch_status": "ok"
+}

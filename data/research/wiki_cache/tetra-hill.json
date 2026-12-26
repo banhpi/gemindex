@@ -1,0 +1,673 @@
+{
+  "id": "w14",
+  "name": "Tetra Hill",
+  "kind": "field",
+  "area": "",
+  "slug": "tetra-hill",
+  "level_range": "33 ~ LV.38",
+  "region": "Cite de Reboldoeux",
+  "zone_images": [
+    "/img/mapzones/tetrabattle_01.webp"
+  ],
+  "art": "/img/maps/tetrabattle_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Phobitan_Normal.webp",
+      "grade": "Normal",
+      "level": 33,
+      "internal_name": "MONSTER_NAME_153"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_LazimLam_Normal.webp",
+      "grade": "Normal",
+      "level": 34,
+      "internal_name": "MONSTER_NAME_71"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Phobitan_Normal.webp",
+      "grade": "Elite",
+      "level": 34,
+      "internal_name": "MONSTER_NAME_154"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_LittlePlaqueRouge_Normal.webp",
+      "grade": "Normal",
+      "level": 34,
+      "internal_name": "MONSTER_NAME_155"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_LazimLam_Normal.webp",
+      "grade": "Elite",
+      "level": 35,
+      "internal_name": "MONSTER_NAME_72"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_LittlePlaqueEton_Normal.webp",
+      "grade": "Normal",
+      "level": 34,
+      "internal_name": "MONSTER_NAME_156"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_LittlePlaqueNoir_Normal.webp",
+      "grade": "Normal",
+      "level": 35,
+      "internal_name": "MONSTER_NAME_86"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Tetra Hill Zone A",
+      "level_range": "33 ~ 34",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_153",
+          "name": "Phobitan",
+          "image": "/img/monsters/SPR_Icon_MON_Phobitan_Normal.webp",
+          "level": 33,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070111002",
+            "4051820001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_71",
+          "name": "Rajim Lam",
+          "image": "/img/monsters/SPR_Icon_MON_LazimLam_Normal.webp",
+          "level": 34,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": []
+        },
+        {
+          "internal_name": "MONSTER_NAME_79",
+          "name": "Skeleton",
+          "image": "/img/monsters/SPR_Icon_MON_Skeleton_Normal.webp",
+          "level": 33,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110011",
+            "4070140011"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tetra Hill Zone B",
+      "level_range": "33 ~ 34",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_79",
+          "name": "Skeleton",
+          "image": "/img/monsters/SPR_Icon_MON_Skeleton_Normal.webp",
+          "level": 33,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110011",
+            "4070140011",
+            "4010120009",
+            "4010310007",
+            "4010520010",
+            "4010530010",
+            "4010730009",
+            "4010770003",
+            "4050710001",
+            "4070140006",
+            "4021210001",
+            "4021220001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070210211",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_154",
+          "name": "Elite Phobitan",
+          "image": "/img/monsters/SPR_Icon_MON_Phobitan_Normal.webp",
+          "level": 34,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070111002",
+            "4010320001",
+            "4010320007",
+            "4010410008",
+            "4050410001",
+            "4070110004",
+            "4070110005",
+            "4070110006",
+            "4051810001",
+            "4051830001",
+            "4020110002",
+            "4021210001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070111001",
+            "4070111003",
+            "4051410001",
+            "4051410002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_155",
+          "name": "Little Jumeau Plaque Rouge",
+          "image": "/img/monsters/SPR_Icon_MON_LittlePlaqueRouge_Normal.webp",
+          "level": 34,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010320001",
+            "4010210008",
+            "4010430010",
+            "4050410001",
+            "4070110004",
+            "4070110005",
+            "4070110006",
+            "4051810001",
+            "4051830001",
+            "4020110002",
+            "4021210001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070111001",
+            "4070111002",
+            "4070111003",
+            "4070141002"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tetra Hill Zone C",
+      "level_range": "34 ~ 35",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_156",
+          "name": "Little Jumeau Plaque Eton",
+          "image": "/img/monsters/SPR_Icon_MON_LittlePlaqueEton_Normal.webp",
+          "level": 34,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010110008",
+            "4010220010",
+            "4010320007",
+            "4010510008",
+            "4010770003",
+            "4050210001",
+            "4070110005",
+            "4070110006",
+            "4070110004",
+            "4051810001",
+            "4021210001",
+            "4021220001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070111001",
+            "4070111002",
+            "4070111003",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_72",
+          "name": "Elite Rajim Lam",
+          "image": "/img/monsters/SPR_Icon_MON_LazimLam_Normal.webp",
+          "level": 35,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070111002",
+            "4010110008",
+            "4010220010",
+            "4010510008",
+            "4050210001",
+            "4070110005",
+            "4070110006",
+            "4070110004",
+            "4051810001",
+            "4021210001",
+            "4021220001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070111001",
+            "4070111003",
+            "4070141002",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_83",
+          "name": "Little Komodo",
+          "image": "/img/monsters/SPR_Icon_MON_Comodo_Normal.webp",
+          "level": 35,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110012",
+            "4070140011",
+            "4010130010",
+            "4010310007",
+            "4010610008",
+            "4010620009",
+            "4010630009",
+            "4010770003",
+            "4050710001",
+            "4070140006",
+            "4021210001",
+            "4021220001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070210211",
+            "4020110002"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tetra Hill Zone D",
+      "level_range": "35 ~ 35",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_83",
+          "name": "Little Komodo",
+          "image": "/img/monsters/SPR_Icon_MON_Comodo_Normal.webp",
+          "level": 35,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110012",
+            "4010130010",
+            "4010310007",
+            "4010610008",
+            "4010620009",
+            "4010630009",
+            "4010770003",
+            "4050710001",
+            "4070140011",
+            "4070140006",
+            "4021210001",
+            "4021220001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070210211",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_86",
+          "name": "Little Jumeau Plaque Noir",
+          "image": "/img/monsters/SPR_Icon_MON_LittlePlaqueNoir_Normal.webp",
+          "level": 35,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140011",
+            "4010120009",
+            "4010230010",
+            "4010520010",
+            "4010770003",
+            "4050210001",
+            "4070110005",
+            "4070110006",
+            "4070110004",
+            "4070140006",
+            "4021210001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070210211",
+            "4051410001",
+            "4051410002",
+            "4020110002"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [],
+  "drops": [
+    {
+      "item_id": "4010140001",
+      "item_name": "Kobolt Bone Sabre",
+      "image": "/img/items/4010140001.webp",
+      "zones": "Tetra Hill Zone A",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010770003",
+      "item_name": "Excessive Desire",
+      "image": "/img/items/4010770003.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B, Tetra Hill Zone C, Tetra Hill Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070141002",
+      "item_name": "Stance Book Piece (Scout)",
+      "image": "/img/items/4070141002.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B, Tetra Hill Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140006",
+      "item_name": "Idge Accessory Blueprint Piece",
+      "image": "/img/items/4070140006.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B, Tetra Hill Zone C, Tetra Hill Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140011",
+      "item_name": "Orb of Fire Piece",
+      "image": "/img/items/4070140011.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone D, Tetra Hill Zone B, Tetra Hill Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010330010",
+      "item_name": "Divine Leather Belt",
+      "image": "/img/items/4010330010.webp",
+      "zones": "Tetra Hill Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010530010",
+      "item_name": "Divine Metal Boots",
+      "image": "/img/items/4010530010.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730009",
+      "item_name": "Violet's Necklace",
+      "image": "/img/items/4010730009.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010120009",
+      "item_name": "Musician Lute",
+      "image": "/img/items/4010120009.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B, Tetra Hill Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320001",
+      "item_name": "Refined Belt of Nomadic Merchant",
+      "image": "/img/items/4010320001.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520010",
+      "item_name": "Elite Magic Boots",
+      "image": "/img/items/4010520010.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B, Tetra Hill Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4021220001",
+      "item_name": "Squire EXP Card",
+      "image": "/img/items/4021220001.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B, Tetra Hill Zone C, Tetra Hill Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4051820001",
+      "item_name": "Shiny Lupino's Egg",
+      "image": "/img/items/4051820001.webp",
+      "zones": "Tetra Hill Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010210008",
+      "item_name": "Training Metal Vest",
+      "image": "/img/items/4010210008.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310007",
+      "item_name": "Legion Belt",
+      "image": "/img/items/4010310007.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B, Tetra Hill Zone C, Tetra Hill Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410008",
+      "item_name": "Light Gloves",
+      "image": "/img/items/4010410008.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110002",
+      "item_name": "Medium HP Potion",
+      "image": "/img/items/4020110002.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B, Tetra Hill Zone C, Tetra Hill Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4021210001",
+      "item_name": "Page EXP Card",
+      "image": "/img/items/4021210001.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B, Tetra Hill Zone C, Tetra Hill Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B, Tetra Hill Zone C, Tetra Hill Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410002",
+      "item_name": "Book of Ancient Era",
+      "image": "/img/items/4051410002.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B, Tetra Hill Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051710001",
+      "item_name": "General Artifact Dust",
+      "image": "/img/items/4051710001.webp",
+      "zones": "Tetra Hill Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B, Tetra Hill Zone C, Tetra Hill Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B, Tetra Hill Zone C, Tetra Hill Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B, Tetra Hill Zone C, Tetra Hill Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110017",
+      "item_name": "Shiny Wood",
+      "image": "/img/items/4070110017.webp",
+      "zones": "Tetra Hill Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B, Tetra Hill Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111002",
+      "item_name": "Hatching Tonic",
+      "image": "/img/items/4070111002.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B, Tetra Hill Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111003",
+      "item_name": "Red Fluorite",
+      "image": "/img/items/4070111003.webp",
+      "zones": "Tetra Hill Zone A, Tetra Hill Zone B, Tetra Hill Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070410001",
+      "item_name": "Monster's Claw",
+      "image": "/img/items/4070410001.webp",
+      "zones": "Tetra Hill Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070410002",
+      "item_name": "Monster's Teeth",
+      "image": "/img/items/4070410002.webp",
+      "zones": "Tetra Hill Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051830001",
+      "item_name": "Gorgeous Lupino's Egg",
+      "image": "/img/items/4051830001.webp",
+      "zones": "Tetra Hill Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010430010",
+      "item_name": "Mystic Gloves",
+      "image": "/img/items/4010430010.webp",
+      "zones": "Tetra Hill Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010130010",
+      "item_name": "Elite of de Rivera",
+      "image": "/img/items/4010130010.webp",
+      "zones": "Tetra Hill Zone C, Tetra Hill Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010630009",
+      "item_name": "Pilgrim's Earring",
+      "image": "/img/items/4010630009.webp",
+      "zones": "Tetra Hill Zone C, Tetra Hill Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010230010",
+      "item_name": "Elite Redingote",
+      "image": "/img/items/4010230010.webp",
+      "zones": "Tetra Hill Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010320007",
+      "item_name": "High Quality Leather Belt",
+      "image": "/img/items/4010320007.webp",
+      "zones": "Tetra Hill Zone B, Tetra Hill Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220010",
+      "item_name": "Pioneer Metal Armor",
+      "image": "/img/items/4010220010.webp",
+      "zones": "Tetra Hill Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620009",
+      "item_name": "Beginner Course Complete Earring",
+      "image": "/img/items/4010620009.webp",
+      "zones": "Tetra Hill Zone C, Tetra Hill Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070110011",
+      "item_name": "Refined Wood",
+      "image": "/img/items/4070110011.webp",
+      "zones": "Tetra Hill Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110012",
+      "item_name": "Refined Gemstone",
+      "image": "/img/items/4070110012.webp",
+      "zones": "Tetra Hill Zone C, Tetra Hill Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Tetra Hill Zone B, Tetra Hill Zone C, Tetra Hill Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070210211",
+      "item_name": "Silver Bar",
+      "image": "/img/items/4070210211.webp",
+      "zones": "Tetra Hill Zone B, Tetra Hill Zone C, Tetra Hill Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051810001",
+      "item_name": "Lupino's Egg",
+      "image": "/img/items/4051810001.webp",
+      "zones": "Tetra Hill Zone B, Tetra Hill Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410001",
+      "item_name": "Combat Book",
+      "image": "/img/items/4051410001.webp",
+      "zones": "Tetra Hill Zone B, Tetra Hill Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110008",
+      "item_name": "Plain Staff",
+      "image": "/img/items/4010110008.webp",
+      "zones": "Tetra Hill Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510008",
+      "item_name": "Training Boots",
+      "image": "/img/items/4010510008.webp",
+      "zones": "Tetra Hill Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "Tetra Hill Zone C, Tetra Hill Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610008",
+      "item_name": "Gold Pearl Earring",
+      "image": "/img/items/4010610008.webp",
+      "zones": "Tetra Hill Zone C, Tetra Hill Zone D",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/tetra-hill/",
+  "fetched_at": "2026-12-21T23:35:12.699389+00:00",
+  "world_key": "WORLD_TETRABATTLE_01",
+  "fetch_status": "ok"
+}

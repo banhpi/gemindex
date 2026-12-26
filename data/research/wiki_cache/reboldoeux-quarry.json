@@ -1,0 +1,303 @@
+{
+  "id": "m3",
+  "name": "Reboldoeux Quarry",
+  "kind": "field",
+  "area": "Cite de Reboldoeux",
+  "slug": "reboldoeux-quarry",
+  "level_range": "2 ~ LV.6",
+  "region": "Cite de Reboldoeux",
+  "zone_images": [
+    "/img/mapzones/reboldoeuxbattle_01.webp"
+  ],
+  "art": "/img/maps/reboldoeuxbattle_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Cockatries_Normal.webp",
+      "grade": "Normal",
+      "level": 2,
+      "internal_name": "MONSTER_NAME_1"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Mandradora_Normal.webp",
+      "grade": "Normal",
+      "level": 3,
+      "internal_name": "MONSTER_NAME_10"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Hornet_Normal.webp",
+      "grade": "Normal",
+      "level": 3,
+      "internal_name": "MONSTER_NAME_2"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Boar_Normal.webp",
+      "grade": "Normal",
+      "level": 5,
+      "internal_name": "MONSTER_NAME_6"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Croc_Normal.webp",
+      "grade": "Normal",
+      "level": 6,
+      "internal_name": "MONSTER_NAME_16"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Cockatries_Normal.webp",
+      "grade": "Elite",
+      "level": 6,
+      "internal_name": "MONSTER_NAME_15"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Hornet_Normal.webp",
+      "grade": "Elite",
+      "level": 6,
+      "internal_name": "MONSTER_NAME_13"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Reboldoeux Quarry Zone A",
+      "level_range": "2 ~ 3",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_1",
+          "name": "Cockatrice",
+          "image": "/img/monsters/SPR_Icon_MON_Cockatries_Normal.webp",
+          "level": 2,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010110001",
+            "4010210001",
+            "4010110002",
+            "4010110003",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_10",
+          "name": "Mandradora",
+          "image": "/img/monsters/SPR_Icon_MON_Mandradora_Normal.webp",
+          "level": 3,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010110002",
+            "4010710002",
+            "4050310001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Reboldoeux Quarry Zone B",
+      "level_range": "3 ~ 3",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_10",
+          "name": "Mandradora",
+          "image": "/img/monsters/SPR_Icon_MON_Mandradora_Normal.webp",
+          "level": 3,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010110002",
+            "4010710002",
+            "4050310001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_2",
+          "name": "Hornet",
+          "image": "/img/monsters/SPR_Icon_MON_Hornet_Normal.webp",
+          "level": 3,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010110001",
+            "4010110002",
+            "4010110003",
+            "4010710002",
+            "4050210001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Reboldoeux Quarry Zone C",
+      "level_range": "3 ~ 3",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_2",
+          "name": "Hornet",
+          "image": "/img/monsters/SPR_Icon_MON_Hornet_Normal.webp",
+          "level": 3,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010110001",
+            "4010110002",
+            "4010110003",
+            "4010710002",
+            "4050210001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Reboldoeux Quarry Zone D",
+      "level_range": "5 ~ 6",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_6",
+          "name": "Wild Boar",
+          "image": "/img/monsters/SPR_Icon_MON_Boar_Normal.webp",
+          "level": 5,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010210001",
+            "4010710002",
+            "4020110001",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_16",
+          "name": "Grassland Crocodile",
+          "image": "/img/monsters/SPR_Icon_MON_Croc_Normal.webp",
+          "level": 6,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010210001",
+            "4010710002",
+            "4020110001",
+            "4021210001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Reboldoeux Quarry Zone E",
+      "level_range": "6 ~ 6",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_13",
+          "name": "Elite Hornet",
+          "image": "/img/monsters/SPR_Icon_MON_Hornet_Normal.webp",
+          "level": 6,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010210001",
+            "4020110001",
+            "4070110006",
+            "4070110004",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_15",
+          "name": "Elite Cockatrice",
+          "image": "/img/monsters/SPR_Icon_MON_Cockatries_Normal.webp",
+          "level": 6,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010110002",
+            "4010110003",
+            "4020110001",
+            "4070110006",
+            "4070110004",
+            "4050210001"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [],
+  "drops": [
+    {
+      "item_id": "4010110001",
+      "item_name": "Light Sword",
+      "image": "/img/items/4010110001.webp",
+      "zones": "Reboldoeux Quarry Zone A, Reboldoeux Quarry Zone B, Reboldoeux Quarry Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210001",
+      "item_name": "Training Metal Armor",
+      "image": "/img/items/4010210001.webp",
+      "zones": "Reboldoeux Quarry Zone A, Reboldoeux Quarry Zone D, Reboldoeux Quarry Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110002",
+      "item_name": "Light Rifle",
+      "image": "/img/items/4010110002.webp",
+      "zones": "Reboldoeux Quarry Zone A, Reboldoeux Quarry Zone B, Reboldoeux Quarry Zone C, Reboldoeux Quarry Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110003",
+      "item_name": "Light Staff",
+      "image": "/img/items/4010110003.webp",
+      "zones": "Reboldoeux Quarry Zone A, Reboldoeux Quarry Zone B, Reboldoeux Quarry Zone C, Reboldoeux Quarry Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4021210001",
+      "item_name": "Page EXP Card",
+      "image": "/img/items/4021210001.webp",
+      "zones": "Reboldoeux Quarry Zone A, Reboldoeux Quarry Zone D, Reboldoeux Quarry Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710002",
+      "item_name": "Silver Necklace",
+      "image": "/img/items/4010710002.webp",
+      "zones": "Reboldoeux Quarry Zone A, Reboldoeux Quarry Zone B, Reboldoeux Quarry Zone C, Reboldoeux Quarry Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050310001",
+      "item_name": "Shiny Armor Enhance Stone",
+      "image": "/img/items/4050310001.webp",
+      "zones": "Reboldoeux Quarry Zone A, Reboldoeux Quarry Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "Reboldoeux Quarry Zone B, Reboldoeux Quarry Zone C, Reboldoeux Quarry Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110001",
+      "item_name": "Small HP Potion",
+      "image": "/img/items/4020110001.webp",
+      "zones": "Reboldoeux Quarry Zone D, Reboldoeux Quarry Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Reboldoeux Quarry Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Reboldoeux Quarry Zone E",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/reboldoeux-quarry/",
+  "fetched_at": "2026-12-21T23:35:00.915106+00:00",
+  "world_key": "WORLD_REBOLDOEUXBATTLE_01",
+  "fetch_status": "ok"
+}

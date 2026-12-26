@@ -1,0 +1,937 @@
+monster_id,monster_name,level,gem_grade,identity_resolved,map_count,map_indices,world_keys_native,wiki_map_names,spawn_list_row_count,spawn_point_count
+10001,Cockatrice,2,Normal,True,2,3;2012,WORLD_REBOLDOEUXBATTLE_01;WORLD_QUESTJACK_01,Reboldoeux Quarry;,4,6
+10002,Hornet,3,Normal,True,1,3,WORLD_REBOLDOEUXBATTLE_01,Reboldoeux Quarry,4,7
+10003,Tiger Hornet,10,Normal,True,1,4,WORLD_REBOLDOEUXBATTLE4_01,Ferruccio Junction,4,5
+10004,Sabre Boar,16,Normal,True,2,10;2012,WORLD_ALQUELTMOREZABATTLE_01;WORLD_QUESTJACK_01,Cathari Falls;,8,23
+10005,Elite Sabre Boar,18,Normal,True,1,10,WORLD_ALQUELTMOREZABATTLE_01,Cathari Falls,4,11
+10006,Wild Boar,5,Normal,True,1,3,WORLD_REBOLDOEUXBATTLE_01,Reboldoeux Quarry,4,8
+10007,Striped Sabre Boar,9,Normal,True,1,4,WORLD_REBOLDOEUXBATTLE4_01,Ferruccio Junction,4,5
+10008,Marcus,15,Normal,True,1,5,WORLD_ALQUELTMOREZAFIELD_01,Al Quelt Moreza,3,11
+10010,Mandradora,3,Normal,True,1,3,WORLD_REBOLDOEUXBATTLE_01,Reboldoeux Quarry,5,7
+10011,Mandrelira,9,Normal,True,1,4,WORLD_REBOLDOEUXBATTLE4_01,Ferruccio Junction,4,5
+10012,Elite Mandrelira,10,Normal,True,1,4,WORLD_REBOLDOEUXBATTLE4_01,Ferruccio Junction,10,11
+10013,Elite Hornet,6,Normal,True,1,3,WORLD_REBOLDOEUXBATTLE_01,Reboldoeux Quarry,3,10
+10014,Elite Tiger Hornet,11,Normal,True,1,4,WORLD_REBOLDOEUXBATTLE4_01,Ferruccio Junction,10,11
+10015,Elite Cockatrice,6,Normal,True,1,3,WORLD_REBOLDOEUXBATTLE_01,Reboldoeux Quarry,3,10
+10016,Grassland Crocodile,6,Normal,True,1,3,WORLD_REBOLDOEUXBATTLE_01,Reboldoeux Quarry,4,8
+10017,Elite Grassland Crocodile,10,Normal,True,1,4,WORLD_REBOLDOEUXBATTLE4_01,Ferruccio Junction,7,12
+10018,Leaping Croc,9,Normal,True,2,4;2012,WORLD_REBOLDOEUXBATTLE4_01;WORLD_QUESTJACK_01,Ferruccio Junction;,8,10
+10020,Elite Striped Sabre Boar,10,Normal,True,1,4,WORLD_REBOLDOEUXBATTLE4_01,Ferruccio Junction,10,11
+10021,Striped Sabre Boar Leader,9,Normal,True,1,4,WORLD_REBOLDOEUXBATTLE4_01,Ferruccio Junction,4,5
+10022,Scythe Dragonfly,7,Normal,True,2,4;2012,WORLD_REBOLDOEUXBATTLE4_01;WORLD_QUESTJACK_01,Ferruccio Junction;,6,11
+10024,Green Dragonfly,8,Normal,True,1,4,WORLD_REBOLDOEUXBATTLE4_01,Ferruccio Junction,9,12
+10026,Gray Fur Wolf,8,Normal,True,1,4,WORLD_REBOLDOEUXBATTLE4_01,Ferruccio Junction,5,5
+10027,Elite Gray Fur Wolf,9,Normal,True,1,4,WORLD_REBOLDOEUXBATTLE4_01,Ferruccio Junction,7,12
+10028,Red Fur Wolf,16,Normal,True,1,10,WORLD_ALQUELTMOREZABATTLE_01,Cathari Falls,4,21
+10029,Elite Red Fur Wolf,18,Normal,True,1,10,WORLD_ALQUELTMOREZABATTLE_01,Cathari Falls,4,11
+10030,White Fur Wolf,16,Normal,True,1,10,WORLD_ALQUELTMOREZABATTLE_01,Cathari Falls,4,19
+10031,Elite White Fur Wolf,19,Normal,True,1,10,WORLD_ALQUELTMOREZABATTLE_01,Cathari Falls,4,13
+10033,Republican,9,Normal,True,1,4,WORLD_REBOLDOEUXBATTLE4_01,Ferruccio Junction,4,5
+10034,Dynamiter,8,Normal,True,1,4,WORLD_REBOLDOEUXBATTLE4_01,Ferruccio Junction,4,5
+10035,Hell Hound,14,Normal,True,1,5,WORLD_ALQUELTMOREZAFIELD_01,Al Quelt Moreza,2,4
+10038,Elite Marcus,23,Normal,True,1,6,WORLD_ALQUELTMOREZADUNGEON_01,Al Quelt Moreza Nartex,2,6
+10040,Zebra Eater,13,Normal,True,1,5,WORLD_ALQUELTMOREZAFIELD_01,Al Quelt Moreza,5,9
+10041,Elite Zebra Eater,14,Normal,True,1,5,WORLD_ALQUELTMOREZAFIELD_01,Al Quelt Moreza,8,26
+10042,Hound Eater,16,Normal,True,1,10,WORLD_ALQUELTMOREZABATTLE_01,Cathari Falls,4,21
+10043,Elite Hound Eater,18,Normal,True,1,10,WORLD_ALQUELTMOREZABATTLE_01,Cathari Falls,5,14
+10044,Vedanova,15,Normal,True,1,5,WORLD_ALQUELTMOREZAFIELD_01,Al Quelt Moreza,3,11
+10045,Elite Vedanova,23,Normal,True,1,6,WORLD_ALQUELTMOREZADUNGEON_01,Al Quelt Moreza Nartex,3,8
+10046,Vedanova Warrior,22,Normal,True,1,6,WORLD_ALQUELTMOREZADUNGEON_01,Al Quelt Moreza Nartex,4,9
+10048,Vedanova Rog,22,Normal,True,1,6,WORLD_ALQUELTMOREZADUNGEON_01,Al Quelt Moreza Nartex,9,19
+10049,Elite Vedanova Rog,23,Normal,True,1,6,WORLD_ALQUELTMOREZADUNGEON_01,Al Quelt Moreza Nartex,3,8
+10050,Zealot,24,Normal,True,1,8,WORLD_ALQUELTMOREZADUNGEON3_01,Al Quelt Moreza Parsonage,5,12
+10051,Elite Zealot,26,Normal,True,1,8,WORLD_ALQUELTMOREZADUNGEON3_01,Al Quelt Moreza Parsonage,3,11
+10052,Rusty Zealot,22,Normal,True,1,6,WORLD_ALQUELTMOREZADUNGEON_01,Al Quelt Moreza Nartex,3,14
+10055,Heretic,24,Normal,True,1,8,WORLD_ALQUELTMOREZADUNGEON3_01,Al Quelt Moreza Parsonage,5,12
+10056,Elite Heretic,26,Normal,True,1,8,WORLD_ALQUELTMOREZADUNGEON3_01,Al Quelt Moreza Parsonage,4,11
+10057,Rusty Heretic,24,Normal,True,1,8,WORLD_ALQUELTMOREZADUNGEON3_01,Al Quelt Moreza Parsonage,2,10
+10058,Fanatic,25,Normal,True,1,7,WORLD_ALQUELTMOREZADUNGEON2_01,Al Quelt Moreza Arcade,4,7
+10059,Elite Fanatic,27,Normal,True,1,7,WORLD_ALQUELTMOREZADUNGEON2_01,Al Quelt Moreza Arcade,1,3
+10060,Rusty Fanatic,25,Normal,True,1,8,WORLD_ALQUELTMOREZADUNGEON3_01,Al Quelt Moreza Parsonage,7,22
+10061,Frenzy,26,Normal,True,1,7,WORLD_ALQUELTMOREZADUNGEON2_01,Al Quelt Moreza Arcade,4,7
+10062,Elite Frenzy,27,Normal,True,1,7,WORLD_ALQUELTMOREZADUNGEON2_01,Al Quelt Moreza Arcade,3,6
+10063,Rusty Frenzy,25,Normal,True,1,7,WORLD_ALQUELTMOREZADUNGEON2_01,Al Quelt Moreza Arcade,2,9
+10066,Mask Raider,27,Normal,True,1,7,WORLD_ALQUELTMOREZADUNGEON2_01,Al Quelt Moreza Arcade,2,5
+10067,Elite Mask Raider,28,Normal,True,1,7,WORLD_ALQUELTMOREZADUNGEON2_01,Al Quelt Moreza Arcade,3,6
+10069,Brown Buffalo,30,Normal,True,1,11,WORLD_TETRABATTLE2_01,Garden of Kings,5,15
+10070,Elite Brown Buffalo,31,Normal,True,1,11,WORLD_TETRABATTLE2_01,Garden of Kings,9,30
+10071,Rajim Lam,30,Normal,True,1,11,WORLD_TETRABATTLE2_01,Garden of Kings,8,28
+10072,Elite Rajim Lam,32,Normal,True,1,11,WORLD_TETRABATTLE2_01,Garden of Kings,5,18
+10079,Skeleton,17,Normal,True,1,10,WORLD_ALQUELTMOREZABATTLE_01,Cathari Falls,4,8
+10080,Elite Skeleton,19,Normal,True,1,10,WORLD_ALQUELTMOREZABATTLE_01,Cathari Falls,4,13
+10081,Skeleton Leader,17,Normal,True,1,10,WORLD_ALQUELTMOREZABATTLE_01,Cathari Falls,5,14
+10083,Little Komodo,17,Normal,True,1,10,WORLD_ALQUELTMOREZABATTLE_01,Cathari Falls,4,8
+10085,Little Bear,29,Normal,True,2,11;2012,WORLD_TETRABATTLE2_01;WORLD_QUESTJACK_01,Garden of Kings;,5,11
+10087,Dilos Latem,25,Normal,True,1,9,WORLD_ALQUELTMOREZABOSS_01,Al Quelt Moreza Hollow,1,1
+10088,Dilos Latem,30,Normal,True,1,9,WORLD_ALQUELTMOREZABOSS_01,Al Quelt Moreza Hollow,1,1
+10089,Dilos Latem,35,Normal,True,1,9,WORLD_ALQUELTMOREZABOSS_01,Al Quelt Moreza Hollow,1,1
+10090,Dilos Latem,40,Normal,True,1,9,WORLD_ALQUELTMOREZABOSS_01,Al Quelt Moreza Hollow,1,1
+10091,Grassland Crocodile,7,Normal,True,1,4,WORLD_REBOLDOEUXBATTLE4_01,Ferruccio Junction,2,7
+10092,Wild Boar,7,Normal,True,1,4,WORLD_REBOLDOEUXBATTLE4_01,Ferruccio Junction,10,15
+10093,Tiger Hornet,12,Normal,True,1,5,WORLD_ALQUELTMOREZAFIELD_01,Al Quelt Moreza,5,9
+10094,Elite Tiger Hornet,13,Normal,True,1,5,WORLD_ALQUELTMOREZAFIELD_01,Al Quelt Moreza,9,33
+10095,Hell Hound,20,Normal,True,1,6,WORLD_ALQUELTMOREZADUNGEON_01,Al Quelt Moreza Nartex,2,7
+10096,Zebra Eater,20,Normal,True,1,6,WORLD_ALQUELTMOREZADUNGEON_01,Al Quelt Moreza Nartex,2,7
+10097,Marcus,21,Normal,True,1,6,WORLD_ALQUELTMOREZADUNGEON_01,Al Quelt Moreza Nartex,2,4
+10098,Vedanova,21,Normal,True,1,6,WORLD_ALQUELTMOREZADUNGEON_01,Al Quelt Moreza Nartex,5,10
+10099,Elite Zebra Eater,23,Normal,True,1,6,WORLD_ALQUELTMOREZADUNGEON_01,Al Quelt Moreza Nartex,3,14
+10100,Vedanova Warrior,24,Normal,True,1,8,WORLD_ALQUELTMOREZADUNGEON3_01,Al Quelt Moreza Parsonage,2,10
+10101,Rusty Heretic,25,Normal,True,1,7,WORLD_ALQUELTMOREZADUNGEON2_01,Al Quelt Moreza Arcade,2,9
+10102,Rusty Fanatic,25,Normal,True,1,7,WORLD_ALQUELTMOREZADUNGEON2_01,Al Quelt Moreza Arcade,2,9
+10103,Heretic,25,Normal,True,1,7,WORLD_ALQUELTMOREZADUNGEON2_01,Al Quelt Moreza Arcade,4,7
+10104,Hound Eater,27,Normal,True,1,7,WORLD_ALQUELTMOREZADUNGEON2_01,Al Quelt Moreza Arcade,2,5
+10105,Elite Heretic,27,Normal,True,1,7,WORLD_ALQUELTMOREZADUNGEON2_01,Al Quelt Moreza Arcade,1,3
+10106,Elite Hound Eater,28,Normal,True,1,7,WORLD_ALQUELTMOREZADUNGEON2_01,Al Quelt Moreza Arcade,1,1
+10107,Little Komodo,29,Normal,True,1,11,WORLD_TETRABATTLE2_01,Garden of Kings,4,10
+10108,Skeleton,30,Normal,True,1,11,WORLD_TETRABATTLE2_01,Garden of Kings,6,17
+10109,Elite Skeleton,32,Normal,True,1,11,WORLD_TETRABATTLE2_01,Garden of Kings,5,18
+10110,Little Komodo,30,Normal,True,1,12,WORLD_COIMBRAFIELD_01,Port of Coimbra Nimrod Bridge,3,18
+10111,Little Bear,30,Normal,True,1,12,WORLD_COIMBRAFIELD_01,Port of Coimbra Nimrod Bridge,3,18
+10112,Brown Buffalo,31,Normal,True,1,12,WORLD_COIMBRAFIELD_01,Port of Coimbra Nimrod Bridge,2,10
+10113,Skeleton,31,Normal,True,1,12,WORLD_COIMBRAFIELD_01,Port of Coimbra Nimrod Bridge,2,10
+10114,Elite Skeleton,32,Normal,True,1,12,WORLD_COIMBRAFIELD_01,Port of Coimbra Nimrod Bridge,1,4
+10115,Corrupted Stoneshell Turtle,1,Normal,True,1,1001,WORLD_STARTONIABATTLE_01,Startonia,1,4
+10116,Wolf,1,Normal,True,1,1001,WORLD_STARTONIABATTLE_01,Startonia,1,4
+10117,Hornet,1,Normal,True,2,1001;2012,WORLD_STARTONIABATTLE_01;WORLD_QUESTJACK_01,Startonia;,3,8
+10118,Wild Boar,2,Normal,True,1,1001,WORLD_STARTONIABATTLE_01,Startonia,1,7
+10119,Phobitan,33,Normal,True,1,14,WORLD_TETRABATTLE_01,Tetra Hill,10,15
+10120,Rajim Lam,34,Normal,True,1,14,WORLD_TETRABATTLE_01,Tetra Hill,10,15
+10121,Elite Phobitan,34,Normal,True,1,14,WORLD_TETRABATTLE_01,Tetra Hill,6,21
+10122,Little Jumeau Plaque Rouge,34,Normal,True,1,14,WORLD_TETRABATTLE_01,Tetra Hill,6,21
+10123,Elite Rajim Lam,35,Normal,True,1,14,WORLD_TETRABATTLE_01,Tetra Hill,3,14
+10124,Little Jumeau Plaque Eton,34,Normal,True,1,14,WORLD_TETRABATTLE_01,Tetra Hill,3,14
+10125,Little Jumeau Plaque Noir,35,Normal,True,1,14,WORLD_TETRABATTLE_01,Tetra Hill,4,7
+10126,Phobitan,36,Normal,True,1,19,WORLD_TETRAFIELD_01,Tetra Ruins,4,26
+10127,Phobitan Rogue,36,Normal,True,1,19,WORLD_TETRAFIELD_01,Tetra Ruins,4,26
+10128,Phobitan Knight,37,Normal,True,1,19,WORLD_TETRAFIELD_01,Tetra Ruins,4,18
+10129,Little Jumeau Plaque Rouge,37,Normal,True,1,19,WORLD_TETRAFIELD_01,Tetra Ruins,4,18
+10130,Elite Phobitan,37,Normal,True,1,19,WORLD_TETRAFIELD_01,Tetra Ruins,3,12
+10131,Little Jumeau Plaque Eton,37,Normal,True,1,19,WORLD_TETRAFIELD_01,Tetra Ruins,3,12
+10132,Elite Phobitan Rogue,38,Normal,True,1,19,WORLD_TETRAFIELD_01,Tetra Ruins,5,16
+10133,Little Jumeau Plaque Noir,38,Normal,True,1,19,WORLD_TETRAFIELD_01,Tetra Ruins,5,16
+10134,Phobitan Rogue,40,Normal,True,1,15,WORLD_TETRADUNGEON_01,"Tetra Ruins, Corridor",3,21
+10135,Phobitan Knight,40,Normal,True,1,15,WORLD_TETRADUNGEON_01,"Tetra Ruins, Corridor",3,21
+10136,Elite Phobitan Rogue,40,Normal,True,1,15,WORLD_TETRADUNGEON_01,"Tetra Ruins, Corridor",2,11
+10137,Fire Komodo,40,Normal,True,1,15,WORLD_TETRADUNGEON_01,"Tetra Ruins, Corridor",2,11
+10138,Stone Gargoyle,40,Normal,True,1,15,WORLD_TETRADUNGEON_01,"Tetra Ruins, Corridor",2,19
+10139,Lesser Gargoyle,41,Normal,True,1,15,WORLD_TETRADUNGEON_01,"Tetra Ruins, Corridor",2,19
+10140,Winged Gargoyle,41,Normal,True,1,15,WORLD_TETRADUNGEON_01,"Tetra Ruins, Corridor",4,23
+10141,Elite Stone Gargoyle,41,Normal,True,1,15,WORLD_TETRADUNGEON_01,"Tetra Ruins, Corridor",4,23
+10142,Elite Winged Gargoyle,43,Normal,True,1,15,WORLD_TETRADUNGEON_01,"Tetra Ruins, Corridor",4,19
+10143,Elite Lesser Gargoyle,43,Normal,True,1,15,WORLD_TETRADUNGEON_01,"Tetra Ruins, Corridor",4,19
+10144,Lesser Gargoyle,42,Normal,True,1,16,WORLD_TETRADUNGEON2_01,"Tetra Ruins, Catacomb",7,58
+10145,Demon,44,Normal,True,1,16,WORLD_TETRADUNGEON2_01,"Tetra Ruins, Catacomb",7,58
+10146,Elite Lesser Gargoyle,43,Normal,True,1,16,WORLD_TETRADUNGEON2_01,"Tetra Ruins, Catacomb",5,49
+10147,Novar,44,Normal,True,1,16,WORLD_TETRADUNGEON2_01,"Tetra Ruins, Catacomb",5,49
+10148,Elite Demon,45,Normal,True,1,16,WORLD_TETRADUNGEON2_01,"Tetra Ruins, Catacomb",6,73
+10149,Elite Novar,45,Normal,True,1,16,WORLD_TETRADUNGEON2_01,"Tetra Ruins, Catacomb",6,73
+10150,Novar,46,Normal,True,1,17,WORLD_TETRADUNGEON3_01,"Tetra Ruins, Golden Road",3,25
+10151,Rufus Faux,46,Normal,True,1,17,WORLD_TETRADUNGEON3_01,"Tetra Ruins, Golden Road",3,25
+10152,Elite Novar,47,Normal,True,1,17,WORLD_TETRADUNGEON3_01,"Tetra Ruins, Golden Road",3,25
+10153,Jumeau Plaque Rouge,47,Normal,True,1,17,WORLD_TETRADUNGEON3_01,"Tetra Ruins, Golden Road",2,18
+10154,Elite Rufus Faux,47,Normal,True,1,17,WORLD_TETRADUNGEON3_01,"Tetra Ruins, Golden Road",2,18
+10155,Visage Rouge,47,Normal,True,1,17,WORLD_TETRADUNGEON3_01,"Tetra Ruins, Golden Road",2,18
+10156,Elite Visage Rouge,48,Normal,True,1,17,WORLD_TETRADUNGEON3_01,"Tetra Ruins, Golden Road",4,19
+10157,Jumeau Plaque Eton,48,Normal,True,1,17,WORLD_TETRADUNGEON3_01,"Tetra Ruins, Golden Road",4,19
+10158,Visage Noir,48,Normal,True,1,17,WORLD_TETRADUNGEON3_01,"Tetra Ruins, Golden Road",4,19
+10159,Jumeau Plaque Noir,48,Normal,True,1,17,WORLD_TETRADUNGEON3_01,"Tetra Ruins, Golden Road",1,15
+10160,Elite Visage Noir,49,Normal,True,1,17,WORLD_TETRADUNGEON3_01,"Tetra Ruins, Golden Road",1,15
+10161,Dilos Latem,30,Normal,True,1,9,WORLD_ALQUELTMOREZABOSS_01,Al Quelt Moreza Hollow,1,1
+10162,Elite Pirate Bandelier,50,Normal,True,1,30,WORLD_COIMBRABATTLE_01,Jezebel Glen,5,14
+10163,Elite Pirate Sepuilveda,51,Normal,True,1,30,WORLD_COIMBRABATTLE_01,Jezebel Glen,14,41
+10164,Elite Pirate Milu,52,Normal,True,1,30,WORLD_COIMBRABATTLE_01,Jezebel Glen,16,60
+10165,Elite Kegged Octopus,53,Normal,True,1,30,WORLD_COIMBRABATTLE_01,Jezebel Glen,11,52
+10166,Elite Boxed Octopus,53,Normal,True,1,30,WORLD_COIMBRABATTLE_01,Jezebel Glen,4,19
+10167,Elite Merman,54,Normal,True,1,25,WORLD_PORTOBELLOFIELD_01,Porto Bello,4,14
+10168,Elite Kegged Octopus,54,Normal,True,1,25,WORLD_PORTOBELLOFIELD_01,Porto Bello,4,14
+10169,Elite Imagnon,55,Normal,True,1,25,WORLD_PORTOBELLOFIELD_01,Porto Bello,4,14
+10170,Elite Boxed Octopus,55,Normal,True,1,25,WORLD_PORTOBELLOFIELD_01,Porto Bello,4,14
+10171,Elite Gabi Di Gabi,56,Normal,True,1,25,WORLD_PORTOBELLOFIELD_01,Porto Bello,2,13
+10172,Elite King Octopus,55,Normal,True,1,25,WORLD_PORTOBELLOFIELD_01,Porto Bello,4,16
+10173,Merman,57,Normal,True,1,22,WORLD_PORTOBELLODUNGEON_01,Porto Bello Deck,4,74
+10174,Elite Imagnon,58,Normal,True,1,22,WORLD_PORTOBELLODUNGEON_01,Porto Bello Deck,4,74
+10175,Elite Gabi Di Gabi,59,Normal,True,1,22,WORLD_PORTOBELLODUNGEON_01,Porto Bello Deck,4,92
+10176,Elite Corpse Half Fish Man,59,Normal,True,1,22,WORLD_PORTOBELLODUNGEON_01,Porto Bello Deck,4,92
+10177,Elite Merman,60,Normal,True,1,22,WORLD_PORTOBELLODUNGEON_01,Porto Bello Deck,4,55
+10178,Elite Scarlet Claw,60,Normal,True,1,22,WORLD_PORTOBELLODUNGEON_01,Porto Bello Deck,4,55
+10179,Elite Nojiyar,61,Normal,True,1,22,WORLD_PORTOBELLODUNGEON_01,Porto Bello Deck,3,29
+10180,Elite Corpse Half Fish Man,61,Normal,True,1,23,WORLD_PORTOBELLODUNGEON2_01,Porto Bello Cabin,10,159
+10181,Elite Dread Anchor,61,Normal,True,1,23,WORLD_PORTOBELLODUNGEON2_01,Porto Bello Cabin,6,76
+10182,Elite Abyss Claw,63,Normal,True,1,23,WORLD_PORTOBELLODUNGEON2_01,Porto Bello Cabin,7,85
+10183,Elite Nojiyar,62,Normal,True,1,23,WORLD_PORTOBELLODUNGEON2_01,Porto Bello Cabin,7,135
+10184,Elite Fajiyar,64,Normal,True,1,23,WORLD_PORTOBELLODUNGEON2_01,Porto Bello Cabin,4,33
+10185,Elite Abyss Claw,64,Normal,True,1,24,WORLD_PORTOBELLODUNGEON3_01,Porto Bello Hold,4,101
+10186,Elite Zabi Di Gabi,65,Normal,True,1,24,WORLD_PORTOBELLODUNGEON3_01,Porto Bello Hold,7,184
+10187,Elite Dumagnon,66,Normal,True,1,24,WORLD_PORTOBELLODUNGEON3_01,Porto Bello Hold,9,151
+10188,Elite Fajiyar,67,Normal,True,1,24,WORLD_PORTOBELLODUNGEON3_01,Porto Bello Hold,6,68
+10189,Self-Propelled Turtle,68,Normal,True,1,20,WORLD_PORTOBELLOBATTLE_01,"Porto Bello, Deserted Quay",9,106
+10190,Corrupted Stoneshell Turtle,68,Normal,True,1,20,WORLD_PORTOBELLOBATTLE_01,"Porto Bello, Deserted Quay",18,185
+10191,Steel Self-Propelled Turtle,69,Normal,True,1,20,WORLD_PORTOBELLOBATTLE_01,"Porto Bello, Deserted Quay",18,164
+10192,Stoneshell Turtle,70,Normal,True,1,20,WORLD_PORTOBELLOBATTLE_01,"Porto Bello, Deserted Quay",9,85
+10193,Elite Pirate Bandelier,70,Normal,True,1,29,WORLD_AUCHFIELD_01,Thueringen Lakeside,6,67
+10194,Elite Pirate Milu,70,Normal,True,1,29,WORLD_AUCHFIELD_01,Thueringen Lakeside,6,67
+10195,Republican,71,Normal,True,1,29,WORLD_AUCHFIELD_01,Thueringen Lakeside,9,64
+10196,Dynamiter,71,Normal,True,1,29,WORLD_AUCHFIELD_01,Thueringen Lakeside,9,64
+10197,Tiger Hornet,71,Normal,True,1,29,WORLD_AUCHFIELD_01,Thueringen Lakeside,6,25
+10198,Elite White Fur Wolf,71,Normal,True,1,29,WORLD_AUCHFIELD_01,Thueringen Lakeside,6,25
+10201,Stoneshell Turtle,65,Normal,True,1,31,WORLD_PORTOBELLOBATTLE2_01,Desolate Cliff of Porto Bello,4,37
+10202,Ice Skeleton,65,Normal,True,1,31,WORLD_PORTOBELLOBATTLE2_01,Desolate Cliff of Porto Bello,4,37
+10203,Self-Propelled Turtle,66,Normal,True,1,31,WORLD_PORTOBELLOBATTLE2_01,Desolate Cliff of Porto Bello,2,22
+10204,Gabi Di Ice,67,Normal,True,1,31,WORLD_PORTOBELLOBATTLE2_01,Desolate Cliff of Porto Bello,2,22
+10205,Freezing Zebra Eater,66,Normal,True,1,31,WORLD_PORTOBELLOBATTLE2_01,Desolate Cliff of Porto Bello,6,30
+10206,Steel Anchor,67,Normal,True,1,31,WORLD_PORTOBELLOBATTLE2_01,Desolate Cliff of Porto Bello,6,30
+10207,Escudo Peche,68,Normal,True,1,32,WORLD_COIMBRABATTLE2_01,Old Port of Coimbra,9,53
+10208,Skeleton Soldier,68,Normal,True,1,32,WORLD_COIMBRABATTLE2_01,Old Port of Coimbra,9,53
+10209,Skeleton Mage,69,Normal,True,1,32,WORLD_COIMBRABATTLE2_01,Old Port of Coimbra,8,17
+10210,Skeleton Defender,70,Normal,True,1,32,WORLD_COIMBRABATTLE2_01,Old Port of Coimbra,8,17
+10211,Skeleton Attacker,71,Normal,True,1,32,WORLD_COIMBRABATTLE2_01,Old Port of Coimbra,5,25
+10212,Elite Skeleton Soldier,69,Normal,True,1,32,WORLD_COIMBRABATTLE2_01,Old Port of Coimbra,5,25
+10213,Elite Skeleton Defender,71,Normal,True,1,32,WORLD_COIMBRABATTLE2_01,Old Port of Coimbra,6,49
+10214,Elite Skeleton Attacker,72,Normal,True,1,32,WORLD_COIMBRABATTLE2_01,Old Port of Coimbra,6,49
+10217,Violent Stoneshell Turtle,85,Normal,True,1,33,WORLD_AUCHBATTLE_01,Thueringenwald,4,10
+10218,Gray Buffalo,85,Normal,True,1,33,WORLD_AUCHBATTLE_01,Thueringenwald,7,16
+10219,Black Buffalo,85,Normal,True,1,33,WORLD_AUCHBATTLE_01,Thueringenwald,3,10
+10220,Dandelion Pond Monkey,86,Normal,True,1,33,WORLD_AUCHBATTLE_01,Thueringenwald,4,10
+10221,Wild Chrysanthemum Pond Monkey,86,Normal,True,1,33,WORLD_AUCHBATTLE_01,Thueringenwald,7,16
+10222,Geranium Pond Monkey,86,Normal,True,1,33,WORLD_AUCHBATTLE_01,Thueringenwald,3,10
+10223,Hydrangea Pond Monkey,86,Normal,True,1,33,WORLD_AUCHBATTLE_01,Thueringenwald,1,8
+10224,Dynamiter,86,Normal,True,1,33,WORLD_AUCHBATTLE_01,Thueringenwald,1,8
+10225,Elite Black Buffalo,87,Normal,True,1,33,WORLD_AUCHBATTLE_01,Thueringenwald,2,12
+10226,Elite Dandelion Pond Monkey,87,Normal,True,1,33,WORLD_AUCHBATTLE_01,Thueringenwald,2,12
+10227,Elite Dynamiter,87,Normal,True,1,33,WORLD_AUCHBATTLE_01,Thueringenwald,2,11
+10228,Elite Gray Buffalo,87,Normal,True,1,33,WORLD_AUCHBATTLE_01,Thueringenwald,2,11
+10229,Honey Spider,2,Normal,True,1,2,WORLD_REBOLDOEUXFIELD_01,Cite de Reboldoeux Queen's Gate,2,18
+10230,Hornet,1,Normal,True,1,2,WORLD_REBOLDOEUXFIELD_01,Cite de Reboldoeux Queen's Gate,2,18
+10231,Wild Boar,3,Normal,True,1,2,WORLD_REBOLDOEUXFIELD_01,Cite de Reboldoeux Queen's Gate,3,12
+10232,Elite Honey Spider,3,Normal,True,1,2,WORLD_REBOLDOEUXFIELD_01,Cite de Reboldoeux Queen's Gate,3,12
+10233,Lightning Skeleton,79,Normal,True,1,35,WORLD_AUCHBATTLE3_01,El Tejado Verde,2,16
+10234,Lightning Zebra Eater,79,Normal,True,1,35,WORLD_AUCHBATTLE3_01,El Tejado Verde,2,16
+10235,Gabi di Light,80,Normal,True,1,35,WORLD_AUCHBATTLE3_01,El Tejado Verde,4,20
+10236,Doggy Panzer,80,Normal,True,1,35,WORLD_AUCHBATTLE3_01,El Tejado Verde,4,20
+10237,Doggy Bomber,81,Normal,True,1,35,WORLD_AUCHBATTLE3_01,El Tejado Verde,3,13
+10238,Demonische,81,Normal,True,1,35,WORLD_AUCHBATTLE3_01,El Tejado Verde,3,13
+10239,Dynamiter,71,Normal,True,1,34,WORLD_AUCHBATTLE2_01,El Lago de Tres Hermanas,4,14
+10240,Elite Dynamiter,72,Normal,True,1,34,WORLD_AUCHBATTLE2_01,El Lago de Tres Hermanas,4,13
+10241,Smashshipper,72,Normal,True,1,34,WORLD_AUCHBATTLE2_01,El Lago de Tres Hermanas,2,9
+10242,Elite Smashshipper,73,Normal,True,1,34,WORLD_AUCHBATTLE2_01,El Lago de Tres Hermanas,5,18
+10243,Hammer Picker,72,Normal,True,1,34,WORLD_AUCHBATTLE2_01,El Lago de Tres Hermanas,2,9
+10244,Elite Hammer Picker,73,Normal,True,1,34,WORLD_AUCHBATTLE2_01,El Lago de Tres Hermanas,5,18
+10245,Dandelion Pond Monkey,71,Normal,True,1,34,WORLD_AUCHBATTLE2_01,El Lago de Tres Hermanas,4,14
+10246,Elite Dandelion Pond Monkey,72,Normal,True,1,34,WORLD_AUCHBATTLE2_01,El Lago de Tres Hermanas,4,13
+10247,Gehcos,73,Normal,True,1,36,WORLD_TORSCHEFIELD_01,"Dr. Torsche's Mansion, Savage Garden",3,13
+10248,Haunted Candle,74,Normal,True,1,36,WORLD_TORSCHEFIELD_01,"Dr. Torsche's Mansion, Savage Garden",3,13
+10249,Wild Dog,75,Normal,True,1,36,WORLD_TORSCHEFIELD_01,"Dr. Torsche's Mansion, Savage Garden",4,18
+10250,Hermit,75,Normal,True,1,36,WORLD_TORSCHEFIELD_01,"Dr. Torsche's Mansion, Savage Garden",4,18
+10251,Elite Gehcos,74,Normal,True,1,36,WORLD_TORSCHEFIELD_01,"Dr. Torsche's Mansion, Savage Garden",4,15
+10252,Elite Haunted Candle,75,Normal,True,1,36,WORLD_TORSCHEFIELD_01,"Dr. Torsche's Mansion, Savage Garden",4,15
+10253,Haunted Candle,76,Normal,True,1,37,WORLD_TORSCHEDUNGEON_01,"Dr. Torsche's Mansion, Reception Hall",2,45
+10254,Walter,77,Normal,True,1,37,WORLD_TORSCHEDUNGEON_01,"Dr. Torsche's Mansion, Reception Hall",2,45
+10255,Burning Walter,78,Normal,True,1,37,WORLD_TORSCHEDUNGEON_01,"Dr. Torsche's Mansion, Reception Hall",3,42
+10256,Freezing Walter,78,Normal,True,1,37,WORLD_TORSCHEDUNGEON_01,"Dr. Torsche's Mansion, Reception Hall",3,28
+10257,Electric Walter,78,Normal,True,1,37,WORLD_TORSCHEDUNGEON_01,"Dr. Torsche's Mansion, Reception Hall",2,27
+10258,Lloyd,78,Normal,True,1,37,WORLD_TORSCHEDUNGEON_01,"Dr. Torsche's Mansion, Reception Hall",3,42
+10259,Sasha,79,Normal,True,1,37,WORLD_TORSCHEDUNGEON_01,"Dr. Torsche's Mansion, Reception Hall",3,31
+10260,Hollow Footman,79,Normal,True,1,37,WORLD_TORSCHEDUNGEON_01,"Dr. Torsche's Mansion, Reception Hall",2,27
+10261,Elite Walter,78,Normal,True,1,37,WORLD_TORSCHEDUNGEON_01,"Dr. Torsche's Mansion, Reception Hall",3,31
+10262,Elite Hollow Footman,80,Normal,True,1,37,WORLD_TORSCHEDUNGEON_01,"Dr. Torsche's Mansion, Reception Hall",3,31
+10263,Elite Lloyd,79,Normal,True,1,37,WORLD_TORSCHEDUNGEON_01,"Dr. Torsche's Mansion, Reception Hall",3,28
+10264,Sasha,79,Normal,True,1,39,WORLD_TORSCHEDUNGEON4_01,"Dr. Torsche's Mansion, Annex",3,10
+10265,Elena,79,Normal,True,1,39,WORLD_TORSCHEDUNGEON4_01,"Dr. Torsche's Mansion, Annex",4,29
+10266,Walter,79,Normal,True,1,39,WORLD_TORSCHEDUNGEON4_01,"Dr. Torsche's Mansion, Annex",4,29
+10267,Lloyd,80,Normal,True,1,39,WORLD_TORSCHEDUNGEON4_01,"Dr. Torsche's Mansion, Annex",3,45
+10268,Paig,80,Normal,True,1,39,WORLD_TORSCHEDUNGEON4_01,"Dr. Torsche's Mansion, Annex",3,45
+10269,Wight,81,Normal,True,1,39,WORLD_TORSCHEDUNGEON4_01,"Dr. Torsche's Mansion, Annex",3,36
+10270,Gouraig,81,Normal,True,1,39,WORLD_TORSCHEDUNGEON4_01,"Dr. Torsche's Mansion, Annex",3,36
+10271,Crown Lloyd,82,Normal,True,1,39,WORLD_TORSCHEDUNGEON4_01,"Dr. Torsche's Mansion, Annex",5,29
+10272,Lady Sasha,82,Normal,True,1,39,WORLD_TORSCHEDUNGEON4_01,"Dr. Torsche's Mansion, Annex",5,29
+10273,Sasha,79,Normal,True,1,38,WORLD_TORSCHEDUNGEON2_01,"Dr. Torsche's Mansion, Grand Library",3,21
+10274,Hollow Footman,81,Normal,True,1,38,WORLD_TORSCHEDUNGEON2_01,"Dr. Torsche's Mansion, Grand Library",4,37
+10275,Elena,82,Normal,True,1,38,WORLD_TORSCHEDUNGEON2_01,"Dr. Torsche's Mansion, Grand Library",3,21
+10276,Haunted Book,79,Normal,True,1,38,WORLD_TORSCHEDUNGEON2_01,"Dr. Torsche's Mansion, Grand Library",3,48
+10277,Haunted Desk,80,Normal,True,1,38,WORLD_TORSCHEDUNGEON2_01,"Dr. Torsche's Mansion, Grand Library",4,37
+10278,Burning Elena,79,Normal,True,1,38,WORLD_TORSCHEDUNGEON2_01,"Dr. Torsche's Mansion, Grand Library",3,48
+10279,Freezing Elena,81,Normal,True,1,38,WORLD_TORSCHEDUNGEON2_01,"Dr. Torsche's Mansion, Grand Library",4,37
+10280,Electric Elena,81,Normal,True,1,38,WORLD_TORSCHEDUNGEON2_01,"Dr. Torsche's Mansion, Grand Library",4,25
+10281,Elite Sasha,82,Normal,True,1,38,WORLD_TORSCHEDUNGEON2_01,"Dr. Torsche's Mansion, Grand Library",4,25
+10282,Elite Elena,83,Normal,True,1,38,WORLD_TORSCHEDUNGEON2_01,"Dr. Torsche's Mansion, Grand Library",3,19
+10283,Elite Hollow Footman,83,Normal,True,1,38,WORLD_TORSCHEDUNGEON2_01,"Dr. Torsche's Mansion, Grand Library",3,19
+10286,Portal,80,Normal,True,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+10287,Cockatrice,7,Normal,True,1,4,WORLD_REBOLDOEUXBATTLE4_01,Ferruccio Junction,14,19
+10288,Hornet,9,Normal,True,1,4,WORLD_REBOLDOEUXBATTLE4_01,Ferruccio Junction,12,14
+10289,Zebra Eater,9,Normal,True,1,4,WORLD_REBOLDOEUXBATTLE4_01,Ferruccio Junction,16,21
+10290,Republican,12,Normal,True,1,5,WORLD_ALQUELTMOREZAFIELD_01,Al Quelt Moreza,1,5
+10291,Skeleton,14,Normal,True,1,5,WORLD_ALQUELTMOREZAFIELD_01,Al Quelt Moreza,3,14
+10292,Tiger Hornet,16,Normal,True,1,10,WORLD_ALQUELTMOREZABATTLE_01,Cathari Falls,7,16
+10293,Little Bear,17,Normal,True,1,10,WORLD_ALQUELTMOREZABATTLE_01,Cathari Falls,9,17
+10294,Rusty Heretic,20,Normal,True,1,6,WORLD_ALQUELTMOREZADUNGEON_01,Al Quelt Moreza Nartex,7,12
+10295,Zealot,22,Normal,True,1,6,WORLD_ALQUELTMOREZADUNGEON_01,Al Quelt Moreza Nartex,4,7
+10296,Hell Hound,24,Normal,True,1,8,WORLD_ALQUELTMOREZADUNGEON3_01,Al Quelt Moreza Parsonage,7,20
+10297,Mask Raider,25,Normal,True,1,8,WORLD_ALQUELTMOREZADUNGEON3_01,Al Quelt Moreza Parsonage,7,20
+10298,Vedanova Warrior,25,Normal,True,1,7,WORLD_ALQUELTMOREZADUNGEON2_01,Al Quelt Moreza Arcade,8,20
+10299,Elite Zealot,27,Normal,True,1,7,WORLD_ALQUELTMOREZADUNGEON2_01,Al Quelt Moreza Arcade,5,10
+10300,Sabre Boar,29,Normal,True,1,11,WORLD_TETRABATTLE2_01,Garden of Kings,9,24
+10301,Red Fur Wolf,30,Normal,True,1,11,WORLD_TETRABATTLE2_01,Garden of Kings,5,19
+10302,Tiger Hornet,30,Normal,True,1,12,WORLD_COIMBRAFIELD_01,Port of Coimbra Nimrod Bridge,4,19
+10303,Skeleton,33,Normal,True,1,14,WORLD_TETRABATTLE_01,Tetra Hill,13,30
+10304,Little Komodo,35,Normal,True,1,14,WORLD_TETRABATTLE_01,Tetra Hill,7,21
+10305,Stone Gargoyle,36,Normal,True,1,19,WORLD_TETRAFIELD_01,Tetra Ruins,8,29
+10306,Rajim Lam,37,Normal,True,1,19,WORLD_TETRAFIELD_01,Tetra Ruins,7,17
+10307,Little Jumeau Plaque Noir,40,Normal,True,1,15,WORLD_TETRADUNGEON_01,"Tetra Ruins, Corridor",5,30
+10308,Novar,41,Normal,True,1,15,WORLD_TETRADUNGEON_01,"Tetra Ruins, Corridor",4,25
+10309,Stone Gargoyle,42,Normal,True,1,16,WORLD_TETRADUNGEON2_01,"Tetra Ruins, Catacomb",10,81
+10310,Rufus Faux,45,Normal,True,1,16,WORLD_TETRADUNGEON2_01,"Tetra Ruins, Catacomb",5,22
+10311,Elite Demon,46,Normal,True,1,17,WORLD_TETRADUNGEON3_01,"Tetra Ruins, Golden Road",4,20
+10312,Lesser Gargoyle,48,Normal,True,1,17,WORLD_TETRADUNGEON3_01,"Tetra Ruins, Golden Road",2,17
+10313,Elite Merman,50,Normal,True,1,30,WORLD_COIMBRABATTLE_01,Jezebel Glen,1,23
+10314,Elite Imagnon,52,Normal,True,1,30,WORLD_COIMBRABATTLE_01,Jezebel Glen,1,29
+10315,Elite Pirate Sepuilveda,54,Normal,True,1,25,WORLD_PORTOBELLOFIELD_01,Porto Bello,1,13
+10316,Elite Pirate Milu,56,Normal,True,1,25,WORLD_PORTOBELLOFIELD_01,Porto Bello,1,11
+10317,Elite Kegged Octopus,57,Normal,True,1,22,WORLD_PORTOBELLODUNGEON_01,Porto Bello Deck,1,63
+10318,Elite King Octopus,60,Normal,True,1,22,WORLD_PORTOBELLODUNGEON_01,Porto Bello Deck,1,39
+10319,Elite Gabi Di Gabi,61,Normal,True,1,23,WORLD_PORTOBELLODUNGEON2_01,Porto Bello Cabin,1,69
+10320,Elite Dumagnon,63,Normal,True,1,23,WORLD_PORTOBELLODUNGEON2_01,Porto Bello Cabin,1,44
+10321,Elite Nojiyar,64,Normal,True,1,24,WORLD_PORTOBELLODUNGEON3_01,Porto Bello Hold,1,81
+10322,Elite Corpse Half Fish Man,66,Normal,True,1,24,WORLD_PORTOBELLODUNGEON3_01,Porto Bello Hold,1,41
+10323,Elite Imagnon,68,Normal,True,1,20,WORLD_PORTOBELLOBATTLE_01,"Porto Bello, Deserted Quay",1,127
+10324,Steel Anchor,69,Normal,True,1,20,WORLD_PORTOBELLOBATTLE_01,"Porto Bello, Deserted Quay",1,56
+10325,Skeleton Soldier,65,Normal,True,1,31,WORLD_PORTOBELLOBATTLE2_01,Desolate Cliff of Porto Bello,2,49
+10326,Skeleton Mage,66,Normal,True,1,31,WORLD_PORTOBELLOBATTLE2_01,Desolate Cliff of Porto Bello,2,27
+10327,Steel Anchor,68,Normal,True,1,32,WORLD_COIMBRABATTLE2_01,Old Port of Coimbra,1,42
+10328,Elite Pirate Milu,71,Normal,True,1,32,WORLD_COIMBRABATTLE2_01,Old Port of Coimbra,1,36
+10329,Self-Propelled Turtle,70,Normal,True,1,29,WORLD_AUCHFIELD_01,Thueringen Lakeside,6,44
+10330,Violent Stoneshell Turtle,71,Normal,True,1,29,WORLD_AUCHFIELD_01,Thueringen Lakeside,3,13
+10331,Elite White Fur Wolf,85,Normal,True,1,33,WORLD_AUCHBATTLE_01,Thueringenwald,12,33
+10332,Little Bear,86,Normal,True,1,33,WORLD_AUCHBATTLE_01,Thueringenwald,5,31
+10333,Tiger Hornet,79,Normal,True,1,35,WORLD_AUCHBATTLE3_01,El Tejado Verde,5,26
+10334,Elite Pirate Bandelier,80,Normal,True,1,35,WORLD_AUCHBATTLE3_01,El Tejado Verde,3,13
+10335,Republican,71,Normal,True,1,34,WORLD_AUCHBATTLE2_01,El Lago de Tres Hermanas,6,23
+10336,Gehcos,72,Normal,True,1,34,WORLD_AUCHBATTLE2_01,El Lago de Tres Hermanas,7,25
+10337,Elite Smashshipper,73,Normal,True,1,36,WORLD_TORSCHEFIELD_01,"Dr. Torsche's Mansion, Savage Garden",6,26
+10338,Walter,74,Normal,True,1,36,WORLD_TORSCHEFIELD_01,"Dr. Torsche's Mansion, Savage Garden",3,10
+10339,Hermit,76,Normal,True,1,37,WORLD_TORSCHEDUNGEON_01,"Dr. Torsche's Mansion, Reception Hall",5,84
+10340,Paig,78,Normal,True,1,37,WORLD_TORSCHEDUNGEON_01,"Dr. Torsche's Mansion, Reception Hall",3,51
+10341,Elite Hollow Footman,79,Normal,True,1,39,WORLD_TORSCHEDUNGEON4_01,"Dr. Torsche's Mansion, Annex",7,43
+10342,Haunted Book,79,Normal,True,1,39,WORLD_TORSCHEDUNGEON4_01,"Dr. Torsche's Mansion, Annex",6,24
+10343,Haunted Candle,76,Normal,True,1,38,WORLD_TORSCHEDUNGEON2_01,"Dr. Torsche's Mansion, Grand Library",6,49
+10344,Crown Lloyd,82,Normal,True,1,38,WORLD_TORSCHEDUNGEON2_01,"Dr. Torsche's Mansion, Grand Library",5,25
+10345,Little Komodo,62,Normal,True,1,44,WORLD_REBOLDOEUXBATTLE3_01,Rion Plains,3,18
+10346,Wolf,62,Normal,True,1,44,WORLD_REBOLDOEUXBATTLE3_01,Rion Plains,3,18
+10347,Doggy Panzer,63,Normal,True,1,44,WORLD_REBOLDOEUXBATTLE3_01,Rion Plains,3,18
+10348,Jacquin Komodo,63,Normal,True,1,44,WORLD_REBOLDOEUXBATTLE3_01,Rion Plains,3,23
+10349,Rion Black Bear,64,Normal,True,1,44,WORLD_REBOLDOEUXBATTLE3_01,Rion Plains,3,23
+10350,Doggy Bomber,64,Normal,True,1,44,WORLD_REBOLDOEUXBATTLE3_01,Rion Plains,3,23
+10351,Elite Jacquin Komodo,65,Normal,True,1,44,WORLD_REBOLDOEUXBATTLE3_01,Rion Plains,3,19
+10352,Turrydog,65,Normal,True,1,44,WORLD_REBOLDOEUXBATTLE3_01,Rion Plains,3,19
+10353,Lightning Cockatrice,66,Normal,True,1,43,WORLD_REBOLDOEUXBATTLE2_01,Bonavista River,2,18
+10354,Flame Cockatrice,66,Normal,True,1,43,WORLD_REBOLDOEUXBATTLE2_01,Bonavista River,5,43
+10355,Ice Cockatrice,66,Normal,True,1,43,WORLD_REBOLDOEUXBATTLE2_01,Bonavista River,6,56
+10356,Elite Lightning Cockatrice,67,Normal,True,1,43,WORLD_REBOLDOEUXBATTLE2_01,Bonavista River,3,31
+10357,Crying Croc,67,Normal,True,1,45,WORLD_REBOLDOEUXBATTLE6_01,Vegas Javier,5,66
+10358,Rhesus Gargoyle,68,Normal,True,1,45,WORLD_REBOLDOEUXBATTLE6_01,Vegas Javier,5,74
+10359,Grassland Plain Phobitan,68,Normal,True,1,45,WORLD_REBOLDOEUXBATTLE6_01,Vegas Javier,4,62
+10360,Elite Pirate Bandelier,53,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+10361,Elite Pirate Sepuilveda,54,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+10362,Elite Pirate Milu,55,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+10363,Elite Kegged Octopus,55,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+10365,Nojiyar Captain,58,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+10366,Fajiyar Captain,58,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+10367,Elite Sabre Boar,80,Normal,True,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+10368,Wild Boar,80,Normal,True,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+10369,Gray Fur Wolf,81,Normal,True,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+10370,White Fur Wolf,81,Normal,True,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+10371,Hill Giant,82,Normal,True,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,2,2
+10373,Wolf,62,Normal,True,1,43,WORLD_REBOLDOEUXBATTLE2_01,Bonavista River,1,28
+10374,Jacquin Komodo,63,Normal,True,1,43,WORLD_REBOLDOEUXBATTLE2_01,Bonavista River,1,17
+10375,Flame Cockatrice,66,Normal,True,1,44,WORLD_REBOLDOEUXBATTLE3_01,Rion Plains,1,37
+10376,Rhesus Gargoyle,68,Normal,True,1,44,WORLD_REBOLDOEUXBATTLE3_01,Rion Plains,1,13
+10377,Doggy Bomber,64,Normal,True,1,45,WORLD_REBOLDOEUXBATTLE6_01,Vegas Javier,1,70
+10378,Turrydog,65,Normal,True,1,45,WORLD_REBOLDOEUXBATTLE6_01,Vegas Javier,1,27
+10379,Elite Pirate Bandelier,63,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+10380,Elite Pirate Sepuilveda,64,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+10381,Elite Pirate Milu,65,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+10382,Elite Kegged Octopus,65,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+10384,Nojiyar Captain,68,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+10385,Fajiyar Captain,68,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+10386,Elite Sabre Boar,90,Normal,True,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+10387,Wild Boar,90,Normal,True,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+10388,Gray Fur Wolf,91,Normal,True,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+10389,White Fur Wolf,91,Normal,True,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+10390,Hill Giant,92,Normal,True,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,2,2
+10391,Elite Pirate Bandelier,83,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+10392,Elite Pirate Sepuilveda,84,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+10393,Elite Pirate Milu,85,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+10394,Elite Kegged Octopus,85,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+10396,Nojiyar Captain,88,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+10397,Fajiyar Captain,88,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+10398,Elite Sabre Boar,110,Normal,True,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+10399,Wild Boar,110,Normal,True,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+10400,Gray Fur Wolf,111,Normal,True,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+10401,White Fur Wolf,111,Normal,True,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+10402,Hill Giant,112,Normal,True,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,2,2
+10403,Cursed Undead Soldier,73,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,2,15
+10404,Cursed Undead Gunner,73,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,2,15
+10405,Muertos La Fighter,74,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,2,19
+10406,Muertos El Fighter,75,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,2,19
+10407,Muertos La Musketeer,74,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,2,19
+10408,Muertos El Musketeer,75,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,3,24
+10409,Muertos Ra Warlock,74,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,3,24
+10410,Muertos El Warlock,75,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,3,22
+10411,Muertos La Wizard,74,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,3,22
+10412,Muertos El Wizard,75,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,3,22
+10413,Elite Muertos La Fighter,78,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,2,17
+10414,Elite Muertos El Fighter,79,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,2,17
+10415,Elite Muertos La Musketeer,78,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,3,17
+10416,Elite Muertos El Musketeer,79,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,3,17
+10417,Elite Muertos La Warlock,78,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,3,17
+10418,Elite Muertos El Warlock,79,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,4,17
+10419,Elite Muertos La Wizard,78,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,4,17
+10420,Elite Muertos El Wizard,79,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,2,25
+10421,Elite Muertos La Scout,78,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,2,25
+10422,Elite Muertos El Scout,79,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,2,25
+10423,Skeleton Defender,76,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,1,62
+10424,Skeleton Attacker,77,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,1,58
+10599,Portal,90,Normal,True,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+10600,Portal,110,Normal,True,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+210001,Suspicious Man,5,Normal,True,1,3,WORLD_REBOLDOEUXBATTLE_01,Reboldoeux Quarry,1,1
+210002,Ferocious Honey Spider,7,Normal,True,1,4,WORLD_REBOLDOEUXBATTLE4_01,Ferruccio Junction,1,1
+210003,,,,False,1,2002,WORLD_QUESTCLAUDE_01,,1,1
+210004,,,,False,1,2005,WORLD_QUESTRAMIRO_01,,1,1
+210005,,,,False,1,2004,WORLD_QUESTANDRE_01,,1,1
+210007,,,,False,1,2006,WORLD_QUESTGRACIELO_01,,1,1
+210008,,,,False,1,2007,WORLD_QUESTBERNELI_01,,1,1
+210009,,,,False,1,2008,WORLD_QUESTMBOMA_01,,1,1
+210011,Bardi,35,Normal,True,1,14,WORLD_TETRABATTLE_01,Tetra Hill,1,1
+210012,Mamons,54,Normal,True,1,25,WORLD_PORTOBELLOFIELD_01,Porto Bello,1,1
+210014,Anger Wolf,13,Normal,True,1,4,WORLD_REBOLDOEUXBATTLE4_01,Ferruccio Junction,1,1
+210015,Inferno Hound,18,Normal,True,1,5,WORLD_ALQUELTMOREZAFIELD_01,Al Quelt Moreza,1,1
+210016,The Demon of Notorius,23,Normal,True,1,10,WORLD_ALQUELTMOREZABATTLE_01,Cathari Falls,1,1
+210017,Vedanuevo Warrior,23,Normal,True,1,6,WORLD_ALQUELTMOREZADUNGEON_01,Al Quelt Moreza Nartex,1,1
+210018,Zellus,25,Normal,True,1,8,WORLD_ALQUELTMOREZADUNGEON3_01,Al Quelt Moreza Parsonage,1,1
+210022,Xeno Phobitan,38,Normal,True,1,14,WORLD_TETRABATTLE_01,Tetra Hill,1,1
+210023,Xeno Phobitan Knight,41,Normal,True,1,19,WORLD_TETRAFIELD_01,Tetra Ruins,1,1
+210024,Giant Stone Gargoyle,43,Normal,True,1,15,WORLD_TETRADUNGEON_01,"Tetra Ruins, Corridor",1,1
+210028,Undead Imagnon,59,Normal,True,1,25,WORLD_PORTOBELLOFIELD_01,Porto Bello,1,1
+210029,Scarlet Nipper,64,Normal,True,1,22,WORLD_PORTOBELLODUNGEON_01,Porto Bello Deck,1,1
+210030,The Abyss's Corpse Half Fish Man,65,Normal,True,1,23,WORLD_PORTOBELLODUNGEON2_01,Porto Bello Cabin,1,1
+210031,Angry Skeleton,18,Normal,True,1,10,WORLD_ALQUELTMOREZABATTLE_01,Cathari Falls,1,1
+210032,Berserk Undead Warrior,85,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,1,1
+210052,,,,False,1,2002,WORLD_QUESTCLAUDE_01,,1,1
+210053,,,,False,1,2005,WORLD_QUESTRAMIRO_01,,1,1
+210054,,,,False,1,2004,WORLD_QUESTANDRE_01,,1,1
+210055,,,,False,1,2006,WORLD_QUESTGRACIELO_01,,1,1
+210056,,,,False,1,2007,WORLD_QUESTBERNELI_01,,1,1
+210057,,,,False,1,2008,WORLD_QUESTMBOMA_01,,1,1
+210990,,,,False,1,2058,WORLD_GUILDBATTLE_01,,1,1
+210991,,,,False,1,2058,WORLD_GUILDBATTLE_01,,1,1
+210992,,,,False,1,2058,WORLD_GUILDBATTLE_01,,1,1
+210993,,,,False,1,2058,WORLD_GUILDBATTLE_01,,1,1
+210994,,,,False,1,2058,WORLD_GUILDBATTLE_01,,1,1
+210996,,,,False,1,2058,WORLD_GUILDBATTLE_01,,1,1
+210997,,,,False,1,2058,WORLD_GUILDBATTLE_01,,1,1
+210998,,,,False,1,2058,WORLD_GUILDBATTLE_01,,1,1
+210999,,,,False,1,2058,WORLD_GUILDBATTLE_01,,1,1
+211000,,,,False,1,2058,WORLD_GUILDBATTLE_01,,1,1
+211001,,,,False,1,2058,WORLD_GUILDBATTLE_01,,1,1
+211003,,,,False,1,2058,WORLD_GUILDBATTLE_01,,1,1
+211004,,,,False,1,2058,WORLD_GUILDBATTLE_01,,2,2
+211005,,,,False,1,2058,WORLD_GUILDBATTLE_01,,1,1
+211006,,,,False,1,2058,WORLD_GUILDBATTLE_01,,1,1
+211007,,,,False,1,2058,WORLD_GUILDBATTLE_01,,1,1
+211008,,,,False,1,2058,WORLD_GUILDBATTLE_01,,1,1
+211009,,,,False,1,2058,WORLD_GUILDBATTLE_01,,1,1
+211010,,,,False,1,2058,WORLD_GUILDBATTLE_01,,1,1
+211011,,,,False,1,2058,WORLD_GUILDBATTLE_01,,1,1
+211012,,,,False,1,2058,WORLD_GUILDBATTLE_01,,1,1
+211013,,,,False,1,2058,WORLD_GUILDBATTLE_01,,1,1
+211014,,,,False,1,2058,WORLD_GUILDBATTLE_01,,2,2
+220001,Hill Giant,13,Normal,True,1,4,WORLD_REBOLDOEUXBATTLE4_01,Ferruccio Junction,1,1
+220002,Cerbera,25,FieldBoss,True,1,6,WORLD_ALQUELTMOREZADUNGEON_01,Al Quelt Moreza Nartex,1,1
+220003,Bird's Nest Head Giant,28,Normal,True,1,8,WORLD_ALQUELTMOREZADUNGEON3_01,Al Quelt Moreza Parsonage,1,1
+220004,Silk Hat Giant,30,Normal,True,1,7,WORLD_ALQUELTMOREZADUNGEON2_01,Al Quelt Moreza Arcade,1,1
+220005,Phobitan Chieftain,45,Normal,True,1,15,WORLD_TETRADUNGEON_01,"Tetra Ruins, Corridor",1,1
+220006,Pollux,47,Normal,True,1,16,WORLD_TETRADUNGEON2_01,"Tetra Ruins, Catacomb",1,1
+220007,Castor,51,Normal,True,1,17,WORLD_TETRADUNGEON3_01,"Tetra Ruins, Golden Road",1,1
+220008,Merman Chieftain,63,Normal,True,1,22,WORLD_PORTOBELLODUNGEON_01,Porto Bello Deck,1,1
+220009,Nojiyar Captain,66,Normal,True,1,23,WORLD_PORTOBELLODUNGEON2_01,Porto Bello Cabin,1,1
+220010,Fajiyar Captain,69,Normal,True,1,24,WORLD_PORTOBELLODUNGEON3_01,Porto Bello Hold,1,1
+220011,Balanche,72,Normal,True,1,20,WORLD_PORTOBELLOBATTLE_01,"Porto Bello, Deserted Quay",1,1
+220012,Sunflower Pond Monkey,75,Normal,True,1,34,WORLD_AUCHBATTLE2_01,El Lago de Tres Hermanas,1,1
+220015,,,,False,1,37,WORLD_TORSCHEDUNGEON_01,"Dr. Torsche's Mansion, Reception Hall",1,1
+220016,,,,False,1,39,WORLD_TORSCHEDUNGEON4_01,"Dr. Torsche's Mansion, Annex",1,1
+220019,Captain Scharffenberger,69,Normal,True,1,31,WORLD_PORTOBELLOBATTLE2_01,Desolate Cliff of Porto Bello,1,1
+220020,Big Cockatrice,69,Normal,True,1,43,WORLD_REBOLDOEUXBATTLE2_01,Bonavista River,1,1
+220021,Mine's Skeleton Warrior,56,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+220022,Muertos Chief,90,Normal,True,1,46,WORLD_LOSTOLDOSBATTLE_01,Land of the Dead,1,1
+220024,Demonio Chief,90,Normal,True,2,5103;5104,WORLD_DEADMANGROUND_03;WORLD_DEADMANGROUND_04,;,2,2
+230006,Treasure Golem,50,Normal,True,1,18,WORLD_TETRABOSS_01,"Tetra Ruins, Room of Relics",1,1
+230007,Treasure Golem,55,Normal,True,1,18,WORLD_TETRABOSS_01,"Tetra Ruins, Room of Relics",1,1
+230008,Treasure Golem,60,Normal,True,1,18,WORLD_TETRABOSS_01,"Tetra Ruins, Room of Relics",1,1
+230009,Treasure Golem,65,Normal,True,1,18,WORLD_TETRABOSS_01,"Tetra Ruins, Room of Relics",1,1
+230010,Treasure Golem,70,Normal,True,1,18,WORLD_TETRABOSS_01,"Tetra Ruins, Room of Relics",1,1
+230011,Chimera,70,Normal,True,1,21,WORLD_PORTOBELLOBOSS_01,"Porto Bello, St. Catrina Ballroom",1,1
+230012,Chimera,75,Normal,True,1,21,WORLD_PORTOBELLOBOSS_01,"Porto Bello, St. Catrina Ballroom",1,1
+230013,Chimera,80,Normal,True,1,21,WORLD_PORTOBELLOBOSS_01,"Porto Bello, St. Catrina Ballroom",1,1
+230014,Chimera,85,Normal,True,1,21,WORLD_PORTOBELLOBOSS_01,"Porto Bello, St. Catrina Ballroom",1,1
+230015,Chimera,90,Normal,True,1,21,WORLD_PORTOBELLOBOSS_01,"Porto Bello, St. Catrina Ballroom",1,1
+230016,Dr. Torsche,85,Normal,True,1,40,WORLD_TORSCHEBOSS_01,Dr. Torsche's Mechanical Room,1,1
+230017,Dr. Torsche,90,Normal,True,1,40,WORLD_TORSCHEBOSS_01,Dr. Torsche's Mechanical Room,1,1
+230018,Dr. Torsche,95,Normal,True,1,40,WORLD_TORSCHEBOSS_01,Dr. Torsche's Mechanical Room,1,1
+230019,Dr. Torsche,100,Normal,True,1,40,WORLD_TORSCHEBOSS_01,Dr. Torsche's Mechanical Room,1,1
+230020,Dr. Torsche,105,Normal,True,1,40,WORLD_TORSCHEBOSS_01,Dr. Torsche's Mechanical Room,1,1
+240001,Tempest,30,Normal,True,1,3001,WORLD_INFINITOCHALLENGE_01,,1,1
+240002,Tempest,34,Normal,True,1,3001,WORLD_INFINITOCHALLENGE_01,,1,1
+240003,Tempest,38,Normal,True,1,3001,WORLD_INFINITOCHALLENGE_01,,1,1
+240004,Tempest,42,Normal,True,1,3001,WORLD_INFINITOCHALLENGE_01,,1,1
+240005,Tempest,46,Normal,True,1,3001,WORLD_INFINITOCHALLENGE_01,,1,1
+240006,Goldgaras,50,Normal,True,1,3001,WORLD_INFINITOCHALLENGE_01,,1,1
+240007,Goldgaras,54,Normal,True,1,3001,WORLD_INFINITOCHALLENGE_01,,1,1
+240008,Goldgaras,58,Normal,True,1,3001,WORLD_INFINITOCHALLENGE_01,,1,1
+240009,Goldgaras,62,Normal,True,1,3001,WORLD_INFINITOCHALLENGE_01,,1,1
+240010,Goldgaras,66,Normal,True,1,3001,WORLD_INFINITOCHALLENGE_01,,1,1
+240011,Abyss Gloom,70,Normal,True,1,3007,WORLD_INFINITOCHALLENGE_07,,1,1
+240012,Abyss Gloom,74,Normal,True,1,3007,WORLD_INFINITOCHALLENGE_07,,1,1
+240013,Abyss Gloom,78,Normal,True,1,3007,WORLD_INFINITOCHALLENGE_07,,1,1
+240014,Abyss Gloom,82,Normal,True,1,3007,WORLD_INFINITOCHALLENGE_07,,1,1
+240015,Abyss Gloom,86,Normal,True,1,3007,WORLD_INFINITOCHALLENGE_07,,1,1
+240016,Abyss,90,Normal,True,1,3007,WORLD_INFINITOCHALLENGE_07,,1,1
+240017,Abyss,94,Normal,True,1,3007,WORLD_INFINITOCHALLENGE_07,,1,1
+240018,Abyss,98,Normal,True,1,3007,WORLD_INFINITOCHALLENGE_07,,1,1
+240019,Abyss,102,Normal,True,1,3007,WORLD_INFINITOCHALLENGE_07,,1,1
+240020,Abyss,106,Normal,True,1,3007,WORLD_INFINITOCHALLENGE_07,,1,1
+240023,Meat Tender Riser,83,Normal,True,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+240024,Scharffenberger the Curse of Madness,60,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+240025,Sakmis of Madness,70,Normal,True,1,4002,WORLD_GUILDRAIDSEKHMET_01,,1,1
+240026,Madness of Darkness Cerberus,68,Normal,True,1,4002,WORLD_GUILDRAIDSEKHMET_01,,4,4
+240027,Meat Tender Riser,93,Normal,True,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+240028,Scharffenberger the Curse of Madness,70,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+240029,Sakmis of Madness,80,Normal,True,1,4002,WORLD_GUILDRAIDSEKHMET_01,,1,1
+240030,Madness of Darkness Cerberus,78,Normal,True,1,4002,WORLD_GUILDRAIDSEKHMET_01,,4,4
+240031,Mine's Skeleton Warrior,66,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+240032,Meat Tender Riser,113,Normal,True,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+240033,Scharffenberger the Curse of Madness,90,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+240034,Sakmis of Madness,100,Normal,True,1,4002,WORLD_GUILDRAIDSEKHMET_01,,1,1
+240035,Madness of Darkness Cerberus,88,Normal,True,1,4002,WORLD_GUILDRAIDSEKHMET_01,,4,4
+240036,Mine's Skeleton Warrior,86,Normal,True,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+240037,,,,False,1,3016,WORLD_INFINITOCHALLENGE_16,,1,1
+240038,,,,False,1,3016,WORLD_INFINITOCHALLENGE_16,,1,1
+240039,,,,False,1,3016,WORLD_INFINITOCHALLENGE_16,,1,1
+240040,,,,False,1,3016,WORLD_INFINITOCHALLENGE_16,,1,1
+240041,,,,False,1,3016,WORLD_INFINITOCHALLENGE_16,,1,1
+240047,,,,False,1,3016,WORLD_INFINITOCHALLENGE_16,,1,1
+240048,,,,False,1,3016,WORLD_INFINITOCHALLENGE_16,,1,1
+240049,,,,False,1,3016,WORLD_INFINITOCHALLENGE_16,,1,1
+240050,,,,False,1,3016,WORLD_INFINITOCHALLENGE_16,,1,1
+240051,,,,False,1,3016,WORLD_INFINITOCHALLENGE_16,,1,1
+240060,,,,False,1,3014,WORLD_INFINITOCHALLENGE_14,,1,1
+240061,,,,False,1,3014,WORLD_INFINITOCHALLENGE_14,,1,1
+240062,,,,False,1,3014,WORLD_INFINITOCHALLENGE_14,,1,1
+240063,,,,False,1,3014,WORLD_INFINITOCHALLENGE_14,,1,1
+240064,,,,False,1,3014,WORLD_INFINITOCHALLENGE_14,,1,1
+240065,,,,False,1,3014,WORLD_INFINITOCHALLENGE_14,,1,1
+240066,,,,False,1,3014,WORLD_INFINITOCHALLENGE_14,,1,1
+240067,,,,False,1,3014,WORLD_INFINITOCHALLENGE_14,,1,1
+240068,,,,False,1,3014,WORLD_INFINITOCHALLENGE_14,,1,1
+240069,,,,False,1,3014,WORLD_INFINITOCHALLENGE_14,,1,1
+240070,,,,False,1,3008,WORLD_INFINITOCHALLENGE_08,,1,1
+240071,,,,False,1,3008,WORLD_INFINITOCHALLENGE_08,,1,1
+240072,,,,False,1,3008,WORLD_INFINITOCHALLENGE_08,,1,1
+240073,,,,False,1,3008,WORLD_INFINITOCHALLENGE_08,,1,1
+240074,,,,False,1,3008,WORLD_INFINITOCHALLENGE_08,,1,1
+240080,,,,False,1,3008,WORLD_INFINITOCHALLENGE_08,,1,1
+240081,,,,False,1,3008,WORLD_INFINITOCHALLENGE_08,,1,1
+240082,,,,False,1,3008,WORLD_INFINITOCHALLENGE_08,,1,1
+240083,,,,False,1,3008,WORLD_INFINITOCHALLENGE_08,,1,1
+240084,,,,False,1,3008,WORLD_INFINITOCHALLENGE_08,,1,1
+250002,,,,False,1,2,WORLD_REBOLDOEUXFIELD_01,Cite de Reboldoeux Queen's Gate,1,1
+250014,,,,False,1,2009,WORLD_QUESTCLAUDE_02,,1,1
+250015,,,,False,1,2014,WORLD_QUESTMAIN_01,,1,1
+250016,,,,False,1,2012,WORLD_QUESTJACK_01,,1,1
+250017,Leaping Croc,15,Normal,True,1,2009,WORLD_QUESTCLAUDE_02,,1,1
+250018,Heretic,34,Normal,True,1,2009,WORLD_QUESTCLAUDE_02,,1,1
+250019,Sabre Boar,23,Normal,True,3,2009;2012;2014,WORLD_QUESTCLAUDE_02;WORLD_QUESTJACK_01;WORLD_QUESTMAIN_01,;;,4,4
+250020,Leaping Croc,23,Normal,True,2,2009;2012,WORLD_QUESTCLAUDE_02;WORLD_QUESTJACK_01,;,2,2
+250021,Hell Hound,23,Normal,True,1,2009,WORLD_QUESTCLAUDE_02,,1,1
+250022,Zebra Eater,24,Normal,True,1,2009,WORLD_QUESTCLAUDE_02,,1,1
+250023,Hound Eater,24,Normal,True,1,2009,WORLD_QUESTCLAUDE_02,,1,1
+250024,Heretic,25,Normal,True,1,2009,WORLD_QUESTCLAUDE_02,,1,1
+250025,Fanatic,25,Normal,True,1,2009,WORLD_QUESTCLAUDE_02,,1,1
+250026,Marcus,25,Normal,True,1,2009,WORLD_QUESTCLAUDE_02,,1,1
+250027,Hell Hound,20,Normal,True,1,2010,WORLD_QUESTRAMIRO_02,,1,1
+250028,Zebra Eater,20,Normal,True,1,2010,WORLD_QUESTRAMIRO_02,,2,2
+250029,Scythe Dragonfly,14,Normal,True,2,2010;2012,WORLD_QUESTRAMIRO_02;WORLD_QUESTJACK_01,;,2,2
+250030,Vedanova Rog,20,Normal,True,1,2010,WORLD_QUESTRAMIRO_02,,1,1
+250031,Vedanova,20,Normal,True,1,2010,WORLD_QUESTRAMIRO_02,,2,2
+250032,Pollux,20,Normal,True,1,2010,WORLD_QUESTRAMIRO_02,,1,1
+250033,Ramiro's Friend,20,Normal,True,1,2010,WORLD_QUESTRAMIRO_02,,1,1
+250034,Gray Fur Wolf,14,Normal,True,1,2011,WORLD_QUESTPANFILO_01,,1,1
+250035,Gray Fur Wolf,14,Normal,True,1,2011,WORLD_QUESTPANFILO_01,,1,1
+250036,Gray Fur Wolf,22,Normal,True,1,2011,WORLD_QUESTPANFILO_01,,9,9
+250037,Dead Cow,36,Normal,True,1,2011,WORLD_QUESTPANFILO_01,,1,1
+250038,Cockatrice,1,Normal,True,1,2012,WORLD_QUESTJACK_01,,1,1
+250040,Hornet,1,Normal,True,1,2012,WORLD_QUESTJACK_01,,1,1
+250041,Little Bear,36,Normal,True,1,2012,WORLD_QUESTJACK_01,,1,1
+250042,Broken Doll,36,Normal,True,1,2015,WORLD_QUESTMAIN_02,,1,1
+250043,Skeleton,27,Normal,True,1,2014,WORLD_QUESTMAIN_01,,2,2
+250044,Little Komodo,28,Normal,True,1,2014,WORLD_QUESTMAIN_01,,2,2
+250045,Cerbera,29,Normal,True,1,2014,WORLD_QUESTMAIN_01,,1,1
+250046,Jacquin Bear,4,Normal,True,1,2012,WORLD_QUESTJACK_01,,1,1
+250047,Brown Buffalo,22,Normal,True,1,2011,WORLD_QUESTPANFILO_01,,1,1
+250048,Hound Eater,20,Normal,True,1,2010,WORLD_QUESTRAMIRO_02,,1,1
+250049,,,,False,1,2016,WORLD_QUESTLORCH_01,,1,1
+250050,,,,False,1,2017,WORLD_QUESTLORCH_02,,1,1
+250051,,,,False,1,2018,WORLD_QUESTBACKHO_01,,1,1
+250052,,,,False,1,2019,WORLD_QUESTRIO_01,,1,1
+250054,Walter,83,Normal,True,1,2015,WORLD_QUESTMAIN_02,,1,1
+250055,Haunted Book,83,Normal,True,1,2015,WORLD_QUESTMAIN_02,,1,1
+250056,Elite Hollow Footman,84,Normal,True,1,2015,WORLD_QUESTMAIN_02,,1,1
+250057,Haunted Desk,85,Normal,True,1,2015,WORLD_QUESTMAIN_02,,1,1
+250058,Sasha,85,Normal,True,1,2015,WORLD_QUESTMAIN_02,,1,1
+250059,Haunted Candle,85,Normal,True,2,2015;2027,WORLD_QUESTMAIN_02;WORLD_QUESTANDRE_02,;,2,2
+250060,Brown Buffalo,22,Normal,True,1,2011,WORLD_QUESTPANFILO_01,,1,1
+250061,Brown Buffalo,22,Normal,True,1,2011,WORLD_QUESTPANFILO_01,,1,1
+250065,Leaping Croc,7,Normal,True,1,2020,WORLD_QUESTMAIN_03,,3,3
+250066,Scythe Dragonfly,6,Normal,True,1,2020,WORLD_QUESTMAIN_03,,2,2
+250067,Green Dragonfly,6,Normal,True,1,2020,WORLD_QUESTMAIN_03,,1,1
+250068,Gray Fur Wolf,7,Normal,True,1,2020,WORLD_QUESTMAIN_03,,1,1
+250069,Red Fur Wolf,7,Normal,True,1,2020,WORLD_QUESTMAIN_03,,1,1
+250070,White Fur Wolf,7,Normal,True,1,2020,WORLD_QUESTMAIN_03,,1,1
+250072,Elite Striped Sabre Boar,8,Normal,True,1,2021,WORLD_QUESTMAIN_04,,4,4
+250073,Egg,10,Normal,True,1,2021,WORLD_QUESTMAIN_04,,1,1
+250074,Republican,9,Normal,True,1,2022,WORLD_QUESTMAIN_05,,3,3
+250075,Dynamiter,8,Normal,True,1,2022,WORLD_QUESTMAIN_05,,3,3
+250076,Detonator,8,Normal,True,1,2022,WORLD_QUESTMAIN_05,,1,1
+250077,Zealot,23,Normal,True,1,2023,WORLD_QUESTMAIN_06,,1,1
+250078,Heretic,24,Normal,True,1,2023,WORLD_QUESTMAIN_06,,1,1
+250079,Fanatic,24,Normal,True,1,2023,WORLD_QUESTMAIN_06,,1,1
+250080,Frenzy,25,Normal,True,1,2023,WORLD_QUESTMAIN_06,,1,1
+250081,Mask Raider,25,Normal,True,1,2023,WORLD_QUESTMAIN_06,,2,2
+250082,Strange Statue,25,Normal,True,1,2023,WORLD_QUESTMAIN_06,,1,1
+250083,Elite Fanatic,23,Normal,True,1,2024,WORLD_QUESTMAIN_07,,3,3
+250084,Frenzy,23,Normal,True,1,2024,WORLD_QUESTMAIN_07,,3,3
+250085,Rusty Frenzy,24,Normal,True,1,2024,WORLD_QUESTMAIN_07,,3,3
+250086,Elite Mask Raider,26,Normal,True,1,2024,WORLD_QUESTMAIN_07,,3,3
+250087,Emere,26,Normal,True,1,2024,WORLD_QUESTMAIN_07,,1,1
+250088,Vedanova,24,Normal,True,1,2025,WORLD_QUESTMAIN_08,,1,1
+250089,Vedanova Warrior,24,Normal,True,1,2025,WORLD_QUESTMAIN_08,,1,1
+250090,Vedanova Rog,24,Normal,True,1,2025,WORLD_QUESTMAIN_08,,1,1
+250091,Elite Zealot,25,Normal,True,1,2025,WORLD_QUESTMAIN_08,,1,1
+250092,Elite Heretic,25,Normal,True,1,2025,WORLD_QUESTMAIN_08,,1,1
+250093,Elite Fanatic,25,Normal,True,1,2025,WORLD_QUESTMAIN_08,,1,1
+250095,Elite Hornet,6,Normal,True,1,2026,WORLD_QUESTANGIE_01,,3,3
+250096,Elite Cockatrice,6,Normal,True,1,2026,WORLD_QUESTANGIE_01,,3,3
+250097,,,,False,1,2026,WORLD_QUESTANGIE_01,,1,1
+250098,Rusty Fanatic,25,Normal,True,1,2027,WORLD_QUESTANDRE_02,,2,2
+250099,Rusty Frenzy,25,Normal,True,1,2027,WORLD_QUESTANDRE_02,,2,2
+250100,Portal,10,Normal,True,1,2027,WORLD_QUESTANDRE_02,,3,7
+250102,Dilos Latem,35,Normal,True,1,2027,WORLD_QUESTANDRE_02,,1,1
+250103,Elite Marcus,19,Normal,True,1,2028,WORLD_QUESTHENIK_01,,1,1
+250104,Elite Vedanova,19,Normal,True,1,2028,WORLD_QUESTHENIK_01,,1,1
+250105,Elite Vedanova Rog,20,Normal,True,1,2028,WORLD_QUESTHENIK_01,,1,1
+250106,Rusty Zealot,20,Normal,True,1,2028,WORLD_QUESTHENIK_01,,1,1
+250107,Rusty Heretic,21,Normal,True,1,2028,WORLD_QUESTHENIK_01,,1,1
+250108,Rusty Fanatic,21,Normal,True,1,2028,WORLD_QUESTHENIK_01,,2,2
+250109,Mask Raider,21,Normal,True,1,2028,WORLD_QUESTHENIK_01,,1,1
+250110,Elite Mask Raider,21,Normal,True,1,2028,WORLD_QUESTHENIK_01,,1,1
+250111,,,,False,1,2028,WORLD_QUESTHENIK_01,,1,1
+250112,Phobitan,36,Normal,True,1,2032,WORLD_QUESTBERNELI_02,,1,1
+250113,Phobitan Rogue,36,Normal,True,1,2032,WORLD_QUESTBERNELI_02,,1,1
+250114,Phobitan Knight,37,Normal,True,1,2032,WORLD_QUESTBERNELI_02,,1,1
+250115,Little Jumeau Plaque Rouge,37,Normal,True,1,2032,WORLD_QUESTBERNELI_02,,1,1
+250116,Elite Phobitan Rogue,38,Normal,True,1,2032,WORLD_QUESTBERNELI_02,,1,1
+250117,Little Jumeau Plaque Noir,38,Normal,True,1,2032,WORLD_QUESTBERNELI_02,,1,1
+250118,,,,False,1,2032,WORLD_QUESTBERNELI_02,,1,1
+250121,Rock,10,Normal,True,1,2031,WORLD_QUESTANGIE_02,,6,6
+250122,,,,False,1,2033,WORLD_QUESTSOHO_01,,1,1
+250123,,,,False,1,2034,WORLD_QUESTEMILIA2_01,,1,1
+250124,Phobitan,33,Normal,True,1,2035,WORLD_QUESTMAIN_11,,1,1
+250125,Little Jumeau Plaque Rouge,34,Normal,True,1,2035,WORLD_QUESTMAIN_11,,1,1
+250126,Little Jumeau Plaque Eton,34,Normal,True,1,2035,WORLD_QUESTMAIN_11,,1,1
+250127,Little Jumeau Plaque Noir,35,Normal,True,1,2035,WORLD_QUESTMAIN_11,,1,1
+250128,,,,False,1,2035,WORLD_QUESTMAIN_11,,1,1
+250129,Lesser Gargoyle,42,Normal,True,1,2036,WORLD_QUESTMAIN_12,,1,2
+250130,Demon,44,Normal,True,1,2036,WORLD_QUESTMAIN_12,,1,2
+250131,Elite Lesser Gargoyle,43,Normal,True,1,2036,WORLD_QUESTMAIN_12,,1,2
+250132,Elite Demon,45,Normal,True,1,2036,WORLD_QUESTMAIN_12,,1,0
+250133,Elite Novar,45,Normal,True,1,2036,WORLD_QUESTMAIN_12,,1,0
+250134,Novar,46,Normal,True,1,2036,WORLD_QUESTMAIN_12,,1,0
+250135,,,,False,1,2036,WORLD_QUESTMAIN_12,,1,1
+250136,Elite Kegged Octopus,48,Normal,True,1,2037,WORLD_QUESTMAIN_13,,1,1
+250137,Elite Boxed Octopus,49,Normal,True,1,2037,WORLD_QUESTMAIN_13,,1,1
+250138,Elite Merman,50,Normal,True,1,2037,WORLD_QUESTMAIN_13,,1,1
+250139,Elite Imagnon,51,Normal,True,1,2037,WORLD_QUESTMAIN_13,,1,1
+250140,Elite Gabi Di Gabi,51,Normal,True,1,2037,WORLD_QUESTMAIN_13,,1,1
+250141,Elite King Octopus,51,Normal,True,1,2037,WORLD_QUESTMAIN_13,,1,1
+250142,,,,False,1,2037,WORLD_QUESTMAIN_13,,1,1
+250143,Elite Kegged Octopus,50,Normal,True,1,2038,WORLD_QUESTMAIN_14,,1,1
+250144,Elite Boxed Octopus,51,Normal,True,1,2038,WORLD_QUESTMAIN_14,,1,1
+250145,Elite Merman,52,Normal,True,1,2038,WORLD_QUESTMAIN_14,,1,1
+250146,Elite Imagnon,52,Normal,True,1,2038,WORLD_QUESTMAIN_14,,1,1
+250147,Elite Gabi Di Gabi,52,Normal,True,1,2038,WORLD_QUESTMAIN_14,,1,1
+250148,Elite King Octopus,52,Normal,True,1,2038,WORLD_QUESTMAIN_14,,1,1
+250149,,,,False,1,2038,WORLD_QUESTMAIN_14,,1,1
+250150,Fire Komodo,40,Normal,True,1,2042,WORLD_QUESTEMILIA_01,,1,1
+250151,Fire Komodo,40,Normal,True,1,2042,WORLD_QUESTEMILIA_01,,1,1
+250152,Stone Gargoyle,40,Normal,True,1,2042,WORLD_QUESTEMILIA_01,,1,1
+250153,Stone Gargoyle,40,Normal,True,1,2042,WORLD_QUESTEMILIA_01,,1,1
+250154,Demon,40,Normal,True,1,2042,WORLD_QUESTEMILIA_01,,1,1
+250155,Demon,40,Normal,True,1,2042,WORLD_QUESTEMILIA_01,,1,1
+250156,,,,False,1,2042,WORLD_QUESTEMILIA_01,,1,1
+250157,Lesser Gargoyle,41,Normal,True,1,2043,WORLD_QUESTEMILIA_02,,1,1
+250158,Winged Gargoyle,41,Normal,True,1,2043,WORLD_QUESTEMILIA_02,,1,1
+250159,Elite Winged Gargoyle,43,Normal,True,1,2043,WORLD_QUESTEMILIA_02,,1,1
+250160,Elite Lesser Gargoyle,43,Normal,True,1,2043,WORLD_QUESTEMILIA_02,,1,1
+250161,,,,False,1,2043,WORLD_QUESTEMILIA_02,,1,1
+250162,Fire Komodo,34,Normal,True,1,2044,WORLD_QUESTEMILIA2_02,,1,1
+250163,Fire Komodo,34,Normal,True,1,2044,WORLD_QUESTEMILIA2_02,,1,1
+250164,Phobitan Rogue,35,Normal,True,1,2044,WORLD_QUESTEMILIA2_02,,1,1
+250165,Phobitan Knight,36,Normal,True,1,2044,WORLD_QUESTEMILIA2_02,,1,1
+250166,Little Jumeau Plaque Rouge,36,Normal,True,1,2044,WORLD_QUESTEMILIA2_02,,1,1
+250167,Little Jumeau Plaque Eton,36,Normal,True,1,2044,WORLD_QUESTEMILIA2_02,,1,1
+250168,,,,False,1,2044,WORLD_QUESTEMILIA2_02,,1,1
+250169,Elite Corpse Half Fish Man,60,Normal,True,1,2045,WORLD_QUESTVINAR_01,,1,1
+250170,Elite Dread Anchor,60,Normal,True,1,2045,WORLD_QUESTVINAR_01,,1,1
+250171,Elite Abyss Claw,61,Normal,True,1,2045,WORLD_QUESTVINAR_01,,1,1
+250172,Elite Nojiyar,61,Normal,True,1,2045,WORLD_QUESTVINAR_01,,1,1
+250173,Elite Fajiyar,64,Normal,True,1,2045,WORLD_QUESTVINAR_01,,1,1
+250174,Elite Dumagnon,66,Normal,True,1,2045,WORLD_QUESTVINAR_01,,1,1
+250175,,,,False,1,2045,WORLD_QUESTVINAR_01,,1,1
+250178,,,,False,1,2041,WORLD_QUESTMAIN_17,,1,1
+250184,Bird's Nest Head Giant,23,Normal,True,1,2025,WORLD_QUESTMAIN_08,,1,5
+250500,,,,False,1,2033,WORLD_QUESTSOHO_01,,1,1
+250501,,,,False,1,2034,WORLD_QUESTEMILIA2_01,,1,1
+250502,,,,False,1,2041,WORLD_QUESTMAIN_17,,1,1
+250503,,,,False,1,2016,WORLD_QUESTLORCH_01,,1,1
+250504,,,,False,1,2017,WORLD_QUESTLORCH_02,,1,1
+250505,,,,False,1,2018,WORLD_QUESTBACKHO_01,,1,1
+250506,,,,False,1,2019,WORLD_QUESTRIO_01,,1,1
+250507,Elite Pirate Bandelier,53,Normal,True,1,2046,WORLD_QUESTMAIN_18,,2,2
+250508,Elite Pirate Milu,53,Normal,True,1,2046,WORLD_QUESTMAIN_18,,2,2
+250509,Elite White Fur Wolf,53,Normal,True,1,2046,WORLD_QUESTMAIN_18,,1,1
+250510,Balanche,53,Normal,True,1,2046,WORLD_QUESTMAIN_18,,1,1
+250511,,,,False,1,2046,WORLD_QUESTMAIN_18,,1,1
+250512,A Violent Demoness,76,Normal,True,1,2047,WORLD_QUESTCLAIR_01,,1,1
+250513,Doggy Bomber,76,Normal,True,1,2047,WORLD_QUESTCLAIR_01,,1,1
+250514,,,,False,1,2047,WORLD_QUESTCLAIR_01,,1,1
+250515,Gehcos,76,Normal,True,1,2048,WORLD_QUESTMARY_01,,1,1
+250516,Haunted Candle,76,Normal,True,1,2048,WORLD_QUESTMARY_01,,1,1
+250517,Wild Dog,76,Normal,True,1,2048,WORLD_QUESTMARY_01,,1,1
+250518,Hermit,76,Normal,True,1,2048,WORLD_QUESTMARY_01,,2,2
+250519,Mighty Victor,76,Normal,True,1,2048,WORLD_QUESTMARY_01,,1,1
+250520,,,,False,1,2048,WORLD_QUESTMARY_01,,1,1
+250521,Doggy Panzer,76,Normal,True,1,2047,WORLD_QUESTCLAIR_01,,1,1
+250522,Castor,76,Normal,True,1,2047,WORLD_QUESTCLAIR_01,,1,1
+250523,,,,False,1,2020,WORLD_QUESTMAIN_03,,1,1
+250524,,,,False,1,2025,WORLD_QUESTMAIN_08,,1,1
+250525,,,,False,1,2,WORLD_REBOLDOEUXFIELD_01,Cite de Reboldoeux Queen's Gate,1,1
+250526,,,,False,1,2,WORLD_REBOLDOEUXFIELD_01,Cite de Reboldoeux Queen's Gate,1,1
+250527,,,,False,1,2,WORLD_REBOLDOEUXFIELD_01,Cite de Reboldoeux Queen's Gate,1,1
+250528,,,,False,1,2,WORLD_REBOLDOEUXFIELD_01,Cite de Reboldoeux Queen's Gate,1,1
+250529,,,,False,1,2,WORLD_REBOLDOEUXFIELD_01,Cite de Reboldoeux Queen's Gate,1,1
+250530,Lightning Skeleton,79,Normal,True,1,2049,WORLD_QUESTEDUARDO_01,,1,1
+250531,Lightning Zebra Eater,79,Normal,True,1,2049,WORLD_QUESTEDUARDO_01,,2,2
+250532,Gabi di Light,80,Normal,True,1,2049,WORLD_QUESTEDUARDO_01,,1,1
+250533,,,,False,1,2049,WORLD_QUESTEDUARDO_01,,1,1
+250534,,,,False,1,2050,WORLD_QUESTMAIN_19,,1,1
+250535,,,,False,1,2050,WORLD_QUESTMAIN_19,,1,1
+250536,,,,False,1,2050,WORLD_QUESTMAIN_19,,1,1
+250537,,,,False,1,2050,WORLD_QUESTMAIN_19,,1,1
+250538,,,,False,1,2050,WORLD_QUESTMAIN_19,,1,1
+250539,,,,False,1,2050,WORLD_QUESTMAIN_19,,1,1
+250540,,,,False,1,2051,WORLD_QUESTMAIN_20,,1,1
+250541,,,,False,1,2051,WORLD_QUESTMAIN_20,,1,1
+250542,,,,False,1,2051,WORLD_QUESTMAIN_20,,1,1
+250543,,,,False,1,2051,WORLD_QUESTMAIN_20,,1,1
+250544,,,,False,1,2051,WORLD_QUESTMAIN_20,,1,1
+250545,,,,False,1,2051,WORLD_QUESTMAIN_20,,1,1
+250546,,,,False,1,2051,WORLD_QUESTMAIN_20,,1,1
+250551,,,,False,1,2053,WORLD_QUESTHELLENA_01,,1,1
+250552,,,,False,1,2053,WORLD_QUESTHELLENA_01,,1,1
+250553,,,,False,1,2054,WORLD_QUESTCATHERINE2_01,,1,1
+250554,,,,False,1,2054,WORLD_QUESTCATHERINE2_01,,1,1
+250555,,,,False,2,2053;2054,WORLD_QUESTHELLENA_01;WORLD_QUESTCATHERINE2_01,;,8,8
+260001,Leaping Croc,20,Normal,True,1,5001,WORLD_DEMONICDUNGEON_01,,6,180
+260002,Doggy Panzer,20,Normal,True,1,5001,WORLD_DEMONICDUNGEON_01,,6,180
+260003,Doggy Bomber,20,Normal,True,1,5001,WORLD_DEMONICDUNGEON_01,,6,180
+260004,Skeleton Attacker,20,Normal,True,1,5001,WORLD_DEMONICDUNGEON_01,,6,180
+260005,Skeleton Mage,20,Normal,True,1,5001,WORLD_DEMONICDUNGEON_01,,4,63
+260006,Skeleton Spearmen,20,Normal,True,1,5001,WORLD_DEMONICDUNGEON_01,,4,63
+260007,Skeleton General,20,Normal,True,1,5001,WORLD_DEMONICDUNGEON_01,,4,63
+260008,Skeleton Soldier,20,Normal,True,1,5001,WORLD_DEMONICDUNGEON_01,,4,117
+260009,Skeleton Defender,20,Normal,True,1,5001,WORLD_DEMONICDUNGEON_01,,4,117
+260010,Skeleton,20,Normal,True,1,5001,WORLD_DEMONICDUNGEON_01,,4,117
+260011,Skeleton Warrior,20,Normal,True,1,5001,WORLD_DEMONICDUNGEON_01,,4,117
+260012,Skeleton Attacker,40,Normal,True,1,5002,WORLD_DEMONICDUNGEON_02,,5,51
+260013,Skeleton Mage,40,Normal,True,1,5002,WORLD_DEMONICDUNGEON_02,,5,51
+260014,Skeleton Spearmen,40,Normal,True,1,5002,WORLD_DEMONICDUNGEON_02,,5,51
+260015,Skeleton General,40,Normal,True,1,5002,WORLD_DEMONICDUNGEON_02,,5,51
+260016,Skeleton Soldier,40,Normal,True,1,5002,WORLD_DEMONICDUNGEON_02,,3,65
+260017,Skeleton Defender,40,Normal,True,1,5002,WORLD_DEMONICDUNGEON_02,,3,65
+260018,Skeleton,40,Normal,True,1,5002,WORLD_DEMONICDUNGEON_02,,3,65
+260019,Skeleton Warrior,40,Normal,True,1,5002,WORLD_DEMONICDUNGEON_02,,3,65
+260020,Gabi Di Gabi,40,Normal,True,1,5002,WORLD_DEMONICDUNGEON_02,,3,81
+260021,Lord of the Meadows,40,Normal,True,1,5002,WORLD_DEMONICDUNGEON_02,,3,81
+260022,Zebra Eater,40,Normal,True,1,5002,WORLD_DEMONICDUNGEON_02,,3,81
+260023,Hound Eater,40,Normal,True,1,5002,WORLD_DEMONICDUNGEON_02,,3,81
+260024,Zebra Eater,50,Normal,True,1,5003,WORLD_DEMONICDUNGEON_03,,5,67
+260025,Hound Eater,50,Normal,True,1,5003,WORLD_DEMONICDUNGEON_03,,5,67
+260026,Demon,50,Normal,True,1,5003,WORLD_DEMONICDUNGEON_03,,5,67
+260027,Lesser Gargoyle,50,Normal,True,1,5003,WORLD_DEMONICDUNGEON_03,,5,56
+260028,Stone Gargoyle,50,Normal,True,1,5003,WORLD_DEMONICDUNGEON_03,,5,56
+260029,Winged Gargoyle,50,Normal,True,1,5003,WORLD_DEMONICDUNGEON_03,,5,56
+260030,Smashshipper,50,Normal,True,1,5003,WORLD_DEMONICDUNGEON_03,,4,66
+260031,Hammer Picker,50,Normal,True,1,5003,WORLD_DEMONICDUNGEON_03,,4,66
+260032,Dynamiter,50,Normal,True,1,5003,WORLD_DEMONICDUNGEON_03,,4,66
+260033,Dandelion Pond Monkey,60,Normal,True,1,5004,WORLD_DEMONICDUNGEON_04,,6,180
+260034,Wild Chrysanthemum Pond Monkey,60,Normal,True,1,5004,WORLD_DEMONICDUNGEON_04,,6,180
+260035,Geranium Pond Monkey,60,Normal,True,1,5004,WORLD_DEMONICDUNGEON_04,,6,180
+260036,Hydrangea Pond Monkey,60,Normal,True,1,5004,WORLD_DEMONICDUNGEON_04,,4,63
+260037,Mask Raider,60,Normal,True,1,5004,WORLD_DEMONICDUNGEON_04,,4,63
+260038,Imagnon,60,Normal,True,1,5004,WORLD_DEMONICDUNGEON_04,,4,63
+260039,Dumagnon,60,Normal,True,1,5004,WORLD_DEMONICDUNGEON_04,,4,117
+260040,Boxed Octopus,60,Normal,True,1,5004,WORLD_DEMONICDUNGEON_04,,4,117
+260041,Kegged Octopus,60,Normal,True,1,5004,WORLD_DEMONICDUNGEON_04,,4,117
+260045,Vistia Undead Soldier,73,Normal,True,2,5101;5102,WORLD_DEADMANGROUND_01;WORLD_DEADMANGROUND_02,;,6,34
+260046,Vistia Undead Gunner,73,Normal,True,2,5101;5102,WORLD_DEADMANGROUND_01;WORLD_DEADMANGROUND_02,;,6,34
+260047,Vistia La Fighter,74,Normal,True,2,5101;5102,WORLD_DEADMANGROUND_01;WORLD_DEADMANGROUND_02,;,6,34
+260048,Vistia El Fighter,75,Normal,True,2,5101;5102,WORLD_DEADMANGROUND_01;WORLD_DEADMANGROUND_02,;,8,34
+260049,Vistia La Musketeer,74,Normal,True,2,5101;5102,WORLD_DEADMANGROUND_01;WORLD_DEADMANGROUND_02,;,8,34
+260050,Vistia El Musketeer,75,Normal,True,2,5101;5102,WORLD_DEADMANGROUND_01;WORLD_DEADMANGROUND_02,;,4,50
+260051,Vistia La Warlock,74,Normal,True,2,5101;5102,WORLD_DEADMANGROUND_01;WORLD_DEADMANGROUND_02,;,4,50
+260052,Vistia El Warlock,75,Normal,True,2,5101;5102,WORLD_DEADMANGROUND_01;WORLD_DEADMANGROUND_02,;,6,44
+260053,Vistia La Wizard,74,Normal,True,2,5101;5102,WORLD_DEADMANGROUND_01;WORLD_DEADMANGROUND_02,;,6,44
+260054,Vistia El Wizard,75,Normal,True,2,5101;5102,WORLD_DEADMANGROUND_01;WORLD_DEADMANGROUND_02,;,4,50
+260055,Elite Vistia La Fighter,78,Normal,True,2,5101;5102,WORLD_DEADMANGROUND_01;WORLD_DEADMANGROUND_02,;,6,44
+260056,Elite Vistia El Fighter,79,Normal,True,2,5101;5102,WORLD_DEADMANGROUND_01;WORLD_DEADMANGROUND_02,;,4,34
+260057,Elite Vistia La Musketeer,78,Normal,True,2,5101;5102,WORLD_DEADMANGROUND_01;WORLD_DEADMANGROUND_02,;,4,34
+260058,Elite Vistia El Musketeer,79,Normal,True,2,5101;5102,WORLD_DEADMANGROUND_01;WORLD_DEADMANGROUND_02,;,4,30
+260059,Elite Vistia La Warlock,78,Normal,True,2,5101;5102,WORLD_DEADMANGROUND_01;WORLD_DEADMANGROUND_02,;,4,30
+260060,Elite Vistia El Warlock,79,Normal,True,2,5101;5102,WORLD_DEADMANGROUND_01;WORLD_DEADMANGROUND_02,;,4,38
+260061,Elite Vistia La Wizard,78,Normal,True,2,5101;5102,WORLD_DEADMANGROUND_01;WORLD_DEADMANGROUND_02,;,4,38
+260062,Elite Vistia El Wizard,79,Normal,True,2,5101;5102,WORLD_DEADMANGROUND_01;WORLD_DEADMANGROUND_02,;,6,48
+260063,Elite Vistia La Scout,78,Normal,True,2,5101;5102,WORLD_DEADMANGROUND_01;WORLD_DEADMANGROUND_02,;,6,48
+260064,Elite Vistia El Scout,79,Normal,True,2,5101;5102,WORLD_DEADMANGROUND_01;WORLD_DEADMANGROUND_02,;,4,38
+260065,Corridor Mekos,30,Normal,True,1,5005,WORLD_RIONDUNGEON_01,,4,37
+260066,Corridor Sabre Boar,30,Normal,True,1,5005,WORLD_RIONDUNGEON_01,,4,37
+260067,Corridor Wolf,30,Normal,True,1,5005,WORLD_RIONDUNGEON_01,,4,29
+260068,Corridor Black Bear,30,Normal,True,1,5005,WORLD_RIONDUNGEON_01,,4,29
+260069,Corridor Scythe Dragonfly,30,Normal,True,1,5005,WORLD_RIONDUNGEON_01,,4,69
+260070,Corridor Komodo,30,Normal,True,1,5005,WORLD_RIONDUNGEON_01,,4,69
+260071,Corridor Phobitan,30,Normal,True,1,5005,WORLD_RIONDUNGEON_01,,2,15
+260072,Corridor Czechos,50,Normal,True,1,5006,WORLD_RIONDUNGEON_02,,4,37
+260073,Corridor Komodo,50,Normal,True,1,5006,WORLD_RIONDUNGEON_02,,4,37
+260074,Corridor Czechos,50,Normal,True,1,5006,WORLD_RIONDUNGEON_02,,4,29
+260075,Corridor Black Bear,50,Normal,True,1,5006,WORLD_RIONDUNGEON_02,,4,29
+260076,Corridor Wolf,50,Normal,True,1,5006,WORLD_RIONDUNGEON_02,,4,69
+260077,Corridor Tiger Hornet,50,Normal,True,1,5006,WORLD_RIONDUNGEON_02,,4,69
+260078,Corridor Hell Hound,50,Normal,True,1,5006,WORLD_RIONDUNGEON_02,,2,15
+260079,Extreme Flame Cockatrice,70,Normal,True,1,5007,WORLD_RIONDUNGEON_03,,2,61
+260080,Rion Croc,70,Normal,True,1,5007,WORLD_RIONDUNGEON_03,,2,61
+260081,Extreme Cockatrice,70,Normal,True,1,5007,WORLD_RIONDUNGEON_03,,2,59
+260082,Rion Bear,70,Normal,True,1,5007,WORLD_RIONDUNGEON_03,,2,59
+260083,Cockatrice of Thunder,70,Normal,True,1,5007,WORLD_RIONDUNGEON_03,,3,68
+260084,Rion Grizzly,70,Normal,True,1,5007,WORLD_RIONDUNGEON_03,,3,68
+260091,Demonio Undead Soldier,78,Normal,True,2,5103;5104,WORLD_DEADMANGROUND_03;WORLD_DEADMANGROUND_04,;,6,34
+260092,Demonio Undead Gunner,78,Normal,True,2,5103;5104,WORLD_DEADMANGROUND_03;WORLD_DEADMANGROUND_04,;,6,34
+260093,Demonio La Fighter,79,Normal,True,2,5103;5104,WORLD_DEADMANGROUND_03;WORLD_DEADMANGROUND_04,;,6,34
+260094,Demonio El Fighter,80,Normal,True,2,5103;5104,WORLD_DEADMANGROUND_03;WORLD_DEADMANGROUND_04,;,8,34
+260095,Demonio La Musketeer,79,Normal,True,2,5103;5104,WORLD_DEADMANGROUND_03;WORLD_DEADMANGROUND_04,;,8,34
+260096,Demonio El Musketeer,80,Normal,True,2,5103;5104,WORLD_DEADMANGROUND_03;WORLD_DEADMANGROUND_04,;,4,50
+260097,Demonio La Warlock,79,Normal,True,2,5103;5104,WORLD_DEADMANGROUND_03;WORLD_DEADMANGROUND_04,;,4,50
+260098,Demonio El Warlock,80,Normal,True,2,5103;5104,WORLD_DEADMANGROUND_03;WORLD_DEADMANGROUND_04,;,6,44
+260099,Demonio La Wizard,79,Normal,True,2,5103;5104,WORLD_DEADMANGROUND_03;WORLD_DEADMANGROUND_04,;,6,44
+260100,Demonio El Wizard,80,Normal,True,2,5103;5104,WORLD_DEADMANGROUND_03;WORLD_DEADMANGROUND_04,;,4,50
+260101,Elite Demonio La Fighter,83,Normal,True,2,5103;5104,WORLD_DEADMANGROUND_03;WORLD_DEADMANGROUND_04,;,6,44
+260102,Elite Demonio El Fighter,84,Normal,True,2,5103;5104,WORLD_DEADMANGROUND_03;WORLD_DEADMANGROUND_04,;,4,34
+260103,Elite Demonio La Musketeer,83,Normal,True,2,5103;5104,WORLD_DEADMANGROUND_03;WORLD_DEADMANGROUND_04,;,4,34
+260104,Elite Demonio El Musketeer,84,Normal,True,2,5103;5104,WORLD_DEADMANGROUND_03;WORLD_DEADMANGROUND_04,;,4,30
+260105,Elite Demonio La Warlock,83,Normal,True,2,5103;5104,WORLD_DEADMANGROUND_03;WORLD_DEADMANGROUND_04,;,4,30
+260106,Elite Demonio El Warlock,84,Normal,True,2,5103;5104,WORLD_DEADMANGROUND_03;WORLD_DEADMANGROUND_04,;,4,38
+260107,Elite Demonio La Wizard,83,Normal,True,2,5103;5104,WORLD_DEADMANGROUND_03;WORLD_DEADMANGROUND_04,;,4,38
+260108,Elite Demonio El Wizard,84,Normal,True,2,5103;5104,WORLD_DEADMANGROUND_03;WORLD_DEADMANGROUND_04,;,6,48
+260109,Elite Demonio La Scout,83,Normal,True,2,5103;5104,WORLD_DEADMANGROUND_03;WORLD_DEADMANGROUND_04,;,6,48
+260110,Elite Demonio El Scout,84,Normal,True,2,5103;5104,WORLD_DEADMANGROUND_03;WORLD_DEADMANGROUND_04,;,4,38
+280001,Mandradora,80,Normal,True,1,6101,WORLD_WEEKLYDUNGEONMON_01,,2,7
+280002,Hornet,80,Normal,True,1,6101,WORLD_WEEKLYDUNGEONMON_01,,2,7
+280003,Cockatrice,80,Normal,True,1,6101,WORLD_WEEKLYDUNGEONMON_01,,2,4
+280004,Leaping Croc,80,Normal,True,1,6101,WORLD_WEEKLYDUNGEONMON_01,,5,10
+280005,Wild Boar,80,Normal,True,1,6101,WORLD_WEEKLYDUNGEONMON_01,,5,10
+280006,Zebra Eater,80,Normal,True,1,6101,WORLD_WEEKLYDUNGEONMON_01,,4,14
+280007,Gray Fur Wolf,80,Normal,True,1,6101,WORLD_WEEKLYDUNGEONMON_01,,4,14
+280008,Little Bear,80,Normal,True,1,6101,WORLD_WEEKLYDUNGEONMON_01,,3,14
+280009,Vedanova,80,Normal,True,1,6101,WORLD_WEEKLYDUNGEONMON_01,,3,14
+280010,Rusty Zealot,80,Normal,True,1,6101,WORLD_WEEKLYDUNGEONMON_01,,3,5
+280011,Rusty Frenzy,80,Normal,True,1,6101,WORLD_WEEKLYDUNGEONMON_01,,3,5
+280012,Fanatic,80,Normal,True,1,6101,WORLD_WEEKLYDUNGEONMON_01,,2,6
+280037,Phobitan,80,Normal,True,1,6201,WORLD_WEEKLYDUNGEONTUE_01,,7,54
+280038,Rajim Lam,80,Normal,True,1,6201,WORLD_WEEKLYDUNGEONTUE_01,,7,54
+280039,Fire Komodo,80,Normal,True,1,6201,WORLD_WEEKLYDUNGEONTUE_01,,5,49
+280040,Little Jumeau Plaque Rouge,80,Normal,True,1,6201,WORLD_WEEKLYDUNGEONTUE_01,,5,49
+280041,Stone Gargoyle,80,Normal,True,1,6201,WORLD_WEEKLYDUNGEONTUE_01,,6,100
+280042,Demon,80,Normal,True,1,6201,WORLD_WEEKLYDUNGEONTUE_01,,6,100
+280055,Kegged Octopus,80,Normal,True,1,6301,WORLD_WEEKLYDUNGEONWED_01,,4,68
+280056,Merman,80,Normal,True,1,6301,WORLD_WEEKLYDUNGEONWED_01,,4,68
+280057,Pirate Bandelier,80,Normal,True,1,6301,WORLD_WEEKLYDUNGEONWED_01,,3,83
+280058,Gabi Di Gabi,80,Normal,True,1,6301,WORLD_WEEKLYDUNGEONWED_01,,3,83
+280059,Scarlet Claw,80,Normal,True,1,6301,WORLD_WEEKLYDUNGEONWED_01,,6,79
+280060,Skeleton Mage,80,Normal,True,1,6301,WORLD_WEEKLYDUNGEONWED_01,,6,79
+280073,Lightning Skeleton,80,Normal,True,1,6401,WORLD_WEEKLYDUNGEONTHU_01,,3,15
+280074,Doggy Panzer,80,Normal,True,1,6401,WORLD_WEEKLYDUNGEONTHU_01,,3,15
+280075,Gehcos,80,Normal,True,1,6401,WORLD_WEEKLYDUNGEONTHU_01,,4,29
+280076,Smashshipper,80,Normal,True,1,6401,WORLD_WEEKLYDUNGEONTHU_01,,4,29
+280077,Walter,80,Normal,True,1,6401,WORLD_WEEKLYDUNGEONTHU_01,,3,45
+280078,Elena,80,Normal,True,1,6401,WORLD_WEEKLYDUNGEONTHU_01,,3,45
+280079,Haunted Book,80,Normal,True,1,6401,WORLD_WEEKLYDUNGEONTHU_01,,3,41
+280080,Lloyd,80,Normal,True,1,6401,WORLD_WEEKLYDUNGEONTHU_01,,3,41
+280081,Electric Walter,80,Normal,True,1,6401,WORLD_WEEKLYDUNGEONTHU_01,,5,34
+280082,Electric Elena,80,Normal,True,1,6401,WORLD_WEEKLYDUNGEONTHU_01,,5,34
+280103,Jacquin Bear,80,Normal,True,1,6501,WORLD_WEEKLYDUNGEONFRI_01,,3,27
+280104,Zehcos,80,Normal,True,1,6501,WORLD_WEEKLYDUNGEONFRI_01,,3,27
+280105,Grassland Plain Phobitan,80,Normal,True,1,6501,WORLD_WEEKLYDUNGEONFRI_01,,3,27
+280106,Cruel Komodo,80,Normal,True,1,6501,WORLD_WEEKLYDUNGEONFRI_01,,3,30
+280107,Dupstia,80,Normal,True,1,6501,WORLD_WEEKLYDUNGEONFRI_01,,3,30
+280108,Rusty Musescargo Rouge,80,Normal,True,1,6501,WORLD_WEEKLYDUNGEONFRI_01,,3,44
+280109,Rusty Jabberwock,80,Normal,True,1,6501,WORLD_WEEKLYDUNGEONFRI_01,,3,44
+280110,Rusty Eygle Chevalier Attacker,80,Normal,True,1,6501,WORLD_WEEKLYDUNGEONFRI_01,,3,44
+280127,Angry Komodo,80,Normal,True,1,6601,WORLD_WEEKLYDUNGEONSAT_01,,3,31
+280128,Flame Cockatrice,80,Normal,True,1,6601,WORLD_WEEKLYDUNGEONSAT_01,,3,31
+280129,Grassland Plain Phobitan,80,Normal,True,1,6601,WORLD_WEEKLYDUNGEONSAT_01,,4,48
+280130,Doggy Panzer,80,Normal,True,1,6601,WORLD_WEEKLYDUNGEONSAT_01,,4,48
+280131,Musescargo Rouge,80,Normal,True,1,6601,WORLD_WEEKLYDUNGEONSAT_01,,3,36
+280132,Eygle Chevalier Attacker,80,Normal,True,1,6601,WORLD_WEEKLYDUNGEONSAT_01,,3,36
+280133,Ghostly Father,80,Normal,True,1,6601,WORLD_WEEKLYDUNGEONSAT_01,,3,61
+280134,Jabberwock,80,Normal,True,1,6601,WORLD_WEEKLYDUNGEONSAT_01,,3,61
+280151,Turrydog,80,Normal,True,1,6701,WORLD_WEEKLYDUNGEONSUN_01,,3,31
+280152,Zehcos,80,Normal,True,1,6701,WORLD_WEEKLYDUNGEONSUN_01,,3,31
+280153,Dupstia,80,Normal,True,1,6701,WORLD_WEEKLYDUNGEONSUN_01,,4,48
+280154,Doggy Panzer,80,Normal,True,1,6701,WORLD_WEEKLYDUNGEONSUN_01,,4,48
+280155,Ghostly Friseur,80,Normal,True,1,6701,WORLD_WEEKLYDUNGEONSUN_01,,3,36
+280156,Musescargo Ethan,80,Normal,True,1,6701,WORLD_WEEKLYDUNGEONSUN_01,,3,36
+280157,Jabberwock,80,Normal,True,1,6701,WORLD_WEEKLYDUNGEONSUN_01,,3,61
+280158,Forgotten Musescargo,80,Normal,True,1,6701,WORLD_WEEKLYDUNGEONSUN_01,,3,61
+310001,기사단장 하데온,200,Normal,True,1,4101,WORLD_GUILDRAID_01,,1,1
+310002,파괴의 마인,200,FieldBoss,True,1,4101,WORLD_GUILDRAID_01,,1,1
+320000,,,,False,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+320001,,,,False,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+320002,,,,False,1,4002,WORLD_GUILDRAIDSEKHMET_01,,1,1
+320003,,,,False,1,4002,WORLD_GUILDRAIDSEKHMET_01,,4,4
+320005,,,,False,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+320006,,,,False,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+320007,,,,False,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+320008,,,,False,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+320010,,,,False,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+320011,,,,False,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+320012,,,,False,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+320013,,,,False,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+320014,,,,False,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+320015,,,,False,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+320016,,,,False,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,2,2
+320017,,,,False,1,4001,WORLD_GUILDRAIDSHARFFEN_01,,1,1
+320018,Portal,230,Normal,True,1,4003,WORLD_GUILDRAIDFALLINGROCK_01,,1,1
+4000001,,,,False,1,10001,WORLD_COLONYWAR_01,,1,1
+4000005,,,,False,1,10001,WORLD_COLONYWAR_01,,2,2
+4000006,,,,False,1,10001,WORLD_COLONYWAR_01,,2,2
+4000007,,,,False,1,10001,WORLD_COLONYWAR_01,,2,2
+4000008,,,,False,1,10001,WORLD_COLONYWAR_01,,1,1
+4000009,,,,False,1,10001,WORLD_COLONYWAR_01,,1,1
+4000011,,,,False,1,10001,WORLD_COLONYWAR_01,,1,1
+4000012,,,,False,1,10001,WORLD_COLONYWAR_01,,1,1

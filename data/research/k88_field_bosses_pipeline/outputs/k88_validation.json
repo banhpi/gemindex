@@ -1,0 +1,70 @@
+{
+  "schema": "k88.field_bosses.validation.v1",
+  "all_checks_pass": true,
+  "checks": [
+    {
+      "name": "sources_present",
+      "ok": true
+    },
+    {
+      "name": "field_bosses_18",
+      "ok": true
+    },
+    {
+      "name": "dataset_record_18",
+      "ok": true
+    },
+    {
+      "name": "native_map_18",
+      "ok": true
+    },
+    {
+      "name": "map_entries_19",
+      "ok": true
+    },
+    {
+      "name": "all_map_entries_one_spawn_point",
+      "ok": true
+    },
+    {
+      "name": "total_spawn_points_19",
+      "ok": true
+    },
+    {
+      "name": "enum_bits_12",
+      "ok": true
+    },
+    {
+      "name": "all_bits_mask_4095",
+      "ok": true
+    },
+    {
+      "name": "mask_4087_decodes_all_except_taunt",
+      "ok": true
+    },
+    {
+      "name": "masks_decoded",
+      "ok": true
+    },
+    {
+      "name": "all_ai_flag_1",
+      "ok": true
+    },
+    {
+      "name": "all_drop_ids_exist",
+      "ok": true
+    },
+    {
+      "name": "app_map_ids_exist",
+      "ok": true
+    },
+    {
+      "name": "no_timer_fields",
+      "ok": true
+    },
+    {
+      "name": "behaviour_not_marked_verified",
+      "ok": true
+    }
+  ]
+}

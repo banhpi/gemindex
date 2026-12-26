@@ -1,0 +1,1383 @@
+{
+  "source_atlas": "ATLAS_Icon_Character",
+  "source_note": "Local PC icon assets only; recruitment eligibility, character details, and skills are not extracted.",
+  "character_count": 170,
+  "icon_count": 173,
+  "characters": [
+    {
+      "id": "Adelina",
+      "code": "Adelina",
+      "name": "Adelina",
+      "asset_key": "SPR_Icon_PC_Adelina_01",
+      "icon": "/static/images/characters/adelina-01.png",
+      "variants": []
+    },
+    {
+      "id": "Adelina2",
+      "code": "Adelina2",
+      "name": "Adelina 2",
+      "asset_key": "SPR_Icon_PC_Adelina2_01",
+      "icon": "/static/images/characters/adelina2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Adriana",
+      "code": "Adriana",
+      "name": "Adriana",
+      "asset_key": "SPR_Icon_PC_Adriana_01",
+      "icon": "/static/images/characters/adriana-01.png",
+      "variants": []
+    },
+    {
+      "id": "Adriana2",
+      "code": "Adriana2",
+      "name": "Adriana 2",
+      "asset_key": "SPR_Icon_PC_Adriana2_01",
+      "icon": "/static/images/characters/adriana2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Ajitae",
+      "code": "Ajitae",
+      "name": "Ajitae",
+      "asset_key": "SPR_Icon_PC_Ajitae_01",
+      "icon": "/static/images/characters/ajitae-01.png",
+      "variants": []
+    },
+    {
+      "id": "Alejandro",
+      "code": "Alejandro",
+      "name": "Alejandro",
+      "asset_key": "SPR_Icon_PC_Alejandro_01",
+      "icon": "/static/images/characters/alejandro-01.png",
+      "variants": []
+    },
+    {
+      "id": "Andre",
+      "code": "Andre",
+      "name": "Andre",
+      "asset_key": "SPR_Icon_PC_Andre_01",
+      "icon": "/static/images/characters/andre-01.png",
+      "variants": []
+    },
+    {
+      "id": "Angie",
+      "code": "Angie",
+      "name": "Angie",
+      "asset_key": "SPR_Icon_PC_Angie_01",
+      "icon": "/static/images/characters/angie-01.png",
+      "variants": []
+    },
+    {
+      "id": "Ania",
+      "code": "Ania",
+      "name": "Ania",
+      "asset_key": "SPR_Icon_PC_Ania_01",
+      "icon": "/static/images/characters/ania-01.png",
+      "variants": []
+    },
+    {
+      "id": "Ania2",
+      "code": "Ania2",
+      "name": "Ania 2",
+      "asset_key": "SPR_Icon_PC_Ania2_01",
+      "icon": "/static/images/characters/ania2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Asoka",
+      "code": "Asoka",
+      "name": "Asoka",
+      "asset_key": "SPR_Icon_PC_Asoka_01",
+      "icon": "/static/images/characters/asoka-01.png",
+      "variants": []
+    },
+    {
+      "id": "Backho",
+      "code": "Backho",
+      "name": "Backho",
+      "asset_key": "SPR_Icon_PC_Backho_01",
+      "icon": "/static/images/characters/backho-01.png",
+      "variants": []
+    },
+    {
+      "id": "Bane",
+      "code": "Bane",
+      "name": "Bane",
+      "asset_key": "SPR_Icon_PC_Bane_01",
+      "icon": "/static/images/characters/bane-01.png",
+      "variants": []
+    },
+    {
+      "id": "Becky",
+      "code": "Becky",
+      "name": "Becky",
+      "asset_key": "SPR_Icon_PC_Becky_01",
+      "icon": "/static/images/characters/becky-01.png",
+      "variants": []
+    },
+    {
+      "id": "Berneli",
+      "code": "Berneli",
+      "name": "Berneli",
+      "asset_key": "SPR_Icon_PC_Berneli_01",
+      "icon": "/static/images/characters/berneli-01.png",
+      "variants": []
+    },
+    {
+      "id": "Berneli2",
+      "code": "Berneli2",
+      "name": "Berneli 2",
+      "asset_key": "SPR_Icon_PC_Berneli2_01",
+      "icon": "/static/images/characters/berneli2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Bianca",
+      "code": "Bianca",
+      "name": "Bianca",
+      "asset_key": "SPR_Icon_PC_Bianca_01",
+      "icon": "/static/images/characters/bianca-01.png",
+      "variants": []
+    },
+    {
+      "id": "Brunie",
+      "code": "Brunie",
+      "name": "Brunie",
+      "asset_key": "SPR_Icon_PC_Brunie_01",
+      "icon": "/static/images/characters/brunie-01.png",
+      "variants": []
+    },
+    {
+      "id": "Calyce",
+      "code": "Calyce",
+      "name": "Calyce",
+      "asset_key": "SPR_Icon_PC_Calyce_01",
+      "icon": "/static/images/characters/calyce-01.png",
+      "variants": []
+    },
+    {
+      "id": "Calyce2",
+      "code": "Calyce2",
+      "name": "Calyce 2",
+      "asset_key": "SPR_Icon_PC_Calyce2_01",
+      "icon": "/static/images/characters/calyce2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Canabel",
+      "code": "Canabel",
+      "name": "Canabel",
+      "asset_key": "SPR_Icon_PC_Canabel_01",
+      "icon": "/static/images/characters/canabel-01.png",
+      "variants": []
+    },
+    {
+      "id": "Catherine",
+      "code": "Catherine",
+      "name": "Catherine",
+      "asset_key": "SPR_Icon_PC_Catherine_01",
+      "icon": "/static/images/characters/catherine-01.png",
+      "variants": []
+    },
+    {
+      "id": "Catherine2",
+      "code": "Catherine2",
+      "name": "Catherine 2",
+      "asset_key": "SPR_Icon_PC_Catherine2_01",
+      "icon": "/static/images/characters/catherine2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Chungha",
+      "code": "Chungha",
+      "name": "Chungha",
+      "asset_key": "SPR_Icon_PC_Chungha_01",
+      "icon": "/static/images/characters/chungha-01.png",
+      "variants": []
+    },
+    {
+      "id": "Clair",
+      "code": "Clair",
+      "name": "Clair",
+      "asset_key": "SPR_Icon_PC_Clair_01",
+      "icon": "/static/images/characters/clair-01.png",
+      "variants": []
+    },
+    {
+      "id": "Clair2",
+      "code": "Clair2",
+      "name": "Clair 2",
+      "asset_key": "SPR_Icon_PC_Clair2_01",
+      "icon": "/static/images/characters/clair2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Clair3",
+      "code": "Clair3",
+      "name": "Clair 3",
+      "asset_key": "SPR_Icon_PC_Clair3_01",
+      "icon": "/static/images/characters/clair3-01.png",
+      "variants": []
+    },
+    {
+      "id": "Claude",
+      "code": "Claude",
+      "name": "Claude",
+      "asset_key": "SPR_Icon_PC_Claude_01",
+      "icon": "/static/images/characters/claude-01.png",
+      "variants": []
+    },
+    {
+      "id": "Claude2",
+      "code": "Claude2",
+      "name": "Claude 2",
+      "asset_key": "SPR_Icon_PC_Claude2_01",
+      "icon": "/static/images/characters/claude2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Cortasar",
+      "code": "Cortasar",
+      "name": "Cortasar",
+      "asset_key": "SPR_Icon_PC_Cortasar_01",
+      "icon": "/static/images/characters/cortasar-01.png",
+      "variants": []
+    },
+    {
+      "id": "Cruise",
+      "code": "Cruise",
+      "name": "Cruise",
+      "asset_key": "SPR_Icon_PC_Cruise_01",
+      "icon": "/static/images/characters/cruise-01.png",
+      "variants": []
+    },
+    {
+      "id": "Delfina",
+      "code": "Delfina",
+      "name": "Delfina",
+      "asset_key": "SPR_Icon_PC_Delfina_01",
+      "icon": "/static/images/characters/delfina-01.png",
+      "variants": []
+    },
+    {
+      "id": "Delfina2",
+      "code": "Delfina2",
+      "name": "Delfina 2",
+      "asset_key": "SPR_Icon_PC_Delfina2_01",
+      "icon": "/static/images/characters/delfina2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Echella",
+      "code": "Echella",
+      "name": "Echella",
+      "asset_key": "SPR_Icon_PC_Echella_01",
+      "icon": "/static/images/characters/echella-01.png",
+      "variants": []
+    },
+    {
+      "id": "Echella2",
+      "code": "Echella2",
+      "name": "Echella 2",
+      "asset_key": "SPR_Icon_PC_Echella2_01",
+      "icon": "/static/images/characters/echella2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Eduardo",
+      "code": "Eduardo",
+      "name": "Eduardo",
+      "asset_key": "SPR_Icon_PC_Eduardo_01",
+      "icon": "/static/images/characters/eduardo-01.png",
+      "variants": []
+    },
+    {
+      "id": "Elisa",
+      "code": "Elisa",
+      "name": "Elisa",
+      "asset_key": "SPR_Icon_PC_Elisa_01",
+      "icon": "/static/images/characters/elisa-01.png",
+      "variants": []
+    },
+    {
+      "id": "Elisa2",
+      "code": "Elisa2",
+      "name": "Elisa 2",
+      "asset_key": "SPR_Icon_PC_Elisa2_01",
+      "icon": "/static/images/characters/elisa2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Elizabeth",
+      "code": "Elizabeth",
+      "name": "Elizabeth",
+      "asset_key": "SPR_Icon_PC_Elizabeth_01",
+      "icon": "/static/images/characters/elizabeth-01.png",
+      "variants": []
+    },
+    {
+      "id": "Emilia",
+      "code": "Emilia",
+      "name": "Emilia",
+      "asset_key": "SPR_Icon_PC_Emilia_01",
+      "icon": "/static/images/characters/emilia-01.png",
+      "variants": []
+    },
+    {
+      "id": "Emilia2",
+      "code": "Emilia2",
+      "name": "Emilia 2",
+      "asset_key": "SPR_Icon_PC_Emilia2_01",
+      "icon": "/static/images/characters/emilia2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Emilia3",
+      "code": "Emilia3",
+      "name": "Emilia 3",
+      "asset_key": "SPR_Icon_PC_Emilia3_01",
+      "icon": "/static/images/characters/emilia3-01.png",
+      "variants": []
+    },
+    {
+      "id": "Evil",
+      "code": "Evil",
+      "name": "Evil",
+      "asset_key": "SPR_Icon_PC_Evil_01",
+      "icon": "/static/images/characters/evil-01.png",
+      "variants": []
+    },
+    {
+      "id": "Falso",
+      "code": "Falso",
+      "name": "Falso",
+      "asset_key": "SPR_Icon_PC_Falso_01",
+      "icon": "/static/images/characters/falso-01.png",
+      "variants": []
+    },
+    {
+      "id": "Freesia",
+      "code": "Freesia",
+      "name": "Freesia",
+      "asset_key": "SPR_Icon_PC_Freesia_01",
+      "icon": "/static/images/characters/freesia-01.png",
+      "variants": []
+    },
+    {
+      "id": "Freya",
+      "code": "Freya",
+      "name": "Freya",
+      "asset_key": "SPR_Icon_PC_Freya_01",
+      "icon": "/static/images/characters/freya-01.png",
+      "variants": []
+    },
+    {
+      "id": "Friede",
+      "code": "Friede",
+      "name": "Friede",
+      "asset_key": "SPR_Icon_PC_Friede_01",
+      "icon": "/static/images/characters/friede-01.png",
+      "variants": []
+    },
+    {
+      "id": "Ganazu",
+      "code": "Ganazu",
+      "name": "Ganazu",
+      "asset_key": "SPR_Icon_PC_Ganazu_01",
+      "icon": "/static/images/characters/ganazu-01.png",
+      "variants": []
+    },
+    {
+      "id": "Ganazu2",
+      "code": "Ganazu2",
+      "name": "Ganazu 2",
+      "asset_key": "SPR_Icon_PC_Ganazu2_01",
+      "icon": "/static/images/characters/ganazu2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Garcia",
+      "code": "Garcia",
+      "name": "Garcia",
+      "asset_key": "SPR_Icon_PC_Garcia_01",
+      "icon": "/static/images/characters/garcia-01.png",
+      "variants": []
+    },
+    {
+      "id": "Giltine",
+      "code": "Giltine",
+      "name": "Giltine",
+      "asset_key": "SPR_Icon_PC_Giltine_01",
+      "icon": "/static/images/characters/giltine-01.png",
+      "variants": []
+    },
+    {
+      "id": "Gracielo",
+      "code": "Gracielo",
+      "name": "Gracielo",
+      "asset_key": "SPR_Icon_PC_Gracielo_01",
+      "icon": "/static/images/characters/gracielo-01.png",
+      "variants": []
+    },
+    {
+      "id": "Grandies",
+      "code": "Grandies",
+      "name": "Grandies",
+      "asset_key": "SPR_Icon_PC_Grandies_01",
+      "icon": "/static/images/characters/grandies-01.png",
+      "variants": []
+    },
+    {
+      "id": "Grandies2",
+      "code": "Grandies2",
+      "name": "Grandies 2",
+      "asset_key": "SPR_Icon_PC_Grandies2_01",
+      "icon": "/static/images/characters/grandies2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Grandma",
+      "code": "Grandma",
+      "name": "Grandma",
+      "asset_key": "SPR_Icon_PC_Grandma_01",
+      "icon": "/static/images/characters/grandma-01.png",
+      "variants": []
+    },
+    {
+      "id": "Grandma2",
+      "code": "Grandma2",
+      "name": "Grandma 2",
+      "asset_key": "SPR_Icon_PC_Grandma2_01",
+      "icon": "/static/images/characters/grandma2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Gurtrude",
+      "code": "Gurtrude",
+      "name": "Gurtrude",
+      "asset_key": "SPR_Icon_PC_Gurtrude_01",
+      "icon": "/static/images/characters/gurtrude-01.png",
+      "variants": []
+    },
+    {
+      "id": "Hellena",
+      "code": "Hellena",
+      "name": "Hellena",
+      "asset_key": "SPR_Icon_PC_Hellena_01",
+      "icon": "/static/images/characters/hellena-01.png",
+      "variants": []
+    },
+    {
+      "id": "HellgateHunter",
+      "code": "HellgateHunter",
+      "name": "Hellgate Crocker",
+      "asset_key": "SPR_Icon_PC_HellgateHunter_01",
+      "icon": "/static/images/characters/hellgatehunter-01.png",
+      "variants": []
+    },
+    {
+      "id": "Henik",
+      "code": "Henik",
+      "name": "Henik",
+      "asset_key": "SPR_Icon_PC_Henik_01",
+      "icon": "/static/images/characters/henik-01.png",
+      "variants": []
+    },
+    {
+      "id": "Heyran",
+      "code": "Heyran",
+      "name": "Heyran",
+      "asset_key": "SPR_Icon_PC_Heyran_01",
+      "icon": "/static/images/characters/heyran-01.png",
+      "variants": []
+    },
+    {
+      "id": "Heyran2",
+      "code": "Heyran2",
+      "name": "Heyran 2",
+      "asset_key": "SPR_Icon_PC_Heyran2_01",
+      "icon": "/static/images/characters/heyran2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Idge",
+      "code": "Idge",
+      "name": "Idge",
+      "asset_key": "SPR_Icon_PC_Idge_01",
+      "icon": "/static/images/characters/idge-01.png",
+      "variants": []
+    },
+    {
+      "id": "Idge2",
+      "code": "Idge2",
+      "name": "Idge 2",
+      "asset_key": "SPR_Icon_PC_Idge2_01",
+      "icon": "/static/images/characters/idge2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Ion",
+      "code": "Ion",
+      "name": "Ion",
+      "asset_key": "SPR_Icon_PC_Ion_01",
+      "icon": "/static/images/characters/ion-01.png",
+      "variants": []
+    },
+    {
+      "id": "Irawan",
+      "code": "Irawan",
+      "name": "Irawan",
+      "asset_key": "SPR_Icon_PC_Irawan_01",
+      "icon": "/static/images/characters/irawan-01.png",
+      "variants": []
+    },
+    {
+      "id": "Ivy",
+      "code": "Ivy",
+      "name": "Ivy",
+      "asset_key": "SPR_Icon_PC_Ivy_01",
+      "icon": "/static/images/characters/ivy-01.png",
+      "variants": []
+    },
+    {
+      "id": "Jack",
+      "code": "Jack",
+      "name": "Jack",
+      "asset_key": "SPR_Icon_PC_Jack_01",
+      "icon": "/static/images/characters/jack-01.png",
+      "variants": []
+    },
+    {
+      "id": "Jacky",
+      "code": "Jacky",
+      "name": "Jacky",
+      "asset_key": "SPR_Icon_PC_Jacky_01",
+      "icon": "/static/images/characters/jacky-01.png",
+      "variants": []
+    },
+    {
+      "id": "Jaina",
+      "code": "Jaina",
+      "name": "Jaina",
+      "asset_key": "SPR_Icon_PC_Jaina_01",
+      "icon": "/static/images/characters/jaina-01.png",
+      "variants": [
+        {
+          "asset_key": "SPR_Icon_PC_Jaina_02",
+          "icon": "/static/images/characters/jaina-02.png"
+        }
+      ]
+    },
+    {
+      "id": "Jane",
+      "code": "Jane",
+      "name": "Jane",
+      "asset_key": "SPR_Icon_PC_Jane_01",
+      "icon": "/static/images/characters/jane-01.png",
+      "variants": []
+    },
+    {
+      "id": "JD",
+      "code": "JD",
+      "name": "JD",
+      "asset_key": "SPR_Icon_PC_JD_01",
+      "icon": "/static/images/characters/jd-01.png",
+      "variants": []
+    },
+    {
+      "id": "Jin",
+      "code": "Jin",
+      "name": "Jin",
+      "asset_key": "SPR_Icon_PC_Jin_01",
+      "icon": "/static/images/characters/jin-01.png",
+      "variants": []
+    },
+    {
+      "id": "Kane",
+      "code": "Kane",
+      "name": "Kane",
+      "asset_key": "SPR_Icon_PC_Kane_01",
+      "icon": "/static/images/characters/kane-01.png",
+      "variants": []
+    },
+    {
+      "id": "Karjalainen",
+      "code": "Karjalainen",
+      "name": "Karjalainen",
+      "asset_key": "SPR_Icon_PC_Karjalainen_01",
+      "icon": "/static/images/characters/karjalainen-01.png",
+      "variants": []
+    },
+    {
+      "id": "Karjalainen2",
+      "code": "Karjalainen2",
+      "name": "Karjalainen 2",
+      "asset_key": "SPR_Icon_PC_Karjalainen2_01",
+      "icon": "/static/images/characters/karjalainen2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Kess",
+      "code": "Kess",
+      "name": "Kess",
+      "asset_key": "SPR_Icon_PC_Kess_01",
+      "icon": "/static/images/characters/kess-01.png",
+      "variants": []
+    },
+    {
+      "id": "Keuen",
+      "code": "Keuen",
+      "name": "Keuen",
+      "asset_key": "SPR_Icon_PC_Keuen_01",
+      "icon": "/static/images/characters/keuen-01.png",
+      "variants": []
+    },
+    {
+      "id": "Kiss",
+      "code": "Kiss",
+      "name": "Kiss",
+      "asset_key": "SPR_Icon_PC_Kiss_01",
+      "icon": "/static/images/characters/kiss-01.png",
+      "variants": []
+    },
+    {
+      "id": "Kurt",
+      "code": "Kurt",
+      "name": "Kurt",
+      "asset_key": "SPR_Icon_PC_Kurt_01",
+      "icon": "/static/images/characters/kurt-01.png",
+      "variants": []
+    },
+    {
+      "id": "Laval",
+      "code": "Laval",
+      "name": "Laval",
+      "asset_key": "SPR_Icon_PC_Laval_01",
+      "icon": "/static/images/characters/laval-01.png",
+      "variants": []
+    },
+    {
+      "id": "Laval2",
+      "code": "Laval2",
+      "name": "Laval 2",
+      "asset_key": "SPR_Icon_PC_Laval2_01",
+      "icon": "/static/images/characters/laval2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Leona",
+      "code": "Leona",
+      "name": "Leona",
+      "asset_key": "SPR_Icon_PC_Leona_01",
+      "icon": "/static/images/characters/leona-01.png",
+      "variants": []
+    },
+    {
+      "id": "Leona2",
+      "code": "Leona2",
+      "name": "Leona 2",
+      "asset_key": "SPR_Icon_PC_Leona2_01",
+      "icon": "/static/images/characters/leona2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Leonele",
+      "code": "Leonele",
+      "name": "Leonele",
+      "asset_key": "SPR_Icon_PC_Leonele_01",
+      "icon": "/static/images/characters/leonele-01.png",
+      "variants": []
+    },
+    {
+      "id": "Leonele2",
+      "code": "Leonele2",
+      "name": "Leonele 2",
+      "asset_key": "SPR_Icon_PC_Leonele2_01",
+      "icon": "/static/images/characters/leonele2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Lisa",
+      "code": "Lisa",
+      "name": "Lisa",
+      "asset_key": "SPR_Icon_PC_Lisa_01",
+      "icon": "/static/images/characters/lisa-01.png",
+      "variants": []
+    },
+    {
+      "id": "Liung",
+      "code": "Liung",
+      "name": "Liung",
+      "asset_key": "SPR_Icon_PC_Liung_01",
+      "icon": "/static/images/characters/liung-01.png",
+      "variants": []
+    },
+    {
+      "id": "Lorch",
+      "code": "Lorch",
+      "name": "Lorch",
+      "asset_key": "SPR_Icon_PC_Lorch_01",
+      "icon": "/static/images/characters/lorch-01.png",
+      "variants": []
+    },
+    {
+      "id": "Lorch2",
+      "code": "Lorch2",
+      "name": "Lorch 2",
+      "asset_key": "SPR_Icon_PC_Lorch2_01",
+      "icon": "/static/images/characters/lorch2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Loretta",
+      "code": "Loretta",
+      "name": "Loretta",
+      "asset_key": "SPR_Icon_PC_Loretta_01",
+      "icon": "/static/images/characters/loretta-01.png",
+      "variants": []
+    },
+    {
+      "id": "Ludin",
+      "code": "Ludin",
+      "name": "Ludin",
+      "asset_key": "SPR_Icon_PC_Ludin_01",
+      "icon": "/static/images/characters/ludin-01.png",
+      "variants": []
+    },
+    {
+      "id": "Ludin2",
+      "code": "Ludin2",
+      "name": "Ludin 2",
+      "asset_key": "SPR_Icon_PC_Ludin2_01",
+      "icon": "/static/images/characters/ludin2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Lyndon",
+      "code": "Lyndon",
+      "name": "Lyndon",
+      "asset_key": "SPR_Icon_PC_Lyndon_01",
+      "icon": "/static/images/characters/lyndon-01.png",
+      "variants": []
+    },
+    {
+      "id": "Lynn",
+      "code": "Lynn",
+      "name": "Lynn",
+      "asset_key": "SPR_Icon_PC_Lynn_01",
+      "icon": "/static/images/characters/lynn-01.png",
+      "variants": []
+    },
+    {
+      "id": "Lynn2",
+      "code": "Lynn2",
+      "name": "Lynn 2",
+      "asset_key": "SPR_Icon_PC_Lynn2_01",
+      "icon": "/static/images/characters/lynn2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Marcelino",
+      "code": "Marcelino",
+      "name": "Marcelino",
+      "asset_key": "SPR_Icon_PC_Marcelino_01",
+      "icon": "/static/images/characters/marcelino-01.png",
+      "variants": []
+    },
+    {
+      "id": "Marchetti",
+      "code": "Marchetti",
+      "name": "Marchetti",
+      "asset_key": "SPR_Icon_PC_Marchetti_01",
+      "icon": "/static/images/characters/marchetti-01.png",
+      "variants": []
+    },
+    {
+      "id": "Mary",
+      "code": "Mary",
+      "name": "Mary",
+      "asset_key": "SPR_Icon_PC_Mary_01",
+      "icon": "/static/images/characters/mary-01.png",
+      "variants": []
+    },
+    {
+      "id": "Mboma",
+      "code": "Mboma",
+      "name": "Mboma",
+      "asset_key": "SPR_Icon_PC_Mboma_01",
+      "icon": "/static/images/characters/mboma-01.png",
+      "variants": []
+    },
+    {
+      "id": "Mertis",
+      "code": "Mertis",
+      "name": "Mertis",
+      "asset_key": "SPR_Icon_PC_Mertis_01",
+      "icon": "/static/images/characters/mertis-01.png",
+      "variants": []
+    },
+    {
+      "id": "Mia",
+      "code": "Mia",
+      "name": "Mia",
+      "asset_key": "SPR_Icon_PC_Mia_01",
+      "icon": "/static/images/characters/mia-01.png",
+      "variants": []
+    },
+    {
+      "id": "Miha",
+      "code": "Miha",
+      "name": "Miha",
+      "asset_key": "SPR_Icon_PC_Miha_01",
+      "icon": "/static/images/characters/miha-01.png",
+      "variants": []
+    },
+    {
+      "id": "Miho",
+      "code": "Miho",
+      "name": "Miho",
+      "asset_key": "SPR_Icon_PC_Miho_01",
+      "icon": "/static/images/characters/miho-01.png",
+      "variants": []
+    },
+    {
+      "id": "Montoro",
+      "code": "Montoro",
+      "name": "Montoro",
+      "asset_key": "SPR_Icon_PC_Montoro_01",
+      "icon": "/static/images/characters/montoro-01.png",
+      "variants": []
+    },
+    {
+      "id": "Montoro2",
+      "code": "Montoro2",
+      "name": "Montoro 2",
+      "asset_key": "SPR_Icon_PC_Montoro2_01",
+      "icon": "/static/images/characters/montoro2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Munsu",
+      "code": "Munsu",
+      "name": "Munsu",
+      "asset_key": "SPR_Icon_PC_Munsu_01",
+      "icon": "/static/images/characters/munsu-01.png",
+      "variants": []
+    },
+    {
+      "id": "Nar",
+      "code": "Nar",
+      "name": "Nar",
+      "asset_key": "SPR_Icon_PC_Nar_01",
+      "icon": "/static/images/characters/nar-01.png",
+      "variants": []
+    },
+    {
+      "id": "Nar2",
+      "code": "Nar2",
+      "name": "Nar 2",
+      "asset_key": "SPR_Icon_PC_Nar2_01",
+      "icon": "/static/images/characters/nar2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Natalie",
+      "code": "Natalie",
+      "name": "Natalie",
+      "asset_key": "SPR_Icon_PC_Natalie_01",
+      "icon": "/static/images/characters/natalie-01.png",
+      "variants": []
+    },
+    {
+      "id": "Natalie2",
+      "code": "Natalie2",
+      "name": "Natalie 2",
+      "asset_key": "SPR_Icon_PC_Natalie2_01",
+      "icon": "/static/images/characters/natalie2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Nena",
+      "code": "Nena",
+      "name": "Nena",
+      "asset_key": "SPR_Icon_PC_Nena_01",
+      "icon": "/static/images/characters/nena-01.png",
+      "variants": []
+    },
+    {
+      "id": "Neo",
+      "code": "Neo",
+      "name": "Neo",
+      "asset_key": "SPR_Icon_PC_Neo_01",
+      "icon": "/static/images/characters/neo-01.png",
+      "variants": []
+    },
+    {
+      "id": "Nix",
+      "code": "Nix",
+      "name": "Nix",
+      "asset_key": "SPR_Icon_PC_Nix_01",
+      "icon": "/static/images/characters/nix-01.png",
+      "variants": []
+    },
+    {
+      "id": "Nolette",
+      "code": "Nolette",
+      "name": "Nolette",
+      "asset_key": "SPR_Icon_PC_Nolette_01",
+      "icon": "/static/images/characters/nolette-01.png",
+      "variants": [
+        {
+          "asset_key": "SPR_Icon_PC_Nolette_02",
+          "icon": "/static/images/characters/nolette-02.png"
+        }
+      ]
+    },
+    {
+      "id": "Olivia",
+      "code": "Olivia",
+      "name": "Olivia",
+      "asset_key": "SPR_Icon_PC_Olivia_01",
+      "icon": "/static/images/characters/olivia-01.png",
+      "variants": []
+    },
+    {
+      "id": "Ouchsoldier",
+      "code": "Ouchsoldier",
+      "name": "Ouchsoldier",
+      "asset_key": "SPR_Icon_PC_Ouchsoldier_01",
+      "icon": "/static/images/characters/ouchsoldier-01.png",
+      "variants": []
+    },
+    {
+      "id": "Panfilo",
+      "code": "Panfilo",
+      "name": "Panfilo",
+      "asset_key": "SPR_Icon_PC_Panfilo_01",
+      "icon": "/static/images/characters/panfilo-01.png",
+      "variants": []
+    },
+    {
+      "id": "Panfilo2",
+      "code": "Panfilo2",
+      "name": "Panfilo 2",
+      "asset_key": "SPR_Icon_PC_Panfilo2_01",
+      "icon": "/static/images/characters/panfilo2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Psyche",
+      "code": "Psyche",
+      "name": "Psyche",
+      "asset_key": "SPR_Icon_PC_Psyche_01",
+      "icon": "/static/images/characters/psyche-01.png",
+      "variants": []
+    },
+    {
+      "id": "Racel",
+      "code": "Racel",
+      "name": "Racel",
+      "asset_key": "SPR_Icon_PC_Racel_01",
+      "icon": "/static/images/characters/racel-01.png",
+      "variants": []
+    },
+    {
+      "id": "Rakib",
+      "code": "Rakib",
+      "name": "Rakib",
+      "asset_key": "SPR_Icon_PC_Rakib_01",
+      "icon": "/static/images/characters/rakib-01.png",
+      "variants": []
+    },
+    {
+      "id": "Ralph",
+      "code": "Ralph",
+      "name": "Ralph",
+      "asset_key": "SPR_Icon_PC_Ralph_01",
+      "icon": "/static/images/characters/ralph-01.png",
+      "variants": []
+    },
+    {
+      "id": "Ramiro",
+      "code": "Ramiro",
+      "name": "Ramiro",
+      "asset_key": "SPR_Icon_PC_Ramiro_01",
+      "icon": "/static/images/characters/ramiro-01.png",
+      "variants": []
+    },
+    {
+      "id": "Raven",
+      "code": "Raven",
+      "name": "Raven",
+      "asset_key": "SPR_Icon_PC_Raven_01",
+      "icon": "/static/images/characters/raven-01.png",
+      "variants": []
+    },
+    {
+      "id": "Retiff",
+      "code": "Retiff",
+      "name": "Retiff",
+      "asset_key": "SPR_Icon_PC_Retiff_01",
+      "icon": "/static/images/characters/retiff-01.png",
+      "variants": []
+    },
+    {
+      "id": "Rio",
+      "code": "Rio",
+      "name": "Rio",
+      "asset_key": "SPR_Icon_PC_Rio_01",
+      "icon": "/static/images/characters/rio-01.png",
+      "variants": []
+    },
+    {
+      "id": "Rio2",
+      "code": "Rio2",
+      "name": "Rio 2",
+      "asset_key": "SPR_Icon_PC_Rio2_01",
+      "icon": "/static/images/characters/rio2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Risky",
+      "code": "Risky",
+      "name": "Risky",
+      "asset_key": "SPR_Icon_PC_Risky_01",
+      "icon": "/static/images/characters/risky-01.png",
+      "variants": []
+    },
+    {
+      "id": "Roht",
+      "code": "Roht",
+      "name": "Roht",
+      "asset_key": "SPR_Icon_PC_Roht_01",
+      "icon": "/static/images/characters/roht-01.png",
+      "variants": []
+    },
+    {
+      "id": "Roizia",
+      "code": "Roizia",
+      "name": "Roizia",
+      "asset_key": "SPR_Icon_PC_Roizia_01",
+      "icon": "/static/images/characters/roizia-01.png",
+      "variants": [
+        {
+          "asset_key": "SPR_Icon_PC_Roizia_02",
+          "icon": "/static/images/characters/roizia-02.png"
+        }
+      ]
+    },
+    {
+      "id": "Romina",
+      "code": "Romina",
+      "name": "Romina",
+      "asset_key": "SPR_Icon_PC_Romina_01",
+      "icon": "/static/images/characters/romina-01.png",
+      "variants": []
+    },
+    {
+      "id": "Romina2",
+      "code": "Romina2",
+      "name": "Romina 2",
+      "asset_key": "SPR_Icon_PC_Romina2_01",
+      "icon": "/static/images/characters/romina2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Ronera",
+      "code": "Ronera",
+      "name": "Ronera",
+      "asset_key": "SPR_Icon_PC_Ronera_01",
+      "icon": "/static/images/characters/ronera-01.png",
+      "variants": []
+    },
+    {
+      "id": "Rosa",
+      "code": "Rosa",
+      "name": "Rosa",
+      "asset_key": "SPR_Icon_PC_Rosa_01",
+      "icon": "/static/images/characters/rosa-01.png",
+      "variants": []
+    },
+    {
+      "id": "Sakura",
+      "code": "Sakura",
+      "name": "Sakura",
+      "asset_key": "SPR_Icon_PC_Sakura_01",
+      "icon": "/static/images/characters/sakura-01.png",
+      "variants": []
+    },
+    {
+      "id": "Sando",
+      "code": "Sando",
+      "name": "Sando",
+      "asset_key": "SPR_Icon_PC_Sando_01",
+      "icon": "/static/images/characters/sando-01.png",
+      "variants": []
+    },
+    {
+      "id": "Selane",
+      "code": "Selane",
+      "name": "Selane",
+      "asset_key": "SPR_Icon_PC_Selane_01",
+      "icon": "/static/images/characters/selane-01.png",
+      "variants": []
+    },
+    {
+      "id": "Selva",
+      "code": "Selva",
+      "name": "Selva",
+      "asset_key": "SPR_Icon_PC_Selva_01",
+      "icon": "/static/images/characters/selva-01.png",
+      "variants": []
+    },
+    {
+      "id": "Seolhwa",
+      "code": "Seolhwa",
+      "name": "Seolhwa",
+      "asset_key": "SPR_Icon_PC_Seolhwa_01",
+      "icon": "/static/images/characters/seolhwa-01.png",
+      "variants": []
+    },
+    {
+      "id": "Serth",
+      "code": "Serth",
+      "name": "Serth",
+      "asset_key": "SPR_Icon_PC_Serth_01",
+      "icon": "/static/images/characters/serth-01.png",
+      "variants": []
+    },
+    {
+      "id": "Sharif",
+      "code": "Sharif",
+      "name": "Sharif",
+      "asset_key": "SPR_Icon_PC_Sharif_01",
+      "icon": "/static/images/characters/sharif-01.png",
+      "variants": []
+    },
+    {
+      "id": "Sharon",
+      "code": "Sharon",
+      "name": "Sharon",
+      "asset_key": "SPR_Icon_PC_Sharon_01",
+      "icon": "/static/images/characters/sharon-01.png",
+      "variants": []
+    },
+    {
+      "id": "Sharon2",
+      "code": "Sharon2",
+      "name": "Sharon 2",
+      "asset_key": "SPR_Icon_PC_Sharon2_01",
+      "icon": "/static/images/characters/sharon2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Sherry",
+      "code": "Sherry",
+      "name": "Sherry",
+      "asset_key": "SPR_Icon_PC_Sherry_01",
+      "icon": "/static/images/characters/sherry-01.png",
+      "variants": []
+    },
+    {
+      "id": "Sierra",
+      "code": "Sierra",
+      "name": "Sierra",
+      "asset_key": "SPR_Icon_PC_Sierra_01",
+      "icon": "/static/images/characters/sierra-01.png",
+      "variants": []
+    },
+    {
+      "id": "Soho",
+      "code": "Soho",
+      "name": "Soho",
+      "asset_key": "SPR_Icon_PC_Soho_01",
+      "icon": "/static/images/characters/soho-01.png",
+      "variants": []
+    },
+    {
+      "id": "Soho2",
+      "code": "Soho2",
+      "name": "Soho 2",
+      "asset_key": "SPR_Icon_PC_Soho2_01",
+      "icon": "/static/images/characters/soho2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Sorang",
+      "code": "Sorang",
+      "name": "Sorang",
+      "asset_key": "SPR_Icon_PC_Sorang_01",
+      "icon": "/static/images/characters/sorang-01.png",
+      "variants": []
+    },
+    {
+      "id": "Sorscha",
+      "code": "Sorscha",
+      "name": "Sorscha",
+      "asset_key": "SPR_Icon_PC_Sorscha_01",
+      "icon": "/static/images/characters/sorscha-01.png",
+      "variants": []
+    },
+    {
+      "id": "Soso",
+      "code": "Soso",
+      "name": "Soso",
+      "asset_key": "SPR_Icon_PC_Soso_01",
+      "icon": "/static/images/characters/soso-01.png",
+      "variants": []
+    },
+    {
+      "id": "Tiburon",
+      "code": "Tiburon",
+      "name": "Tiburon",
+      "asset_key": "SPR_Icon_PC_Tiburon_01",
+      "icon": "/static/images/characters/tiburon-01.png",
+      "variants": []
+    },
+    {
+      "id": "Tikanile",
+      "code": "Tikanile",
+      "name": "Tikanile",
+      "asset_key": "SPR_Icon_PC_Tikanile_01",
+      "icon": "/static/images/characters/tikanile-01.png",
+      "variants": []
+    },
+    {
+      "id": "Torshe",
+      "code": "Torshe",
+      "name": "Torshe",
+      "asset_key": "SPR_Icon_PC_Torshe_01",
+      "icon": "/static/images/characters/torshe-01.png",
+      "variants": []
+    },
+    {
+      "id": "Trina",
+      "code": "Trina",
+      "name": "Trina",
+      "asset_key": "SPR_Icon_PC_Trina_01",
+      "icon": "/static/images/characters/trina-01.png",
+      "variants": []
+    },
+    {
+      "id": "Unknown",
+      "code": "Unknown",
+      "name": "Unknown",
+      "asset_key": "SPR_Icon_PC_Unknown_01",
+      "icon": "/static/images/characters/unknown-01.png",
+      "variants": []
+    },
+    {
+      "id": "Valleria",
+      "code": "Valleria",
+      "name": "Valleria",
+      "asset_key": "SPR_Icon_PC_Valleria_01",
+      "icon": "/static/images/characters/valleria-01.png",
+      "variants": []
+    },
+    {
+      "id": "Valleria2",
+      "code": "Valleria2",
+      "name": "Valleria 2",
+      "asset_key": "SPR_Icon_PC_Valleria2_01",
+      "icon": "/static/images/characters/valleria2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Vanessa",
+      "code": "Vanessa",
+      "name": "Vanessa",
+      "asset_key": "SPR_Icon_PC_Vanessa_01",
+      "icon": "/static/images/characters/vanessa-01.png",
+      "variants": []
+    },
+    {
+      "id": "Veatrice",
+      "code": "Veatrice",
+      "name": "Veatrice",
+      "asset_key": "SPR_Icon_PC_Veatrice_01",
+      "icon": "/static/images/characters/veatrice-01.png",
+      "variants": []
+    },
+    {
+      "id": "Veatrice2",
+      "code": "Veatrice2",
+      "name": "Veatrice 2",
+      "asset_key": "SPR_Icon_PC_Veatrice2_01",
+      "icon": "/static/images/characters/veatrice2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Verita",
+      "code": "Verita",
+      "name": "Verita",
+      "asset_key": "SPR_Icon_PC_Verita_01",
+      "icon": "/static/images/characters/verita-01.png",
+      "variants": []
+    },
+    {
+      "id": "Veronif",
+      "code": "Veronif",
+      "name": "Veronif",
+      "asset_key": "SPR_Icon_PC_Veronif_01",
+      "icon": "/static/images/characters/veronif-01.png",
+      "variants": []
+    },
+    {
+      "id": "Viki",
+      "code": "Viki",
+      "name": "Viki",
+      "asset_key": "SPR_Icon_PC_Viki_01",
+      "icon": "/static/images/characters/viki-01.png",
+      "variants": []
+    },
+    {
+      "id": "Vinar",
+      "code": "Vinar",
+      "name": "Vinar",
+      "asset_key": "SPR_Icon_PC_Vinar_01",
+      "icon": "/static/images/characters/vinar-01.png",
+      "variants": []
+    },
+    {
+      "id": "Vincent",
+      "code": "Vincent",
+      "name": "Vincent",
+      "asset_key": "SPR_Icon_PC_Vincent_01",
+      "icon": "/static/images/characters/vincent-01.png",
+      "variants": []
+    },
+    {
+      "id": "Winona",
+      "code": "Winona",
+      "name": "Winona",
+      "asset_key": "SPR_Icon_PC_Winona_01",
+      "icon": "/static/images/characters/winona-01.png",
+      "variants": []
+    },
+    {
+      "id": "Yeganeh",
+      "code": "Yeganeh",
+      "name": "Yeganeh",
+      "asset_key": "SPR_Icon_PC_Yeganeh_01",
+      "icon": "/static/images/characters/yeganeh-01.png",
+      "variants": []
+    },
+    {
+      "id": "Yeganeh2",
+      "code": "Yeganeh2",
+      "name": "Yeganeh 2",
+      "asset_key": "SPR_Icon_PC_Yeganeh2_01",
+      "icon": "/static/images/characters/yeganeh2-01.png",
+      "variants": []
+    },
+    {
+      "id": "Zaved",
+      "code": "Zaved",
+      "name": "Zaved",
+      "asset_key": "SPR_Icon_PC_Zaved_01",
+      "icon": "/static/images/characters/zaved-01.png",
+      "variants": []
+    }
+  ]
+}

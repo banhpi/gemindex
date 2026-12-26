@@ -1,0 +1,112 @@
+set_index,attached,set_key,bonus_label,ability_slot,ability_type,ability_enum,value,family_label,display_value,display_text,hud_text
+40000,true,2,2 Set - HP Recovery +1% · Status Effect Resistance +1% · Receiving Boss Damage Resistance -1%,1,10,HP_REGEN_IN_RATE,1,HP Recovery,+1%,HP Recovery +1%,HP Recovery: +1%
+40000,true,2,2 Set - HP Recovery +1% · Status Effect Resistance +1% · Receiving Boss Damage Resistance -1%,2,122,CC_RES_PROB_IN_RATE,1,Status Effect Resistance,+1%,Status Effect Resistance +1%,Status Effect Resistance: +1%
+40000,true,2,2 Set - HP Recovery +1% · Status Effect Resistance +1% · Receiving Boss Damage Resistance -1%,3,116,BOSS_DEF_DE_RATE,1,Receiving Boss Damage Resistance,-1%,Receiving Boss Damage Resistance -1%,Receiving Boss Damage Resistance: -1%
+40000,true,3,3 Set - Critical Resistance -1% · Psychic Damage Resistance -1%,1,112,CRI_RES_DE_RATE,1,Critical Resistance,-1%,Critical Resistance -1%,Critical Resistance: -1%
+40000,true,3,3 Set - Critical Resistance -1% · Psychic Damage Resistance -1%,2,108,PSY_DEF_DE_RATE,1,Psychic Damage Resistance,-1%,Psychic Damage Resistance -1%,Psychic Damage Resistance: -1%
+40000,true,4,4 Set - Lightning Damage Resistance -1%,1,104,LIGHT_DEF_DE_RATE,1,Lightning Damage Resistance,-1%,Lightning Damage Resistance -1%,Lightning Damage Resistance: -1%
+40000,true,5,5 Set - Ice Damage Resistance -1%,1,100,ICE_DEF_DE_RATE,1,Ice Damage Resistance,-1%,Ice Damage Resistance -1%,Ice Damage Resistance: -1%
+40000,true,6,6 Set - Attack Power +1,1,21,ATK_IN,1,Attack Power,+1,Attack Power +1,Attack Power: +1
+40000,true,7,7 Set - Attack Power +1,1,21,ATK_IN,1,Attack Power,+1,Attack Power +1,Attack Power: +1
+40000,true,8,8 Set - Accuracy +1,1,25,HIT_IN,1,Accuracy,+1,Accuracy +1,Accuracy: +1
+40000,true,9,9 Set - Critical +1,1,49,CRI_IN,1,Critical,+1,Critical +1,Critical: +1
+40000,true,10,10 Set - Attack Power +1,1,21,ATK_IN,1,Attack Power,+1,Attack Power +1,Attack Power: +1
+40001,true,2,2 Set - Attack Power +1,1,21,ATK_IN,1,Attack Power,+1,Attack Power +1,Attack Power: +1
+40001,true,4,4 Set - Accuracy +1,1,25,HIT_IN,1,Accuracy,+1,Accuracy +1,Accuracy: +1
+40002,true,2,2 Set - Accuracy +3,1,25,HIT_IN,3,Accuracy,+3,Accuracy +3,Accuracy: +3
+40003,true,2,2 Set - Defense Power +3,1,77,DEF_IN,3,Defense Power,+3,Defense Power +3,Defense Power: +3
+40004,true,2,2 Set - Attack Power +3,1,21,ATK_IN,3,Attack Power,+3,Attack Power +3,Attack Power: +3
+40004,true,5,5 Set - SP Recovery +3,1,13,SP_REGEN_IN,3,SP Recovery,+3,SP Recovery +3,SP Recovery: +3
+40005,true,2,2 Set - Max HP +130,1,1,MHP_IN,130,Max HP,+130,Max HP +130,Max HP: +130
+40005,true,4,4 Set - Accuracy +4,1,25,HIT_IN,4,Accuracy,+4,Accuracy +4,Accuracy: +4
+40006,true,3,3 Set - Defense Power +4,1,77,DEF_IN,4,Defense Power,+4,Defense Power +4,Defense Power: +4
+40007,true,3,3 Set - Chance of Evasion +33,1,81,EVA_IN,33,Chance of Evasion,+33,Chance of Evasion +33,Chance of Evasion: +33
+40008,true,2,2 Set - Critical Resistance +2%,1,110,CRI_RES_IN_RATE,2,Critical Resistance,+2%,Critical Resistance +2%,Critical Resistance: +2%
+40008,true,4,4 Set - Max HP +130,1,1,MHP_IN,130,Max HP,+130,Max HP +130,Max HP: +130
+40009,true,3,3 Set - Defense Power +5,1,77,DEF_IN,5,Defense Power,+5,Defense Power +5,Defense Power: +5
+40010,true,3,3 Set - Attack Power +4,1,21,ATK_IN,4,Attack Power,+4,Attack Power +4,Attack Power: +4
+40011,true,3,3 Set - Critical +3%,1,50,CRI_IN_RATE,3,Critical,+3%,Critical +3%,Critical: +3%
+40012,true,3,3 Set - Critical Damage +3%,1,54,CRI_ATK_IN_RATE,3,Critical Damage,+3%,Critical Damage +3%,Critical Damage: +3%
+40013,true,3,3 Set - Attack Power +3,1,21,ATK_IN,3,Attack Power,+3,Attack Power +3,Attack Power: +3
+40014,true,3,3 Set - Attack Power +4,1,21,ATK_IN,4,Attack Power,+4,Attack Power +4,Attack Power: +4
+40016,true,2,2 Set - Accuracy +10,1,25,HIT_IN,10,Accuracy,+10,Accuracy +10,Accuracy: +10
+40018,true,3,3 Set - Defense Power +9,1,77,DEF_IN,9,Defense Power,+9,Defense Power +9,Defense Power: +9
+40019,true,3,3 Set - Attack Power +7,1,21,ATK_IN,7,Attack Power,+7,Attack Power +7,Attack Power: +7
+40020,true,2,2 Set - Accuracy +5,1,25,HIT_IN,5,Accuracy,+5,Accuracy +5,Accuracy: +5
+40020,true,4,4 Set - Defense Power +5,1,77,DEF_IN,5,Defense Power,+5,Defense Power +5,Defense Power: +5
+40020,true,6,6 Set - Attack Power +4,1,21,ATK_IN,4,Attack Power,+4,Attack Power +4,Attack Power: +4
+40021,true,2,2 Set - Max HP +260,1,1,MHP_IN,260,Max HP,+260,Max HP +260,Max HP: +260
+40021,true,4,4 Set - Accuracy +3,1,25,HIT_IN,3,Accuracy,+3,Accuracy +3,Accuracy: +3
+40021,true,6,6 Set - Attack Power +4,1,21,ATK_IN,4,Attack Power,+4,Attack Power +4,Attack Power: +4
+40022,true,2,2 Set - Max HP +260,1,1,MHP_IN,260,Max HP,+260,Max HP +260,Max HP: +260
+40022,true,4,4 Set - PvP Damage +3%,1,70,PVP_ATK_IN_RATE,3,PvP Damage,+3%,PvP Damage +3%,PvP Damage: +3%
+40022,true,6,6 Set - Attack Power +7,1,21,ATK_IN,7,Attack Power,+7,Attack Power +7,Attack Power: +7
+40023,true,2,2 Set - Accuracy +10,1,25,HIT_IN,10,Accuracy,+10,Accuracy +10,Accuracy: +10
+40023,true,4,4 Set - Critical +91,1,49,CRI_IN,91,Critical,+91,Critical +91,Critical: +91
+40023,true,6,6 Set - Critical Damage +5%,1,54,CRI_ATK_IN_RATE,5,Critical Damage,+5%,Critical Damage +5%,Critical Damage: +5%
+40024,true,2,2 Set - Defense Power +13,1,77,DEF_IN,13,Defense Power,+13,Defense Power +13,Defense Power: +13
+40024,true,4,4 Set - Accuracy +10,1,25,HIT_IN,10,Accuracy,+10,Accuracy +10,Accuracy: +10
+40024,true,6,6 Set - Attack Power +7,1,21,ATK_IN,7,Attack Power,+7,Attack Power +7,Attack Power: +7
+40025,true,2,2 Set - PvP Damage +4%,1,70,PVP_ATK_IN_RATE,4,PvP Damage,+4%,PvP Damage +4%,PvP Damage: +4%
+40025,true,4,4 Set - Receiving PvP Damage Resistance +4%,1,118,PVP_DEF_IN_RATE,4,Receiving PvP Damage Resistance,+4%,Receiving PvP Damage Resistance +4%,Receiving PvP Damage Resistance: +4%
+40025,true,6,6 Set - Attack Power +7,1,21,ATK_IN,7,Attack Power,+7,Attack Power +7,Attack Power: +7
+40026,true,2,2 Set - PvP Damage +5%,1,70,PVP_ATK_IN_RATE,5,PvP Damage,+5%,PvP Damage +5%,PvP Damage: +5%
+40026,true,4,4 Set - Receiving PvP Damage Resistance +5%,1,118,PVP_DEF_IN_RATE,5,Receiving PvP Damage Resistance,+5%,Receiving PvP Damage Resistance +5%,Receiving PvP Damage Resistance: +5%
+40026,true,6,6 Set - Attack Power +9,1,21,ATK_IN,9,Attack Power,+9,Attack Power +9,Attack Power: +9
+40037,true,2,2 Set - Cooldown -100,1,61,COOL_TIME_IN,100,Cooldown,-100,Cooldown -100,Cooldown: -100
+40037,true,4,4 Set - Attack Power +3% · Max HP +4%,1,22,ATK_IN_RATE,3,Attack Power,+3%,Attack Power +3%,Attack Power: +3%
+40037,true,4,4 Set - Attack Power +3% · Max HP +4%,2,2,MHP_IN_RATE,4,Max HP,+4%,Max HP +4%,Max HP: +4%
+40037,true,6,6 Set - Attack Power +3% · Max HP +6%,1,22,ATK_IN_RATE,3,Attack Power,+3%,Attack Power +3%,Attack Power: +3%
+40037,true,6,6 Set - Attack Power +3% · Max HP +6%,2,2,MHP_IN_RATE,6,Max HP,+6%,Max HP +6%,Max HP: +6%
+40039,true,3,3 Set - Attack Power +3% · Max HP +6%,1,22,ATK_IN_RATE,3,Attack Power,+3%,Attack Power +3%,Attack Power: +3%
+40039,true,3,3 Set - Attack Power +3% · Max HP +6%,2,2,MHP_IN_RATE,6,Max HP,+6%,Max HP +6%,Max HP: +6%
+40039,true,6,6 Set - Attack Power +5% · Max HP +8%,1,22,ATK_IN_RATE,5,Attack Power,+5%,Attack Power +5%,Attack Power: +5%
+40039,true,6,6 Set - Attack Power +5% · Max HP +8%,2,2,MHP_IN_RATE,8,Max HP,+8%,Max HP +8%,Max HP: +8%
+1040035,true,2,2 Set - Attack Power +20,1,21,ATK_IN,20,Attack Power,+20,Attack Power +20,Attack Power: +20
+1040035,true,4,4 Set - Max HP +2% · Receiving PvP Damage Resistance +50,1,2,MHP_IN_RATE,2,Max HP,+2%,Max HP +2%,Max HP: +2%
+1040035,true,4,4 Set - Max HP +2% · Receiving PvP Damage Resistance +50,2,117,PVP_DEF_IN,50,Receiving PvP Damage Resistance,+50,Receiving PvP Damage Resistance +50,Receiving PvP Damage Resistance: +50
+1040035,true,6,6 Set - Attack Power +1% · PvP Damage +75,1,22,ATK_IN_RATE,1,Attack Power,+1%,Attack Power +1%,Attack Power: +1%
+1040035,true,6,6 Set - Attack Power +1% · PvP Damage +75,2,69,PVP_ATK_IN,75,PvP Damage,+75,PvP Damage +75,PvP Damage: +75
+40015,false,2,2 Set - Attack Power +5,1,21,ATK_IN,5,Attack Power,+5,Attack Power +5,Attack Power: +5
+40017,false,2,2 Set - Critical +3%,1,50,CRI_IN_RATE,3,Critical,+3%,Critical +3%,Critical: +3%
+40027,false,2,2 Set - Defense Power +9,1,77,DEF_IN,9,Defense Power,+9,Defense Power +9,Defense Power: +9
+40027,false,4,4 Set - Attack Power +9,1,21,ATK_IN,9,Attack Power,+9,Attack Power +9,Attack Power: +9
+40027,false,6,6 Set - Attack Power +9,1,21,ATK_IN,9,Attack Power,+9,Attack Power +9,Attack Power: +9
+40028,false,2,2 Set - Critical Damage +9,1,53,CRI_ATK_IN,9,Critical Damage,+9,Critical Damage +9,Critical Damage: +9
+40028,false,4,4 Set - Critical +9,1,49,CRI_IN,9,Critical,+9,Critical +9,Critical: +9
+40028,false,6,6 Set - Critical Damage +9,1,53,CRI_ATK_IN,9,Critical Damage,+9,Critical Damage +9,Critical Damage: +9
+40029,false,2,2 Set - Fire Damage +9,1,33,FIRE_ATK_IN,9,Fire Damage,+9,Fire Damage +9,Fire Damage: +9
+40029,false,4,4 Set - Ice Damage +9,1,37,ICE_ATK_IN,9,Ice Damage,+9,Ice Damage +9,Ice Damage: +9
+40029,false,6,6 Set - Ice Damage +9,1,37,ICE_ATK_IN,9,Ice Damage,+9,Ice Damage +9,Ice Damage: +9
+40030,false,2,2 Set - Defense Negation +9,1,29,IDEF_IN,9,Defense Negation,+9,Defense Negation +9,Defense Negation: +9
+40030,false,4,4 Set - Cooldown -9,1,61,COOL_TIME_IN,9,Cooldown,-9,Cooldown -9,Cooldown: -9
+40030,false,6,6 Set - Defense Negation +9,1,29,IDEF_IN,9,Defense Negation,+9,Defense Negation +9,Defense Negation: +9
+40031,false,2,2 Set - Psychic Damage +9,1,45,PSY_ATK_IN,9,Psychic Damage,+9,Psychic Damage +9,Psychic Damage: +9
+40031,false,4,4 Set - Lightning Damage +9,1,41,LIGHT_ATK_IN,9,Lightning Damage,+9,Lightning Damage +9,Lightning Damage: +9
+40031,false,6,6 Set - Psychic Damage +9,1,45,PSY_ATK_IN,9,Psychic Damage,+9,Psychic Damage +9,Psychic Damage: +9
+40032,false,2,2 Set - PvP Damage +5,1,69,PVP_ATK_IN,5,PvP Damage,+5,PvP Damage +5,PvP Damage: +5
+40033,false,2,2 Set - Critical Damage Resistance +50,1,193,CRI_ATK_RES_IN,50,Critical Damage Resistance,+50,Critical Damage Resistance +50,Critical Damage Resistance: +50
+40033,false,4,4 Set - Attack Power +20,1,21,ATK_IN,20,Attack Power,+20,Attack Power +20,Attack Power: +20
+40033,false,6,6 Set - Critical +50,1,49,CRI_IN,50,Critical,+50,Critical +50,Critical: +50
+40034,false,2,2 Set - Critical Damage Resistance +50,1,193,CRI_ATK_RES_IN,50,Critical Damage Resistance,+50,Critical Damage Resistance +50,Critical Damage Resistance: +50
+40034,false,4,4 Set - Attack Power +20,1,21,ATK_IN,20,Attack Power,+20,Attack Power +20,Attack Power: +20
+40034,false,6,6 Set - Critical +50,1,49,CRI_IN,50,Critical,+50,Critical +50,Critical: +50
+40035,false,2,2 Set - Cooldown -100,1,61,COOL_TIME_IN,100,Cooldown,-100,Cooldown -100,Cooldown: -100
+40035,false,4,4 Set - Attack Power +2% · Max HP +3%,1,22,ATK_IN_RATE,2,Attack Power,+2%,Attack Power +2%,Attack Power: +2%
+40035,false,4,4 Set - Attack Power +2% · Max HP +3%,2,2,MHP_IN_RATE,3,Max HP,+3%,Max HP +3%,Max HP: +3%
+40035,false,6,6 Set - Attack Power +3% · Max HP +6%,1,22,ATK_IN_RATE,3,Attack Power,+3%,Attack Power +3%,Attack Power: +3%
+40035,false,6,6 Set - Attack Power +3% · Max HP +6%,2,2,MHP_IN_RATE,6,Max HP,+6%,Max HP +6%,Max HP: +6%
+40036,false,2,2 Set - Critical Damage +50,1,53,CRI_ATK_IN,50,Critical Damage,+50,Critical Damage +50,Critical Damage: +50
+40036,false,4,4 Set - Attack Power +30,1,21,ATK_IN,30,Attack Power,+30,Attack Power +30,Attack Power: +30
+40036,false,6,6 Set - Attack Power +2%,1,22,ATK_IN_RATE,2,Attack Power,+2%,Attack Power +2%,Attack Power: +2%
+40038,false,2,2 Set - Attack Power +40,1,21,ATK_IN,40,Attack Power,+40,Attack Power +40,Attack Power: +40
+40040,false,2,2 Set - Attack Power +2% · Receiving PvP Damage Resistance +100,1,22,ATK_IN_RATE,2,Attack Power,+2%,Attack Power +2%,Attack Power: +2%
+40040,false,2,2 Set - Attack Power +2% · Receiving PvP Damage Resistance +100,2,117,PVP_DEF_IN,100,Receiving PvP Damage Resistance,+100,Receiving PvP Damage Resistance +100,Receiving PvP Damage Resistance: +100
+40040,false,4,4 Set - Attack Power +4% · PvP Damage +100,1,22,ATK_IN_RATE,4,Attack Power,+4%,Attack Power +4%,Attack Power: +4%
+40040,false,4,4 Set - Attack Power +4% · PvP Damage +100,2,69,PVP_ATK_IN,100,PvP Damage,+100,PvP Damage +100,PvP Damage: +100
+41033,false,2,2 Set - Critical Damage Resistance +50,1,193,CRI_ATK_RES_IN,50,Critical Damage Resistance,+50,Critical Damage Resistance +50,Critical Damage Resistance: +50
+41033,false,4,4 Set - Attack Power +20,1,21,ATK_IN,20,Attack Power,+20,Attack Power +20,Attack Power: +20
+41033,false,6,6 Set - Critical +50,1,49,CRI_IN,50,Critical,+50,Critical +50,Critical: +50
+41036,false,2,2 Set - Critical Damage +50,1,53,CRI_ATK_IN,50,Critical Damage,+50,Critical Damage +50,Critical Damage: +50
+41036,false,4,4 Set - Attack Power +30,1,21,ATK_IN,30,Attack Power,+30,Attack Power +30,Attack Power: +30
+41036,false,6,6 Set - Attack Power +2%,1,22,ATK_IN_RATE,2,Attack Power,+2%,Attack Power +2%,Attack Power: +2%

@@ -1,0 +1,21 @@
+{
+  "id": "m1",
+  "name": "Cite de Reboldoeux",
+  "kind": "city",
+  "area": "Cite de Reboldoeux",
+  "slug": "cite-de-reboldoeux",
+  "level_range": null,
+  "region": "Cite de Reboldoeux",
+  "zone_images": [
+    "/img/mapzones/reboldoeuxcity_01.webp"
+  ],
+  "art": "/img/maps/reboldoeuxcity_01.webp",
+  "monsters": [],
+  "zones": [],
+  "bosses": [],
+  "drops": [],
+  "wiki_url": "https://gemobile.wiki/en/maps/cite-de-reboldoeux/",
+  "fetched_at": "2026-12-21T23:34:59.079120+00:00",
+  "world_key": "WORLD_REBOLDOEUXCITY_01",
+  "fetch_status": "ok"
+}

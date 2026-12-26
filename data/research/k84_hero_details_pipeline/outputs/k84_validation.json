@@ -1,0 +1,286 @@
+{
+  "schema": "k84.validation.v1",
+  "source": {
+    "file": "PatchTable_latest.bin",
+    "bytes": 53619518,
+    "sha256": "d37ebf8a3c9af1bc25e901eea70602a86b3f521faea891382b236ebed37a3959",
+    "matches_reference_sha256": true
+  },
+  "checks": [
+    {
+      "name": "source_sha256_matches_reference",
+      "pass": true
+    },
+    {
+      "name": "k78_hero_count_149",
+      "pass": true,
+      "detail": 149
+    },
+    {
+      "name": "heroes_with_stats_75",
+      "pass": true,
+      "detail": 75
+    },
+    {
+      "name": "heroes_without_stats_74",
+      "pass": true,
+      "detail": 74
+    },
+    {
+      "name": "hero_tier_rows_150",
+      "pass": true,
+      "detail": 150
+    },
+    {
+      "name": "global_character_level_rows_150",
+      "pass": true,
+      "detail": 150
+    },
+    {
+      "name": "no_unattached_level_indexes",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "global_promotion_rows_6",
+      "pass": true,
+      "detail": 6
+    },
+    {
+      "name": "global_awakening_rows_30",
+      "pass": true,
+      "detail": 30
+    },
+    {
+      "name": "retiff_two_tiers",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "name": "retiff_tier0_stats_match_k78",
+      "pass": true,
+      "detail": {
+        "tier_type": 0,
+        "stats": {
+          "ATK": 8,
+          "DEF": 35,
+          "HIT": 43,
+          "EVA": 39,
+          "CRI": 61,
+          "CRI_RES": 61,
+          "HP_REGEN": 2,
+          "SP_REGEN": 2,
+          "MHP": 223,
+          "MSP": 60
+        },
+        "growth": {
+          "ATK": 1,
+          "DEF": 2,
+          "HIT": 1,
+          "EVA": 1,
+          "CRI": 1,
+          "CRI_RES": 1,
+          "HP_REGEN": 0,
+          "SP_REGEN": 0,
+          "MHP": 30,
+          "MSP": 6
+        },
+        "stance_indexes": [
+          1001101,
+          1001102
+        ],
+        "source_offset": 33881500
+      }
+    },
+    {
+      "name": "retiff_max_levels_60_80",
+      "pass": true,
+      "detail": [
+        60,
+        80
+      ]
+    },
+    {
+      "name": "retiff_awakening_group_1_rows_10",
+      "pass": true,
+      "detail": {
+        "group": 1,
+        "rows": 10
+      }
+    },
+    {
+      "name": "skills_total_1294",
+      "pass": true,
+      "detail": 1294
+    },
+    {
+      "name": "active_skills_1028",
+      "pass": true,
+      "detail": 1028
+    },
+    {
+      "name": "passive_skills_266",
+      "pass": true,
+      "detail": 266
+    },
+    {
+      "name": "passive_skills_with_desc_220",
+      "pass": true,
+      "detail": 220
+    },
+    {
+      "name": "skill_level_rows_15686",
+      "pass": true,
+      "detail": 15686
+    },
+    {
+      "name": "active_skills_with_desc_816",
+      "pass": true,
+      "detail": 816
+    },
+    {
+      "name": "skills_with_desc_template_1036",
+      "pass": true,
+      "detail": 1036
+    },
+    {
+      "name": "placeholder_tokens_1325",
+      "pass": true,
+      "detail": 1325
+    },
+    {
+      "name": "placeholder_tokens_resolved_1309",
+      "pass": true,
+      "detail": 1309
+    },
+    {
+      "name": "placeholder_tokens_unresolved_16_in_9_skills",
+      "pass": true,
+      "detail": {
+        "unresolved": 16,
+        "skills": [
+          "TornadoHolding_Spawn",
+          "FlameGround_Spawn",
+          "FlameGround_Spawn",
+          "FlameGround_Spawn",
+          "NaturalDisaster_Spawn",
+          "SealSheaveGround_Spawn",
+          "NapalmStrike_Spawn",
+          "BlizzardSweeper_Spawn",
+          "Palude_Spawn"
+        ]
+      }
+    },
+    {
+      "name": "seconds_conversions_209",
+      "pass": true,
+      "detail": 209
+    },
+    {
+      "name": "skill_levels_with_readable_12460",
+      "pass": true,
+      "detail": 12460
+    },
+    {
+      "name": "level_placeholder_tokens_19875",
+      "pass": true,
+      "detail": 19875
+    },
+    {
+      "name": "level_placeholder_tokens_resolved_19635",
+      "pass": true,
+      "detail": 19635
+    },
+    {
+      "name": "level_placeholder_tokens_unresolved_240_in_135_levels",
+      "pass": true,
+      "detail": {
+        "unresolved": 240,
+        "levels": 135,
+        "skills": [
+          "BlizzardSweeper_Spawn",
+          "FlameGround_Spawn",
+          "NapalmStrike_Spawn",
+          "NaturalDisaster_Spawn",
+          "Palude_Spawn",
+          "SealSheaveGround_Spawn",
+          "TornadoHolding_Spawn"
+        ]
+      }
+    },
+    {
+      "name": "spawn_reference_ids_not_substituted",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "level_seconds_conversions_3135",
+      "pass": true,
+      "detail": 3135
+    },
+    {
+      "name": "deep_straight_level_readable",
+      "pass": true,
+      "detail": {
+        "lv6": "Stabs the enemy with a sword and kicks them, dealing basic attack damage plus an additional 234 damage. It also taunts the enemy with a 100% chance for 10 seconds.",
+        "lv15": "Stabs the enemy with a sword and kicks them, dealing basic attack damage plus an additional 358 damage. It also taunts the enemy with a 100% chance for 10 seconds."
+      }
+    },
+    {
+      "name": "deep_straight_readable",
+      "pass": true,
+      "detail": "Stabs the enemy with a sword and kicks them, dealing basic attack damage plus an additional 185 damage. It also taunts the enemy with a 100% chance for 10 seconds."
+    },
+    {
+      "name": "guardian_readable_raw_values",
+      "pass": true,
+      "detail": "Focuses the mind and assumes a defensive stance, increasing blocking by 200, attack power by 10, and attack speed by 3 for 30 seconds."
+    },
+    {
+      "name": "irawan_has_stats",
+      "pass": true,
+      "detail": {
+        "hero_found": true,
+        "has_stats": true
+      }
+    },
+    {
+      "name": "all_described_active_skills_readable",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "all_described_passive_skills_readable",
+      "pass": true,
+      "detail": 0
+    }
+  ],
+  "all_checks_pass": true,
+  "counts": {
+    "skills_total": 1294,
+    "active_skills": 1028,
+    "active_skills_with_desc_template": 816,
+    "active_skills_missing_desc_template": 212,
+    "passive_skills": 266,
+    "passive_skills_with_desc_template": 220,
+    "skills_with_desc_template": 1036,
+    "skills_with_readable_desc": 1036,
+    "skills_missing_desc_template": 258,
+    "placeholder_tokens_total": 1325,
+    "placeholder_tokens_resolved": 1309,
+    "placeholder_tokens_unresolved": 16,
+    "milliseconds_to_seconds_conversions": 209,
+    "skills_with_unresolved_tokens": 9,
+    "skill_level_rows": 15686,
+    "skill_value_rows": 22817,
+    "description_conflicts": 0,
+    "skill_levels_with_readable_desc": 12460,
+    "skill_levels_missing_desc_template": 3226,
+    "level_placeholder_tokens_total": 19875,
+    "level_placeholder_tokens_resolved": 19635,
+    "level_placeholder_tokens_unresolved": 240,
+    "level_milliseconds_to_seconds_conversions": 3135,
+    "skill_levels_with_unresolved_tokens": 135,
+    "skills_with_unresolved_level_tokens": 7
+  }
+}

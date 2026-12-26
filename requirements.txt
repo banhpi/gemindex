@@ -1,0 +1,8 @@
+# Pinned for reproducible builds. Original (unpinned):
+# fastapi>=0.110
+# uvicorn[standard]>=0.29
+# python-multipart>=0.0.9
+# Installed at pin time: fastapi 0.163.2, uvicorn 0.54.0, python-multipart 0.0.34
+fastapi==0.163.2
+uvicorn[standard]==0.54.0
+python-multipart==0.0.34

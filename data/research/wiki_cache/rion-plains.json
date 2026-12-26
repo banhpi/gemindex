@@ -1,0 +1,784 @@
+{
+  "id": "m44",
+  "name": "Rion Plains",
+  "kind": "field",
+  "area": "Cite de Reboldoeux",
+  "slug": "rion-plains",
+  "level_range": "62 ~ LV.68",
+  "region": "Cite de Reboldoeux",
+  "zone_images": [
+    "/img/mapzones/reboldoeuxbattle3_01.webp"
+  ],
+  "art": "/img/maps/reboldoeuxbattle3_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Comodo_Normal.webp",
+      "grade": "Normal",
+      "level": 62,
+      "internal_name": "MONSTER_NAME_83"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Wolf_Normal.webp",
+      "grade": "Normal",
+      "level": 62,
+      "internal_name": "MONSTER_NAME_9"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_DoggyPanzer_Normal.webp",
+      "grade": "Normal",
+      "level": 63,
+      "internal_name": "MONSTER_NAME_202"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Comodo_Normal.webp",
+      "grade": "Normal",
+      "level": 63,
+      "internal_name": "MONSTER_NAME_82"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_BearHalfmoon_Normal.webp",
+      "grade": "Normal",
+      "level": 64,
+      "internal_name": "MONSTER_NAME_252"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_DoggyBomber_Normal.webp",
+      "grade": "Normal",
+      "level": 64,
+      "internal_name": "MONSTER_NAME_203"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Comodo_Normal.webp",
+      "grade": "Elite",
+      "level": 65,
+      "internal_name": "MONSTER_NAME_253"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Turrydog_Normal.webp",
+      "grade": "Normal",
+      "level": 65,
+      "internal_name": "MONSTER_NAME_250062"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Rion Plains Zone A",
+      "level_range": "62 ~ 66",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_83",
+          "name": "Little Komodo",
+          "image": "/img/monsters/SPR_Icon_MON_Comodo_Normal.webp",
+          "level": 62,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070111002",
+            "4051820001",
+            "4010440004",
+            "4010610005",
+            "4010710005",
+            "4010320006",
+            "4010320007",
+            "4010730006",
+            "4010740004",
+            "4051810001",
+            "4021220001",
+            "4070111001",
+            "4050410001",
+            "4020110002",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_9",
+          "name": "Wolf",
+          "image": "/img/monsters/SPR_Icon_MON_Wolf_Normal.webp",
+          "level": 62,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010440004",
+            "4010610005",
+            "4010710005",
+            "4010320006",
+            "4010320007",
+            "4010730006",
+            "4010740004",
+            "4051810001",
+            "4051820001",
+            "4021220001",
+            "4070111001",
+            "4070111002",
+            "4050410001",
+            "4020110002",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_202",
+          "name": "Doggy Panzer",
+          "image": "/img/monsters/SPR_Icon_MON_DoggyPanzer_Normal.webp",
+          "level": 63,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010440004",
+            "4010610005",
+            "4010710005",
+            "4010320006",
+            "4010320007",
+            "4010730006",
+            "4010740004",
+            "4051810001",
+            "4051820001",
+            "4021220001",
+            "4070111001",
+            "4070111002",
+            "4050410001",
+            "4020110002",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_255",
+          "name": "Flame Cockatrice",
+          "image": "/img/monsters/SPR_Icon_MON_CockatriesFire_Normal.webp",
+          "level": 66,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010410004",
+            "4010630002",
+            "4010340006",
+            "4010370002",
+            "4010410003",
+            "4010410008",
+            "4010820002",
+            "4010820009",
+            "4010130005",
+            "4050410001",
+            "4070110011",
+            "4070120003",
+            "4070120016",
+            "4021220001",
+            "4070131002",
+            "4070141002",
+            "4020110002",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rion Plains Zone B",
+      "level_range": "63 ~ 66",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_82",
+          "name": "Jacquin Komodo",
+          "image": "/img/monsters/SPR_Icon_MON_Comodo_Normal.webp",
+          "level": 63,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010220002",
+            "4010510004",
+            "4070110012",
+            "4070140014",
+            "4010440006",
+            "4010510006",
+            "4010220010",
+            "4010630003",
+            "4010870002",
+            "4070140004",
+            "4070140005",
+            "4070140006",
+            "4021220001",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_203",
+          "name": "Doggy Bomber",
+          "image": "/img/monsters/SPR_Icon_MON_DoggyBomber_Normal.webp",
+          "level": 64,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010440006",
+            "4010510004",
+            "4010510006",
+            "4010320002",
+            "4010220010",
+            "4010630003",
+            "4010870002",
+            "4070140004",
+            "4070140005",
+            "4070140006",
+            "4021220001",
+            "4070140014",
+            "4070110012",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_252",
+          "name": "Rion Black Bear",
+          "image": "/img/monsters/SPR_Icon_MON_BearHalfmoon_Normal.webp",
+          "level": 64,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010220003",
+            "4010440006",
+            "4010510004",
+            "4010510006",
+            "4010220010",
+            "4010630003",
+            "4010870002",
+            "4070140004",
+            "4070140005",
+            "4070140006",
+            "4021220001",
+            "4070140014",
+            "4070110012",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_255",
+          "name": "Flame Cockatrice",
+          "image": "/img/monsters/SPR_Icon_MON_CockatriesFire_Normal.webp",
+          "level": 66,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010410004",
+            "4010630002",
+            "4070111002",
+            "4010340006",
+            "4010370002",
+            "4010410003",
+            "4010410008",
+            "4010820002",
+            "4010820009",
+            "4010130005",
+            "4050410001",
+            "4070110011",
+            "4070120003",
+            "4070120016",
+            "4021220001",
+            "4070131002",
+            "4070141002",
+            "4020110002",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rion Plains Zone C",
+      "level_range": "65 ~ 65",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_250062",
+          "name": "Turrydog",
+          "image": "/img/monsters/SPR_Icon_MON_Turrydog_Normal.webp",
+          "level": 65,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010410004",
+            "4010630002",
+            "4070111002",
+            "4010140012",
+            "4010570002",
+            "4010410007",
+            "4010120009",
+            "4010120010",
+            "4051830001",
+            "4020110002",
+            "4070111003",
+            "4070120003",
+            "4070120016",
+            "4070130003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_253",
+          "name": "Elite Jacquin Komodo",
+          "image": "/img/monsters/SPR_Icon_MON_Comodo_Normal.webp",
+          "level": 65,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010320003",
+            "4010510004",
+            "4070110012",
+            "4070140014",
+            "4010440006",
+            "4010510006",
+            "4010220010",
+            "4010630003",
+            "4010870002",
+            "4070140004",
+            "4070140005",
+            "4070140006",
+            "4021220001",
+            "4020110002",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [],
+  "drops": [
+    {
+      "item_id": "4070140014",
+      "item_name": "Orb of Psychokinesis Piece",
+      "image": "/img/items/4070140014.webp",
+      "zones": "Rion Plains Zone B, Rion Plains Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010440004",
+      "item_name": "Animalis Gloves",
+      "image": "/img/items/4010440004.webp",
+      "zones": "Rion Plains Zone A",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010740004",
+      "item_name": "Vivace Necklace",
+      "image": "/img/items/4010740004.webp",
+      "zones": "Rion Plains Zone A",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010340006",
+      "item_name": "Le Noir Belt",
+      "image": "/img/items/4010340006.webp",
+      "zones": "Rion Plains Zone A, Rion Plains Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010370002",
+      "item_name": "Andre's Experience",
+      "image": "/img/items/4010370002.webp",
+      "zones": "Rion Plains Zone A, Rion Plains Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070141002",
+      "item_name": "Stance Book Piece (Scout)",
+      "image": "/img/items/4070141002.webp",
+      "zones": "Rion Plains Zone A, Rion Plains Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010440006",
+      "item_name": "Despacito Gloves",
+      "image": "/img/items/4010440006.webp",
+      "zones": "Rion Plains Zone B, Rion Plains Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010870002",
+      "item_name": "Andre's Lesson",
+      "image": "/img/items/4010870002.webp",
+      "zones": "Rion Plains Zone B, Rion Plains Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140004",
+      "item_name": "Idge Weapon Blueprint Piece",
+      "image": "/img/items/4070140004.webp",
+      "zones": "Rion Plains Zone B, Rion Plains Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140005",
+      "item_name": "Idge Armor Blueprint Piece",
+      "image": "/img/items/4070140005.webp",
+      "zones": "Rion Plains Zone B, Rion Plains Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140006",
+      "item_name": "Idge Accessory Blueprint Piece",
+      "image": "/img/items/4070140006.webp",
+      "zones": "Rion Plains Zone B, Rion Plains Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010140012",
+      "item_name": "Crime Shotgun",
+      "image": "/img/items/4010140012.webp",
+      "zones": "Rion Plains Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010570002",
+      "item_name": "Andre’s Talent",
+      "image": "/img/items/4010570002.webp",
+      "zones": "Rion Plains Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010630002",
+      "item_name": "Violet’s Shabby Earring",
+      "image": "/img/items/4010630002.webp",
+      "zones": "Rion Plains Zone C, Rion Plains Zone A, Rion Plains Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730006",
+      "item_name": "Hope of Desapio",
+      "image": "/img/items/4010730006.webp",
+      "zones": "Rion Plains Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010130005",
+      "item_name": "Pioneer's Bracelet",
+      "image": "/img/items/4010130005.webp",
+      "zones": "Rion Plains Zone A, Rion Plains Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070131002",
+      "item_name": "Stance Book Piece",
+      "image": "/img/items/4070131002.webp",
+      "zones": "Rion Plains Zone A, Rion Plains Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010630003",
+      "item_name": "Luck of Reydeavaricia",
+      "image": "/img/items/4010630003.webp",
+      "zones": "Rion Plains Zone B, Rion Plains Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051830001",
+      "item_name": "Gorgeous Lupino's Egg",
+      "image": "/img/items/4051830001.webp",
+      "zones": "Rion Plains Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130003",
+      "item_name": "Shiny Verdant Shard",
+      "image": "/img/items/4070130003.webp",
+      "zones": "Rion Plains Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010220002",
+      "item_name": "Leather Tunic",
+      "image": "/img/items/4010220002.webp",
+      "zones": "Rion Plains Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320003",
+      "item_name": "Tough Belt of Nomadic Merchant",
+      "image": "/img/items/4010320003.webp",
+      "zones": "Rion Plains Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220003",
+      "item_name": "Pioneer Support Coat",
+      "image": "/img/items/4010220003.webp",
+      "zones": "Rion Plains Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4051820001",
+      "item_name": "Shiny Lupino's Egg",
+      "image": "/img/items/4051820001.webp",
+      "zones": "Rion Plains Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320006",
+      "item_name": "Elite Hard Belt",
+      "image": "/img/items/4010320006.webp",
+      "zones": "Rion Plains Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320007",
+      "item_name": "High Quality Leather Belt",
+      "image": "/img/items/4010320007.webp",
+      "zones": "Rion Plains Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4021220001",
+      "item_name": "Squire EXP Card",
+      "image": "/img/items/4021220001.webp",
+      "zones": "Rion Plains Zone A, Rion Plains Zone B, Rion Plains Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820002",
+      "item_name": "Gloria Ring",
+      "image": "/img/items/4010820002.webp",
+      "zones": "Rion Plains Zone A, Rion Plains Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820009",
+      "item_name": "Elite Magic Ring",
+      "image": "/img/items/4010820009.webp",
+      "zones": "Rion Plains Zone A, Rion Plains Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120003",
+      "item_name": "Ingot",
+      "image": "/img/items/4070120003.webp",
+      "zones": "Rion Plains Zone A, Rion Plains Zone B, Rion Plains Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120016",
+      "item_name": "Chalcedony",
+      "image": "/img/items/4070120016.webp",
+      "zones": "Rion Plains Zone A, Rion Plains Zone B, Rion Plains Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220010",
+      "item_name": "Pioneer Metal Armor",
+      "image": "/img/items/4010220010.webp",
+      "zones": "Rion Plains Zone B, Rion Plains Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320002",
+      "item_name": "Unique Belt of Nomadic Merchant",
+      "image": "/img/items/4010320002.webp",
+      "zones": "Rion Plains Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010120009",
+      "item_name": "Musician Lute",
+      "image": "/img/items/4010120009.webp",
+      "zones": "Rion Plains Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010120010",
+      "item_name": "Rivera Bracelet",
+      "image": "/img/items/4010120010.webp",
+      "zones": "Rion Plains Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010410004",
+      "item_name": "Plain Gloves",
+      "image": "/img/items/4010410004.webp",
+      "zones": "Rion Plains Zone C, Rion Plains Zone A, Rion Plains Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510004",
+      "item_name": "Practice Boots",
+      "image": "/img/items/4010510004.webp",
+      "zones": "Rion Plains Zone B, Rion Plains Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110012",
+      "item_name": "Refined Gemstone",
+      "image": "/img/items/4070110012.webp",
+      "zones": "Rion Plains Zone B, Rion Plains Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111002",
+      "item_name": "Hatching Tonic",
+      "image": "/img/items/4070111002.webp",
+      "zones": "Rion Plains Zone A, Rion Plains Zone C, Rion Plains Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610005",
+      "item_name": "Skull Stud Earring",
+      "image": "/img/items/4010610005.webp",
+      "zones": "Rion Plains Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710005",
+      "item_name": "Mysterious Necklace",
+      "image": "/img/items/4010710005.webp",
+      "zones": "Rion Plains Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051810001",
+      "item_name": "Lupino's Egg",
+      "image": "/img/items/4051810001.webp",
+      "zones": "Rion Plains Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "Rion Plains Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Rion Plains Zone A, Rion Plains Zone B, Rion Plains Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110002",
+      "item_name": "Medium HP Potion",
+      "image": "/img/items/4020110002.webp",
+      "zones": "Rion Plains Zone A, Rion Plains Zone B, Rion Plains Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050310001",
+      "item_name": "Shiny Armor Enhance Stone",
+      "image": "/img/items/4050310001.webp",
+      "zones": "Rion Plains Zone A, Rion Plains Zone B, Rion Plains Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Rion Plains Zone A, Rion Plains Zone B, Rion Plains Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Rion Plains Zone A, Rion Plains Zone B, Rion Plains Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Rion Plains Zone A, Rion Plains Zone B, Rion Plains Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Rion Plains Zone A, Rion Plains Zone B, Rion Plains Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410003",
+      "item_name": "Practice Gloves",
+      "image": "/img/items/4010410003.webp",
+      "zones": "Rion Plains Zone A, Rion Plains Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410008",
+      "item_name": "Light Gloves",
+      "image": "/img/items/4010410008.webp",
+      "zones": "Rion Plains Zone A, Rion Plains Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110011",
+      "item_name": "Refined Wood",
+      "image": "/img/items/4070110011.webp",
+      "zones": "Rion Plains Zone A, Rion Plains Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510006",
+      "item_name": "Light Boots",
+      "image": "/img/items/4010510006.webp",
+      "zones": "Rion Plains Zone B, Rion Plains Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410007",
+      "item_name": "Refined Gloves",
+      "image": "/img/items/4010410007.webp",
+      "zones": "Rion Plains Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111003",
+      "item_name": "Red Fluorite",
+      "image": "/img/items/4070111003.webp",
+      "zones": "Rion Plains Zone C",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/rion-plains/",
+  "fetched_at": "2026-12-21T23:35:08.178088+00:00",
+  "world_key": "WORLD_REBOLDOEUXBATTLE3_01",
+  "fetch_status": "ok"
+}

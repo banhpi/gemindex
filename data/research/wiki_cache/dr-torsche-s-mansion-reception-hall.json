@@ -1,0 +1,1119 @@
+{
+  "id": "cDrTorschesMansionReceptionHall",
+  "name": "Dr. Torsche's Mansion, Reception Hall",
+  "kind": "field",
+  "area": "",
+  "slug": "dr-torsche-s-mansion-reception-hall",
+  "level_range": "76 ~ LV.80",
+  "region": "City of Auch",
+  "zone_images": [
+    "/img/mapzones/torschedungeon_01.webp"
+  ],
+  "art": "/img/maps/torschedungeon_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_HauntedCandle_Normal.webp",
+      "grade": "Normal",
+      "level": 76,
+      "internal_name": "MONSTER_NAME_211"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Walter_Normal.webp",
+      "grade": "Normal",
+      "level": 77,
+      "internal_name": "MONSTER_NAME_216"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_WalterFire_Normal.webp",
+      "grade": "Normal",
+      "level": 78,
+      "internal_name": "MONSTER_NAME_217"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Lloyd_Normal.webp",
+      "grade": "Normal",
+      "level": 78,
+      "internal_name": "MONSTER_NAME_220"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_WalterIce_Normal.webp",
+      "grade": "Normal",
+      "level": 78,
+      "internal_name": "MONSTER_NAME_218"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Lloyd_Normal.webp",
+      "grade": "Elite",
+      "level": 79,
+      "internal_name": "MONSTER_NAME_225"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_WalterLightning_Normal.webp",
+      "grade": "Normal",
+      "level": 78,
+      "internal_name": "MONSTER_NAME_219"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_HollowFootman_Normal.webp",
+      "grade": "Normal",
+      "level": 79,
+      "internal_name": "MONSTER_NAME_222"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Sasha_Normal.webp",
+      "grade": "Normal",
+      "level": 79,
+      "internal_name": "MONSTER_NAME_221"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Walter_Normal.webp",
+      "grade": "Elite",
+      "level": 78,
+      "internal_name": "MONSTER_NAME_223"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_HollowFootman_Normal.webp",
+      "grade": "Elite",
+      "level": 80,
+      "internal_name": "MONSTER_NAME_224"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_HollowFootman_FieldBoss.webp",
+      "grade": "Field Boss",
+      "level": 82,
+      "internal_name": "MONSTER_NAME_243"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Mansion of Dr. Torsche, Reception Hall Zone A",
+      "level_range": "76 ~ 77",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_211",
+          "name": "Haunted Candle",
+          "image": "/img/monsters/SPR_Icon_MON_HauntedCandle_Normal.webp",
+          "level": 76,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010740006",
+            "4010730010",
+            "4010620002",
+            "4010620015",
+            "4010320010",
+            "4010320012",
+            "4010210006",
+            "4010310011",
+            "4050710001",
+            "4070120016",
+            "4070130003",
+            "4070130004",
+            "4051830001",
+            "4020110003",
+            "4051840001",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_213",
+          "name": "Hermit",
+          "image": "/img/monsters/SPR_Icon_MON_Recluse_Normal.webp",
+          "level": 76,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070131002",
+            "4010740004",
+            "4010630013",
+            "4010420014",
+            "4010520015",
+            "4010610011",
+            "4010710011",
+            "4050410001",
+            "4070111001",
+            "4070120016",
+            "4051410001",
+            "4070210211",
+            "4020110003",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_216",
+          "name": "Walter",
+          "image": "/img/monsters/SPR_Icon_MON_Walter_Normal.webp",
+          "level": 77,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010740006",
+            "4010730010",
+            "4010620002",
+            "4010620015",
+            "4010320010",
+            "4010320012",
+            "4010210006",
+            "4010310011",
+            "4050710001",
+            "4070120016",
+            "4070130003",
+            "4070130004",
+            "4051830001",
+            "4020110003",
+            "4051840001",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mansion of Dr. Torsche, Reception Hall Zone B",
+      "level_range": "76 ~ 78",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_213",
+          "name": "Hermit",
+          "image": "/img/monsters/SPR_Icon_MON_Recluse_Normal.webp",
+          "level": 76,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070131002",
+            "4010740004",
+            "4010630013",
+            "4010420014",
+            "4010520015",
+            "4010610011",
+            "4010710011",
+            "4050410001",
+            "4070111001",
+            "4070120016",
+            "4051410001",
+            "4070210211",
+            "4020110003",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_217",
+          "name": "Burning Walter",
+          "image": "/img/monsters/SPR_Icon_MON_WalterFire_Normal.webp",
+          "level": 78,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140011",
+            "4010240001",
+            "4010820013",
+            "4010820010",
+            "4010530012",
+            "4010110002",
+            "4010110013",
+            "4010910004",
+            "4050210001",
+            "4021220001",
+            "4021230001",
+            "4070210211",
+            "4070210212",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_220",
+          "name": "Lloyd",
+          "image": "/img/monsters/SPR_Icon_MON_Lloyd_Normal.webp",
+          "level": 78,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010240001",
+            "4010730013",
+            "4010320014",
+            "4010420016",
+            "4010410013",
+            "4010510011",
+            "4050710001",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4070140005",
+            "4070140006",
+            "4051410001",
+            "4070141002",
+            "4070111003",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mansion of Dr. Torsche, Reception Hall Zone C",
+      "level_range": "76 ~ 79",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_213",
+          "name": "Hermit",
+          "image": "/img/monsters/SPR_Icon_MON_Recluse_Normal.webp",
+          "level": 76,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010740004",
+            "4010630013",
+            "4010420014",
+            "4010520015",
+            "4010610011",
+            "4010710011",
+            "4050410001",
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070111001",
+            "4070120016",
+            "4051410001",
+            "4070131002",
+            "4070210211",
+            "4020110003",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_218",
+          "name": "Freezing Walter",
+          "image": "/img/monsters/SPR_Icon_MON_WalterIce_Normal.webp",
+          "level": 78,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140011",
+            "4010240001",
+            "4010820013",
+            "4010820010",
+            "4010530012",
+            "4010110002",
+            "4010110013",
+            "4010910004",
+            "4050210001",
+            "4021220001",
+            "4021230001",
+            "4070210211",
+            "4070210212",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_225",
+          "name": "Elite Lloyd",
+          "image": "/img/monsters/SPR_Icon_MON_Lloyd_Normal.webp",
+          "level": 79,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070131002",
+            "4010640001",
+            "4010630013",
+            "4010420014",
+            "4010520015",
+            "4010610011",
+            "4010710011",
+            "4050410001",
+            "4070111001",
+            "4070120016",
+            "4051410001",
+            "4070210211",
+            "4020110003",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mansion of Dr. Torsche, Reception Hall Zone D",
+      "level_range": "78 ~ 79",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_219",
+          "name": "Electric Walter",
+          "image": "/img/monsters/SPR_Icon_MON_WalterLightning_Normal.webp",
+          "level": 78,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010840006",
+            "4010730013",
+            "4010320014",
+            "4010420016",
+            "4010410013",
+            "4010510011",
+            "4050710001",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4070140005",
+            "4070140006",
+            "4051410001",
+            "4070141002",
+            "4070111003",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_227",
+          "name": "Paig",
+          "image": "/img/monsters/SPR_Icon_MON_Pyg_Normal.webp",
+          "level": 78,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010250001",
+            "4020110003",
+            "4010630013",
+            "4010420014",
+            "4010520015",
+            "4010610011",
+            "4010710011",
+            "4050410001",
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070111001",
+            "4070120016",
+            "4051410001",
+            "4070131002",
+            "4070210211",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_222",
+          "name": "Hollow Footman",
+          "image": "/img/monsters/SPR_Icon_MON_HollowFootman_Normal.webp",
+          "level": 79,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010810005",
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070111002",
+            "4070131002",
+            "4010640006",
+            "4010720012",
+            "4010720015",
+            "4010530014",
+            "4010810012",
+            "4050410001",
+            "4051410002",
+            "4021230001",
+            "4020110003",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mansion of Dr. Torsche, Reception Hall Zone E",
+      "level_range": "78 ~ 80",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_223",
+          "name": "Elite Walter",
+          "image": "/img/monsters/SPR_Icon_MON_Walter_Normal.webp",
+          "level": 78,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010810005",
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070111002",
+            "4070131002",
+            "4010640006",
+            "4010720012",
+            "4010720015",
+            "4010530014",
+            "4010810012",
+            "4050410001",
+            "4051410002",
+            "4021230001",
+            "4020110003",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_227",
+          "name": "Paig",
+          "image": "/img/monsters/SPR_Icon_MON_Pyg_Normal.webp",
+          "level": 78,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010250001",
+            "4020110003",
+            "4010630013",
+            "4010420014",
+            "4010520015",
+            "4010610011",
+            "4010710011",
+            "4050410001",
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070111001",
+            "4070120016",
+            "4051410001",
+            "4070131002",
+            "4070210211",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_221",
+          "name": "Sasha",
+          "image": "/img/monsters/SPR_Icon_MON_Sasha_Normal.webp",
+          "level": 79,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010240001",
+            "4010730013",
+            "4010320014",
+            "4010420016",
+            "4010410013",
+            "4010510011",
+            "4050710001",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4070140005",
+            "4070140006",
+            "4051410001",
+            "4070141002",
+            "4070111003",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_224",
+          "name": "Elite Hollow Footman",
+          "image": "/img/monsters/SPR_Icon_MON_HollowFootman_Normal.webp",
+          "level": 80,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010450001",
+            "4020110003",
+            "4010720012",
+            "4010720015",
+            "4010530014",
+            "4010810012",
+            "4010810005",
+            "4050410001",
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4051410002",
+            "4070131002",
+            "4070111002",
+            "4021230001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "internal_name": "MONSTER_NAME_243",
+      "name": "Hollow Footman Captain",
+      "image": "/img/monsters/SPR_Icon_MON_HollowFootman_FieldBoss.webp",
+      "level": 82,
+      "type": "Field Boss",
+      "role": "boss"
+    }
+  ],
+  "drops": [
+    {
+      "item_id": "4010250001",
+      "item_name": "Divine Robe",
+      "image": "/img/items/4010250001.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "legendary"
+    },
+    {
+      "item_id": "4010450001",
+      "item_name": "Ogjeff's Black Gloves",
+      "image": "/img/items/4010450001.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "legendary"
+    },
+    {
+      "item_id": "4070140011",
+      "item_name": "Orb of Fire Piece",
+      "image": "/img/items/4070140011.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010740006",
+      "item_name": "Checkmate Necklace",
+      "image": "/img/items/4010740006.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4051840001",
+      "item_name": "Brilliant Lupino's Egg",
+      "image": "/img/items/4051840001.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010740004",
+      "item_name": "Vivace Necklace",
+      "image": "/img/items/4010740004.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010240001",
+      "item_name": "Camisa De Soldado",
+      "image": "/img/items/4010240001.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140005",
+      "item_name": "Idge Armor Blueprint Piece",
+      "image": "/img/items/4070140005.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140006",
+      "item_name": "Idge Accessory Blueprint Piece",
+      "image": "/img/items/4070140006.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070141002",
+      "item_name": "Stance Book Piece (Scout)",
+      "image": "/img/items/4070141002.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010640001",
+      "item_name": "Crescendo Earring",
+      "image": "/img/items/4010640001.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010840006",
+      "item_name": "Le Noir Ring",
+      "image": "/img/items/4010840006.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010640006",
+      "item_name": "Stalemate Earring",
+      "image": "/img/items/4010640006.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070131002",
+      "item_name": "Stance Book Piece",
+      "image": "/img/items/4070131002.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone D, Reception Hall Zone E, Reception Hall Zone C, Reception Hall Zone A, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone A, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730010",
+      "item_name": "Cut Bounty Hunter Necklace",
+      "image": "/img/items/4010730010.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130003",
+      "item_name": "Shiny Verdant Shard",
+      "image": "/img/items/4070130003.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130004",
+      "item_name": "Relic Piece",
+      "image": "/img/items/4070130004.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051830001",
+      "item_name": "Gorgeous Lupino's Egg",
+      "image": "/img/items/4051830001.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010630013",
+      "item_name": "Divine Earring",
+      "image": "/img/items/4010630013.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010530012",
+      "item_name": "Shabby Boots of Ancient Mercenary",
+      "image": "/img/items/4010530012.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010910004",
+      "item_name": "Opal Hand Ornament",
+      "image": "/img/items/4010910004.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4021230001",
+      "item_name": "Expert EXP Card",
+      "image": "/img/items/4021230001.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730013",
+      "item_name": "Violet’s Cut Necklace",
+      "image": "/img/items/4010730013.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010530014",
+      "item_name": "Desapio Boots",
+      "image": "/img/items/4010530014.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010620002",
+      "item_name": "Experimental Magic Earring",
+      "image": "/img/items/4010620002.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620015",
+      "item_name": "Victoria Earring",
+      "image": "/img/items/4010620015.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320010",
+      "item_name": "Beginner Course Complete Belt",
+      "image": "/img/items/4010320010.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320012",
+      "item_name": "Experimental Magic Belt",
+      "image": "/img/items/4010320012.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120016",
+      "item_name": "Chalcedony",
+      "image": "/img/items/4070120016.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420014",
+      "item_name": "Charming Gloves of Nomadic Merchant",
+      "image": "/img/items/4010420014.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520015",
+      "item_name": "Eccentric Boots of Nomadic Merchant",
+      "image": "/img/items/4010520015.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820013",
+      "item_name": "Victoria Ring",
+      "image": "/img/items/4010820013.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820010",
+      "item_name": "High Quality Ruby​Ring",
+      "image": "/img/items/4010820010.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4021220001",
+      "item_name": "Squire EXP Card",
+      "image": "/img/items/4021220001.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320014",
+      "item_name": "Belt of Magician",
+      "image": "/img/items/4010320014.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420016",
+      "item_name": "Elite Hard Gloves",
+      "image": "/img/items/4010420016.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120001",
+      "item_name": "Etretanium",
+      "image": "/img/items/4070120001.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120002",
+      "item_name": "Satin",
+      "image": "/img/items/4070120002.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120003",
+      "item_name": "Ingot",
+      "image": "/img/items/4070120003.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010720012",
+      "item_name": "Experimental Magic Necklace",
+      "image": "/img/items/4010720012.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010720015",
+      "item_name": "Elite Magic Necklace",
+      "image": "/img/items/4010720015.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010810005",
+      "item_name": "Beautiful Ring",
+      "image": "/img/items/4010810005.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone D, Reception Hall Zone E, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110010",
+      "item_name": "Refined Talt",
+      "image": "/img/items/4070110010.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone D, Reception Hall Zone E, Reception Hall Zone C, Reception Hall Zone A, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone A, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110011",
+      "item_name": "Refined Wood",
+      "image": "/img/items/4070110011.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone D, Reception Hall Zone E, Reception Hall Zone C, Reception Hall Zone A, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone A, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110012",
+      "item_name": "Refined Gemstone",
+      "image": "/img/items/4070110012.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone D, Reception Hall Zone E, Reception Hall Zone C, Reception Hall Zone A, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone A, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111002",
+      "item_name": "Hatching Tonic",
+      "image": "/img/items/4070111002.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone D, Reception Hall Zone E, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210006",
+      "item_name": "Plain Leather Armor",
+      "image": "/img/items/4010210006.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310011",
+      "item_name": "Old Belt",
+      "image": "/img/items/4010310011.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110003",
+      "item_name": "Large HP Potion",
+      "image": "/img/items/4020110003.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050310001",
+      "item_name": "Shiny Armor Enhance Stone",
+      "image": "/img/items/4050310001.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610011",
+      "item_name": "Thick Ring Earring",
+      "image": "/img/items/4010610011.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710011",
+      "item_name": "Golden Necklace",
+      "image": "/img/items/4010710011.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410001",
+      "item_name": "Combat Book",
+      "image": "/img/items/4051410001.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070210211",
+      "item_name": "Silver Bar",
+      "image": "/img/items/4070210211.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone A, Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110002",
+      "item_name": "Light Rifle",
+      "image": "/img/items/4010110002.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110013",
+      "item_name": "Practice Staff",
+      "image": "/img/items/4010110013.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070210212",
+      "item_name": "Gold Bar",
+      "image": "/img/items/4070210212.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410013",
+      "item_name": "Shabby Gloves",
+      "image": "/img/items/4010410013.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510011",
+      "item_name": "Shabby Boots",
+      "image": "/img/items/4010510011.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111003",
+      "item_name": "Red Fluorite",
+      "image": "/img/items/4070111003.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone B, Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810012",
+      "item_name": "Brass Ring",
+      "image": "/img/items/4010810012.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410002",
+      "item_name": "Book of Ancient Era",
+      "image": "/img/items/4051410002.webp",
+      "zones": "Mansion of Dr. Torsche, Reception Hall Zone D, Mansion of Dr. Torsche, Reception Hall Zone E",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/dr-torsche-s-mansion-reception-hall/",
+  "fetched_at": "2026-12-21T23:35:31.547222+00:00",
+  "world_key": "WORLD_TORSCHEDUNGEON_01",
+  "fetch_status": "ok"
+}

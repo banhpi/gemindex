@@ -1,0 +1,152 @@
+{
+  "MAP_Image_Castilla_01": {
+    "file": "map_image_castilla_01.webp",
+    "family": "city",
+    "zone": "castilla",
+    "dims": [
+      240,
+      510
+    ],
+    "source": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\1abaa72145afe7f30f876505ca935ca9\\50c98c030bd4460e1f35b2508e51dcfe\\__data"
+  },
+  "MAP_Image_Gigante_01": {
+    "file": "map_image_gigante_01.webp",
+    "family": "city",
+    "zone": "gigante",
+    "dims": [
+      240,
+      510
+    ],
+    "source": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\1abaa72145afe7f30f876505ca935ca9\\50c98c030bd4460e1f35b2508e51dcfe\\__data"
+  },
+  "MAP_Image_Bahamar_01": {
+    "file": "map_image_bahamar_01.webp",
+    "family": "city",
+    "zone": "bahamar",
+    "dims": [
+      240,
+      510
+    ],
+    "source": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\1abaa72145afe7f30f876505ca935ca9\\50c98c030bd4460e1f35b2508e51dcfe\\__data"
+  },
+  "MAP_Image_LosToldosCity_01": {
+    "file": "map_image_lostoldoscity_01.webp",
+    "family": "city",
+    "zone": "lostoldos",
+    "dims": [
+      240,
+      510
+    ],
+    "source": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\1abaa72145afe7f30f876505ca935ca9\\50c98c030bd4460e1f35b2508e51dcfe\\__data"
+  },
+  "MAP_Image_CoimbraCity_01": {
+    "file": "map_image_coimbracity_01.webp",
+    "family": "city",
+    "zone": "coimbra",
+    "dims": [
+      240,
+      510
+    ],
+    "source": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\1abaa72145afe7f30f876505ca935ca9\\50c98c030bd4460e1f35b2508e51dcfe\\__data"
+  },
+  "MAP_Image_Katovic_01": {
+    "file": "map_image_katovic_01.webp",
+    "family": "city",
+    "zone": "katovic",
+    "dims": [
+      240,
+      510
+    ],
+    "source": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\1abaa72145afe7f30f876505ca935ca9\\50c98c030bd4460e1f35b2508e51dcfe\\__data"
+  },
+  "MAP_Image_AuchCity_01": {
+    "file": "map_image_auchcity_01.webp",
+    "family": "city",
+    "zone": "auch",
+    "dims": [
+      240,
+      510
+    ],
+    "source": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\1abaa72145afe7f30f876505ca935ca9\\50c98c030bd4460e1f35b2508e51dcfe\\__data"
+  },
+  "MAP_Image_UstiurCity_01": {
+    "file": "map_image_ustiurcity_01.webp",
+    "family": "city",
+    "zone": "ustiur",
+    "dims": [
+      240,
+      510
+    ],
+    "source": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\1abaa72145afe7f30f876505ca935ca9\\50c98c030bd4460e1f35b2508e51dcfe\\__data"
+  },
+  "MAP_Image_Errac_01": {
+    "file": "map_image_errac_01.webp",
+    "family": "city",
+    "zone": "errac",
+    "dims": [
+      240,
+      510
+    ],
+    "source": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\1abaa72145afe7f30f876505ca935ca9\\50c98c030bd4460e1f35b2508e51dcfe\\__data"
+  },
+  "MAP_Image_Viron_01": {
+    "file": "map_image_viron_01.webp",
+    "family": "city",
+    "zone": "viron",
+    "dims": [
+      240,
+      510
+    ],
+    "source": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\1abaa72145afe7f30f876505ca935ca9\\50c98c030bd4460e1f35b2508e51dcfe\\__data"
+  },
+  "MAP_Image_Kielce_01": {
+    "file": "map_image_kielce_01.webp",
+    "family": "city",
+    "zone": "kielce",
+    "dims": [
+      240,
+      510
+    ],
+    "source": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\1abaa72145afe7f30f876505ca935ca9\\50c98c030bd4460e1f35b2508e51dcfe\\__data"
+  },
+  "MAP_Image_ReboldoeuxCity_01": {
+    "file": "map_image_reboldoeuxcity_01.webp",
+    "family": "city",
+    "zone": "reboldoeux",
+    "dims": [
+      240,
+      510
+    ],
+    "source": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\1abaa72145afe7f30f876505ca935ca9\\50c98c030bd4460e1f35b2508e51dcfe\\__data"
+  },
+  "SPR_Deco_CityofCoimbra": {
+    "file": "spr_deco_cityofcoimbra.webp",
+    "family": "deco",
+    "zone": "coimbra",
+    "dims": [
+      252,
+      252
+    ],
+    "source": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\9a4fb4a9cbccf83b7531b0e2f177a355\\9e2b7e10aff37500d6d4b28689f39d80\\__data"
+  },
+  "SPR_Deco_CityofAuch": {
+    "file": "spr_deco_cityofauch.webp",
+    "family": "deco",
+    "zone": "auch",
+    "dims": [
+      252,
+      252
+    ],
+    "source": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\9a4fb4a9cbccf83b7531b0e2f177a355\\9e2b7e10aff37500d6d4b28689f39d80\\__data"
+  },
+  "SPR_Deco_CityofReboldoeux": {
+    "file": "spr_deco_cityofreboldoeux.webp",
+    "family": "deco",
+    "zone": "reboldoeux",
+    "dims": [
+      252,
+      252
+    ],
+    "source": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas\\9a4fb4a9cbccf83b7531b0e2f177a355\\9e2b7e10aff37500d6d4b28689f39d80\\__data"
+  }
+}

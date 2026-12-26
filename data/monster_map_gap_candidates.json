@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-19T20:15:00Z",
+  "task": "K25",
+  "title": "Monster-Map Coverage Gap Candidates",
+  "summary": {
+    "total_candidates": 7,
+    "verified_new": 0,
+    "candidate": 5,
+    "low_confidence": 1,
+    "unresolved": 1,
+    "conflict": 1
+  },
+  "candidates": [
+    {
+      "map_index": 5001,
+      "classification": "CANDIDATE",
+      "confidence": "Low",
+      "map_zone": "MAP_ZONE_ALQUELTMOREZADUNGEON3_DEMONIC",
+      "world_key": "WORLD_ALQUELTMOREZADUNGEON3_DEMONIC",
+      "map_name_en": null,
+      "area_en": null,
+      "bundle": null,
+      "spawn_record_count": 51,
+      "unique_monster_count": 11,
+      "monster_ids": [260001, 260002, 260003, 260004, 260005, 260006, 260007, 260008, 260009, 260010, 260011],
+      "in_gem_entities": false,
+      "in_monster_map_exact": false,
+      "in_zone_spawn_table_join": true,
+      "conflicts": [
+        {
+          "type": "shared_zone_different_monsters",
+          "description": "MAP_INDEX 5001 and 5004 both map to MAP_ZONE_ALQUELTMOREZADUNGEON3_DEMONIC but have disjoint monster sets",
+          "severity": "high",
+          "conflicting_map_index": 5004
+        }
+      ],
+      "evidence_sources": [
+        "PatchTable_latest.bin (raw binary scan, 184-byte stride)",
+        "data/map_zone_spawn_graph.json",
+        "data/zone_spawn_table_join.json"
+      ]
+    },
+    {
+      "map_index": 5002,
+      "classification": "CANDIDATE",
+      "confidence": "Low",
+      "map_zone": "MAP_ZONE_ALQUELTMOREZADUNGEON2_DEMONIC",
+      "world_key": "WORLD_ALQUELTMOREZADUNGEON2_DEMONIC",
+      "map_name_en": null,
+      "area_en": null,
+      "bundle": null,
+      "spawn_record_count": 44,
+      "unique_monster_count": 12,
+      "monster_ids": [260012, 260013, 260014, 260015, 260016, 260017, 260018, 260019, 260020, 260021, 260022, 260023],
+      "in_gem_entities": false,
+      "in_monster_map_exact": false,
+      "in_zone_spawn_table_join": true,
+      "conflicts": [],
+      "evidence_sources": [
+        "PatchTable_latest.bin (raw binary scan, 184-byte stride)",
+        "data/map_zone_spawn_graph.json",
+        "data/zone_spawn_table_join.json"
+      ]
+    },
+    {
+      "map_index": 5003,
+      "classification": "CANDIDATE",
+      "confidence": "Low",
+      "map_zone": "MAP_ZONE_TETRADUNGEON2_DEMONIC3",
+      "world_key": "WORLD_TETRADUNGEON2_DEMONIC3",
+      "map_name_en": null,
+      "area_en": null,
+      "bundle": null,
+      "spawn_record_count": 42,
+      "unique_monster_count": 9,
+      "monster_ids": [260024, 260025, 260026, 260027, 260028, 260029, 260030, 260031, 260032],
+      "in_gem_entities": false,
+      "in_monster_map_exact": false,
+      "in_zone_spawn_table_join": true,
+      "conflicts": [],
+      "evidence_sources": [
+        "PatchTable_latest.bin (raw binary scan, 184-byte stride)",
+        "data/map_zone_spawn_graph.json",
+        "data/zone_spawn_table_join.json"
+      ]
+    },
+    {
+      "map_index": 5004,
+      "classification": "CANDIDATE",
+      "confidence": "Low",
+      "map_zone": "MAP_ZONE_ALQUELTMOREZADUNGEON3_DEMONIC",
+      "world_key": "WORLD_ALQUELTMOREZADUNGEON3_DEMONIC",
+      "map_name_en": null,
+      "area_en": null,
+      "bundle": null,
+      "spawn_record_count": 42,
+      "unique_monster_count": 9,
+      "monster_ids": [260033, 260034, 260035, 260036, 260037, 260038, 260039, 260040, 260041],
+      "in_gem_entities": false,
+      "in_monster_map_exact": false,
+      "in_zone_spawn_table_join": true,
+      "conflicts": [
+        {
+          "type": "shared_zone_different_monsters",
+          "description": "MAP_INDEX 5004 and 5001 both map to MAP_ZONE_ALQUELTMOREZADUNGEON3_DEMONIC but have disjoint monster sets",
+          "severity": "high",
+          "conflicting_map_index": 5001
+        }
+      ],
+      "evidence_sources": [
+        "PatchTable_latest.bin (raw binary scan, 184-byte stride)",
+        "data/map_zone_spawn_graph.json",
+        "data/zone_spawn_table_join.json"
+      ]
+    },
+    {
+      "map_index": 5005,
+      "classification": "CANDIDATE",
+      "confidence": "Low",
+      "map_zone": "MAP_ZONE_ALQUELTMOREZADUNGEON4_01",
+      "world_key": "WORLD_ALQUELTMOREZADUNGEON4_01",
+      "map_name_en": null,
+      "area_en": null,
+      "bundle": null,
+      "spawn_record_count": 26,
+      "unique_monster_count": 7,
+      "monster_ids": [260065, 260066, 260067, 260068, 260069, 260070, 260071],
+      "in_gem_entities": false,
+      "in_monster_map_exact": false,
+      "in_zone_spawn_table_join": true,
+      "conflicts": [],
+      "evidence_sources": [
+        "PatchTable_latest.bin (raw binary scan, 184-byte stride)",
+        "data/map_zone_spawn_graph.json",
+        "data/zone_spawn_table_join.json"
+      ]
+    },
+    {
+      "map_index": 12,
+      "classification": "LOW_CONFIDENCE",
+      "confidence": "Low",
+      "map_zone": null,
+      "world_key": "WORLD_COIMBRAFIELD_01",
+      "map_name_en": "Port of Coimbra Nimrod Bridge",
+      "area_en": "The Port of Coimbra",
+      "bundle": null,
+      "spawn_record_count": 16,
+      "unique_monster_count": 7,
+      "monster_ids": [10110, 10111, 10112, 10113, 10114, 10302, 250002],
+      "in_gem_entities": true,
+      "in_monster_map_exact": true,
+      "in_zone_spawn_table_join": false,
+      "missing_canonical_ids": [250002],
+      "verified_monster_ids": [10069, 10080, 10083, 10291, 10293],
+      "conflicts": [],
+      "evidence_sources": [
+        "data/monster_map_complete.json",
+        "data/gem_loot_finder.json",
+        "data/gem_entities.json"
+      ]
+    },
+    {
+      "map_index": null,
+      "classification": "UNRESOLVED",
+      "confidence": "None",
+      "map_zone": null,
+      "world_key": "WORLD_STARTONIABATTLE_01",
+      "map_name_en": "Startonia",
+      "area_en": "Cite de Reboldoeux",
+      "bundle": null,
+      "spawn_record_count": 0,
+      "unique_monster_count": 0,
+      "monster_ids": [],
+      "in_gem_entities": true,
+      "in_monster_map_exact": false,
+      "in_zone_spawn_table_join": false,
+      "missing_canonical_ids": [],
+      "verified_monster_ids": [],
+      "conflicts": [],
+      "evidence_sources": [
+        "data/monster_map_complete.json",
+        "data/gem_entities.json"
+      ],
+      "notes": "No patch table records, no verified monsters, monster_count=2 but empty verified_monsters and monsters arrays"
+    }
+  ],
+  "resolved_entries": [
+    {
+      "map_index": 46,
+      "classification": "VERIFIED",
+      "confidence": "High",
+      "world_key": "WORLD_LOSTOLDOSBATTLE_01",
+      "map_name_en": "Land of the Dead",
+      "note": "Resolved by prior investigation; included for completeness"
+    }
+  ],
+  "validated_constraints": {
+    "monster_ids_preserved": true,
+    "canonical_map_identities_preserved": true,
+    "canonical_data_not_overwritten": true,
+    "application_ui_not_modified": true,
+    "candidates_not_counted_as_verified": true,
+    "verified_new_relationships": 0
+  }
+}

@@ -1,0 +1,970 @@
+{
+  "id": "cTetraRuinsGoldenRoad",
+  "name": "Tetra Ruins, Golden Road",
+  "kind": "field",
+  "area": "",
+  "slug": "tetra-ruins-golden-road",
+  "level_range": "46 ~ LV.49",
+  "region": "Cite de Reboldoeux",
+  "zone_images": [
+    "/img/mapzones/tetradungeon3_01.webp"
+  ],
+  "art": "/img/maps/tetradungeon3_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Nevare_Normal.webp",
+      "grade": "Normal",
+      "level": 46,
+      "internal_name": "MONSTER_NAME_88"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_RufusFaux_Normal.webp",
+      "grade": "Normal",
+      "level": 46,
+      "internal_name": "MONSTER_NAME_173"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Nevare_Normal.webp",
+      "grade": "Elite",
+      "level": 47,
+      "internal_name": "MONSTER_NAME_89"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_LittlePlaqueRouge_Normal.webp",
+      "grade": "Normal",
+      "level": 47,
+      "internal_name": "MONSTER_NAME_174"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_RufusFaux_Normal.webp",
+      "grade": "Elite",
+      "level": 47,
+      "internal_name": "MONSTER_NAME_172"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_VisageRouge_Normal.webp",
+      "grade": "Normal",
+      "level": 47,
+      "internal_name": "MONSTER_NAME_90"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_VisageRouge_Normal.webp",
+      "grade": "Elite",
+      "level": 48,
+      "internal_name": "MONSTER_NAME_91"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_LittlePlaqueEton_Normal.webp",
+      "grade": "Normal",
+      "level": 48,
+      "internal_name": "MONSTER_NAME_175"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_VisageNoir_Normal.webp",
+      "grade": "Normal",
+      "level": 48,
+      "internal_name": "MONSTER_NAME_92"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_LittlePlaqueNoir_Normal.webp",
+      "grade": "Normal",
+      "level": 48,
+      "internal_name": "MONSTER_NAME_87"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_VisageNoir_Normal.webp",
+      "grade": "Elite",
+      "level": 49,
+      "internal_name": "MONSTER_NAME_93"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Pollux_FieldBoss.webp",
+      "grade": "Field Boss",
+      "level": 51,
+      "internal_name": "MONSTER_NAME_148"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Tetra Ruins, Golden Road Zone A",
+      "level_range": "46 ~ 47",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_170",
+          "name": "Elite Demon",
+          "image": "/img/monsters/SPR_Icon_MON_Demon_Normal.webp",
+          "level": 46,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070131002",
+            "4010620001",
+            "4010620006",
+            "4010810008",
+            "4010810009",
+            "4010730009",
+            "4010530010",
+            "4010430010",
+            "4010520006",
+            "4010510008",
+            "4050210001",
+            "4070110004",
+            "4070110005",
+            "4070110006",
+            "4070141002",
+            "4020110002",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_173",
+          "name": "Rufus Faux",
+          "image": "/img/monsters/SPR_Icon_MON_RufusFaux_Normal.webp",
+          "level": 46,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010620001",
+            "4010820007",
+            "4010670003",
+            "4010830008",
+            "4010830006",
+            "4010410006",
+            "4010910004",
+            "4050710001",
+            "4070120016",
+            "4070130003",
+            "4070130004",
+            "4021220001",
+            "4070111002",
+            "4070111003",
+            "4020110002",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_88",
+          "name": "Novar",
+          "image": "/img/monsters/SPR_Icon_MON_Nevare_Normal.webp",
+          "level": 46,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070111002",
+            "4010620001",
+            "4010820007",
+            "4010670003",
+            "4010830008",
+            "4010830006",
+            "4010410006",
+            "4010910004",
+            "4050710001",
+            "4070120016",
+            "4070130003",
+            "4070130004",
+            "4021220001",
+            "4070111003",
+            "4020110002",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_89",
+          "name": "Elite Novar",
+          "image": "/img/monsters/SPR_Icon_MON_Nevare_Normal.webp",
+          "level": 47,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010620001",
+            "4010820007",
+            "4010670003",
+            "4010830008",
+            "4010830006",
+            "4010410006",
+            "4010910004",
+            "4050710001",
+            "4070120016",
+            "4070130003",
+            "4070130004",
+            "4021220001",
+            "4070111002",
+            "4070111003",
+            "4020110002",
+            "4021210001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tetra Ruins, Golden Road Zone B",
+      "level_range": "46 ~ 47",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_170",
+          "name": "Elite Demon",
+          "image": "/img/monsters/SPR_Icon_MON_Demon_Normal.webp",
+          "level": 46,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070131002",
+            "4010620001",
+            "4010620006",
+            "4010810008",
+            "4010810009",
+            "4010730009",
+            "4010530010",
+            "4010430010",
+            "4010520006",
+            "4010510008",
+            "4050210001",
+            "4070110004",
+            "4070110005",
+            "4070110006",
+            "4070141002",
+            "4020110002",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_172",
+          "name": "Elite Rufus Faux",
+          "image": "/img/monsters/SPR_Icon_MON_RufusFaux_Normal.webp",
+          "level": 47,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010770003",
+            "4010820007",
+            "4010620009",
+            "4010830003",
+            "4010420007",
+            "4050410001",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4070140011",
+            "4070140012",
+            "4070140013",
+            "4070140014",
+            "4051810001",
+            "4051820001",
+            "4051830001",
+            "4020110002",
+            "4021220001",
+            "4070210211",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_174",
+          "name": "Jumeau Plaque Rouge",
+          "image": "/img/monsters/SPR_Icon_MON_LittlePlaqueRouge_Normal.webp",
+          "level": 47,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140011",
+            "4070140012",
+            "4070140013",
+            "4070140014",
+            "4051820001",
+            "4010770003",
+            "4010820007",
+            "4010620009",
+            "4010830003",
+            "4010420007",
+            "4050410001",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4051810001",
+            "4051830001",
+            "4020110002",
+            "4021220001",
+            "4070210211",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_90",
+          "name": "Visage Rouge",
+          "image": "/img/monsters/SPR_Icon_MON_VisageRouge_Normal.webp",
+          "level": 47,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010770003",
+            "4010820007",
+            "4010620009",
+            "4010830003",
+            "4010420007",
+            "4050410001",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4070140011",
+            "4070140012",
+            "4070140013",
+            "4070140014",
+            "4051810001",
+            "4051820001",
+            "4051830001",
+            "4020110002",
+            "4021220001",
+            "4070210211",
+            "4021210001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tetra Ruins, Golden Road Zone C",
+      "level_range": "48 ~ 48",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_167",
+          "name": "Lesser Gargoyle",
+          "image": "/img/monsters/SPR_Icon_MON_LesserGargoyle_Normal.webp",
+          "level": 48,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070131002",
+            "4010620001",
+            "4010620006",
+            "4010810008",
+            "4010810009",
+            "4010730009",
+            "4010530010",
+            "4010430010",
+            "4010520006",
+            "4010510008",
+            "4050210001",
+            "4070110004",
+            "4070110005",
+            "4070110006",
+            "4070141002",
+            "4020110002",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_175",
+          "name": "Jumeau Plaque Eton",
+          "image": "/img/monsters/SPR_Icon_MON_LittlePlaqueEton_Normal.webp",
+          "level": 48,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010870003",
+            "4010720006",
+            "4010720003",
+            "4010710008",
+            "4010610008",
+            "4010630009",
+            "4010520002",
+            "4010430003",
+            "4050410001",
+            "4070140004",
+            "4070140005",
+            "4070140006",
+            "4051410001",
+            "4051410002",
+            "4070111001",
+            "4070111002",
+            "4020110002",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_91",
+          "name": "Elite Visage Rouge",
+          "image": "/img/monsters/SPR_Icon_MON_VisageRouge_Normal.webp",
+          "level": 48,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070111002",
+            "4010870003",
+            "4010720006",
+            "4010720003",
+            "4010710008",
+            "4010610008",
+            "4010630009",
+            "4010520002",
+            "4010430003",
+            "4050410001",
+            "4070140004",
+            "4070140005",
+            "4070140006",
+            "4051410001",
+            "4051410002",
+            "4070111001",
+            "4020110002",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_92",
+          "name": "Visage Noir",
+          "image": "/img/monsters/SPR_Icon_MON_VisageNoir_Normal.webp",
+          "level": 48,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010870003",
+            "4010720006",
+            "4010720003",
+            "4010710008",
+            "4010610008",
+            "4010630009",
+            "4010520002",
+            "4010430003",
+            "4050410001",
+            "4070140004",
+            "4070140005",
+            "4070140006",
+            "4051410001",
+            "4051410002",
+            "4070111001",
+            "4070111002",
+            "4020110002",
+            "4021210001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tetra Ruins, Golden Road Zone D",
+      "level_range": "48 ~ 49",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_87",
+          "name": "Jumeau Plaque Noir",
+          "image": "/img/monsters/SPR_Icon_MON_LittlePlaqueNoir_Normal.webp",
+          "level": 48,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070111002",
+            "4010870003",
+            "4010720006",
+            "4010720003",
+            "4010710008",
+            "4010610008",
+            "4010630009",
+            "4010520002",
+            "4010430003",
+            "4050410001",
+            "4070140004",
+            "4070140005",
+            "4070140006",
+            "4051410001",
+            "4051410002",
+            "4070111001",
+            "4020110002",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_93",
+          "name": "Elite Visage Noir",
+          "image": "/img/monsters/SPR_Icon_MON_VisageNoir_Normal.webp",
+          "level": 49,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070131002",
+            "4010620001",
+            "4010620006",
+            "4010810008",
+            "4010810009",
+            "4010730009",
+            "4010530010",
+            "4010430010",
+            "4010520006",
+            "4010510008",
+            "4050210001",
+            "4070110004",
+            "4070110005",
+            "4070110006",
+            "4070141002",
+            "4020110002",
+            "4021210001"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "internal_name": "MONSTER_NAME_148",
+      "name": "Castor",
+      "image": "/img/monsters/SPR_Icon_MON_Pollux_FieldBoss.webp",
+      "level": 51,
+      "type": "Field Boss",
+      "role": "boss"
+    }
+  ],
+  "drops": [
+    {
+      "item_id": "4070140011",
+      "item_name": "Orb of Fire Piece",
+      "image": "/img/items/4070140011.webp",
+      "zones": "Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140012",
+      "item_name": "Orb of Ice Piece",
+      "image": "/img/items/4070140012.webp",
+      "zones": "Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140013",
+      "item_name": "Orb of Lightning Piece",
+      "image": "/img/items/4070140013.webp",
+      "zones": "Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140014",
+      "item_name": "Orb of Psychokinesis Piece",
+      "image": "/img/items/4070140014.webp",
+      "zones": "Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070141002",
+      "item_name": "Stance Book Piece (Scout)",
+      "image": "/img/items/4070141002.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010670003",
+      "item_name": "Blooming desire",
+      "image": "/img/items/4010670003.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010770003",
+      "item_name": "Excessive Desire",
+      "image": "/img/items/4010770003.webp",
+      "zones": "Tetra Ruins, Golden Road Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010870003",
+      "item_name": "Brilliant Desire",
+      "image": "/img/items/4010870003.webp",
+      "zones": "Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140004",
+      "item_name": "Idge Weapon Blueprint Piece",
+      "image": "/img/items/4070140004.webp",
+      "zones": "Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140005",
+      "item_name": "Idge Armor Blueprint Piece",
+      "image": "/img/items/4070140005.webp",
+      "zones": "Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140006",
+      "item_name": "Idge Accessory Blueprint Piece",
+      "image": "/img/items/4070140006.webp",
+      "zones": "Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070131002",
+      "item_name": "Stance Book Piece",
+      "image": "/img/items/4070131002.webp",
+      "zones": "Tetra Ruins, Golden Road Zone D, Golden Road Zone A, Golden Road Zone B, Golden Road Zone C, Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730009",
+      "item_name": "Violet's Necklace",
+      "image": "/img/items/4010730009.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010530010",
+      "item_name": "Divine Metal Boots",
+      "image": "/img/items/4010530010.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010430010",
+      "item_name": "Mystic Gloves",
+      "image": "/img/items/4010430010.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010830008",
+      "item_name": "Clown's Ring",
+      "image": "/img/items/4010830008.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010830006",
+      "item_name": "Violet's Ring",
+      "image": "/img/items/4010830006.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010910004",
+      "item_name": "Opal Hand Ornament",
+      "image": "/img/items/4010910004.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130003",
+      "item_name": "Shiny Verdant Shard",
+      "image": "/img/items/4070130003.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130004",
+      "item_name": "Relic Piece",
+      "image": "/img/items/4070130004.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010830003",
+      "item_name": "War God's Ring",
+      "image": "/img/items/4010830003.webp",
+      "zones": "Tetra Ruins, Golden Road Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051830001",
+      "item_name": "Gorgeous Lupino's Egg",
+      "image": "/img/items/4051830001.webp",
+      "zones": "Tetra Ruins, Golden Road Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010630009",
+      "item_name": "Pilgrim's Earring",
+      "image": "/img/items/4010630009.webp",
+      "zones": "Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010430003",
+      "item_name": "Gloves of Contract",
+      "image": "/img/items/4010430003.webp",
+      "zones": "Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051820001",
+      "item_name": "Shiny Lupino's Egg",
+      "image": "/img/items/4051820001.webp",
+      "zones": "Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620001",
+      "item_name": "Black Volcano Earrings of Nomadic Merchant",
+      "image": "/img/items/4010620001.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620006",
+      "item_name": "Light Breeze Earrings of Nomadic Merchant",
+      "image": "/img/items/4010620006.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520006",
+      "item_name": "Armonia Boots",
+      "image": "/img/items/4010520006.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820007",
+      "item_name": "Mysterious Crystal Ring",
+      "image": "/img/items/4010820007.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120016",
+      "item_name": "Chalcedony",
+      "image": "/img/items/4070120016.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4021220001",
+      "item_name": "Squire EXP Card",
+      "image": "/img/items/4021220001.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620009",
+      "item_name": "Beginner Course Complete Earring",
+      "image": "/img/items/4010620009.webp",
+      "zones": "Tetra Ruins, Golden Road Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420007",
+      "item_name": "Beginner Course Complete Gloves",
+      "image": "/img/items/4010420007.webp",
+      "zones": "Tetra Ruins, Golden Road Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120001",
+      "item_name": "Etretanium",
+      "image": "/img/items/4070120001.webp",
+      "zones": "Tetra Ruins, Golden Road Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120002",
+      "item_name": "Satin",
+      "image": "/img/items/4070120002.webp",
+      "zones": "Tetra Ruins, Golden Road Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120003",
+      "item_name": "Ingot",
+      "image": "/img/items/4070120003.webp",
+      "zones": "Tetra Ruins, Golden Road Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010720006",
+      "item_name": "Victoria Necklace",
+      "image": "/img/items/4010720006.webp",
+      "zones": "Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010720003",
+      "item_name": "Unique Crystal Necklace",
+      "image": "/img/items/4010720003.webp",
+      "zones": "Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520002",
+      "item_name": "Pioneer Leather Boots",
+      "image": "/img/items/4010520002.webp",
+      "zones": "Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070110010",
+      "item_name": "Refined Talt",
+      "image": "/img/items/4070110010.webp",
+      "zones": "Tetra Ruins, Golden Road Zone D, Golden Road Zone A, Golden Road Zone B, Golden Road Zone C, Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110011",
+      "item_name": "Refined Wood",
+      "image": "/img/items/4070110011.webp",
+      "zones": "Tetra Ruins, Golden Road Zone D, Golden Road Zone A, Golden Road Zone B, Golden Road Zone C, Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110012",
+      "item_name": "Refined Gemstone",
+      "image": "/img/items/4070110012.webp",
+      "zones": "Tetra Ruins, Golden Road Zone D, Golden Road Zone A, Golden Road Zone B, Golden Road Zone C, Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111002",
+      "item_name": "Hatching Tonic",
+      "image": "/img/items/4070111002.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A, Golden Road Zone C, Golden Road Zone D, Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810008",
+      "item_name": "Gold Ring",
+      "image": "/img/items/4010810008.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810009",
+      "item_name": "Ornate Ring",
+      "image": "/img/items/4010810009.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510008",
+      "item_name": "Training Boots",
+      "image": "/img/items/4010510008.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110002",
+      "item_name": "Medium HP Potion",
+      "image": "/img/items/4020110002.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4021210001",
+      "item_name": "Page EXP Card",
+      "image": "/img/items/4021210001.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A, Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410006",
+      "item_name": "Old Gloves",
+      "image": "/img/items/4010410006.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111003",
+      "item_name": "Red Fluorite",
+      "image": "/img/items/4070111003.webp",
+      "zones": "Tetra Ruins, Golden Road Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Tetra Ruins, Golden Road Zone B, Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051810001",
+      "item_name": "Lupino's Egg",
+      "image": "/img/items/4051810001.webp",
+      "zones": "Tetra Ruins, Golden Road Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070210211",
+      "item_name": "Silver Bar",
+      "image": "/img/items/4070210211.webp",
+      "zones": "Tetra Ruins, Golden Road Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710008",
+      "item_name": "Brass Necklace",
+      "image": "/img/items/4010710008.webp",
+      "zones": "Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610008",
+      "item_name": "Gold Pearl Earring",
+      "image": "/img/items/4010610008.webp",
+      "zones": "Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410001",
+      "item_name": "Combat Book",
+      "image": "/img/items/4051410001.webp",
+      "zones": "Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410002",
+      "item_name": "Book of Ancient Era",
+      "image": "/img/items/4051410002.webp",
+      "zones": "Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "Tetra Ruins, Golden Road Zone C, Tetra Ruins, Golden Road Zone D",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/tetra-ruins-golden-road/",
+  "fetched_at": "2026-12-21T23:35:15.379753+00:00",
+  "world_key": "WORLD_TETRADUNGEON3_01",
+  "fetch_status": "ok"
+}

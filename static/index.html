@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEM Index by BanhPi</title>
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" type="image/x-icon" href="static/favicon.ico" />
+  <link rel="stylesheet" href="static/css/styles.css?v=17" />
+</head>
+<body>
+  <a href="#grid" class="skip-link">Skip to collection</a>
+  <div id="app" class="app">
+    <!-- ===================== STICKY TOP HEADER ===================== -->
+    <header class="top-bar">
+      <div class="top-start">
+        <button class="icon-btn home-btn" id="home-btn" data-act="home" title="Home" aria-label="Home">←</button>
+        <div class="top-brand">
+          <div class="top-brand-title">GEM <span class="brand-long">Index</span></div>
+          <div class="top-brand-sub">by BanhPi</div>
+        </div>
+      </div>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <button class="top-pill active" data-act="section" data-section="home">Home</button>
+        <button class="top-pill" data-act="section" data-section="characters">Heroes</button>
+        <button class="top-pill" data-act="section" data-section="items">Items</button>
+        <button class="top-pill" data-act="section" data-section="monsters">Monsters</button>
+        <button class="top-pill" data-act="section" data-section="maps">Maps</button>
+      </nav>
+      <div class="top-search" role="search">
+        <input id="top-search-input" class="input top-search-input" type="search" placeholder="Search everything" aria-label="Search all collections" autocomplete="off" enterkeyhint="search" title="Search all collections (Ctrl+K)" />
+        <div id="top-search-results" class="top-search-results" role="listbox" aria-label="Search suggestions" hidden></div>
+      </div>
+      <div class="top-end">
+        <button class="owned-chip" id="top-owned" type="button" title="Favorites (wishlist)" aria-label="Open favorites" aria-expanded="false" aria-controls="favorites-panel">★ <span id="top-owned-count">0</span></button>
+        <div id="favorites-panel" class="fav-panel" hidden aria-label="Favorites"></div>
+      </div>
+    </header>
+
+    <!-- ===================== MAIN ===================== -->
+    <main class="content">
+      <!-- Home hub: 4 vertical collection cards (4-across PC, 2x2 Android) -->
+      <section id="home-hub" class="home-hub" hidden>
+        <div class="hub-head">
+          <h2>Collection Home</h2>
+          <p class="muted">Granado Espada M · open a pillar to browse</p>
+        </div>
+        <div class="hub-grid" id="hub-grid"></div>
+      </section>
+
+      <!-- Section view: characters / items / monsters / maps -->
+      <section id="section-view" class="section-view" hidden>
+        <div class="section-head">
+          <div>
+            <h2 id="section-title">Items</h2>
+            <p id="section-sub" class="muted"></p>
+          </div>
+          <div class="sub-nav" id="sub-nav" hidden>
+            <button class="sub-btn" data-act="subview" data-sub="items">Items</button>
+            <button class="sub-btn" data-act="subview" data-sub="enhance">Enhancement</button>
+            <button class="sub-btn" data-act="subview" data-sub="crafting">Crafting</button>
+            <button class="sub-btn" data-act="subview" data-sub="sets">Equipment Sets</button>
+          </div>
+          <div class="sub-nav" id="monster-sub-nav" hidden>
+            <button class="sub-btn" data-act="subview" data-sub="monsters">Monsters</button>
+            <button class="sub-btn" data-act="subview" data-sub="farm">Farm finder</button>
+            <button class="sub-btn" data-act="subview" data-sub="bosses">Field Bosses</button>
+          </div>
+        </div>
+        <div class="toolbar" id="collection-toolbar">
+          <input id="search" class="input" type="text" placeholder="Filter this collection..." aria-label="Filter this collection" />
+          <button id="filter-toggle" class="btn sm ghost filter-toggle" type="button" aria-expanded="false" aria-controls="toolbar-filters">Filter</button>
+          <div id="toolbar-filters" class="toolbar-filters">
+            <select id="f1" class="select" hidden></select>
+            <select id="f2" class="select" hidden></select>
+            <select id="f3" class="select" hidden></select>
+            <label id="zero-loot-wrap" class="zero-loot-toggle" hidden>
+              <input type="checkbox" id="zero-loot-toggle" /> Show 0-drop mobs
+            </label>
+            <label id="codex-wrap" class="zero-loot-toggle" hidden>
+              <input type="checkbox" id="codex-toggle" checked /> Show codex pieces
+            </label>
+            <label id="droppable-wrap" class="zero-loot-toggle" hidden title="Show only items with at least one recorded drop source">
+              <input type="checkbox" id="droppable-toggle" /> Droppable only
+            </label>
+            <label id="verified-spawns-wrap" class="zero-loot-toggle" hidden title="Show only entries with verified spawn evidence in local data">
+              <input type="checkbox" id="verified-spawns-toggle" /> Verified Spawns Only
+            </label>
+            <div id="map-level-wrap" class="map-level-filter" hidden title="Show maps with at least one monster in this level range">
+              <span class="map-level-label">Recommended Level</span>
+              <input id="map-level-min" class="input map-level-input" type="number" min="1" max="200" step="1" placeholder="Min" inputmode="numeric" aria-label="Minimum recommended level" />
+              <span aria-hidden="true">–</span>
+              <input id="map-level-max" class="input map-level-input" type="number" min="1" max="200" step="1" placeholder="Max" inputmode="numeric" aria-label="Maximum recommended level" />
+            </div>
+            <label id="map-boss-wrap" class="zero-loot-toggle" hidden title="Show only maps with a field boss in local data">
+              <input type="checkbox" id="map-boss-toggle" /> Has field boss
+            </label>
+          </div>
+          <select id="fSort" class="select toolbar-sort"></select>
+        </div>
+        <div id="filter-chips" class="filter-chips" aria-label="Active filters" hidden></div>
+        <div id="hero-compare-bar" class="k84-compare-toolbar" hidden>
+          <button id="hero-compare-btn" class="btn sm k84-compare-toggle" type="button" data-act="hero-compare-toggle" aria-pressed="false" title="Select two hero cards to compare">Compare heroes</button>
+          <span id="hero-compare-hint" class="k84-compare-hint" role="status" aria-live="polite"></span>
+        </div>
+        <div id="loading" class="loading">Loading collection&hellip;</div>
+        <div id="error" class="error" hidden></div>
+        <div id="grid" class="grid"></div>
+      </section>
+
+      <footer class="app-footer">
+        <span class="footer-credit">
+          GEM Index · built from <b>Granado Espada M</b> PatchTable data · loot-companion features ported from the <b>gem_companion</b> blueprint
+        </span>
+        <span class="footer-muted">Local dataset · no accounts · data refreshes on rebuild</span>
+      </footer>
+    </main>
+
+    <!-- ===================== MODAL ===================== -->
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="Details" hidden>
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-panel" id="modal-panel"></div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+    <script src="static/js/app.js"></script>
+  </div>
+</body>
+</html>

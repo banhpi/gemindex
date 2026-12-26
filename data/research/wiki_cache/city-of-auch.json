@@ -1,0 +1,120 @@
+{
+  "id": "w28",
+  "name": "City of Auch",
+  "kind": "city",
+  "area": "",
+  "slug": "city-of-auch",
+  "level_range": "168 ~ LV.168",
+  "region": "City of Auch",
+  "zone_images": [
+    "/img/mapzones/auchcity_01.webp"
+  ],
+  "art": "/img/maps/auchcity_01.webp",
+  "monsters": [],
+  "zones": [
+    {
+      "name": "Burgundy Palace, Zone A",
+      "level_range": "168 ~ 168",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_836",
+          "name": "Rucker",
+          "image": "/img/monsters/SPR_Icon_MON_Clover_Normal.webp",
+          "level": 168,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010640038",
+            "4010740038",
+            "4010840038"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Burgundy Palace, Zone B",
+      "level_range": "168 ~ 168",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_838",
+          "name": "Honor",
+          "image": "/img/monsters/SPR_Icon_MON_Spade_Normal.webp",
+          "level": 168,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010640038",
+            "4010740038",
+            "4010840038"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Burgundy Palace, Zone C",
+      "level_range": "168 ~ 168",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_837",
+          "name": "Wells",
+          "image": "/img/monsters/SPR_Icon_MON_Diamond_Normal.webp",
+          "level": 168,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010640038",
+            "4010740038",
+            "4010840038"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Burgundy Palace, Zone D",
+      "level_range": "168 ~ 168",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_839",
+          "name": "Rubber",
+          "image": "/img/monsters/SPR_Icon_MON_Heart_Normal.webp",
+          "level": 168,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010640038",
+            "4010740038",
+            "4010840038"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [],
+  "drops": [
+    {
+      "item_id": "4010640038",
+      "item_name": "Terminal earrings",
+      "image": "/img/items/4010640038.webp",
+      "zones": "Burgundy Palace, Zone A, Burgundy Palace, Zone C, Burgundy Palace, Zone B, Burgundy Palace, Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010740038",
+      "item_name": "Terminal Necklace",
+      "image": "/img/items/4010740038.webp",
+      "zones": "Burgundy Palace, Zone A, Burgundy Palace, Zone C, Burgundy Palace, Zone B, Burgundy Palace, Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010840038",
+      "item_name": "Terminal ring",
+      "image": "/img/items/4010840038.webp",
+      "zones": "Burgundy Palace, Zone A, Burgundy Palace, Zone C, Burgundy Palace, Zone B, Burgundy Palace, Zone D",
+      "rarity": "epic"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/city-of-auch/",
+  "fetched_at": "2026-12-21T23:35:26.222943+00:00",
+  "world_key": "WORLD_AUCHCITY_01",
+  "fetch_status": "ok"
+}

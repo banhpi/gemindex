@@ -1,0 +1,734 @@
+{
+  "id": "m4",
+  "name": "Ferruccio Junction",
+  "kind": "field",
+  "area": "Cite de Reboldoeux",
+  "slug": "ferruccio-junction",
+  "level_range": "7 ~ LV.13",
+  "region": "Cite de Reboldoeux",
+  "zone_images": [
+    "/img/mapzones/reboldoeuxbattle4_01.webp"
+  ],
+  "art": "/img/maps/reboldoeuxbattle4_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Republican_Normal.webp",
+      "grade": "Normal",
+      "level": 9,
+      "internal_name": "MONSTER_NAME_33"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_TigerHornet_Normal.webp",
+      "grade": "Normal",
+      "level": 10,
+      "internal_name": "MONSTER_NAME_3"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_BoarStripeSaber_Elite.webp",
+      "grade": "Elite",
+      "level": 9,
+      "internal_name": "MONSTER_NAME_21"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Croc_Normal.webp",
+      "grade": "Elite",
+      "level": 10,
+      "internal_name": "MONSTER_NAME_17"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_WolfGray_Normal.webp",
+      "grade": "Elite",
+      "level": 9,
+      "internal_name": "MONSTER_NAME_27"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Mandrelrira_Normal.webp",
+      "grade": "Elite",
+      "level": 10,
+      "internal_name": "MONSTER_NAME_12"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_BoarStripeSaber_Elite.webp",
+      "grade": "Elite",
+      "level": 10,
+      "internal_name": "MONSTER_NAME_20"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_TigerHornet_Normal.webp",
+      "grade": "Elite",
+      "level": 11,
+      "internal_name": "MONSTER_NAME_14"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_HillGiant_FieldBoss.webp",
+      "grade": "Field Boss",
+      "level": 13,
+      "internal_name": "MONSTER_NAME_32"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Ferruccio Junction Zone A",
+      "level_range": "7 ~ 7",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_1",
+          "name": "Cockatrice",
+          "image": "/img/monsters/SPR_Icon_MON_Cockatries_Normal.webp",
+          "level": 7,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010310001",
+            "4010810002",
+            "4050410001",
+            "4010820002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_16",
+          "name": "Grassland Crocodile",
+          "image": "/img/monsters/SPR_Icon_MON_Croc_Normal.webp",
+          "level": 7,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010620003",
+            "4010710003",
+            "4010120001",
+            "4020110001",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_22",
+          "name": "Scythe Dragonfly",
+          "image": "/img/monsters/SPR_Icon_MON_FlyingSickle_Normal.webp",
+          "level": 7,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010120001",
+            "4010410003",
+            "4021210001",
+            "4020510004"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ferruccio Junction Zone B",
+      "level_range": "7 ~ 8",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_1",
+          "name": "Cockatrice",
+          "image": "/img/monsters/SPR_Icon_MON_Cockatries_Normal.webp",
+          "level": 7,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010310001",
+            "4010810002",
+            "4050410001",
+            "4010820002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_6",
+          "name": "Wild Boar",
+          "image": "/img/monsters/SPR_Icon_MON_Boar_Normal.webp",
+          "level": 7,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010620003",
+            "4010720002",
+            "4010810002",
+            "4070110006",
+            "4010420002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_24",
+          "name": "Green Dragonfly",
+          "image": "/img/monsters/SPR_Icon_MON_FlyingSickleGreen_Normal.webp",
+          "level": 8,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010720002",
+            "4010510002",
+            "4020110001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4010910003"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ferruccio Junction Zone C",
+      "level_range": "7 ~ 9",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_1",
+          "name": "Cockatrice",
+          "image": "/img/monsters/SPR_Icon_MON_Cockatries_Normal.webp",
+          "level": 7,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010310001",
+            "4010810002",
+            "4050410001",
+            "4010820002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_6",
+          "name": "Wild Boar",
+          "image": "/img/monsters/SPR_Icon_MON_Boar_Normal.webp",
+          "level": 7,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010620003",
+            "4010720002",
+            "4010810002",
+            "4070110006",
+            "4010420002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_26",
+          "name": "Gray Fur Wolf",
+          "image": "/img/monsters/SPR_Icon_MON_WolfGray_Normal.webp",
+          "level": 8,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010310001",
+            "4010510002",
+            "4020110001",
+            "4050410001",
+            "4070110005",
+            "4020510004"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_18",
+          "name": "Leaping Croc",
+          "image": "/img/monsters/SPR_Icon_MON_Croc_Normal.webp",
+          "level": 9,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010310003",
+            "4010720002",
+            "4020110001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4020510003"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ferruccio Junction Zone D",
+      "level_range": "9 ~ 9",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_11",
+          "name": "Mandrelira",
+          "image": "/img/monsters/SPR_Icon_MON_Mandrelrira_Normal.webp",
+          "level": 9,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010120001",
+            "4010210003",
+            "4050210001",
+            "4070110006",
+            "4020510001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_2",
+          "name": "Hornet",
+          "image": "/img/monsters/SPR_Icon_MON_Hornet_Normal.webp",
+          "level": 9,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010120001",
+            "4010810002",
+            "4050310001",
+            "4070111001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_7",
+          "name": "Striped Sabre Boar",
+          "image": "/img/monsters/SPR_Icon_MON_BoarStripeSaber_Elite.webp",
+          "level": 9,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010210003",
+            "4010720002",
+            "4020110001",
+            "4050410001",
+            "4020510001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ferruccio Junction Zone E",
+      "level_range": "8 ~ 9",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_34",
+          "name": "Dynamiter",
+          "image": "/img/monsters/SPR_Icon_MON_RogueBombAgent_Normal.webp",
+          "level": 8,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010620003",
+            "4010710003",
+            "4010310001",
+            "4020110001",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_2",
+          "name": "Hornet",
+          "image": "/img/monsters/SPR_Icon_MON_Hornet_Normal.webp",
+          "level": 9,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010120001",
+            "4010810002",
+            "4050310001",
+            "4070111001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_33",
+          "name": "Republican",
+          "image": "/img/monsters/SPR_Icon_MON_Republican_Normal.webp",
+          "level": 9,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010610002",
+            "4010720002",
+            "4070110004",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070111001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ferruccio Junction Zone F",
+      "level_range": "9 ~ 10",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_2",
+          "name": "Hornet",
+          "image": "/img/monsters/SPR_Icon_MON_Hornet_Normal.webp",
+          "level": 9,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010120001",
+            "4010810002",
+            "4050310001",
+            "4070111001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_21",
+          "name": "Striped Sabre Boar Leader",
+          "image": "/img/monsters/SPR_Icon_MON_BoarStripeSaber_Elite.webp",
+          "level": 9,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010310001",
+            "4010410003",
+            "4010720002",
+            "4050310001",
+            "4051810001",
+            "4020510004"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_3",
+          "name": "Tiger Hornet",
+          "image": "/img/monsters/SPR_Icon_MON_TigerHornet_Normal.webp",
+          "level": 10,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010310001",
+            "4010120001",
+            "4050210001",
+            "4070110004",
+            "4021210001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ferruccio Junction Zone G",
+      "level_range": "9 ~ 10",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_27",
+          "name": "Elite Gray Fur Wolf",
+          "image": "/img/monsters/SPR_Icon_MON_WolfGray_Normal.webp",
+          "level": 9,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010610002",
+            "4010120001",
+            "4050310001",
+            "4051810001",
+            "4010820002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_40",
+          "name": "Zebra Eater",
+          "image": "/img/monsters/SPR_Icon_MON_ZebraEater_Normal.webp",
+          "level": 9,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010720002",
+            "4010910002",
+            "4020110001",
+            "4070110005",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_17",
+          "name": "Elite Grassland Crocodile",
+          "image": "/img/monsters/SPR_Icon_MON_Croc_Normal.webp",
+          "level": 10,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010310003",
+            "4010310001",
+            "4050310001",
+            "4050410001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4020510003"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ferruccio Junction Zone H",
+      "level_range": "9 ~ 11",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_40",
+          "name": "Zebra Eater",
+          "image": "/img/monsters/SPR_Icon_MON_ZebraEater_Normal.webp",
+          "level": 9,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010720002",
+            "4010910002",
+            "4020110001",
+            "4070110005",
+            "4021210001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_12",
+          "name": "Elite Mandrelira",
+          "image": "/img/monsters/SPR_Icon_MON_Mandrelrira_Normal.webp",
+          "level": 10,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010210003",
+            "4010310001",
+            "4020110001",
+            "4070110004",
+            "4070110006",
+            "4020510002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_20",
+          "name": "Elite Striped Sabre Boar",
+          "image": "/img/monsters/SPR_Icon_MON_BoarStripeSaber_Elite.webp",
+          "level": 10,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010310003",
+            "4010120001",
+            "4020110001",
+            "4050310001",
+            "4070111001"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_14",
+          "name": "Elite Tiger Hornet",
+          "image": "/img/monsters/SPR_Icon_MON_TigerHornet_Normal.webp",
+          "level": 11,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010720002",
+            "4010120001",
+            "4010910002",
+            "4050310001",
+            "4070110004",
+            "4021210001",
+            "4020510002"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "internal_name": "MONSTER_NAME_32",
+      "name": "Hill Giant",
+      "image": "/img/monsters/SPR_Icon_MON_HillGiant_FieldBoss.webp",
+      "level": 13,
+      "type": "Field Boss",
+      "role": "boss"
+    }
+  ],
+  "drops": [
+    {
+      "item_id": "4010120001",
+      "item_name": "Elite Iron Shield",
+      "image": "/img/items/4010120001.webp",
+      "zones": "Ferruccio Junction Zone A, Ferruccio Junction Zone D, Ferruccio Junction Zone E, Ferruccio Junction Zone F, Ferruccio Junction Zone G, Ferruccio Junction Zone H",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010910003",
+      "item_name": "Glass Brooch",
+      "image": "/img/items/4010910003.webp",
+      "zones": "Ferruccio Junction Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010910002",
+      "item_name": "Golden Key",
+      "image": "/img/items/4010910002.webp",
+      "zones": "Ferruccio Junction Zone G, Ferruccio Junction Zone H",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010620003",
+      "item_name": "Gloria Earring",
+      "image": "/img/items/4010620003.webp",
+      "zones": "Ferruccio Junction Zone E, Ferruccio Junction Zone A, Ferruccio Junction Zone B, Ferruccio Junction Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820002",
+      "item_name": "Gloria Ring",
+      "image": "/img/items/4010820002.webp",
+      "zones": "Ferruccio Junction Zone A, Ferruccio Junction Zone B, Ferruccio Junction Zone C, Ferruccio Junction Zone G",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010720002",
+      "item_name": "Latent Necklace of Nomadic Merchant",
+      "image": "/img/items/4010720002.webp",
+      "zones": "Ferruccio Junction Zone B, Ferruccio Junction Zone C, Ferruccio Junction Zone D, Ferruccio Junction Zone E, Ferruccio Junction Zone F, Ferruccio Junction Zone G, Ferruccio Junction Zone H",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420002",
+      "item_name": "Mysterious Gloves of Nomadic Merchant",
+      "image": "/img/items/4010420002.webp",
+      "zones": "Ferruccio Junction Zone B, Ferruccio Junction Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010610002",
+      "item_name": "Blue Earring",
+      "image": "/img/items/4010610002.webp",
+      "zones": "Ferruccio Junction Zone G, Ferruccio Junction Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210003",
+      "item_name": "Novice Shirt",
+      "image": "/img/items/4010210003.webp",
+      "zones": "Ferruccio Junction Zone D, Ferruccio Junction Zone H",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710003",
+      "item_name": "Angled Necklace",
+      "image": "/img/items/4010710003.webp",
+      "zones": "Ferruccio Junction Zone E, Ferruccio Junction Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310003",
+      "item_name": "Firm Belt",
+      "image": "/img/items/4010310003.webp",
+      "zones": "Ferruccio Junction Zone G, Ferruccio Junction Zone C, Ferruccio Junction Zone H",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310001",
+      "item_name": "Shabby Belt",
+      "image": "/img/items/4010310001.webp",
+      "zones": "Ferruccio Junction Zone F, Ferruccio Junction Zone H, Ferruccio Junction Zone G, Ferruccio Junction Zone C, Ferruccio Junction Zone E, Ferruccio Junction Zone A, Ferruccio Junction Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810002",
+      "item_name": "Round Ornament Ring",
+      "image": "/img/items/4010810002.webp",
+      "zones": "Ferruccio Junction Zone A, Ferruccio Junction Zone B, Ferruccio Junction Zone C, Ferruccio Junction Zone D, Ferruccio Junction Zone E, Ferruccio Junction Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Ferruccio Junction Zone A, Ferruccio Junction Zone B, Ferruccio Junction Zone C, Ferruccio Junction Zone D, Ferruccio Junction Zone G",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110001",
+      "item_name": "Small HP Potion",
+      "image": "/img/items/4020110001.webp",
+      "zones": "Ferruccio Junction Zone A, Ferruccio Junction Zone B, Ferruccio Junction Zone C, Ferruccio Junction Zone D, Ferruccio Junction Zone E, Ferruccio Junction Zone G, Ferruccio Junction Zone H",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Ferruccio Junction Zone A, Ferruccio Junction Zone B, Ferruccio Junction Zone C, Ferruccio Junction Zone D, Ferruccio Junction Zone H",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410003",
+      "item_name": "Practice Gloves",
+      "image": "/img/items/4010410003.webp",
+      "zones": "Ferruccio Junction Zone A, Ferruccio Junction Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4021210001",
+      "item_name": "Page EXP Card",
+      "image": "/img/items/4021210001.webp",
+      "zones": "Ferruccio Junction Zone A, Ferruccio Junction Zone E, Ferruccio Junction Zone F, Ferruccio Junction Zone G, Ferruccio Junction Zone H",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020510004",
+      "item_name": "Grilled Food",
+      "image": "/img/items/4020510004.webp",
+      "zones": "Ferruccio Junction Zone A, Ferruccio Junction Zone C, Ferruccio Junction Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510002",
+      "item_name": "Legion Boots",
+      "image": "/img/items/4010510002.webp",
+      "zones": "Ferruccio Junction Zone B, Ferruccio Junction Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Ferruccio Junction Zone B, Ferruccio Junction Zone C, Ferruccio Junction Zone E, Ferruccio Junction Zone G",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Ferruccio Junction Zone C, Ferruccio Junction Zone G, Ferruccio Junction Zone H",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020510003",
+      "item_name": "Rootbeer",
+      "image": "/img/items/4020510003.webp",
+      "zones": "Ferruccio Junction Zone C, Ferruccio Junction Zone G",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "Ferruccio Junction Zone D, Ferruccio Junction Zone F",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020510001",
+      "item_name": "Pineapple",
+      "image": "/img/items/4020510001.webp",
+      "zones": "Ferruccio Junction Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050310001",
+      "item_name": "Shiny Armor Enhance Stone",
+      "image": "/img/items/4050310001.webp",
+      "zones": "Ferruccio Junction Zone D, Ferruccio Junction Zone E, Ferruccio Junction Zone F, Ferruccio Junction Zone G, Ferruccio Junction Zone H",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "Ferruccio Junction Zone D, Ferruccio Junction Zone E, Ferruccio Junction Zone F, Ferruccio Junction Zone H",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Ferruccio Junction Zone E, Ferruccio Junction Zone F, Ferruccio Junction Zone H",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051810001",
+      "item_name": "Lupino's Egg",
+      "image": "/img/items/4051810001.webp",
+      "zones": "Ferruccio Junction Zone F, Ferruccio Junction Zone G",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020510002",
+      "item_name": "Rib Rack",
+      "image": "/img/items/4020510002.webp",
+      "zones": "Ferruccio Junction Zone H",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/ferruccio-junction/",
+  "fetched_at": "2026-12-21T23:34:53.541778+00:00",
+  "world_key": "WORLD_REBOLDOEUXBATTLE4_01",
+  "fetch_status": "ok"
+}

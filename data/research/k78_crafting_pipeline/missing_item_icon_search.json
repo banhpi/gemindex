@@ -1,0 +1,312 @@
+{
+  "schema": "k78.crafting.missing_icon_search.v1",
+  "date": "2026-12-25",
+  "download_root": "C:\\Program Files (x86)\\Hanbitsoft\\Granado Espada M - Sword2\\DownloadDatas",
+  "search_script": "data/research/k78_crafting_pipeline/scan_missing_item_icons.py",
+  "sources": {
+    "bundle_scan": {
+      "path": "bundle_scan.json",
+      "entries": 2083,
+      "missing_on_disk": 6
+    },
+    "atlas_inventory": {
+      "path": "data/character_visual_source_inventory.json",
+      "atlas_bundles": 34
+    },
+    "current_bundle_scan": {
+      "bundles_total": 2097,
+      "bundles_already_in_old_scan": 2077,
+      "bundles_new": 20
+    }
+  },
+  "targets": [
+    {
+      "item_id": "4020710281",
+      "name": "Andre's Chest",
+      "name_key": "ITEM_NAME_CONS_RANDOM_BOX_BACK_01"
+    },
+    {
+      "item_id": "4020710291",
+      "name": "Shiny Andre's Chest",
+      "name_key": "ITEM_NAME_CONS_RANDOM_BOX_BACK_02"
+    },
+    {
+      "item_id": "4020710301",
+      "name": "Ornate Andre's Chest",
+      "name_key": "ITEM_NAME_CONS_RANDOM_BOX_BACK_03"
+    },
+    {
+      "item_id": "4020710311",
+      "name": "Brilliant Andre's Chest",
+      "name_key": "ITEM_NAME_CONS_RANDOM_BOX_BACK_04"
+    },
+    {
+      "item_id": "4020710321",
+      "name": "Legendary Andre's Chest",
+      "name_key": "ITEM_NAME_CONS_RANDOM_BOX_BACK_05"
+    }
+  ],
+  "patterns": [
+    "andre",
+    "chest",
+    "random_box_back",
+    "4020710281",
+    "4020710291",
+    "4020710301",
+    "4020710311",
+    "4020710321"
+  ],
+  "scopes": {
+    "new_bundles_not_in_bundle_scan": {
+      "bundles_in_scope": 20,
+      "bundles_missing": 0,
+      "bundles_scanned": 20,
+      "atlases": 2,
+      "atlas_sprites": 12015,
+      "standalone_sprites": 16834,
+      "errors": 0
+    },
+    "old_atlas_inventory": {
+      "bundles_in_scope": 34,
+      "bundles_missing": 0,
+      "bundles_scanned": 34,
+      "atlases": 34,
+      "atlas_sprites": 3821,
+      "standalone_sprites": 0,
+      "errors": 0
+    },
+    "old_standalone_sprite_bundles": {
+      "bundles_in_scope": 262,
+      "bundles_missing": 3,
+      "bundles_scanned": 259,
+      "atlases": 0,
+      "atlas_sprites": 0,
+      "standalone_sprites": 5574,
+      "errors": 0
+    }
+  },
+  "total_sprites_scanned": 38244,
+  "missing_old_bundle_scan_paths": [
+    {
+      "path_under_download_root": "1d57998630781bc86e0a9dd04ae101fa/7706ccc1fa657c53a49b80f005d71e47/__data",
+      "was_old_item_atlas_path": true
+    },
+    {
+      "path_under_download_root": "381915db22237490030881c8fb462303/7591c343c6a4373a58bfc9a814a524e4/__data",
+      "was_old_item_atlas_path": false
+    },
+    {
+      "path_under_download_root": "95a07b2844e79822ed585b635b908cca/d49efb5eba748e179ddeb04aee3aa6ce/__data",
+      "was_old_item_atlas_path": false
+    },
+    {
+      "path_under_download_root": "95a07b2844e79822ed585b635b908cca/d7f683f29594b76ddea975668177ce2a/__data",
+      "was_old_item_atlas_path": false
+    },
+    {
+      "path_under_download_root": "fa0318d831494cc43005eecbf28e5b3c/470548430d78cab5da0e7785a0542a5e/__data",
+      "was_old_item_atlas_path": false
+    },
+    {
+      "path_under_download_root": "fa0318d831494cc43005eecbf28e5b3c/84bcc65a26f27dc089ea757e2876a453/__data",
+      "was_old_item_atlas_path": false
+    }
+  ],
+  "matches": [
+    {
+      "scope": "current_bundles_not_in_bundle_scan",
+      "bundle": "1d57998630781bc86e0a9dd04ae101fa/ad0ab5d18f71d7bc68bbb1da7e0462d8/__data",
+      "source_type": "SpriteAtlas:ATLAS_Icon_Item",
+      "sprite": "SPR_Icon_Consume_Random_Box_Back_ReSynthetic_Epic",
+      "tlv_keys": [
+        "UI_ICON_CONSUME_BACK_SUMMON_TICKET_4022240001"
+      ],
+      "classification": "rejected-unrelated",
+      "reason": "Box-back sprite mapped by raw TLV to Back Summon Ticket item ID(s) 4022240001, not the Andre's Chest IDs."
+    },
+    {
+      "scope": "current_bundles_not_in_bundle_scan",
+      "bundle": "1d57998630781bc86e0a9dd04ae101fa/ad0ab5d18f71d7bc68bbb1da7e0462d8/__data",
+      "source_type": "SpriteAtlas:ATLAS_Icon_Item",
+      "sprite": "SPR_Icon_Consume_Random_Box_Back_ReSynthetic_Legendary",
+      "tlv_keys": [
+        "UI_ICON_CONSUME_BACK_SUMMON_TICKET_4022250001"
+      ],
+      "classification": "rejected-unrelated",
+      "reason": "Box-back sprite mapped by raw TLV to Back Summon Ticket item ID(s) 4022250001, not the Andre's Chest IDs."
+    },
+    {
+      "scope": "current_bundles_not_in_bundle_scan",
+      "bundle": "1d57998630781bc86e0a9dd04ae101fa/ad0ab5d18f71d7bc68bbb1da7e0462d8/__data",
+      "source_type": "SpriteAtlas:ATLAS_Icon_Item",
+      "sprite": "SPR_Icon_Consume_Random_Box_Back_ReSynthetic_Mythic",
+      "tlv_keys": [
+        "UI_ICON_CONSUME_BACK_SUMMON_TICKET_4022260001"
+      ],
+      "classification": "rejected-unrelated",
+      "reason": "Box-back sprite mapped by raw TLV to Back Summon Ticket item ID(s) 4022260001, not the Andre's Chest IDs."
+    },
+    {
+      "scope": "current_bundles_not_in_bundle_scan",
+      "bundle": "1d57998630781bc86e0a9dd04ae101fa/ad0ab5d18f71d7bc68bbb1da7e0462d8/__data",
+      "source_type": "SpriteAtlas:ATLAS_Icon_Item",
+      "sprite": "SPR_Icon_Equip_Artifact_Andre",
+      "tlv_keys": [
+        "UI_ICON_EQUIP_ARTIFACT_ANDRE"
+      ],
+      "classification": "rejected-unrelated",
+      "reason": "Equipment artifact icon for the character Andre; not a chest consumable."
+    },
+    {
+      "scope": "current_bundles_not_in_bundle_scan",
+      "bundle": "1d57998630781bc86e0a9dd04ae101fa/ad0ab5d18f71d7bc68bbb1da7e0462d8/__data",
+      "source_type": "SpriteAtlas:ATLAS_Icon_Item",
+      "sprite": "SPR_Icon_Equip_Back_TreasureChest_01",
+      "tlv_keys": [
+        "UI_ICON_EQUIP_BACK_TREASURECHEST_01"
+      ],
+      "classification": "rejected-unrelated",
+      "reason": "Back-slot equipment treasure chest; not Andre's Chest."
+    },
+    {
+      "scope": "current_bundles_not_in_bundle_scan",
+      "bundle": "fa0318d831494cc43005eecbf28e5b3c/7b6e9065e9ef2bf387debe33bfb44115/__data",
+      "source_type": "Sprite",
+      "sprite": "SPR_Icon_Consume_Random_Box_Back_ReSynthetic_Epic",
+      "tlv_keys": [
+        "UI_ICON_CONSUME_BACK_SUMMON_TICKET_4022240001"
+      ],
+      "classification": "rejected-unrelated",
+      "reason": "Box-back sprite mapped by raw TLV to Back Summon Ticket item ID(s) 4022240001, not the Andre's Chest IDs."
+    },
+    {
+      "scope": "current_bundles_not_in_bundle_scan",
+      "bundle": "fa0318d831494cc43005eecbf28e5b3c/7b6e9065e9ef2bf387debe33bfb44115/__data",
+      "source_type": "Sprite",
+      "sprite": "SPR_Icon_Consume_Random_Box_Back_ReSynthetic_Legendary",
+      "tlv_keys": [
+        "UI_ICON_CONSUME_BACK_SUMMON_TICKET_4022250001"
+      ],
+      "classification": "rejected-unrelated",
+      "reason": "Box-back sprite mapped by raw TLV to Back Summon Ticket item ID(s) 4022250001, not the Andre's Chest IDs."
+    },
+    {
+      "scope": "current_bundles_not_in_bundle_scan",
+      "bundle": "fa0318d831494cc43005eecbf28e5b3c/7b6e9065e9ef2bf387debe33bfb44115/__data",
+      "source_type": "Sprite",
+      "sprite": "SPR_Icon_Consume_Random_Box_Back_ReSynthetic_Mythic",
+      "tlv_keys": [
+        "UI_ICON_CONSUME_BACK_SUMMON_TICKET_4022260001"
+      ],
+      "classification": "rejected-unrelated",
+      "reason": "Box-back sprite mapped by raw TLV to Back Summon Ticket item ID(s) 4022260001, not the Andre's Chest IDs."
+    },
+    {
+      "scope": "current_bundles_not_in_bundle_scan",
+      "bundle": "fa0318d831494cc43005eecbf28e5b3c/7b6e9065e9ef2bf387debe33bfb44115/__data",
+      "source_type": "Sprite",
+      "sprite": "SPR_Icon_Equip_Artifact_Andre",
+      "tlv_keys": [
+        "UI_ICON_EQUIP_ARTIFACT_ANDRE"
+      ],
+      "classification": "rejected-unrelated",
+      "reason": "Equipment artifact icon for the character Andre; not a chest consumable."
+    },
+    {
+      "scope": "current_bundles_not_in_bundle_scan",
+      "bundle": "fa0318d831494cc43005eecbf28e5b3c/7b6e9065e9ef2bf387debe33bfb44115/__data",
+      "source_type": "Sprite",
+      "sprite": "SPR_Icon_Equip_Back_TreasureChest_01",
+      "tlv_keys": [
+        "UI_ICON_EQUIP_BACK_TREASURECHEST_01"
+      ],
+      "classification": "rejected-unrelated",
+      "reason": "Back-slot equipment treasure chest; not Andre's Chest."
+    },
+    {
+      "scope": "current_bundles_not_in_bundle_scan",
+      "bundle": "fa0318d831494cc43005eecbf28e5b3c/7b6e9065e9ef2bf387debe33bfb44115/__data",
+      "source_type": "Sprite",
+      "sprite": "SPR_Icon_MON_Mandrelrira_Normal",
+      "tlv_keys": [
+        "UI_ICON_MON_MANDRELRIRA_NORMAL"
+      ],
+      "classification": "rejected-false-positive",
+      "reason": "Substring 'andre' occurs inside the monster name Mandrelrira."
+    },
+    {
+      "scope": "current_bundles_not_in_bundle_scan",
+      "bundle": "fa0318d831494cc43005eecbf28e5b3c/7b6e9065e9ef2bf387debe33bfb44115/__data",
+      "source_type": "Sprite",
+      "sprite": "SPR_Icon_PC_Andre_01",
+      "tlv_keys": [
+        "UI_ICON_ANDRE_01"
+      ],
+      "classification": "rejected-unrelated",
+      "reason": "Character portrait/outfit sprite for Andre; not an item icon."
+    },
+    {
+      "scope": "old_atlas_inventory",
+      "bundle": "03635d2256b1b9283bef58f2359fde9a/836c989a081980e03ce96dbfeb62e9ef/__data",
+      "source_type": "SpriteAtlas:ATLAS_Icon_Monster",
+      "sprite": "SPR_Icon_MON_Mandrelrira_Normal",
+      "tlv_keys": [
+        "UI_ICON_MON_MANDRELRIRA_NORMAL"
+      ],
+      "classification": "rejected-false-positive",
+      "reason": "Substring 'andre' occurs inside the monster name Mandrelrira."
+    },
+    {
+      "scope": "old_atlas_inventory",
+      "bundle": "87fa2343f6e1ec23a56e639ab7a4a523/547f8d76b651cf101fe168d8736a7857/__data",
+      "source_type": "SpriteAtlas:ATLAS_Icon_Character",
+      "sprite": "SPR_Icon_PC_Andre_01",
+      "tlv_keys": [
+        "UI_ICON_ANDRE_01"
+      ],
+      "classification": "rejected-unrelated",
+      "reason": "Character portrait/outfit sprite for Andre; not an item icon."
+    },
+    {
+      "scope": "old_standalone_sprite_bundles",
+      "bundle": "3247014fe28c8154cf7d0a341e4fb931/bb1c870a3ba01de1c5b1720da7cc53c7/__data",
+      "source_type": "Sprite",
+      "sprite": "IMG_Portrait_WPN_Staff_PsycheStaff_Etc_PsycheMirror",
+      "tlv_keys": [],
+      "classification": "rejected-false-positive",
+      "reason": "Substring 'chest' occurs inside PsycheStaff."
+    },
+    {
+      "scope": "old_standalone_sprite_bundles",
+      "bundle": "92d3c32943986031b7cf49baa5288648/f21cbb7fb5a6516b35bbe0a907e17115/__data",
+      "source_type": "Sprite",
+      "sprite": "IMG_Portrait_CLO_Andre_Basic",
+      "tlv_keys": [],
+      "classification": "rejected-unrelated",
+      "reason": "Character portrait/outfit sprite for Andre; not an item icon."
+    },
+    {
+      "scope": "old_standalone_sprite_bundles",
+      "bundle": "92d3c32943986031b7cf49baa5288648/f21cbb7fb5a6516b35bbe0a907e17115/__data",
+      "source_type": "Sprite",
+      "sprite": "IMG_Portrait_CLO_Andre_GorgeousSuit",
+      "tlv_keys": [],
+      "classification": "rejected-unrelated",
+      "reason": "Character portrait/outfit sprite for Andre; not an item icon."
+    },
+    {
+      "scope": "old_standalone_sprite_bundles",
+      "bundle": "92d3c32943986031b7cf49baa5288648/f21cbb7fb5a6516b35bbe0a907e17115/__data",
+      "source_type": "Sprite",
+      "sprite": "IMG_Portrait_PC_Andre_01",
+      "tlv_keys": [],
+      "classification": "rejected-unrelated",
+      "reason": "Character portrait/outfit sprite for Andre; not an item icon."
+    }
+  ],
+  "missing_item_sprite_matches": [],
+  "candidate_matches_rejected": 18,
+  "unclassified_matches": [],
+  "errors": [],
+  "conclusion": "No local Sprite or SpriteAtlas entry maps to the five Andre's Chest item IDs 4020710281/4020710291/4020710301/4020710311/4020710321. All broad name-pattern matches are rejected as character/equipment icons, Back Summon Ticket box-back sprites, or substring false positives."
+}

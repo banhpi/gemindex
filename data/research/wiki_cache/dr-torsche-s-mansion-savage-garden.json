@@ -1,0 +1,762 @@
+{
+  "id": "w36",
+  "name": "Dr. Torsche's Mansion, Savage Garden",
+  "kind": "dungeon",
+  "area": "",
+  "slug": "dr-torsche-s-mansion-savage-garden",
+  "level_range": "73 ~ LV.75",
+  "region": "City of Auch",
+  "zone_images": [
+    "/img/mapzones/torschefield_01.webp"
+  ],
+  "art": "/img/maps/torschefield_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Gehcos_Normal.webp",
+      "grade": "Normal",
+      "level": 73,
+      "internal_name": "MONSTER_NAME_210"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_HauntedCandle_Normal.webp",
+      "grade": "Normal",
+      "level": 74,
+      "internal_name": "MONSTER_NAME_211"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_WildDog_Normal.webp",
+      "grade": "Elite",
+      "level": 75,
+      "internal_name": "MONSTER_NAME_212"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Recluse_Normal.webp",
+      "grade": "Normal",
+      "level": 75,
+      "internal_name": "MONSTER_NAME_213"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Gehcos_Normal.webp",
+      "grade": "Elite",
+      "level": 74,
+      "internal_name": "MONSTER_NAME_214"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_HauntedCandle_Normal.webp",
+      "grade": "Elite",
+      "level": 75,
+      "internal_name": "MONSTER_NAME_215"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Mansion of Dr. Torsche, Savage Garden Zone A",
+      "level_range": "73 ~ 74",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_206",
+          "name": "Elite Smashshipper",
+          "image": "/img/monsters/SPR_Icon_MON_RogueSlashAgent_Normal.webp",
+          "level": 73,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010420004",
+            "4051820001",
+            "4010830001",
+            "4010210013",
+            "4010310006",
+            "4010230014",
+            "4010620013",
+            "4010820015",
+            "4010670005",
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070120002",
+            "4070130003",
+            "4021220001",
+            "4021230001",
+            "4070111003",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_210",
+          "name": "Gehcos",
+          "image": "/img/monsters/SPR_Icon_MON_Gehcos_Normal.webp",
+          "level": 73,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010110007",
+            "4010110014",
+            "4010220014",
+            "4010320004",
+            "4010830012",
+            "4010820012",
+            "4010570005",
+            "4050710001",
+            "4050210001",
+            "4050410001",
+            "4070140006",
+            "4070111001",
+            "4051810001",
+            "4020110003",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_211",
+          "name": "Haunted Candle",
+          "image": "/img/monsters/SPR_Icon_MON_HauntedCandle_Normal.webp",
+          "level": 74,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010110007",
+            "4010110014",
+            "4010220014",
+            "4010320004",
+            "4010830012",
+            "4010820012",
+            "4010570005",
+            "4050710001",
+            "4050210001",
+            "4050410001",
+            "4070140006",
+            "4070111001",
+            "4051810001",
+            "4020110003",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mansion of Dr. Torsche, Savage Garden Zone B",
+      "level_range": "73 ~ 75",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_206",
+          "name": "Elite Smashshipper",
+          "image": "/img/monsters/SPR_Icon_MON_RogueSlashAgent_Normal.webp",
+          "level": 73,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010420004",
+            "4051820001",
+            "4010830001",
+            "4010210013",
+            "4010310006",
+            "4010230014",
+            "4010620013",
+            "4010820015",
+            "4010670005",
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070120002",
+            "4070130003",
+            "4021220001",
+            "4021230001",
+            "4070111003",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_212",
+          "name": "Wild Dog",
+          "image": "/img/monsters/SPR_Icon_MON_WildDog_Normal.webp",
+          "level": 75,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010110007",
+            "4010110014",
+            "4010220014",
+            "4010320004",
+            "4010830012",
+            "4010820012",
+            "4010570005",
+            "4050710001",
+            "4050210001",
+            "4050410001",
+            "4070140006",
+            "4070111001",
+            "4051810001",
+            "4020110003",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_213",
+          "name": "Hermit",
+          "image": "/img/monsters/SPR_Icon_MON_Recluse_Normal.webp",
+          "level": 75,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4010210005",
+            "4070131002",
+            "4070140014",
+            "4010140004",
+            "4010120015",
+            "4010710012",
+            "4010810011",
+            "4010210011",
+            "4010520013",
+            "4010620009",
+            "4010620015",
+            "4051410001",
+            "4070111001",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mansion of Dr. Torsche, Savage Garden Zone C",
+      "level_range": "74 ~ 75",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_214",
+          "name": "Elite Gehcos",
+          "image": "/img/monsters/SPR_Icon_MON_Gehcos_Normal.webp",
+          "level": 74,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4010210005",
+            "4070131002",
+            "4070140014",
+            "4010140004",
+            "4010120015",
+            "4010710012",
+            "4010810011",
+            "4010210011",
+            "4010520013",
+            "4010620009",
+            "4010620015",
+            "4051410001",
+            "4070111001",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_216",
+          "name": "Walter",
+          "image": "/img/monsters/SPR_Icon_MON_Walter_Normal.webp",
+          "level": 74,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010420004",
+            "4051820001",
+            "4010140004",
+            "4010130009",
+            "4010310007",
+            "4010420016",
+            "4010730005",
+            "4010910009",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4070140004",
+            "4021230001",
+            "4070210211",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_215",
+          "name": "Elite Haunted Candle",
+          "image": "/img/monsters/SPR_Icon_MON_HauntedCandle_Normal.webp",
+          "level": 75,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010140004",
+            "4010120015",
+            "4010710012",
+            "4010810011",
+            "4010210005",
+            "4010210011",
+            "4010520013",
+            "4010620009",
+            "4010620015",
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070140014",
+            "4051410001",
+            "4070131002",
+            "4070111001",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [],
+  "drops": [
+    {
+      "item_id": "4070140014",
+      "item_name": "Orb of Psychokinesis Piece",
+      "image": "/img/items/4070140014.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone B, Savage Garden Zone C, Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010670005",
+      "item_name": "Rampaging Illusion",
+      "image": "/img/items/4010670005.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010570005",
+      "item_name": "Violent Illusion",
+      "image": "/img/items/4010570005.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140006",
+      "item_name": "Idge Accessory Blueprint Piece",
+      "image": "/img/items/4070140006.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010140004",
+      "item_name": "Experimental Lute",
+      "image": "/img/items/4010140004.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140004",
+      "item_name": "Idge Weapon Blueprint Piece",
+      "image": "/img/items/4070140004.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070131002",
+      "item_name": "Stance Book Piece",
+      "image": "/img/items/4070131002.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone B, Savage Garden Zone C, Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010830001",
+      "item_name": "Shabby Bounty Hunter Ring",
+      "image": "/img/items/4010830001.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010230014",
+      "item_name": "White Croma Coat",
+      "image": "/img/items/4010230014.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130003",
+      "item_name": "Shiny Verdant Shard",
+      "image": "/img/items/4070130003.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4021230001",
+      "item_name": "Expert EXP Card",
+      "image": "/img/items/4021230001.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010830012",
+      "item_name": "Violet’s Cut Ring",
+      "image": "/img/items/4010830012.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010130009",
+      "item_name": "Renaissance Lute",
+      "image": "/img/items/4010130009.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730005",
+      "item_name": "Shabby Bounty Hunter Necklace",
+      "image": "/img/items/4010730005.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010420004",
+      "item_name": "Hard-leather Gloves",
+      "image": "/img/items/4010420004.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Savage Garden Zone B, Savage Garden Zone C, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4051820001",
+      "item_name": "Shiny Lupino's Egg",
+      "image": "/img/items/4051820001.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Savage Garden Zone B, Savage Garden Zone C, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620013",
+      "item_name": "Pioneer Magic Earring",
+      "image": "/img/items/4010620013.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820015",
+      "item_name": "Experimental Magic Ring",
+      "image": "/img/items/4010820015.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120002",
+      "item_name": "Satin",
+      "image": "/img/items/4070120002.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4021220001",
+      "item_name": "Squire EXP Card",
+      "image": "/img/items/4021220001.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220014",
+      "item_name": "Elite Long Coat",
+      "image": "/img/items/4010220014.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320004",
+      "item_name": "Simple Belt of Nomadic Merchant",
+      "image": "/img/items/4010320004.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820012",
+      "item_name": "Chosen Ring of Nomadic Merchant",
+      "image": "/img/items/4010820012.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010120015",
+      "item_name": "Orb of Fighting Spirit",
+      "image": "/img/items/4010120015.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520013",
+      "item_name": "Pioneer Support Magic Boots",
+      "image": "/img/items/4010520013.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620009",
+      "item_name": "Beginner Course Complete Earring",
+      "image": "/img/items/4010620009.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620015",
+      "item_name": "Victoria Earring",
+      "image": "/img/items/4010620015.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420016",
+      "item_name": "Elite Hard Gloves",
+      "image": "/img/items/4010420016.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010910009",
+      "item_name": "Sapphire Hairpin",
+      "image": "/img/items/4010910009.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120001",
+      "item_name": "Etretanium",
+      "image": "/img/items/4070120001.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120003",
+      "item_name": "Ingot",
+      "image": "/img/items/4070120003.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070110010",
+      "item_name": "Refined Talt",
+      "image": "/img/items/4070110010.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone B, Savage Garden Zone C, Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110011",
+      "item_name": "Refined Wood",
+      "image": "/img/items/4070110011.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone B, Savage Garden Zone C, Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110012",
+      "item_name": "Refined Gemstone",
+      "image": "/img/items/4070110012.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone B, Savage Garden Zone C, Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210005",
+      "item_name": "Light Leather Tunic",
+      "image": "/img/items/4010210005.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone B, Savage Garden Zone C, Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210013",
+      "item_name": "Shabby Leather Armor",
+      "image": "/img/items/4010210013.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310006",
+      "item_name": "Practice Belt",
+      "image": "/img/items/4010310006.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111003",
+      "item_name": "Red Fluorite",
+      "image": "/img/items/4070111003.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110003",
+      "item_name": "Large HP Potion",
+      "image": "/img/items/4020110003.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050310001",
+      "item_name": "Shiny Armor Enhance Stone",
+      "image": "/img/items/4050310001.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110007",
+      "item_name": "Light Crossbow",
+      "image": "/img/items/4010110007.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010110014",
+      "item_name": "Low-end Drum",
+      "image": "/img/items/4010110014.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070111001",
+      "item_name": "Hatching Catalyst",
+      "image": "/img/items/4070111001.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051810001",
+      "item_name": "Lupino's Egg",
+      "image": "/img/items/4051810001.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone A, Mansion of Dr. Torsche, Savage Garden Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710012",
+      "item_name": "Diamond Necklace",
+      "image": "/img/items/4010710012.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810011",
+      "item_name": "Circular Silver Ring",
+      "image": "/img/items/4010810011.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210011",
+      "item_name": "Low-end Metal Armor",
+      "image": "/img/items/4010210011.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410001",
+      "item_name": "Combat Book",
+      "image": "/img/items/4051410001.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone B, Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310007",
+      "item_name": "Legion Belt",
+      "image": "/img/items/4010310007.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070210211",
+      "item_name": "Silver Bar",
+      "image": "/img/items/4070210211.webp",
+      "zones": "Mansion of Dr. Torsche, Savage Garden Zone C",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/dr-torsche-s-mansion-savage-garden/",
+  "fetched_at": "2026-12-21T23:35:30.640075+00:00",
+  "world_key": "WORLD_TORSCHEFIELD_01",
+  "fetch_status": "ok"
+}

@@ -1,0 +1,737 @@
+{
+  "id": "w35",
+  "name": "El Tejado Verde",
+  "kind": "field",
+  "area": "",
+  "slug": "el-tejado-verde",
+  "level_range": "79 ~ LV.81",
+  "region": "City of Auch",
+  "zone_images": [
+    "/img/mapzones/auchbattle3_01.webp"
+  ],
+  "art": "/img/maps/auchbattle3_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_SkeletonLightning_Normal.webp",
+      "grade": "Normal",
+      "level": 79,
+      "internal_name": "MONSTER_NAME_199"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_ZebraEaterLightning_Normal.webp",
+      "grade": "Normal",
+      "level": 79,
+      "internal_name": "MONSTER_NAME_200"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_GaviDiGaviLightning_Normal.webp",
+      "grade": "Normal",
+      "level": 80,
+      "internal_name": "MONSTER_NAME_201"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_DoggyPanzer_Normal.webp",
+      "grade": "Normal",
+      "level": 80,
+      "internal_name": "MONSTER_NAME_202"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_DoggyBomber_Normal.webp",
+      "grade": "Normal",
+      "level": 81,
+      "internal_name": "MONSTER_NAME_203"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_HoundFire_Normal.webp",
+      "grade": "Normal",
+      "level": 81,
+      "internal_name": "MONSTER_NAME_204"
+    }
+  ],
+  "zones": [
+    {
+      "name": "El Tejado Verde Zone A",
+      "level_range": "79 ~ 79",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_199",
+          "name": "Lightning Skeleton",
+          "image": "/img/monsters/SPR_Icon_MON_SkeletonLightning_Normal.webp",
+          "level": 79,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010810004",
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070131002",
+            "4010840002",
+            "4010810008",
+            "4010520002",
+            "4010520011",
+            "4010730002",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4050710001",
+            "4050410001",
+            "4070120016",
+            "4051410001",
+            "4020110003",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_200",
+          "name": "Lightning Zebra Eater",
+          "image": "/img/monsters/SPR_Icon_MON_ZebraEaterLightning_Normal.webp",
+          "level": 79,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010850001",
+            "4020110003",
+            "4010810008",
+            "4010520004",
+            "4010520011",
+            "4010730002",
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4050710001",
+            "4050410001",
+            "4070120016",
+            "4051410001",
+            "4070131002",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_3",
+          "name": "Tiger Hornet",
+          "image": "/img/monsters/SPR_Icon_MON_TigerHornet_Normal.webp",
+          "level": 79,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140012",
+            "4051820001",
+            "4010910006",
+            "4010830002",
+            "4010140015",
+            "4010310005",
+            "4010310008",
+            "4010320011",
+            "4010420011",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4070130004",
+            "4070140006",
+            "4051830001",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "El Tejado Verde Zone B",
+      "level_range": "79 ~ 80",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_3",
+          "name": "Tiger Hornet",
+          "image": "/img/monsters/SPR_Icon_MON_TigerHornet_Normal.webp",
+          "level": 79,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140012",
+            "4051820001",
+            "4010910006",
+            "4010830002",
+            "4010140015",
+            "4010310005",
+            "4010310008",
+            "4010320011",
+            "4010420011",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4070130004",
+            "4070140006",
+            "4051830001",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_201",
+          "name": "Gabi di Light",
+          "image": "/img/monsters/SPR_Icon_MON_GaviDiGaviLightning_Normal.webp",
+          "level": 80,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010820004",
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070140013",
+            "4010910006",
+            "4010820009",
+            "4010740001",
+            "4010470005",
+            "4010130001",
+            "4010130008",
+            "4010210002",
+            "4010210007",
+            "4070130003",
+            "4070140004",
+            "4051810001",
+            "4051840001",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_202",
+          "name": "Doggy Panzer",
+          "image": "/img/monsters/SPR_Icon_MON_DoggyPanzer_Normal.webp",
+          "level": 80,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010910006",
+            "4010820004",
+            "4010820009",
+            "4010840001",
+            "4010470005",
+            "4010130001",
+            "4010130008",
+            "4010210002",
+            "4010210007",
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070130003",
+            "4070140013",
+            "4070140004",
+            "4051810001",
+            "4051840001",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "El Tejado Verde Zone C",
+      "level_range": "80 ~ 81",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_133",
+          "name": "Elite Pirate Bandelier",
+          "image": "/img/monsters/SPR_Icon_MON_Bandelier_Normal.webp",
+          "level": 80,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010910006",
+            "4010830002",
+            "4010140015",
+            "4010310005",
+            "4010310008",
+            "4010320011",
+            "4010420011",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4070130004",
+            "4070140012",
+            "4070140006",
+            "4051820001",
+            "4051830001",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_203",
+          "name": "Doggy Bomber",
+          "image": "/img/monsters/SPR_Icon_MON_DoggyBomber_Normal.webp",
+          "level": 81,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010820004",
+            "4070110010",
+            "4070110011",
+            "4070110012",
+            "4070140013",
+            "4010910006",
+            "4010820009",
+            "4010840004",
+            "4010470005",
+            "4010130001",
+            "4010130008",
+            "4010210002",
+            "4010210007",
+            "4070130003",
+            "4070140004",
+            "4051810001",
+            "4051840001",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_204",
+          "name": "Demonische",
+          "image": "/img/monsters/SPR_Icon_MON_HoundFire_Normal.webp",
+          "level": 81,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140012",
+            "4051820001",
+            "4010910006",
+            "4010830002",
+            "4010140015",
+            "4010310005",
+            "4010310008",
+            "4010320011",
+            "4010420011",
+            "4070120001",
+            "4070120002",
+            "4070120003",
+            "4070130004",
+            "4070140006",
+            "4051830001",
+            "4020110003",
+            "4050410001",
+            "4050310001",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4070110004",
+            "4070110005",
+            "4070110006"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [],
+  "drops": [
+    {
+      "item_id": "4010850001",
+      "item_name": "Oscuras' Absolute Ring",
+      "image": "/img/items/4010850001.webp",
+      "zones": "El Tejado Verde Zone A",
+      "rarity": "legendary"
+    },
+    {
+      "item_id": "4070140012",
+      "item_name": "Orb of Ice Piece",
+      "image": "/img/items/4070140012.webp",
+      "zones": "El Tejado Verde Zone C, El Tejado Verde Zone A, El Tejado Verde Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140013",
+      "item_name": "Orb of Lightning Piece",
+      "image": "/img/items/4070140013.webp",
+      "zones": "El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010840002",
+      "item_name": "Ancient Martial God’s Ring",
+      "image": "/img/items/4010840002.webp",
+      "zones": "El Tejado Verde Zone A",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010140015",
+      "item_name": "Call of Chaos",
+      "image": "/img/items/4010140015.webp",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140006",
+      "item_name": "Idge Accessory Blueprint Piece",
+      "image": "/img/items/4070140006.webp",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010740001",
+      "item_name": "Bellator Necklace",
+      "image": "/img/items/4010740001.webp",
+      "zones": "El Tejado Verde Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010470005",
+      "item_name": "Beautiful Illusion",
+      "image": "/img/items/4010470005.webp",
+      "zones": "El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140004",
+      "item_name": "Idge Weapon Blueprint Piece",
+      "image": "/img/items/4070140004.webp",
+      "zones": "El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4051840001",
+      "item_name": "Brilliant Lupino's Egg",
+      "image": "/img/items/4051840001.webp",
+      "zones": "El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010840001",
+      "item_name": "Shabby Evil Ring",
+      "image": "/img/items/4010840001.webp",
+      "zones": "El Tejado Verde Zone B",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010840004",
+      "item_name": "Vivace Ring",
+      "image": "/img/items/4010840004.webp",
+      "zones": "El Tejado Verde Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070131002",
+      "item_name": "Stance Book Piece",
+      "image": "/img/items/4070131002.webp",
+      "zones": "El Tejado Verde Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730002",
+      "item_name": "Violet’s Shabby Necklace",
+      "image": "/img/items/4010730002.webp",
+      "zones": "El Tejado Verde Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010830002",
+      "item_name": "Violet’s Shabby Ring",
+      "image": "/img/items/4010830002.webp",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130004",
+      "item_name": "Relic Piece",
+      "image": "/img/items/4070130004.webp",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051830001",
+      "item_name": "Gorgeous Lupino's Egg",
+      "image": "/img/items/4051830001.webp",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010130001",
+      "item_name": "Pole-axe",
+      "image": "/img/items/4010130001.webp",
+      "zones": "El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010130008",
+      "item_name": "Judge’s Staff",
+      "image": "/img/items/4010130008.webp",
+      "zones": "El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130003",
+      "item_name": "Shiny Verdant Shard",
+      "image": "/img/items/4070130003.webp",
+      "zones": "El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010820004",
+      "item_name": "Beginner Course Complete Ring",
+      "image": "/img/items/4010820004.webp",
+      "zones": "El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4051820001",
+      "item_name": "Shiny Lupino's Egg",
+      "image": "/img/items/4051820001.webp",
+      "zones": "El Tejado Verde Zone C, El Tejado Verde Zone A, El Tejado Verde Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520002",
+      "item_name": "Pioneer Leather Boots",
+      "image": "/img/items/4010520002.webp",
+      "zones": "El Tejado Verde Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520011",
+      "item_name": "Experimental Magic Boots",
+      "image": "/img/items/4010520011.webp",
+      "zones": "El Tejado Verde Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120001",
+      "item_name": "Etretanium",
+      "image": "/img/items/4070120001.webp",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120002",
+      "item_name": "Satin",
+      "image": "/img/items/4070120002.webp",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120003",
+      "item_name": "Ingot",
+      "image": "/img/items/4070120003.webp",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120016",
+      "item_name": "Chalcedony",
+      "image": "/img/items/4070120016.webp",
+      "zones": "El Tejado Verde Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520004",
+      "item_name": "Experimental Legion Boots",
+      "image": "/img/items/4010520004.webp",
+      "zones": "El Tejado Verde Zone A",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010910006",
+      "item_name": "Ruby-embellished Lace Cuffs",
+      "image": "/img/items/4010910006.webp",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320011",
+      "item_name": "Elite Magic Belt",
+      "image": "/img/items/4010320011.webp",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420011",
+      "item_name": "Elite Magic Gloves",
+      "image": "/img/items/4010420011.webp",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820009",
+      "item_name": "Elite Magic Ring",
+      "image": "/img/items/4010820009.webp",
+      "zones": "El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010810004",
+      "item_name": "Plain Ring",
+      "image": "/img/items/4010810004.webp",
+      "zones": "El Tejado Verde Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110010",
+      "item_name": "Refined Talt",
+      "image": "/img/items/4070110010.webp",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110011",
+      "item_name": "Refined Wood",
+      "image": "/img/items/4070110011.webp",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110012",
+      "item_name": "Refined Gemstone",
+      "image": "/img/items/4070110012.webp",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810008",
+      "item_name": "Gold Ring",
+      "image": "/img/items/4010810008.webp",
+      "zones": "El Tejado Verde Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "El Tejado Verde Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410001",
+      "item_name": "Combat Book",
+      "image": "/img/items/4051410001.webp",
+      "zones": "El Tejado Verde Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110003",
+      "item_name": "Large HP Potion",
+      "image": "/img/items/4020110003.webp",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050310001",
+      "item_name": "Shiny Armor Enhance Stone",
+      "image": "/img/items/4050310001.webp",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310005",
+      "item_name": "Low-end Belt",
+      "image": "/img/items/4010310005.webp",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310008",
+      "item_name": "Pioneer Support Belt",
+      "image": "/img/items/4010310008.webp",
+      "zones": "El Tejado Verde Zone A, El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210002",
+      "item_name": "Practice Leather Armor",
+      "image": "/img/items/4010210002.webp",
+      "zones": "El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210007",
+      "item_name": "Novice Leather Clothes",
+      "image": "/img/items/4010210007.webp",
+      "zones": "El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051810001",
+      "item_name": "Lupino's Egg",
+      "image": "/img/items/4051810001.webp",
+      "zones": "El Tejado Verde Zone B, El Tejado Verde Zone C",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/el-tejado-verde/",
+  "fetched_at": "2026-12-21T23:35:29.779565+00:00",
+  "world_key": "WORLD_AUCHBATTLE3_01",
+  "fetch_status": "ok"
+}

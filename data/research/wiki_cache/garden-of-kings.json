@@ -1,0 +1,922 @@
+{
+  "id": "w11",
+  "name": "Garden of Kings",
+  "kind": "field",
+  "area": "",
+  "slug": "garden-of-kings",
+  "level_range": "29 ~ LV.32",
+  "region": "Cite de Reboldoeux",
+  "zone_images": [
+    "/img/mapzones/tetrabattle2_01.webp"
+  ],
+  "art": "/img/maps/tetrabattle2_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Comodo_Normal.webp",
+      "grade": "Normal",
+      "level": 29,
+      "internal_name": "MONSTER_NAME_83"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Bear_Normal.webp",
+      "grade": "Normal",
+      "level": 29,
+      "internal_name": "MONSTER_NAME_85"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Buffalo_Normal.webp",
+      "grade": "Normal",
+      "level": 30,
+      "internal_name": "MONSTER_NAME_69"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_LazimLam_Normal.webp",
+      "grade": "Normal",
+      "level": 30,
+      "internal_name": "MONSTER_NAME_71"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Skeleton_Normal.webp",
+      "grade": "Normal",
+      "level": 30,
+      "internal_name": "MONSTER_NAME_79"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Buffalo_Normal.webp",
+      "grade": "Elite",
+      "level": 31,
+      "internal_name": "MONSTER_NAME_70"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Skeleton_Normal.webp",
+      "grade": "Elite",
+      "level": 32,
+      "internal_name": "MONSTER_NAME_80"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_LazimLam_Normal.webp",
+      "grade": "Elite",
+      "level": 32,
+      "internal_name": "MONSTER_NAME_72"
+    }
+  ],
+  "zones": [
+    {
+      "name": "Garden of Kings Zone A",
+      "level_range": "29 ~ 29",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_4",
+          "name": "Sabre Boar",
+          "image": "/img/monsters/SPR_Icon_MON_SaberBoar_Elite.webp",
+          "level": 29,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140013",
+            "4010310006",
+            "4010220007",
+            "4010720006",
+            "4010230007",
+            "4010640001",
+            "4050710001",
+            "4050210001",
+            "4070110004",
+            "4070110006",
+            "4070120003",
+            "4051830001",
+            "4020110002",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_83",
+          "name": "Little Komodo",
+          "image": "/img/monsters/SPR_Icon_MON_Comodo_Normal.webp",
+          "level": 29,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140012",
+            "4010310006",
+            "4010510006",
+            "4010810006",
+            "4010610003",
+            "4010320006",
+            "4010820006",
+            "4010240002",
+            "4050410001",
+            "4070110005",
+            "4070110006",
+            "4070120002",
+            "4070130004",
+            "4070140006",
+            "4051410002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_85",
+          "name": "Little Bear",
+          "image": "/img/monsters/SPR_Icon_MON_Bear_Normal.webp",
+          "level": 29,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110011",
+            "4010120006",
+            "4010810006",
+            "4010710005",
+            "4010620006",
+            "4010330007",
+            "4010630006",
+            "4010830006",
+            "4010140012",
+            "4050410001",
+            "4070110005",
+            "4070110006",
+            "4070120001",
+            "4070140005",
+            "4021220001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Garden of Kings Zone B",
+      "level_range": "29 ~ 30",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_4",
+          "name": "Sabre Boar",
+          "image": "/img/monsters/SPR_Icon_MON_SaberBoar_Elite.webp",
+          "level": 29,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140013",
+            "4010310006",
+            "4010220007",
+            "4010720006",
+            "4010230007",
+            "4010640001",
+            "4050710001",
+            "4050210001",
+            "4070110004",
+            "4070110006",
+            "4070120003",
+            "4051830001",
+            "4020110002",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_69",
+          "name": "Brown Buffalo",
+          "image": "/img/monsters/SPR_Icon_MON_Buffalo_Normal.webp",
+          "level": 30,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010310003",
+            "4070110012",
+            "4010210006",
+            "4010610006",
+            "4010520006",
+            "4010430007",
+            "4010240002",
+            "4050710001",
+            "4050410001",
+            "4070110004",
+            "4070110005",
+            "4070120001",
+            "4070130003",
+            "4051410001",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_71",
+          "name": "Rajim Lam",
+          "image": "/img/monsters/SPR_Icon_MON_LazimLam_Normal.webp",
+          "level": 30,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010120006",
+            "4010610006",
+            "4010420007",
+            "4010130008",
+            "4010530007",
+            "4010240002",
+            "4050710001",
+            "4050210001",
+            "4070110004",
+            "4070110005",
+            "4070120016",
+            "4051810001",
+            "4051410001",
+            "4020110002"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Garden of Kings Zone C",
+      "level_range": "29 ~ 31",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_4",
+          "name": "Sabre Boar",
+          "image": "/img/monsters/SPR_Icon_MON_SaberBoar_Elite.webp",
+          "level": 29,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140013",
+            "4010310006",
+            "4010220007",
+            "4010720006",
+            "4010230007",
+            "4010640001",
+            "4050710001",
+            "4050210001",
+            "4070110004",
+            "4070110006",
+            "4070120003",
+            "4051830001",
+            "4020110002",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_79",
+          "name": "Skeleton",
+          "image": "/img/monsters/SPR_Icon_MON_Skeleton_Normal.webp",
+          "level": 30,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010510003",
+            "4070110011",
+            "4010410006",
+            "4010910003",
+            "4010220007",
+            "4010130008",
+            "4010730006",
+            "4010640001",
+            "4070110005",
+            "4070110006",
+            "4070120002",
+            "4070130004",
+            "4051810001",
+            "4021220001",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_70",
+          "name": "Elite Brown Buffalo",
+          "image": "/img/monsters/SPR_Icon_MON_Buffalo_Normal.webp",
+          "level": 31,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070110012",
+            "4051820001",
+            "4010120006",
+            "4010710002",
+            "4010520006",
+            "4010330007",
+            "4010240002",
+            "4050710001",
+            "4050210001",
+            "4050410001",
+            "4070110004",
+            "4070110005",
+            "4021220001",
+            "4020110002"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Garden of Kings Zone D",
+      "level_range": "30 ~ 31",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_28",
+          "name": "Red Fur Wolf",
+          "image": "/img/monsters/SPR_Icon_MON_WolfCrimson_Normal.webp",
+          "level": 30,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070110010",
+            "4070140014",
+            "4010510006",
+            "4010320006",
+            "4010720006",
+            "4010230007",
+            "4010830006",
+            "4010840001",
+            "4050710001",
+            "4070110004",
+            "4070110006",
+            "4070120016",
+            "4021220001",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_71",
+          "name": "Rajim Lam",
+          "image": "/img/monsters/SPR_Icon_MON_LazimLam_Normal.webp",
+          "level": 30,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4010120006",
+            "4010610006",
+            "4010420007",
+            "4010130008",
+            "4010530007",
+            "4010240002",
+            "4050710001",
+            "4050210001",
+            "4070110004",
+            "4070110005",
+            "4070120016",
+            "4051810001",
+            "4051410001",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_70",
+          "name": "Elite Brown Buffalo",
+          "image": "/img/monsters/SPR_Icon_MON_Buffalo_Normal.webp",
+          "level": 31,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070110012",
+            "4051820001",
+            "4010120006",
+            "4010710002",
+            "4010520006",
+            "4010330007",
+            "4010240002",
+            "4050710001",
+            "4050210001",
+            "4050410001",
+            "4070110004",
+            "4070110005",
+            "4021220001",
+            "4020110002"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Garden of Kings Zone E",
+      "level_range": "30 ~ 32",
+      "monsters": [
+        {
+          "internal_name": "MONSTER_NAME_28",
+          "name": "Red Fur Wolf",
+          "image": "/img/monsters/SPR_Icon_MON_WolfCrimson_Normal.webp",
+          "level": 30,
+          "grade": "Normal",
+          "type": "normal",
+          "drops": [
+            "4070140014",
+            "4010510006",
+            "4010320006",
+            "4010720006",
+            "4010230007",
+            "4010830006",
+            "4010840001",
+            "4050710001",
+            "4070110004",
+            "4070110006",
+            "4070110010",
+            "4070120016",
+            "4021220001",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_72",
+          "name": "Elite Rajim Lam",
+          "image": "/img/monsters/SPR_Icon_MON_LazimLam_Normal.webp",
+          "level": 32,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4010410004",
+            "4010710003",
+            "4010120006",
+            "4010410006",
+            "4010420007",
+            "4010620006",
+            "4010140001",
+            "4010840001",
+            "4050410001",
+            "4070110005",
+            "4070110006",
+            "4070130003",
+            "4070140004",
+            "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+            "4020110002"
+          ]
+        },
+        {
+          "internal_name": "MONSTER_NAME_80",
+          "name": "Elite Skeleton",
+          "image": "/img/monsters/SPR_Icon_MON_Skeleton_Normal.webp",
+          "level": 32,
+          "grade": "Elite",
+          "type": "elite",
+          "drops": [
+            "4070110010",
+            "4070140011",
+            "4051820001",
+            "4010210006",
+            "4010910003",
+            "4010820006",
+            "4010730006",
+            "4010640001",
+            "4050210001",
+            "4070110004",
+            "4070110006",
+            "4070120003",
+            "4051410002",
+            "4020110002"
+          ]
+        }
+      ]
+    }
+  ],
+  "bosses": [],
+  "drops": [
+    {
+      "item_id": "4070140011",
+      "item_name": "Orb of Fire Piece",
+      "image": "/img/items/4070140011.webp",
+      "zones": "Garden of Kings Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140012",
+      "item_name": "Orb of Ice Piece",
+      "image": "/img/items/4070140012.webp",
+      "zones": "Garden of Kings Zone A",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140013",
+      "item_name": "Orb of Lightning Piece",
+      "image": "/img/items/4070140013.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone B, Garden of Kings Zone C",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140014",
+      "item_name": "Orb of Psychokinesis Piece",
+      "image": "/img/items/4070140014.webp",
+      "zones": "Garden of Kings Zone D, Garden of Kings Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010640001",
+      "item_name": "Crescendo Earring",
+      "image": "/img/items/4010640001.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone B, Garden of Kings Zone C, Garden of Kings Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010240002",
+      "item_name": "Di Pericolo Plate",
+      "image": "/img/items/4010240002.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone B, Garden of Kings Zone C, Garden of Kings Zone D",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140006",
+      "item_name": "Idge Accessory Blueprint Piece",
+      "image": "/img/items/4070140006.webp",
+      "zones": "Garden of Kings Zone A",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010140012",
+      "item_name": "Crime Shotgun",
+      "image": "/img/items/4010140012.webp",
+      "zones": "Garden of Kings Zone A",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140005",
+      "item_name": "Idge Armor Blueprint Piece",
+      "image": "/img/items/4070140005.webp",
+      "zones": "Garden of Kings Zone A",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010840001",
+      "item_name": "Shabby Evil Ring",
+      "image": "/img/items/4010840001.webp",
+      "zones": "Garden of Kings Zone D, Garden of Kings Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010140001",
+      "item_name": "Kobolt Bone Sabre",
+      "image": "/img/items/4010140001.webp",
+      "zones": "Garden of Kings Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4070140004",
+      "item_name": "Idge Weapon Blueprint Piece",
+      "image": "/img/items/4070140004.webp",
+      "zones": "Garden of Kings Zone E",
+      "rarity": "epic"
+    },
+    {
+      "item_id": "4010230007",
+      "item_name": "Le Scarce Plate",
+      "image": "/img/items/4010230007.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone B, Garden of Kings Zone C, Garden of Kings Zone D, Garden of Kings Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051830001",
+      "item_name": "Gorgeous Lupino's Egg",
+      "image": "/img/items/4051830001.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone B, Garden of Kings Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130004",
+      "item_name": "Relic Piece",
+      "image": "/img/items/4070130004.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone C",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010330007",
+      "item_name": "Bounty Hunter Belt",
+      "image": "/img/items/4010330007.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone C, Garden of Kings Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010630006",
+      "item_name": "Shadow of Abyss",
+      "image": "/img/items/4010630006.webp",
+      "zones": "Garden of Kings Zone A",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010830006",
+      "item_name": "Violet's Ring",
+      "image": "/img/items/4010830006.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone D, Garden of Kings Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010430007",
+      "item_name": "Ifrit Gloves",
+      "image": "/img/items/4010430007.webp",
+      "zones": "Garden of Kings Zone B",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4070130003",
+      "item_name": "Shiny Verdant Shard",
+      "image": "/img/items/4070130003.webp",
+      "zones": "Garden of Kings Zone B, Garden of Kings Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010130008",
+      "item_name": "Judge’s Staff",
+      "image": "/img/items/4010130008.webp",
+      "zones": "Garden of Kings Zone B, Garden of Kings Zone C, Garden of Kings Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010530007",
+      "item_name": "Divine Leather Boots",
+      "image": "/img/items/4010530007.webp",
+      "zones": "Garden of Kings Zone B, Garden of Kings Zone D",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010910003",
+      "item_name": "Glass Brooch",
+      "image": "/img/items/4010910003.webp",
+      "zones": "Garden of Kings Zone C, Garden of Kings Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4010730006",
+      "item_name": "Hope of Desapio",
+      "image": "/img/items/4010730006.webp",
+      "zones": "Garden of Kings Zone C, Garden of Kings Zone E",
+      "rarity": "rare"
+    },
+    {
+      "item_id": "4051820001",
+      "item_name": "Shiny Lupino's Egg",
+      "image": "/img/items/4051820001.webp",
+      "zones": "Garden of Kings Zone C, Garden of Kings Zone D, Garden of Kings Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010220007",
+      "item_name": "Pioneer Scale Armor",
+      "image": "/img/items/4010220007.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone B, Garden of Kings Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010720006",
+      "item_name": "Victoria Necklace",
+      "image": "/img/items/4010720006.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone B, Garden of Kings Zone C, Garden of Kings Zone D, Garden of Kings Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120003",
+      "item_name": "Ingot",
+      "image": "/img/items/4070120003.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone B, Garden of Kings Zone C, Garden of Kings Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010320006",
+      "item_name": "Elite Hard Belt",
+      "image": "/img/items/4010320006.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone D, Garden of Kings Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010820006",
+      "item_name": "Refined Crystal Ring",
+      "image": "/img/items/4010820006.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120002",
+      "item_name": "Satin",
+      "image": "/img/items/4070120002.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone C",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010120006",
+      "item_name": "Broadsword",
+      "image": "/img/items/4010120006.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone B, Garden of Kings Zone C, Garden of Kings Zone D, Garden of Kings Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010620006",
+      "item_name": "Light Breeze Earrings of Nomadic Merchant",
+      "image": "/img/items/4010620006.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120001",
+      "item_name": "Etretanium",
+      "image": "/img/items/4070120001.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone B",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4021220001",
+      "item_name": "Squire EXP Card",
+      "image": "/img/items/4021220001.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone C, Garden of Kings Zone D, Garden of Kings Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010520006",
+      "item_name": "Armonia Boots",
+      "image": "/img/items/4010520006.webp",
+      "zones": "Garden of Kings Zone B, Garden of Kings Zone C, Garden of Kings Zone D",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010420007",
+      "item_name": "Beginner Course Complete Gloves",
+      "image": "/img/items/4010420007.webp",
+      "zones": "Garden of Kings Zone B, Garden of Kings Zone D, Garden of Kings Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4070120016",
+      "item_name": "Chalcedony",
+      "image": "/img/items/4070120016.webp",
+      "zones": "Garden of Kings Zone B, Garden of Kings Zone D, Garden of Kings Zone E",
+      "rarity": "magic"
+    },
+    {
+      "item_id": "4010510003",
+      "item_name": "Firm Boots",
+      "image": "/img/items/4010510003.webp",
+      "zones": "Garden of Kings Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410004",
+      "item_name": "Plain Gloves",
+      "image": "/img/items/4010410004.webp",
+      "zones": "Garden of Kings Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710003",
+      "item_name": "Angled Necklace",
+      "image": "/img/items/4010710003.webp",
+      "zones": "Garden of Kings Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310003",
+      "item_name": "Firm Belt",
+      "image": "/img/items/4010310003.webp",
+      "zones": "Garden of Kings Zone B",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110010",
+      "item_name": "Refined Talt",
+      "image": "/img/items/4070110010.webp",
+      "zones": "Garden of Kings Zone E, Garden of Kings Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110011",
+      "item_name": "Refined Wood",
+      "image": "/img/items/4070110011.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110012",
+      "item_name": "Refined Gemstone",
+      "image": "/img/items/4070110012.webp",
+      "zones": "Garden of Kings Zone B, Garden of Kings Zone C, Garden of Kings Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010310006",
+      "item_name": "Practice Belt",
+      "image": "/img/items/4010310006.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone B, Garden of Kings Zone C",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050710001",
+      "item_name": "Fortification Chip",
+      "image": "/img/items/4050710001.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone B, Garden of Kings Zone C, Garden of Kings Zone D, Garden of Kings Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050210001",
+      "item_name": "Shiny Weapon Enhance Stone",
+      "image": "/img/items/4050210001.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone B, Garden of Kings Zone C, Garden of Kings Zone D, Garden of Kings Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110004",
+      "item_name": "Talt",
+      "image": "/img/items/4070110004.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone B, Garden of Kings Zone C, Garden of Kings Zone D, Garden of Kings Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110006",
+      "item_name": "Gemstone",
+      "image": "/img/items/4070110006.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone B, Garden of Kings Zone C, Garden of Kings Zone D, Garden of Kings Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4020110002",
+      "item_name": "Medium HP Potion",
+      "image": "/img/items/4020110002.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone B, Garden of Kings Zone C, Garden of Kings Zone D, Garden of Kings Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+      "item_name": "Bronze Bar",
+      "image": "",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone B, Garden of Kings Zone C, Garden of Kings Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010510006",
+      "item_name": "Light Boots",
+      "image": "/img/items/4010510006.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone D, Garden of Kings Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010810006",
+      "item_name": "Angled Ring",
+      "image": "/img/items/4010810006.webp",
+      "zones": "Garden of Kings Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610003",
+      "item_name": "Round Earring",
+      "image": "/img/items/4010610003.webp",
+      "zones": "Garden of Kings Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4050410001",
+      "item_name": "Shiny Accessory Enhance Stone",
+      "image": "/img/items/4050410001.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone B, Garden of Kings Zone C, Garden of Kings Zone D, Garden of Kings Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4070110005",
+      "item_name": "Wood",
+      "image": "/img/items/4070110005.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone B, Garden of Kings Zone C, Garden of Kings Zone D, Garden of Kings Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410002",
+      "item_name": "Book of Ancient Era",
+      "image": "/img/items/4051410002.webp",
+      "zones": "Garden of Kings Zone A, Garden of Kings Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710005",
+      "item_name": "Mysterious Necklace",
+      "image": "/img/items/4010710005.webp",
+      "zones": "Garden of Kings Zone A",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010210006",
+      "item_name": "Plain Leather Armor",
+      "image": "/img/items/4010210006.webp",
+      "zones": "Garden of Kings Zone B, Garden of Kings Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010610006",
+      "item_name": "Blue Gem Earring",
+      "image": "/img/items/4010610006.webp",
+      "zones": "Garden of Kings Zone B, Garden of Kings Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051410001",
+      "item_name": "Combat Book",
+      "image": "/img/items/4051410001.webp",
+      "zones": "Garden of Kings Zone B, Garden of Kings Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4051810001",
+      "item_name": "Lupino's Egg",
+      "image": "/img/items/4051810001.webp",
+      "zones": "Garden of Kings Zone B, Garden of Kings Zone C, Garden of Kings Zone D",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010410006",
+      "item_name": "Old Gloves",
+      "image": "/img/items/4010410006.webp",
+      "zones": "Garden of Kings Zone C, Garden of Kings Zone E",
+      "rarity": "normal"
+    },
+    {
+      "item_id": "4010710002",
+      "item_name": "Silver Necklace",
+      "image": "/img/items/4010710002.webp",
+      "zones": "Garden of Kings Zone C, Garden of Kings Zone D",
+      "rarity": "normal"
+    }
+  ],
+  "wiki_url": "https://gemobile.wiki/en/maps/garden-of-kings/",
+  "fetched_at": "2026-12-21T23:35:09.958849+00:00",
+  "world_key": "WORLD_TETRABATTLE2_01",
+  "fetch_status": "ok"
+}

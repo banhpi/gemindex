@@ -1,0 +1,40 @@
+{
+  "name": "gemminer-companion",
+  "productName": "GemMiner Companion",
+  "version": "1.0.0",
+  "description": "Granado Espada M - Loot Finder & Guild Companion (local, offline desktop app)",
+  "main": "electron/main.js",
+  "author": "Ian",
+  "license": "MIT",
+  "scripts": {
+    "prestart": "python build_app_icon.py",
+    "start": "electron .",
+    "backend": "node electron/backend.js",
+    "predist": "python build_app_icon.py",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.ian.gemminer",
+    "productName": "GemMiner Companion",
+    "electronVersion": "31.0.0",
+    "files": [
+      "build/icon.ico",
+      "electron/**/*",
+      "static/**/*",
+      "server.py",
+      "requirements.txt",
+      "data/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    }
+  }
+}

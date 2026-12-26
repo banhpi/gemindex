@@ -1,0 +1,37 @@
+{
+  "id": "cTetraRuinsRoomofRelics",
+  "name": "Tetra Ruins, Room of Relics",
+  "kind": "field",
+  "area": "",
+  "slug": "tetra-ruins-room-of-relics",
+  "level_range": "50 ~ LV.50",
+  "region": "Cite de Reboldoeux",
+  "zone_images": [
+    "/img/mapzones/tetraboss_01.webp"
+  ],
+  "art": "/img/maps/tetraboss_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_TreasureGolem_MainBoss.webp",
+      "grade": "Dungeon boss",
+      "level": 50,
+      "internal_name": "MONSTER_NAME_176"
+    }
+  ],
+  "zones": [],
+  "bosses": [
+    {
+      "internal_name": "MONSTER_NAME_176",
+      "name": "Treasure Golem",
+      "image": "/img/monsters/SPR_Icon_MON_TreasureGolem_MainBoss.webp",
+      "level": 50,
+      "type": "Dungeon boss",
+      "role": "boss"
+    }
+  ],
+  "drops": [],
+  "wiki_url": "https://gemobile.wiki/en/maps/tetra-ruins-room-of-relics/",
+  "fetched_at": "2026-12-21T23:35:16.308256+00:00",
+  "world_key": "WORLD_TETRABOSS_01",
+  "fetch_status": "ok"
+}

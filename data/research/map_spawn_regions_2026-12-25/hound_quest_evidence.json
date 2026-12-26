@@ -1,0 +1,291 @@
+{
+  "schema": "gem_index.inferno_hound_quest_evidence.v1",
+  "source": {
+    "file": "PatchTable_latest.bin",
+    "size_bytes": 53619518,
+    "sha256": "d37ebf8a3c9af1bc25e901eea70602a86b3f521faea891382b236ebed37a3959",
+    "localization_anchor_file": "data/probes/patchtable_full_keys.json",
+    "localization_anchor_sha256": "4320a33ff977b711864f3ab8e5ba4687cc2666f44522ee6243190fe645036bfd",
+    "k77_roster_file": "data/research/k77_monster_map_pipeline/monster_map_roster_k77.json",
+    "k77_roster_sha256": "21f4cfb5768590cdb063ac07a5525276a1e79b312842f38d322e8c017f11898d"
+  },
+  "monster_id": 210015,
+  "monster_name": "Inferno Hound",
+  "map_index": 5,
+  "world_key": "WORLD_ALQUELTMOREZAFIELD_01",
+  "spawn_point": {
+    "spawn_index": 47,
+    "spawn_list_indices": [
+      36
+    ],
+    "division_index": 17,
+    "pos_x": -11.99,
+    "pos_y": 14.3,
+    "pos_z": -101.06,
+    "projected_pixel": [
+      214.96,
+      302.53
+    ]
+  },
+  "quest_basic": {
+    "source_offset": 47243537,
+    "record_end_offset": 47243784,
+    "quest_index": 30301016340,
+    "quest_map_index": 1,
+    "quest_group_title_key": "",
+    "quest_title_key": "QUEST_TITLE_SCOUT_371",
+    "scout_npc_index": 103061,
+    "quest_type": 2,
+    "quest_type_enum": "SCOUT",
+    "period_type": 1,
+    "period_type_enum": "NORMAL",
+    "repeat_count": 1,
+    "start_type": 2,
+    "start_type_enum": "REMOTE",
+    "start_index": 0,
+    "start_move_index": 0,
+    "complete_index": 0,
+    "complete_move_index": 0,
+    "complete_waypoint_index": 0,
+    "party_type": 1,
+    "start_map_index": 5,
+    "next_quest_index": 30301016360,
+    "get_items": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "warp_index": 0,
+    "plays": [
+      [
+        2,
+        30301016340
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "play_type": 2,
+    "play_type_enum": "HUNT"
+  },
+  "quest_text": {
+    "source_offset": 49883092,
+    "record_end_offset": 49883175,
+    "quest_index": 30301016340,
+    "objective_strkeys": [
+      "QUEST_OBJECTIVE_SCOUT_398",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "register_talk_group": 0,
+    "playing_talk_group": 0,
+    "complete_talk_group": 40001491,
+    "desc_strkey": "QUEST_DESC_SCOUT_398"
+  },
+  "hud_template_key": "QUEST_HUD_HUNT_01",
+  "localization": {
+    "QUEST_TITLE_SCOUT_371": "Way to Purification",
+    "QUEST_OBJECTIVE_SCOUT_398": "Defeat Nearby Monsters",
+    "QUEST_DESC_SCOUT_398": "Eliminate Nearby Monsters",
+    "WAYPOINT_MAP_5_01": "Al Quelt Moreza Crossroads",
+    "QUEST_HUD_HUNT_01": "Defeat {0}"
+  },
+  "localization_sources": {
+    "QUEST_TITLE_SCOUT_371": {
+      "source_offset": 24762374,
+      "english": "Way to Purification",
+      "strings_sample": [
+        "정화의 길",
+        "Way to Purification",
+        "Jalan Menuju Pemurnian"
+      ]
+    },
+    "QUEST_OBJECTIVE_SCOUT_398": {
+      "source_offset": 19463282,
+      "english": "Defeat Nearby Monsters",
+      "strings_sample": [
+        "주변 몬스터 처치",
+        "Defeat Nearby Monsters",
+        "Kalahkan Monster Terdekat"
+      ]
+    },
+    "QUEST_DESC_SCOUT_398": {
+      "source_offset": 10946752,
+      "english": "Eliminate Nearby Monsters",
+      "strings_sample": [
+        "주변 몬스터 처치 진행",
+        "Eliminate Nearby Monsters",
+        "Kalahkan Monster Terdekat"
+      ]
+    },
+    "WAYPOINT_MAP_5_01": {
+      "source_offset": 31822543,
+      "english": "Al Quelt Moreza Crossroads",
+      "strings_sample": [
+        "알 쿠엘트 모레자 갈림길",
+        "Al Quelt Moreza Crossroads",
+        "Al Quelt Moreza Crossroads"
+      ]
+    },
+    "QUEST_HUD_HUNT_01": {
+      "source_offset": 11166771,
+      "english": "Defeat {0}",
+      "strings_sample": [
+        "{0} 처치",
+        "Defeat {0}",
+        "Kalahkan {0}"
+      ]
+    }
+  },
+  "hunt_table": {
+    "block_start_offset": 47896582,
+    "count_header_offset": 47896578,
+    "count_header": 559,
+    "record_count": 559,
+    "block_end_offset": 47921178,
+    "records_targeting_210015": 1,
+    "unique_target_monsters": 239,
+    "record": {
+      "source_offset": 47912730,
+      "quest_play_index": 30301016340,
+      "automove_index": 30301016340,
+      "hunt_target_type": 2,
+      "hunt_target_type_enum": "MONSTER",
+      "hunt_target_index": 210015,
+      "hunt_count": 1,
+      "waypoint_index": 501,
+      "hud_text_type": 0,
+      "hud_text_type_enum": "HUNT"
+    }
+  },
+  "automove": {
+    "source_offset": 47815726,
+    "record_end_offset": 47815794,
+    "automove_index": 30301016340,
+    "map_index": 5,
+    "map_index_sub": 0,
+    "spawn_type": 0,
+    "spawn_type_enum": "NONE",
+    "spawn_index": 0,
+    "points": [
+      [
+        -11.989999771118164,
+        14.356410026550293,
+        -101.05999755859375
+      ],
+      [
+        -11.989999771118164,
+        14.356410026550293,
+        -101.05999755859375
+      ],
+      [
+        -11.989999771118164,
+        14.356410026550293,
+        -101.05999755859375
+      ]
+    ]
+  },
+  "waypoint": {
+    "source_offset": 44334364,
+    "record_end_offset": 44334426,
+    "waypoint_index": 501,
+    "name_strkey": "WAYPOINT_MAP_5_01",
+    "map_index": 5,
+    "pos_x": -9.899999618530273,
+    "pos_y": 13.354000091552734,
+    "pos_z": -97.63999938964844,
+    "rot_y": 0.0,
+    "price_value": 1000,
+    "resource_index": 1
+  },
+  "geometry": {
+    "spawn_projected_pixel": [
+      214.96,
+      302.53
+    ],
+    "automove_projected_pixel": [
+      214.96,
+      302.53
+    ],
+    "waypoint_projected_pixel": [
+      217.56,
+      298.3
+    ],
+    "automove_matches_spawn_point": true,
+    "automove_to_spawn_delta": [
+      0.0,
+      0.056,
+      0.0
+    ],
+    "waypoint_to_spawn_distance_xz": 4.008,
+    "waypoint_to_spawn_distance_3d": 4.118,
+    "waypoint_to_spawn_pixel_distance": 4.97
+  },
+  "map5_division_17": {
+    "monster_count": 1,
+    "monsters": [
+      {
+        "monster_id": 210015,
+        "name": "Inferno Hound",
+        "spawn_list_rows": 1
+      }
+    ],
+    "spawn_list_rows": 1,
+    "spawn_point_rows": 1
+  },
+  "quest_reward": {
+    "source_offset": 50110898,
+    "record_end_offset": 50111074,
+    "record_size": 176,
+    "quest_index": 30301016340,
+    "family_exp": 1250,
+    "character_exp": 10000,
+    "item_slots": 5,
+    "items": [
+      [
+        102,
+        4070
+      ],
+      [
+        4021210001,
+        1
+      ]
+    ],
+    "previous_record_quest_index": 30301016320,
+    "next_record_quest_index": 30301016360,
+    "note": "Fixed quest completion reward decoded from cQuestRewardTable. Not monster drops."
+  },
+  "interpretation": "Quest 30301016340 (Scout, title Way to Purification) is offered by REMOTE start on map 5. Its objective text is Defeat Nearby Monsters. cQuestPlayHuntTable has one record for this quest: target type MONSTER, target 210015 Inferno Hound, kill count 1, waypoint 501. cQuestAutomoveTable for the same quest/play index gives map 5 and the same X/Z coordinates as the single Inferno Hound spawn point, with spawn type NONE. Waypoint 501 (Al Quelt Moreza Crossroads) is 4.0 map units XZ / 4.12 units 3D from the spawn. Map 5 division 17 contains only this one spawn. This strongly supports a quest-only target or quest-triggered spawn and explains Drop_Index 0. The client PatchTable does not store the server spawn condition; the older 92-byte spawn-list row has no spawn-type field, so the exact server trigger is not proven from local files."
+}

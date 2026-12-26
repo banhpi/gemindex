@@ -1,0 +1,156 @@
+{
+  "schema": "k78.crafting.validation.v1",
+  "source": {
+    "file": "PatchTable_latest.bin",
+    "bytes": 53619518,
+    "sha256": "d37ebf8a3c9af1bc25e901eea70602a86b3f521faea891382b236ebed37a3959",
+    "reference_sha256": "5d89803dce33eafcf2c79f2e6d7e3dfb94463b1336c2e3f141aabb0661589907",
+    "matches_reference_sha256": false,
+    "expected_bytes": 53508832
+  },
+  "table_offsets": {
+    "cCraftTable": {
+      "header_offset": 46878422,
+      "records_start": 46878426,
+      "records_end": 46918466,
+      "count": 154,
+      "header_count_matches": true
+    },
+    "cCraftResultTable": {
+      "header_offset": 46918466,
+      "records_start": 46918470,
+      "records_end": 46930218,
+      "count": 267,
+      "header_count_matches": true
+    },
+    "locator_anchor_craft_index": 1011001
+  },
+  "item_table": {
+    "anchor_item_id": 4010110006,
+    "start_offset": 44375839,
+    "end_offset": 45501714,
+    "count": 6583,
+    "leading_bases": [
+      1,
+      11,
+      12,
+      13,
+      21
+    ],
+    "duplicate_bases": [],
+    "with_name_key": 6566,
+    "with_localized_name": 4115
+  },
+  "counts": {
+    "recipes": 154,
+    "results": 267,
+    "material_slots": 453,
+    "referenced_items": 366,
+    "result_rows_by_type": {
+      "FAIL": 7,
+      "GREAT": 106,
+      "SUCCESS": 154
+    },
+    "result_type_combos": {
+      "FAIL+SUCCESS": 7,
+      "SUCCESS": 41,
+      "SUCCESS+GREAT": 106
+    },
+    "recipes_by_category": {
+      "GUILD": 2,
+      "NONE": 152
+    },
+    "recipes_by_main_type": {
+      "ACCESSARY": 36,
+      "BACK": 5,
+      "DEFENSE": 48,
+      "ETC": 47,
+      "GUILD": 2,
+      "WEAPON": 16
+    },
+    "recipes_by_sub_type": {
+      "ARMOR": 12,
+      "BACK": 5,
+      "BELT": 12,
+      "BLUEPRINT": 6,
+      "EARRING": 12,
+      "ENCHANT_STONE": 1,
+      "EXP_ITEM": 7,
+      "GLOVE": 12,
+      "MATERIAL": 25,
+      "NECKLACE": 12,
+      "NONE": 16,
+      "NORMAL": 2,
+      "PET_COMPLETION": 2,
+      "PET_INCUBATION_EGG": 3,
+      "PIONEER": 3,
+      "RING": 12,
+      "SHOES": 12
+    },
+    "recipes_by_price_type": {
+      "NONE": 2,
+      "VIS": 152
+    },
+    "active_slots_per_recipe": {
+      "1": 44,
+      "2": 31,
+      "3": 18,
+      "4": 24,
+      "5": 25,
+      "6": 12
+    }
+  },
+  "checks": {
+    "result_craft_indexes_all_known": true,
+    "all_recipes_have_results": true,
+    "result_min_le_max": true,
+    "rate_sums": {
+      "1000000": 154
+    },
+    "rate_sum_is_1000000": true,
+    "all_referenced_items_in_item_table": true,
+    "missing_item_records": [],
+    "missing_localized_names": [
+      {
+        "item_id": 4020756001,
+        "name_key": "ITEM_NAME_CONS_RANDOM_BOX_4020756001"
+      }
+    ],
+    "material_pair_count": 447,
+    "material_pairs_plus_5000": 447,
+    "material_pairs_same_name_key": 447,
+    "material_pairs_connect_reciprocal": 447,
+    "material_pairs_bound_to_unbound": 446,
+    "material_single_variant_slots": 6,
+    "success_great_pairs": 106,
+    "success_great_same_name_key": 106,
+    "success_great_connect_reciprocal": 100,
+    "success_great_bound_to_unbound": 100,
+    "success_great_same_item_id": 6,
+    "dates_populated": 0,
+    "limit_craft_true": 0,
+    "max_count_values": {
+      "-1": 54,
+      "100": 100
+    },
+    "rein_step_values": {
+      "0": 453
+    }
+  },
+  "gaps": {
+    "missing_localized_name_item_ids": [
+      4020756001
+    ],
+    "item_table_localized_coverage": "4115/6583",
+    "unpopulated_fields": [
+      "DATE_OPEN/DATE_CLOSE are empty for all 154 recipes.",
+      "LIMIT_CRAFT is false and limit reset/count fields are 0 for all recipes.",
+      "REIN_STEP is 0 for every material slot."
+    ],
+    "unverified_semantics": [
+      "RESULT_RATE scale 1,000,000 is inferred from the exact per-recipe sum (154/154); runtime UI use was not observed.",
+      "CRAFT_MAX_COUNT values are exported raw (100 or -1); the runtime meaning of -1 was not observed.",
+      "Bound/unbound variant labeling comes from cItemBasicTable BOUND_TYPE/AUCTION_ON fields; no runtime inventory check was done."
+    ]
+  }
+}

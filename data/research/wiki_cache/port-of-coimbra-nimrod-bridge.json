@@ -1,0 +1,52 @@
+{
+  "id": "cPortofCoimbraNimrodBridge",
+  "name": "Port of Coimbra Nimrod Bridge",
+  "kind": "field",
+  "area": "",
+  "slug": "port-of-coimbra-nimrod-bridge",
+  "level_range": "30 ~ LV.32",
+  "region": "The Port of Coimbra",
+  "zone_images": [
+    "/img/mapzones/coimbrafield_01.webp"
+  ],
+  "art": "/img/maps/coimbrafield_01.webp",
+  "monsters": [
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Comodo_Normal.webp",
+      "grade": "Normal",
+      "level": 30,
+      "internal_name": "MONSTER_NAME_83"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Bear_Normal.webp",
+      "grade": "Normal",
+      "level": 30,
+      "internal_name": "MONSTER_NAME_85"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Buffalo_Normal.webp",
+      "grade": "Normal",
+      "level": 31,
+      "internal_name": "MONSTER_NAME_69"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Skeleton_Normal.webp",
+      "grade": "Normal",
+      "level": 31,
+      "internal_name": "MONSTER_NAME_79"
+    },
+    {
+      "name": "/img/monsters/SPR_Icon_MON_Skeleton_Normal.webp",
+      "grade": "Elite",
+      "level": 32,
+      "internal_name": "MONSTER_NAME_80"
+    }
+  ],
+  "zones": [],
+  "bosses": [],
+  "drops": [],
+  "wiki_url": "https://gemobile.wiki/en/maps/port-of-coimbra-nimrod-bridge/",
+  "fetched_at": "2026-12-21T23:35:11.816065+00:00",
+  "world_key": "WORLD_COIMBRAFIELD_01",
+  "fetch_status": "ok"
+}

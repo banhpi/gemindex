@@ -1,0 +1,856 @@
+{
+  "validator": "GEM Index data integrity framework",
+  "schema_version": 1,
+  "generated_at": "2026-12-26T19:04:29.274649+00:00",
+  "status": "PASS_WITH_NOT_TESTABLE_CHECKS",
+  "inventory": [
+    {
+      "domain": "Items",
+      "path": "data/gem_loot_finder.json",
+      "format": "JSON",
+      "record_count": 1105,
+      "primary_identifier": "id (export alias for ITEM_INDEX)",
+      "relation_fields": [
+        "drops_from",
+        "set_index",
+        "set_key",
+        "is_codex_piece"
+      ],
+      "data_class": "populated plus schema-only stat fields; equipment set membership in K81 and base stats in K82 datasets",
+      "limitations": [
+        "gem_loot_finder.json stat/set placeholders remain null",
+        "K81 holds 28 sets / 225 member item rows; K82 holds base stats for all 1,350 cItemEquipTable rows (376 match dataset item IDs)"
+      ]
+    },
+    {
+      "domain": "Monsters",
+      "path": "data/gem_loot_finder.json",
+      "format": "JSON",
+      "record_count": 1303,
+      "primary_identifier": "id (MONSTER_INDEX)",
+      "relation_fields": [
+        "drops",
+        "drop_rates",
+        "verified_map_locations"
+      ],
+      "data_class": "populated and derived projections",
+      "limitations": [
+        "different project projections have different counts"
+      ]
+    },
+    {
+      "domain": "Drops",
+      "path": "GEM_monster_drops(Monster drops).csv",
+      "format": "CSV",
+      "record_count": 32685,
+      "primary_identifier": "Monster ID + Item ID relation",
+      "relation_fields": [
+        "Monster ID",
+        "Item ID",
+        "Drop rate %",
+        "Grade"
+      ],
+      "data_class": "populated authoritative project input",
+      "limitations": [
+        "not a native cDropTable row export"
+      ]
+    },
+    {
+      "domain": "Maps",
+      "path": "data/gem_loot_finder.json",
+      "format": "JSON",
+      "record_count": 63,
+      "primary_identifier": "world_key / id",
+      "relation_fields": [
+        "world_key",
+        "monsters",
+        "verified_monsters",
+        "monster_count"
+      ],
+      "data_class": "populated metadata plus manually verified subset",
+      "limitations": [
+        "109 verified monster-map links; full spawn rows unavailable"
+      ]
+    },
+    {
+      "domain": "Characters",
+      "path": "data/research/k78_hero_pipeline/outputs/k78_heroes.json",
+      "format": "JSON (K78 local extraction)",
+      "record_count": 149,
+      "primary_identifier": "CHARACTER_CODE (unique); CHARACTER_INDEX shared by variants",
+      "relation_fields": [
+        "character_index",
+        "stances.stance_index",
+        "basic_status"
+      ],
+      "data_class": "populated local extraction (K78)",
+      "limitations": [
+        "149 roster hero codes across 116 variant groups",
+        "74 heroes have no CHARACTER_INDEX/basic row; 10 have no local stance rows"
+      ]
+    },
+    {
+      "domain": "Stances",
+      "path": "data/research/k78_hero_pipeline/outputs/k78_heroes.json",
+      "format": "JSON (K78 local extraction)",
+      "record_count": 266,
+      "primary_identifier": "STANCE_INDEX",
+      "relation_fields": [
+        "stance_index",
+        "skills.skill_index",
+        "basic_status",
+        "icon_assetkey"
+      ],
+      "data_class": "populated local extraction (K78)",
+      "limitations": [
+        "266 stances; 45 missing stance descriptions; 44 missing stance names",
+        "45 have no local stance icon PNG; 189 have no raw resource row (separate gaps)"
+      ]
+    },
+    {
+      "domain": "Skills",
+      "path": "data/research/k78_hero_pipeline/outputs/k78_heroes.json",
+      "format": "JSON (K78 local extraction)",
+      "record_count": 1028,
+      "primary_identifier": "skill_index within active skill slots",
+      "relation_fields": [
+        "skill_index",
+        "levels[].abilities",
+        "passive_skill"
+      ],
+      "data_class": "populated local extraction (K78)",
+      "limitations": [
+        "1,028 active skill slots across 266 stances; 176 missing active skill names",
+        "Raw ability strings are exported; separate ability-value tables are not joined here"
+      ]
+    },
+    {
+      "domain": "Crafting",
+      "path": "data/research/k78_crafting_pipeline/web/k78_crafting_web.json",
+      "format": "JSON (K78/K79 local extraction)",
+      "record_count": 154,
+      "primary_identifier": "craft_index",
+      "relation_fields": [
+        "outputs.item_id",
+        "materials.item_ids"
+      ],
+      "data_class": "populated local extraction (K79)",
+      "limitations": [
+        "366 crafted item metadata rows",
+        "Only 154 recipes are exposed; item metadata coverage is separate from gem_loot_finder.json"
+      ]
+    },
+    {
+      "domain": "Sets",
+      "path": "data/research/k81_equipment_sets_pipeline/outputs/k81_equipment_sets.json",
+      "format": "JSON (decoded from PatchTable_latest.bin)",
+      "record_count": 28,
+      "primary_identifier": "SET_INDEX (cItemEquipTable SET_INDEX -> cItemSetEffectTable SET_INDEX, SET_KEY)",
+      "relation_fields": [
+        "set_index",
+        "bonus_keys",
+        "pieces.item_ids",
+        "bonuses.effects.ability_type"
+      ],
+      "data_class": "populated local PatchTable extraction (K81)",
+      "limitations": [
+        "set labels are derived from member item names (no official set-name field)",
+        "16 set-effect IDs have no cItemEquipTable member row",
+        "5 sets have tiers above their unique piece count",
+        "Per-item refine/enchant/exclusive rows remain unextracted; base stats are in K82"
+      ]
+    },
+    {
+      "domain": "Equipment Base Stats",
+      "path": "data/research/k82_equipment_base_stats_pipeline/outputs/k82_equipment_base_stats.json",
+      "format": "JSON (decoded from PatchTable_latest.bin)",
+      "record_count": 1350,
+      "primary_identifier": "ITEM_INDEX (cItemEquipTable row, stride 208)",
+      "relation_fields": [
+        "set_index",
+        "main_stat.ability_type",
+        "minor_stats[].slot/ability_type",
+        "base_stat_lines"
+      ],
+      "data_class": "populated local PatchTable extraction (K82)",
+      "limitations": [
+        "1328 named / 22 unnamed equipment rows; all 113 K81 set pieces have base stats",
+        "5 set pieces have different stats on paired +5000 variants; UI shows each variant",
+        "Random minor count is 0 for all 1350 rows; all minor ranges are fixed (min == max)",
+        "Enchant/refine/exclusive/skill links are raw fields, not base stats"
+      ]
+    },
+    {
+      "domain": "Monster Profiles",
+      "path": "data/research/k83_monster_profiles_pipeline/outputs/k83_monster_profiles.json",
+      "format": "JSON (decoded from PatchTable_latest.bin)",
+      "record_count": 1298,
+      "primary_identifier": "MONSTER_INDEX (cMonsterBasicTable row)",
+      "relation_fields": [
+        "behaviour.ai_common_index",
+        "grade",
+        "attack_type",
+        "stats",
+        "description_status"
+      ],
+      "data_class": "populated local PatchTable extraction (K83)",
+      "limitations": [
+        "1,298 native rows; 1,204/1,303 dataset monsters have a profile and 99 have no local cMonsterBasicTable row",
+        "Dedicated lore descriptions are linked for 20 native boss rows; other rows have no separate description text",
+        "Behaviour uses local cAICommonTable.AGGRESSIVE_TYPE (618 Aggressive / 680 Non-aggressive); third-party wiki labels can differ"
+      ]
+    },
+    {
+      "domain": "Item Descriptions",
+      "path": "data/research/k83_monster_profiles_pipeline/outputs/k83_item_audit.json",
+      "format": "JSON (decoded from PatchTable_latest.bin)",
+      "record_count": 1105,
+      "primary_identifier": "item id (dataset) joined to cItemBasicTable base",
+      "relation_fields": [
+        "name_key",
+        "desc_key",
+        "description_status"
+      ],
+      "data_class": "populated local PatchTable extraction + coverage audit (K83)",
+      "limitations": [
+        "760/1,105 dataset items have a cItemBasicTable row; 345 do not",
+        "375/1,105 dataset items have an English ITEM_DESC description; 300 use a name key and 85 have no English text"
+      ]
+    },
+    {
+      "domain": "Equipment Audit",
+      "path": "data/research/k83_monster_profiles_pipeline/outputs/k83_equipment_audit.json",
+      "format": "JSON (K82 join + K83 coverage audit)",
+      "record_count": 126,
+      "primary_identifier": "item id / missing equipment list",
+      "relation_fields": [
+        "k82_equipment_base_stats_web.rows_by_item_id",
+        "description_status"
+      ],
+      "data_class": "coverage audit of local K82/K83 extractions (K83)",
+      "limitations": [
+        "376/502 dataset equipment items have a K82 base-stat row; 126 have no cItemEquipTable row",
+        "324/502 dataset equipment items have an English description; 52 have a description key without English text; 126 have no item table row",
+        "All 502 dataset equipment legacy stat fields are null; K82 has 1,350 rows, 22 unnamed, 974 not in the dataset"
+      ]
+    },
+    {
+      "domain": "Hero Details (K84)",
+      "path": "data/research/k84_hero_details_pipeline/outputs/k84_hero_details.json",
+      "format": "JSON (decoded from PatchTable_latest.bin + K78 progression join)",
+      "record_count": 149,
+      "primary_identifier": "CHARACTER_CODE / CHARACTER_INDEX + tier, SKILL_INDEX for skills",
+      "relation_fields": [
+        "tiers[].stats",
+        "tiers[].growth",
+        "promotion[]",
+        "awakening_add_stats[]",
+        "skills[].substitutions",
+        "skills[].unresolved_tokens"
+      ],
+      "data_class": "populated local extraction + readability conversion (K84)",
+      "limitations": [
+        "75 heroes have cCharacterLevelTable tiers; 74 have no local stat row and stay empty",
+        "1036 of 1294 skills have readable text; 258 have no English template",
+        "16 template placeholders in 9 spawn skills stay raw",
+        "Per-level readable text exists for 12460 of 15686 skill level rows; 240 placeholders stay raw across 135 levels",
+        "Only verified conversion is ms to seconds when the template says seconds; no damage or percent formulas"
+      ]
+    },
+    {
+      "domain": "Enhancement (K85)",
+      "path": "data/research/k85_enhancement_pipeline/outputs/k85_enhancement.json",
+      "format": "JSON (decoded from PatchTable_latest.bin + K82 link)",
+      "record_count": 156,
+      "primary_identifier": "REIN_INDEX ladder + step 1..15; UPGRADE_INDEX for artifact upgrades",
+      "relation_fields": [
+        "ladders[].steps[].main/bonuses/outputs",
+        "pro_rates",
+        "upgrades[].materials/requirement/price/result",
+        "item_to_ladder"
+      ],
+      "data_class": "populated local PatchTable extraction (K85)",
+      "limitations": [
+        "156 ladders x 15 steps = 2340 rows; 75 linked to K82 rows, 81 unattached",
+        "198 cUpgradeTable rows are artifact upgrade recipes, not regular gear enhancement steps",
+        "33 cReinAbilityTable ability indexes are missing from the local table; 38 K82 rows have exclusive_select_index (exclusive option tables not decoded)",
+        "326 upgrade item IDs have no cItemBasicTable row; rate percent = raw units / 10,000 is INFERRED (raw units kept)"
+      ]
+    },
+    {
+      "domain": "Farm Finder (K87)",
+      "path": "data/research/k87_farm_finder_pipeline/outputs/k87_farm_finder.json",
+      "format": "JSON (derived from local K83 profiles + K77 spawn regions + dataset drops)",
+      "record_count": 384,
+      "primary_identifier": "monster id + level window",
+      "relation_fields": [
+        "rows[].max_hp",
+        "rows[].exp",
+        "rows[].exp_per_hp",
+        "rows[].maps",
+        "rows[].drops"
+      ],
+      "data_class": "local derived ranking (base EXP / max HP only)",
+      "limitations": [
+        "384 of 882 dataset Normal monsters have EXP > 0 and max HP > 0; 498 have EXP 0 and are excluded",
+        "304 ranked rows have a native K77 map row; 80 have none",
+        "Spawn density, respawn speed, travel time and EXP buffs are not included"
+      ]
+    },
+    {
+      "domain": "Field Bosses + Immunity Decode (K88)",
+      "path": "data/research/k88_field_bosses_pipeline/outputs/k88_field_bosses.json",
+      "format": "JSON (local K83 profiles + K77 maps + dataset loot + local enum source)",
+      "record_count": 18,
+      "primary_identifier": "monster id (grade Field Boss)",
+      "relation_fields": [
+        "bosses[].maps",
+        "bosses[].loot",
+        "bosses[].stats",
+        "bosses[].immunity"
+      ],
+      "data_class": "populated local extraction + derived decode",
+      "limitations": [
+        "18 Field Bosses, 19 native map entries, 19 spawn points",
+        "Immunity enum bits are VERIFIED; reading a set bit as immunity is INFERRED (AI methods are stubs)",
+        "No timer, respawn time or schedule field is included",
+        "AGGRESSIVE_TYPE stays a local AI-flag label; in-game aggression is not verified"
+      ]
+    },
+    {
+      "domain": "Crafted Items + Equipment Gap Audit (K89)",
+      "path": "data/research/k89_crafted_items_pipeline/outputs/k89_crafted_items.json",
+      "format": "JSON (K79 crafting + K82 exact-ID base stats + K89 gap audit)",
+      "record_count": 366,
+      "primary_identifier": "item id (crafted items) / gap item id",
+      "relation_fields": [
+        "items[].produced_by",
+        "items[].used_as_material",
+        "items[].base_stats",
+        "equipment_gap.items"
+      ],
+      "data_class": "local derived join + gap audit",
+      "limitations": [
+        "318 of 366 crafted items are not in the dataset; 48 are in the dataset",
+        "200 craft-only items have an exact-ID K82 base-stat row; 118 do not",
+        "Equipment gap audit: 126 dataset equipment items have no local base-stat row; 0 recoverable from inspected local tables",
+        "Same-name or nearby-ID rows are listed as candidates only; stats are never copied across item IDs"
+      ]
+    },
+    {
+      "domain": "Localization",
+      "path": "data/character_phase1_schema.json; data/reports/MONSTER_NAME_ID_MAPPING.md",
+      "format": "JSON schema and Markdown evidence",
+      "record_count": 0,
+      "primary_identifier": "STRKEY (schema-only)",
+      "relation_fields": [
+        "*_STRKEY",
+        "KO_KR",
+        "EN_US"
+      ],
+      "data_class": "schema-only in current project export",
+      "limitations": [
+        "locale rows and build availability are not complete"
+      ]
+    },
+    {
+      "domain": "Monster-map manual evidence",
+      "path": "data/monster_map_exact.json",
+      "format": "JSON",
+      "record_count": 17,
+      "primary_identifier": "region id / monster_id within verified region",
+      "relation_fields": [
+        "world_key",
+        "monster_id",
+        "status",
+        "source_image"
+      ],
+      "data_class": "manually verified derived relationship",
+      "limitations": [
+        "subset only; candidate lists must not be treated as verified edges"
+      ]
+    }
+  ],
+  "source_shapes": {
+    "data/gem_loot_finder.json": {
+      "path": "data\\gem_loot_finder.json",
+      "format": "JSON",
+      "collections": {
+        "items": 1105,
+        "monsters": 1303,
+        "maps": 63,
+        "monster_codex": 473
+      }
+    },
+    "gem_entities.json": {
+      "path": "gem_entities.json",
+      "format": "JSON",
+      "collections": {
+        "items": 2969,
+        "monsters": 1202,
+        "maps": 63
+      }
+    },
+    "gem_loot_guide.json": {
+      "path": "gem_loot_guide.json",
+      "format": "JSON",
+      "collections": {
+        "items": 1105,
+        "drops": 9953
+      }
+    },
+    "data/monster_map_exact.json": {
+      "path": "data\\monster_map_exact.json",
+      "format": "JSON",
+      "collections": {
+        "regions": 17
+      }
+    },
+    "static/data/character_assets_preview.json": {
+      "path": "static\\data\\character_assets_preview.json",
+      "format": "JSON",
+      "collections": {
+        "characters": 170
+      }
+    },
+    "data/research/k81_equipment_sets_pipeline/outputs/k81_equipment_sets.json": {
+      "path": "data\\research\\k81_equipment_sets_pipeline\\outputs\\k81_equipment_sets.json",
+      "format": "JSON",
+      "collections": {
+        "sets": 28,
+        "unattached_set_effects": 16
+      }
+    },
+    "data/research/k82_equipment_base_stats_pipeline/outputs/k82_equipment_base_stats.json": {
+      "path": "data\\research\\k82_equipment_base_stats_pipeline\\outputs\\k82_equipment_base_stats.json",
+      "format": "JSON",
+      "collections": {
+        "rows": 1350,
+        "set_base_stats": 28
+      }
+    },
+    "data/research/k83_monster_profiles_pipeline/outputs/k83_monster_profiles.json": {
+      "path": "data\\research\\k83_monster_profiles_pipeline\\outputs\\k83_monster_profiles.json",
+      "format": "JSON",
+      "collections": {}
+    },
+    "data/research/k83_monster_profiles_pipeline/outputs/k83_item_audit.json": {
+      "path": "data\\research\\k83_monster_profiles_pipeline\\outputs\\k83_item_audit.json",
+      "format": "JSON",
+      "collections": {}
+    },
+    "data/research/k83_monster_profiles_pipeline/outputs/k83_equipment_audit.json": {
+      "path": "data\\research\\k83_monster_profiles_pipeline\\outputs\\k83_equipment_audit.json",
+      "format": "JSON",
+      "collections": {
+        "missing_equipment": 126
+      }
+    },
+    "data/research/k78_hero_pipeline/outputs/k78_heroes.json": {
+      "path": "data\\research\\k78_hero_pipeline\\outputs\\k78_heroes.json",
+      "format": "JSON",
+      "collections": {
+        "heroes": 149
+      }
+    },
+    "data/research/k78_crafting_pipeline/web/k78_crafting_web.json": {
+      "path": "data\\research\\k78_crafting_pipeline\\web\\k78_crafting_web.json",
+      "format": "JSON",
+      "collections": {
+        "recipes": 154
+      }
+    },
+    "data/research/k84_hero_details_pipeline/outputs/k84_hero_details.json": {
+      "path": "data\\research\\k84_hero_details_pipeline\\outputs\\k84_hero_details.json",
+      "format": "JSON",
+      "collections": {}
+    },
+    "data/research/k85_enhancement_pipeline/outputs/k85_enhancement.json": {
+      "path": "data\\research\\k85_enhancement_pipeline\\outputs\\k85_enhancement.json",
+      "format": "JSON",
+      "collections": {
+        "upgrades": 198
+      }
+    },
+    "data/research/k87_farm_finder_pipeline/outputs/k87_farm_finder.json": {
+      "path": "data\\research\\k87_farm_finder_pipeline\\outputs\\k87_farm_finder.json",
+      "format": "JSON",
+      "collections": {
+        "rows": 384
+      }
+    },
+    "data/research/k88_field_bosses_pipeline/outputs/k88_field_bosses.json": {
+      "path": "data\\research\\k88_field_bosses_pipeline\\outputs\\k88_field_bosses.json",
+      "format": "JSON",
+      "collections": {
+        "bosses": 18
+      }
+    },
+    "data/research/k89_crafted_items_pipeline/outputs/k89_crafted_items.json": {
+      "path": "data\\research\\k89_crafted_items_pipeline\\outputs\\k89_crafted_items.json",
+      "format": "JSON",
+      "collections": {}
+    },
+    "data/research/k89_crafted_items_pipeline/outputs/k89_equipment_gap_audit.json": {
+      "path": "data\\research\\k89_crafted_items_pipeline\\outputs\\k89_equipment_gap_audit.json",
+      "format": "JSON",
+      "collections": {}
+    }
+  },
+  "identifier_checks": [
+    {
+      "name": "ITEM_INDEX",
+      "status": "PASS",
+      "rows": 1105,
+      "missing": 0,
+      "malformed": [],
+      "duplicate_ids": [],
+      "conflicting_ids": []
+    },
+    {
+      "name": "MONSTER_INDEX",
+      "status": "PASS",
+      "rows": 1303,
+      "missing": 0,
+      "malformed": [],
+      "duplicate_ids": [],
+      "conflicting_ids": []
+    },
+    {
+      "name": "MAP_INDEX",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    },
+    {
+      "name": "WORLD_KEY",
+      "status": "PASS",
+      "rows": 63,
+      "missing": 0,
+      "malformed": [],
+      "duplicate_ids": [],
+      "conflicting_ids": []
+    },
+    {
+      "name": "CHARACTER_CODE (K78)",
+      "status": "PASS",
+      "rows": 149,
+      "missing": 0,
+      "malformed": [],
+      "duplicate_ids": [],
+      "conflicting_ids": []
+    },
+    {
+      "name": "STANCE_INDEX (K78)",
+      "status": "PASS",
+      "rows": 266,
+      "missing": 0,
+      "malformed": [],
+      "duplicate_ids": [],
+      "conflicting_ids": []
+    },
+    {
+      "name": "CRAFT_INDEX (K79)",
+      "status": "PASS",
+      "rows": 154,
+      "missing": 0,
+      "malformed": [],
+      "duplicate_ids": [],
+      "conflicting_ids": []
+    },
+    {
+      "name": "Item set key (SET_INDEX, SET_KEY)",
+      "status": "NOT_TESTABLE",
+      "reason": "Composite-key fields exist in the schema but all supplied values are null or empty.",
+      "fields": [
+        "set_index",
+        "set_key"
+      ]
+    },
+    {
+      "name": "cDropTable (DROP_INDEX, SUB_KEY)",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    },
+    {
+      "name": "cLevelDropTable (LEVEL_INDEX, MONSTER_GRADE_TYPE)",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    },
+    {
+      "name": "cMonsterSpawnTable (MAP_INDEX, SPAWN_INDEX)",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    },
+    {
+      "name": "cMonsterSpawnListTable (MAP_INDEX, SPAWN_LIST_INDEX)",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    },
+    {
+      "name": "cCharacterBasicStatus (CHARACTER_INDEX, SKILL_INDEX_KEY)",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    },
+    {
+      "name": "cCharacterLevelTable (CHARACTER_INDEX, TIER_TYPE)",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    },
+    {
+      "name": "cCharLimitTable (CHAR_LIMIT_INDEX, CHAR_LIMIT_KEY)",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    },
+    {
+      "name": "cSkillLevelTable (SKILL_INDEX, SKILL_LEVEL_INDEX)",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    },
+    {
+      "name": "cSkillUpgradeTable (SKILL_LEVEL_INDEX, REQUIRE_CHARACTER_LEVEL)",
+      "status": "NOT_TESTABLE",
+      "reason": "No populated rows supplied."
+    }
+  ],
+  "relationship_checks": [
+    {
+      "name": "Monster -> Drop -> Item",
+      "status": "PASS",
+      "monster_count": 1303,
+      "item_count": 1105,
+      "missing_item_references": []
+    },
+    {
+      "name": "Item -> Monster inverse",
+      "status": "PASS",
+      "missing_monster_references": [],
+      "inverse_mismatches": []
+    },
+    {
+      "name": "Monster -> Map verified locations",
+      "status": "PASS",
+      "verified_edge_count": 115,
+      "missing_map_references": []
+    },
+    {
+      "name": "Monster Piece -> Owner Monster",
+      "status": "PASS",
+      "codex_count": 473,
+      "missing_owner_references": []
+    },
+    {
+      "name": "Character -> Stance (K78)",
+      "status": "PASS",
+      "hero_count": 149,
+      "stance_count": 266,
+      "heroes_without_stance_rows": 10,
+      "heroes_with_missing_stance_index": []
+    },
+    {
+      "name": "Stance -> Skill (K78)",
+      "status": "PASS",
+      "stance_count": 266,
+      "active_skill_slots": 1028,
+      "stances_with_missing_skill_index": []
+    },
+    {
+      "name": "Skill -> Ability Value",
+      "status": "NOT_TESTABLE",
+      "reason": "K78 exports raw ability value strings; separate ability-value rows are not joined in this validator."
+    },
+    {
+      "name": "Ability Value -> Ability",
+      "status": "NOT_TESTABLE",
+      "reason": "K78 exports raw ability value strings; separate ability-value rows are not joined in this validator."
+    },
+    {
+      "name": "Crafting Recipe -> Item (K79)",
+      "status": "PASS",
+      "recipe_count": 154,
+      "craft_item_count": 366,
+      "missing_item_references": []
+    },
+    {
+      "name": "Set -> Set Effect (K81 PatchTable)",
+      "status": "PASS",
+      "set_count": 28,
+      "active_bonus_rows": 59,
+      "ability_effects": 68,
+      "unattached_set_effect_ids": 16,
+      "missing_bonus_sets": [],
+      "missing_piece_sets": []
+    },
+    {
+      "name": "Set Piece -> Base Stats (K82 PatchTable)",
+      "status": "PASS",
+      "equip_rows": 1350,
+      "named_equip_rows": 1328,
+      "set_pieces": 113,
+      "set_piece_rows": 225,
+      "missing_rows": [],
+      "empty_base_stats": []
+    },
+    {
+      "name": "Monster Profile -> AI Common Behaviour (K83 PatchTable)",
+      "status": "PASS",
+      "native_monsters": 1298,
+      "aggressive": 618,
+      "non_aggressive": 680,
+      "unknown": 0,
+      "referenced_ai_indexes": 25,
+      "unresolved_or_inconsistent": [],
+      "counts_match": true,
+      "semantic_scope": "AGGRESSIVE_TYPE is a local AI table flag; in-game aggression is not verified"
+    },
+    {
+      "name": "Item -> Description Audit (K83 PatchTable)",
+      "status": "PASS",
+      "dataset_items": 1105,
+      "audited_items": 1105,
+      "in_item_basic_table": 760,
+      "description_status": {
+        "description_is_name_key": 300,
+        "description_key_no_english": 85,
+        "description_en": 375,
+        "missing_item_table_row": 345
+      },
+      "missing_item_profiles": [],
+      "inconsistent_rows": []
+    },
+    {
+      "name": "Equipment -> Base Stats + Description Audit (K83)",
+      "status": "PASS",
+      "dataset_equipment_items": 502,
+      "with_k82_row": 376,
+      "without_k82_row": 126,
+      "k82_rows": 1350,
+      "description_status": {
+        "missing_item_table_row": 126,
+        "description_en": 324,
+        "description_key_no_english": 52
+      },
+      "missing_k82_sample": [
+        "4010110030",
+        "4010110031",
+        "4010110032",
+        "4010120030",
+        "4010120031",
+        "4010120032",
+        "4010130030",
+        "4010130031",
+        "4010140030",
+        "4010140031"
+      ],
+      "missing_list_matches": true
+    },
+    {
+      "name": "Hero -> Base Stats + Readable Skills (K84 PatchTable)",
+      "status": "PASS",
+      "heroes_with_stats": 75,
+      "heroes_missing_stats": 74,
+      "hero_tier_rows": 150,
+      "skills_total": 1294,
+      "skills_with_readable_desc": 1036,
+      "unresolved_tokens": 16,
+      "skills_with_unresolved_tokens": 9,
+      "validation_checks_passed": true,
+      "semantic_scope": "Base stats and growth come from K78 global cCharacterLevelTable rows joined by CHARACTER_INDEX; heroes without a local row stay empty and are not given copied values."
+    },
+    {
+      "name": "Item -> Enhancement Ladder (K85 PatchTable)",
+      "status": "PASS",
+      "ladders": 156,
+      "ladder_steps": 2340,
+      "pro_rate_sets": 15,
+      "upgrades": 198,
+      "upgrade_categories": [
+        "artifact_upgrade"
+      ],
+      "upgrade_families": 168,
+      "k82_rows_with_rein_index": 1266,
+      "k82_rows_without_rein_index": 84,
+      "linked_ladders": 75,
+      "unattached_ladders": 81,
+      "validation_checks_passed": true,
+      "semantic_scope": "cUpgradeTable rows are artifact upgrade recipes, not regular gear enhancement steps; rates use raw units and percent scale is INFERRED."
+    },
+    {
+      "name": "Enhancement Output / Upgrade -> Item Name Coverage (K85)",
+      "status": "PASS",
+      "cRein_output_missing_table": [
+        4070140032
+      ],
+      "cUpgrade_referenced_item_ids": 369,
+      "cUpgrade_missing_item_table": 326,
+      "cUpgrade_named_item_ids": 43,
+      "missing_ability_indexes": 33,
+      "missing_name_rule": "Item names absent from local cItemBasicTable stay as Item <id> (no local name); absence is not proof the game has no name."
+    },
+    {
+      "name": "Normal Monster -> Farm Rank (K87)",
+      "status": "PASS",
+      "ranked_rows": 384,
+      "dataset_normal_monsters": 882,
+      "exp_zero_excluded": 498,
+      "hp_zero_excluded": 0,
+      "with_native_map": 304,
+      "without_native_map": 80,
+      "ratio_and_sort_valid": true,
+      "all_normals_accounted": true,
+      "ranking_scope": "base EXP / max HP only; spawn density, respawn speed, travel time and EXP buffs are not included"
+    },
+    {
+      "name": "Field Boss -> Native Map + Immunity Decode (K88)",
+      "status": "PASS",
+      "field_bosses": 18,
+      "with_native_map": 18,
+      "map_entries": 19,
+      "total_spawn_points": 19,
+      "immunity_enum_bits": 12,
+      "all_bits_mask": 4095,
+      "mask_4087": {
+        "mask": 4087,
+        "raw_hex": "0xFF7",
+        "immune": [
+          "Knockback",
+          "Knockdown",
+          "Stun",
+          "Hold",
+          "Frozen",
+          "Stone",
+          "Sleep",
+          "Paralyzed",
+          "Fear",
+          "Grab",
+          "Taming"
+        ],
+        "not_immune": [
+          "Taunt"
+        ],
+        "unknown_bits": 0,
+        "text": "Immune to Knockback, Knockdown, Stun, Hold, Frozen, Stone, Sleep, Paralyzed, Fear, Grab, Taming. Not immune to Taunt."
+      },
+      "timer_fields": 0,
+      "behaviour_in_game_verified": 0,
+      "semantic_scope": "Enum bit values are VERIFIED from local eNetMezImmunityType.cs; set bit = immunity is INFERRED. AGGRESSIVE_TYPE is a local AI flag and is not settled in-game. No timer data is included."
+    },
+    {
+      "name": "Crafted Item -> Recipe + Base Stats (K89)",
+      "status": "PASS",
+      "crafted_items": 366,
+      "in_dataset": 48,
+      "craft_only": 318,
+      "craft_only_with_k82_base_stats": 200,
+      "craft_only_without_k82_base_stats": 118,
+      "gap_items": 126,
+      "gap_recoverable": 0,
+      "gap_items_with_same_name_candidates": 12,
+      "gap_items_with_paired_id_candidates": 24,
+      "gap_never_copied": true,
+      "base_stats_exact_id_only": true,
+      "semantic_scope": "Base stats join by exact item ID only. Same-name and nearby-ID K82 rows stay candidates and are not copied. The 126 gap items stay without base stats."
+    }
+  ],
+  "not_testable_count": 13,
+  "failure_count": 0
+}

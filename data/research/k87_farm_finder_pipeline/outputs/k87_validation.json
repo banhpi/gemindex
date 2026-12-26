@@ -1,0 +1,66 @@
+{
+  "schema": "k87.farm_finder.validation.v1",
+  "all_checks_pass": true,
+  "checks": [
+    {
+      "name": "sources_present",
+      "ok": true
+    },
+    {
+      "name": "dataset_normal_monsters_882",
+      "ok": true
+    },
+    {
+      "name": "eligible_ranked_384",
+      "ok": true
+    },
+    {
+      "name": "accounted_normals",
+      "ok": true
+    },
+    {
+      "name": "all_rows_normal_hp_exp_positive",
+      "ok": true
+    },
+    {
+      "name": "ratio_matches_exp_div_hp",
+      "ok": true
+    },
+    {
+      "name": "rows_sorted_by_ratio_desc",
+      "ok": true
+    },
+    {
+      "name": "rankable_row_ids_unique",
+      "ok": true
+    },
+    {
+      "name": "map_links_have_valid_world_key",
+      "ok": true
+    },
+    {
+      "name": "app_map_ids_exist",
+      "ok": true
+    },
+    {
+      "name": "drop_ids_exist_in_dataset",
+      "ok": true
+    },
+    {
+      "name": "native_map_coverage_304",
+      "ok": true
+    },
+    {
+      "name": "exp_zero_excluded_498",
+      "ok": true
+    },
+    {
+      "name": "hp_zero_excluded_zero",
+      "ok": true
+    },
+    {
+      "name": "ranking_note_present",
+      "ok": true
+    }
+  ]
+}

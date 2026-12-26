@@ -1,0 +1,1091 @@
+{
+  "schema": "k81.equipment_sets.validation.v1",
+  "source": {
+    "file": "PatchTable_latest.bin",
+    "bytes": 53619518,
+    "sha256": "d37ebf8a3c9af1bc25e901eea70602a86b3f521faea891382b236ebed37a3959",
+    "matches_reference_sha256": true
+  },
+  "tables": {
+    "cItemEquipTable": {
+      "header_offset": 45922656,
+      "header_count": 1350,
+      "header_count_matches": true,
+      "records_start": 45922660,
+      "records_end": 46203460,
+      "record_stride": 208,
+      "rows": 1350
+    },
+    "cItemSetEffectTable": {
+      "header_offset": 46203460,
+      "header_count": 98,
+      "header_count_matches": true,
+      "records_start": 46203464,
+      "records_end": 46207972,
+      "record_stride": 46,
+      "rows": 98,
+      "row_layout": "SET_INDEX q, SET_KEY q, 3 x (ABILITY_TYPE h, ABILITY_VALUE q)",
+      "next_header_offset": 46207972,
+      "next_header_count": 420
+    },
+    "cItemBasicTable": {
+      "located_with_k78_helper": true,
+      "records_count": 6583,
+      "records_start": 44375839,
+      "records_end": 45501714,
+      "leading_bases": [
+        1,
+        11,
+        12,
+        13,
+        21
+      ]
+    }
+  },
+  "counts": {
+    "equip_rows": 1350,
+    "equip_rows_with_set": 225,
+    "equip_rows_without_set": 1125,
+    "active_sets": 28,
+    "pieces_total_unique_names": 113,
+    "piece_count_histogram": {
+      "1": 4,
+      "2": 3,
+      "3": 10,
+      "4": 3,
+      "5": 1,
+      "8": 7
+    },
+    "set_effect_rows": 98,
+    "active_set_effect_rows": 59,
+    "unattached_set_effect_ids": 16,
+    "unattached_set_effect_rows": 39,
+    "ability_types_used_all": 31,
+    "ability_types_used_list": [
+      1,
+      2,
+      10,
+      13,
+      21,
+      22,
+      25,
+      29,
+      33,
+      37,
+      41,
+      45,
+      49,
+      50,
+      53,
+      54,
+      61,
+      69,
+      70,
+      77,
+      81,
+      100,
+      104,
+      108,
+      110,
+      112,
+      116,
+      117,
+      118,
+      122,
+      193
+    ],
+    "ability_effect_slots": 111,
+    "max_abilities_in_one_tier": 3
+  },
+  "checks": {
+    "source_sha256_matches_reference": true,
+    "source_size_matches_reference": true,
+    "equip_header_count_matches_reference": true,
+    "equip_record_count_matches_header": true,
+    "equip_item_indexes_unique": true,
+    "all_equip_items_in_item_table": true,
+    "all_equip_rows_are_equipment_type": true,
+    "all_set_member_rows_have_names": true,
+    "set_effect_header_follows_equip_table": true,
+    "set_effect_header_count_matches_reference": true,
+    "set_effect_record_count_matches_header": true,
+    "set_effect_records_end_matches_reference": true,
+    "next_header_count_matches_reference": true,
+    "set_effect_keys_unique": true,
+    "all_set_ability_types_known": true,
+    "all_set_values_non_negative": true,
+    "no_inactive_slot_values": true,
+    "set_title_localized": true,
+    "set_effect_title_localized": true,
+    "set_number_template_localized": true,
+    "set_effect_desc_template_localized": true,
+    "set_count_template_localized": true,
+    "all_active_sets_have_effect_rows": true,
+    "dead_set_40025_matches_sample": true,
+    "all_set_labels_derived": true
+  },
+  "all_checks_pass": true,
+  "anomalies": {
+    "localization_note": "Set effect labels use local TLV strings. The screenshot sample uses shorter wording for ATK_IN ('Attack +7'); this PatchTable says 'Attack Power +7' (UI_FAMILY_ABILITY_ATK_IN / SKILL_HUD_BUFF_ATK_IN).",
+    "piece_count_histogram": {
+      "1": 4,
+      "2": 3,
+      "3": 10,
+      "4": 3,
+      "5": 1,
+      "8": 7
+    },
+    "bonus_key_histogram_all_set_effect_rows": {
+      "2": 33,
+      "3": 12,
+      "4": 25,
+      "5": 2,
+      "6": 22,
+      "7": 1,
+      "8": 1,
+      "9": 1,
+      "10": 1
+    },
+    "bonus_key_histogram_active_rows": {
+      "2": 17,
+      "3": 12,
+      "4": 13,
+      "5": 2,
+      "6": 11,
+      "7": 1,
+      "8": 1,
+      "9": 1,
+      "10": 1
+    },
+    "sets_with_bonus_keys_outside_2_4_6": [
+      {
+        "set_index": 40000,
+        "label": "Light Sword",
+        "bonus_keys": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "set_index": 40004,
+        "label": "Wallon Set",
+        "bonus_keys": [
+          2,
+          5
+        ]
+      },
+      {
+        "set_index": 40006,
+        "label": "Evil Set",
+        "bonus_keys": [
+          3
+        ]
+      },
+      {
+        "set_index": 40007,
+        "label": "Amoladera Set",
+        "bonus_keys": [
+          3
+        ]
+      },
+      {
+        "set_index": 40009,
+        "label": "Ancient Ruler Set",
+        "bonus_keys": [
+          3
+        ]
+      },
+      {
+        "set_index": 40010,
+        "label": "Amplified Contract Set",
+        "bonus_keys": [
+          3
+        ]
+      },
+      {
+        "set_index": 40011,
+        "label": "Bahamar Set",
+        "bonus_keys": [
+          3
+        ]
+      },
+      {
+        "set_index": 40012,
+        "label": "Basket Hilt Set",
+        "bonus_keys": [
+          3
+        ]
+      },
+      {
+        "set_index": 40013,
+        "label": "Observer Set",
+        "bonus_keys": [
+          3
+        ]
+      },
+      {
+        "set_index": 40014,
+        "label": "Prophet's Bracelet",
+        "bonus_keys": [
+          3
+        ]
+      },
+      {
+        "set_index": 40018,
+        "label": "Ignis Chaos Set",
+        "bonus_keys": [
+          3
+        ]
+      },
+      {
+        "set_index": 40019,
+        "label": "Bellatoris Set",
+        "bonus_keys": [
+          3
+        ]
+      },
+      {
+        "set_index": 40039,
+        "label": "Chronoveil Sword",
+        "bonus_keys": [
+          3,
+          6
+        ]
+      }
+    ],
+    "tiers_above_unique_piece_count": [
+      {
+        "set_index": 40000,
+        "label": "Light Sword",
+        "piece_count": 1,
+        "tiers_above_piece_count": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "set_index": 40014,
+        "label": "Prophet's Bracelet",
+        "piece_count": 1,
+        "tiers_above_piece_count": [
+          3
+        ]
+      },
+      {
+        "set_index": 40021,
+        "label": "Andre Set",
+        "piece_count": 3,
+        "tiers_above_piece_count": [
+          4,
+          6
+        ]
+      },
+      {
+        "set_index": 40037,
+        "label": "Paladino Spellbook",
+        "piece_count": 1,
+        "tiers_above_piece_count": [
+          2,
+          4,
+          6
+        ]
+      },
+      {
+        "set_index": 40039,
+        "label": "Chronoveil Sword",
+        "piece_count": 1,
+        "tiers_above_piece_count": [
+          3,
+          6
+        ]
+      }
+    ],
+    "single_piece_sets": [
+      {
+        "set_index": 40000,
+        "label": "Light Sword",
+        "equip_row_count": 1,
+        "bonus_keys": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "set_index": 40014,
+        "label": "Prophet's Bracelet",
+        "equip_row_count": 2,
+        "bonus_keys": [
+          3
+        ]
+      },
+      {
+        "set_index": 40037,
+        "label": "Paladino Spellbook",
+        "equip_row_count": 2,
+        "bonus_keys": [
+          2,
+          4,
+          6
+        ]
+      },
+      {
+        "set_index": 40039,
+        "label": "Chronoveil Sword",
+        "equip_row_count": 2,
+        "bonus_keys": [
+          3,
+          6
+        ]
+      }
+    ],
+    "unattached_set_effect_ids": [
+      {
+        "set_index": 40015,
+        "bonus_keys": [
+          2
+        ],
+        "row_count": 1
+      },
+      {
+        "set_index": 40017,
+        "bonus_keys": [
+          2
+        ],
+        "row_count": 1
+      },
+      {
+        "set_index": 40027,
+        "bonus_keys": [
+          2,
+          4,
+          6
+        ],
+        "row_count": 3
+      },
+      {
+        "set_index": 40028,
+        "bonus_keys": [
+          2,
+          4,
+          6
+        ],
+        "row_count": 3
+      },
+      {
+        "set_index": 40029,
+        "bonus_keys": [
+          2,
+          4,
+          6
+        ],
+        "row_count": 3
+      },
+      {
+        "set_index": 40030,
+        "bonus_keys": [
+          2,
+          4,
+          6
+        ],
+        "row_count": 3
+      },
+      {
+        "set_index": 40031,
+        "bonus_keys": [
+          2,
+          4,
+          6
+        ],
+        "row_count": 3
+      },
+      {
+        "set_index": 40032,
+        "bonus_keys": [
+          2
+        ],
+        "row_count": 1
+      },
+      {
+        "set_index": 40033,
+        "bonus_keys": [
+          2,
+          4,
+          6
+        ],
+        "row_count": 3
+      },
+      {
+        "set_index": 40034,
+        "bonus_keys": [
+          2,
+          4,
+          6
+        ],
+        "row_count": 3
+      },
+      {
+        "set_index": 40035,
+        "bonus_keys": [
+          2,
+          4,
+          6
+        ],
+        "row_count": 3
+      },
+      {
+        "set_index": 40036,
+        "bonus_keys": [
+          2,
+          4,
+          6
+        ],
+        "row_count": 3
+      },
+      {
+        "set_index": 40038,
+        "bonus_keys": [
+          2
+        ],
+        "row_count": 1
+      },
+      {
+        "set_index": 40040,
+        "bonus_keys": [
+          2,
+          4
+        ],
+        "row_count": 2
+      },
+      {
+        "set_index": 41033,
+        "bonus_keys": [
+          2,
+          4,
+          6
+        ],
+        "row_count": 3
+      },
+      {
+        "set_index": 41036,
+        "bonus_keys": [
+          2,
+          4,
+          6
+        ],
+        "row_count": 3
+      }
+    ],
+    "labels_missing_family_key": [
+      "100",
+      "104",
+      "108",
+      "112",
+      "116"
+    ],
+    "labels_missing_hud_template_key": [],
+    "equip_rows_without_set": 1125,
+    "equip_rows_missing_names": {
+      "count": 22,
+      "all_have_no_set": true,
+      "sample": [
+        {
+          "item_index": 4011150001,
+          "name_key": "ITEM_NAME_EQUIP_ARCANE_LEGENDARY_00",
+          "set_index": 0
+        },
+        {
+          "item_index": 4011150031,
+          "name_key": "ITEM_NAME_EQUIP_ARCANE_LEGENDARY_31",
+          "set_index": 0
+        },
+        {
+          "item_index": 4011150062,
+          "name_key": "ITEM_NAME_EQUIP_ARCANE_LEGENDARY_62",
+          "set_index": 0
+        },
+        {
+          "item_index": 4011150064,
+          "name_key": "ITEM_NAME_EQUIP_ARCANE_LEGENDARY_64",
+          "set_index": 0
+        },
+        {
+          "item_index": 4011150068,
+          "name_key": "ITEM_NAME_EQUIP_ARCANE_LEGENDARY_68",
+          "set_index": 0
+        },
+        {
+          "item_index": 4011150144,
+          "name_key": "ITEM_NAME_EQUIP_ARCANE_LEGENDARY_144",
+          "set_index": 0
+        },
+        {
+          "item_index": 4011150999,
+          "name_key": "ITEM_NAME_EQUIP_ARCANE_LEGENDARY_4011150999",
+          "set_index": 0
+        },
+        {
+          "item_index": 4011160031,
+          "name_key": "ITEM_NAME_EQUIP_ARCANE_MYTHIC_31",
+          "set_index": 0
+        },
+        {
+          "item_index": 4011160062,
+          "name_key": "ITEM_NAME_EQUIP_ARCANE_MYTHIC_62",
+          "set_index": 0
+        },
+        {
+          "item_index": 4011160064,
+          "name_key": "ITEM_NAME_EQUIP_ARCANE_MYTHIC_64",
+          "set_index": 0
+        }
+      ]
+    },
+    "set_member_categories": {
+      "Armor": 30,
+      "Belt": 30,
+      "Earring": 24,
+      "Glove": 34,
+      "Necklace": 26,
+      "Ring": 24,
+      "Shoes": 32,
+      "Weapon": 25
+    }
+  },
+  "sample_dead_set_40025": {
+    "set_index": 40025,
+    "label": "Dead Set",
+    "label_source": "derived_common_words_from_member_names",
+    "piece_count": 8,
+    "equip_row_count": 16,
+    "piece_names": [
+      "Wrath of the Dead",
+      "Soul of the Dead",
+      "Curse of the Dead",
+      "Touch of the Dead",
+      "Steps of the Dead",
+      "Binge of the Dead",
+      "Memory of the Dead",
+      "Remains of the Dead"
+    ],
+    "bonus_keys": [
+      2,
+      4,
+      6
+    ],
+    "bonus_labels": [
+      "2 Set - PvP Damage +4%",
+      "4 Set - Receiving PvP Damage Resistance +4%",
+      "6 Set - Attack Power +7"
+    ],
+    "bonus_raw": [
+      {
+        "set_key": 2,
+        "effects": [
+          {
+            "ability_type": 70,
+            "ability_enum": "PVP_ATK_IN_RATE",
+            "value": 4
+          }
+        ]
+      },
+      {
+        "set_key": 4,
+        "effects": [
+          {
+            "ability_type": 118,
+            "ability_enum": "PVP_DEF_IN_RATE",
+            "value": 4
+          }
+        ]
+      },
+      {
+        "set_key": 6,
+        "effects": [
+          {
+            "ability_type": 21,
+            "ability_enum": "ATK_IN",
+            "value": 7
+          }
+        ]
+      }
+    ]
+  },
+  "labels": {
+    "locale_priority": [
+      6,
+      1,
+      2,
+      0
+    ],
+    "ui_strings": {
+      "set_title_key": "UI_POPUP_ITEM_SET_TITLE",
+      "set_title": "Set information",
+      "set_effect_title_key": "UI_POPUP_ITEM_SET_EFFECT_TITLE",
+      "set_effect_title": "Set effect",
+      "set_number_key": "UI_POPUP_ITEM_SET_NUMBER",
+      "set_number_template": "{0} Set -",
+      "set_effect_desc_key": "UI_POPUP_ITEM_SET_EFFECT_DESC",
+      "set_effect_desc_template": "{0} {1}",
+      "set_count_key": "UI_ITEM_SET_COUNT",
+      "set_count_template": "{0}/{1} set"
+    },
+    "derived_name_note": "Local tables have no official set-name field. Labels are derived from shared member item-name words and are marked by label_source.",
+    "abilities": {
+      "1": {
+        "ability_type": 1,
+        "ability_enum": "MHP_IN",
+        "family_label_key": "UI_FAMILY_ABILITY_MHP_IN",
+        "family_label_found": true,
+        "ui_family_label_raw": "Max HP",
+        "family_label_raw": "Max HP",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_MHP_IN",
+        "hud_template_found": true,
+        "hud_template": "Max HP: +{0}",
+        "sign": "+",
+        "percent": false
+      },
+      "2": {
+        "ability_type": 2,
+        "ability_enum": "MHP_IN_RATE",
+        "family_label_key": "UI_FAMILY_ABILITY_MHP_IN_RATE",
+        "family_label_found": true,
+        "ui_family_label_raw": "Max HP",
+        "family_label_raw": "Max HP",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_MHP_IN_RATE",
+        "hud_template_found": true,
+        "hud_template": "Max HP: +{0}%",
+        "sign": "+",
+        "percent": true
+      },
+      "10": {
+        "ability_type": 10,
+        "ability_enum": "HP_REGEN_IN_RATE",
+        "family_label_key": "UI_FAMILY_ABILITY_HP_REGEN_IN_RATE",
+        "family_label_found": true,
+        "ui_family_label_raw": "HP Recovery",
+        "family_label_raw": "HP Recovery",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_HP_REGEN_IN_RATE",
+        "hud_template_found": true,
+        "hud_template": "HP Recovery: +{0}%",
+        "sign": "+",
+        "percent": true
+      },
+      "13": {
+        "ability_type": 13,
+        "ability_enum": "SP_REGEN_IN",
+        "family_label_key": "UI_FAMILY_ABILITY_SP_REGEN_IN",
+        "family_label_found": true,
+        "ui_family_label_raw": "SP Recovery",
+        "family_label_raw": "SP Recovery",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_SP_REGEN_IN",
+        "hud_template_found": true,
+        "hud_template": "SP Recovery: +{0}",
+        "sign": "+",
+        "percent": false
+      },
+      "21": {
+        "ability_type": 21,
+        "ability_enum": "ATK_IN",
+        "family_label_key": "UI_FAMILY_ABILITY_ATK_IN",
+        "family_label_found": true,
+        "ui_family_label_raw": "Attack Power",
+        "family_label_raw": "Attack Power",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_ATK_IN",
+        "hud_template_found": true,
+        "hud_template": "Attack Power: +{0}",
+        "sign": "+",
+        "percent": false
+      },
+      "22": {
+        "ability_type": 22,
+        "ability_enum": "ATK_IN_RATE",
+        "family_label_key": "UI_FAMILY_ABILITY_ATK_IN_RATE",
+        "family_label_found": true,
+        "ui_family_label_raw": "Attack Power(%)",
+        "family_label_raw": "Attack Power",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_ATK_IN_RATE",
+        "hud_template_found": true,
+        "hud_template": "Attack Power: +{0}%",
+        "sign": "+",
+        "percent": true
+      },
+      "25": {
+        "ability_type": 25,
+        "ability_enum": "HIT_IN",
+        "family_label_key": "UI_FAMILY_ABILITY_HIT_IN",
+        "family_label_found": true,
+        "ui_family_label_raw": "Accuracy",
+        "family_label_raw": "Accuracy",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_HIT_IN",
+        "hud_template_found": true,
+        "hud_template": "Accuracy: +{0}",
+        "sign": "+",
+        "percent": false
+      },
+      "29": {
+        "ability_type": 29,
+        "ability_enum": "IDEF_IN",
+        "family_label_key": "UI_FAMILY_ABILITY_IDEF_IN",
+        "family_label_found": true,
+        "ui_family_label_raw": "Defense Negation",
+        "family_label_raw": "Defense Negation",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_IDEF_IN",
+        "hud_template_found": true,
+        "hud_template": "Defense Negation: +{0}",
+        "sign": "+",
+        "percent": false
+      },
+      "33": {
+        "ability_type": 33,
+        "ability_enum": "FIRE_ATK_IN",
+        "family_label_key": "UI_FAMILY_ABILITY_FIRE_ATK_IN",
+        "family_label_found": true,
+        "ui_family_label_raw": "Fire Damage",
+        "family_label_raw": "Fire Damage",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_FIRE_ATK_IN",
+        "hud_template_found": true,
+        "hud_template": "Fire Damage: +{0}",
+        "sign": "+",
+        "percent": false
+      },
+      "37": {
+        "ability_type": 37,
+        "ability_enum": "ICE_ATK_IN",
+        "family_label_key": "UI_FAMILY_ABILITY_ICE_ATK_IN",
+        "family_label_found": true,
+        "ui_family_label_raw": "Ice Damage",
+        "family_label_raw": "Ice Damage",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_ICE_ATK_IN",
+        "hud_template_found": true,
+        "hud_template": "Ice Damage: +{0}",
+        "sign": "+",
+        "percent": false
+      },
+      "41": {
+        "ability_type": 41,
+        "ability_enum": "LIGHT_ATK_IN",
+        "family_label_key": "UI_FAMILY_ABILITY_LIGHT_ATK_IN",
+        "family_label_found": true,
+        "ui_family_label_raw": "Lightning Damage",
+        "family_label_raw": "Lightning Damage",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_LIGHT_ATK_IN",
+        "hud_template_found": true,
+        "hud_template": "Lightning Damage: +{0}",
+        "sign": "+",
+        "percent": false
+      },
+      "45": {
+        "ability_type": 45,
+        "ability_enum": "PSY_ATK_IN",
+        "family_label_key": "UI_FAMILY_ABILITY_PSY_ATK_IN",
+        "family_label_found": true,
+        "ui_family_label_raw": "Psychic Damage",
+        "family_label_raw": "Psychic Damage",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_PSY_ATK_IN",
+        "hud_template_found": true,
+        "hud_template": "Psychic Damage: +{0}",
+        "sign": "+",
+        "percent": false
+      },
+      "49": {
+        "ability_type": 49,
+        "ability_enum": "CRI_IN",
+        "family_label_key": "UI_FAMILY_ABILITY_CRI_IN",
+        "family_label_found": true,
+        "ui_family_label_raw": "Critical",
+        "family_label_raw": "Critical",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_CRI_IN",
+        "hud_template_found": true,
+        "hud_template": "Critical: +{0}",
+        "sign": "+",
+        "percent": false
+      },
+      "50": {
+        "ability_type": 50,
+        "ability_enum": "CRI_IN_RATE",
+        "family_label_key": "UI_FAMILY_ABILITY_CRI_IN_RATE",
+        "family_label_found": true,
+        "ui_family_label_raw": "Critical",
+        "family_label_raw": "Critical",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_CRI_IN_RATE",
+        "hud_template_found": true,
+        "hud_template": "Critical: +{0}%",
+        "sign": "+",
+        "percent": true
+      },
+      "53": {
+        "ability_type": 53,
+        "ability_enum": "CRI_ATK_IN",
+        "family_label_key": "UI_FAMILY_ABILITY_CRI_ATK_IN",
+        "family_label_found": true,
+        "ui_family_label_raw": "Critical Damage",
+        "family_label_raw": "Critical Damage",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_CRI_ATK_IN",
+        "hud_template_found": true,
+        "hud_template": "Critical Damage: +{0}",
+        "sign": "+",
+        "percent": false
+      },
+      "54": {
+        "ability_type": 54,
+        "ability_enum": "CRI_ATK_IN_RATE",
+        "family_label_key": "UI_FAMILY_ABILITY_CRI_ATK_IN_RATE",
+        "family_label_found": true,
+        "ui_family_label_raw": "Critical Damage",
+        "family_label_raw": "Critical Damage",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_CRI_ATK_IN_RATE",
+        "hud_template_found": true,
+        "hud_template": "Critical Damage: +{0}%",
+        "sign": "+",
+        "percent": true
+      },
+      "61": {
+        "ability_type": 61,
+        "ability_enum": "COOL_TIME_IN",
+        "family_label_key": "UI_FAMILY_ABILITY_COOL_TIME_IN",
+        "family_label_found": true,
+        "ui_family_label_raw": "Cooldown Reduction",
+        "family_label_raw": "Cooldown",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_COOL_TIME_IN",
+        "hud_template_found": true,
+        "hud_template": "Cooldown: -{0}",
+        "sign": "-",
+        "percent": false
+      },
+      "69": {
+        "ability_type": 69,
+        "ability_enum": "PVP_ATK_IN",
+        "family_label_key": "UI_FAMILY_ABILITY_PVP_ATK_IN",
+        "family_label_found": true,
+        "ui_family_label_raw": "PvP Damage Increase",
+        "family_label_raw": "PvP Damage",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_PVP_ATK_IN",
+        "hud_template_found": true,
+        "hud_template": "PvP Damage: +{0}",
+        "sign": "+",
+        "percent": false
+      },
+      "70": {
+        "ability_type": 70,
+        "ability_enum": "PVP_ATK_IN_RATE",
+        "family_label_key": "UI_FAMILY_ABILITY_PVP_ATK_IN_RATE",
+        "family_label_found": true,
+        "ui_family_label_raw": "PvP Damage",
+        "family_label_raw": "PvP Damage",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_PVP_ATK_IN_RATE",
+        "hud_template_found": true,
+        "hud_template": "PvP Damage: +{0}%",
+        "sign": "+",
+        "percent": true
+      },
+      "77": {
+        "ability_type": 77,
+        "ability_enum": "DEF_IN",
+        "family_label_key": "UI_FAMILY_ABILITY_DEF_IN",
+        "family_label_found": true,
+        "ui_family_label_raw": "Defense Power",
+        "family_label_raw": "Defense Power",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_DEF_IN",
+        "hud_template_found": true,
+        "hud_template": "Defense Power: +{0}",
+        "sign": "+",
+        "percent": false
+      },
+      "81": {
+        "ability_type": 81,
+        "ability_enum": "EVA_IN",
+        "family_label_key": "UI_FAMILY_ABILITY_EVA_IN",
+        "family_label_found": true,
+        "ui_family_label_raw": "Chance of Evasion",
+        "family_label_raw": "Chance of Evasion",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_EVA_IN",
+        "hud_template_found": true,
+        "hud_template": "Chance of Evasion: +{0}",
+        "sign": "+",
+        "percent": false
+      },
+      "100": {
+        "ability_type": 100,
+        "ability_enum": "ICE_DEF_DE_RATE",
+        "family_label_key": "UI_FAMILY_ABILITY_ICE_DEF_DE_RATE",
+        "family_label_found": false,
+        "ui_family_label_raw": "",
+        "family_label_raw": "Ice Damage Resistance",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_ICE_DEF_DE_RATE",
+        "hud_template_found": true,
+        "hud_template": "Ice Damage Resistance: -{0}%",
+        "sign": "-",
+        "percent": true
+      },
+      "104": {
+        "ability_type": 104,
+        "ability_enum": "LIGHT_DEF_DE_RATE",
+        "family_label_key": "UI_FAMILY_ABILITY_LIGHT_DEF_DE_RATE",
+        "family_label_found": false,
+        "ui_family_label_raw": "",
+        "family_label_raw": "Lightning Damage Resistance",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_LIGHT_DEF_DE_RATE",
+        "hud_template_found": true,
+        "hud_template": "Lightning Damage Resistance: -{0}%",
+        "sign": "-",
+        "percent": true
+      },
+      "108": {
+        "ability_type": 108,
+        "ability_enum": "PSY_DEF_DE_RATE",
+        "family_label_key": "UI_FAMILY_ABILITY_PSY_DEF_DE_RATE",
+        "family_label_found": false,
+        "ui_family_label_raw": "",
+        "family_label_raw": "Psychic Damage Resistance",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_PSY_DEF_DE_RATE",
+        "hud_template_found": true,
+        "hud_template": "Psychic Damage Resistance: -{0}%",
+        "sign": "-",
+        "percent": true
+      },
+      "110": {
+        "ability_type": 110,
+        "ability_enum": "CRI_RES_IN_RATE",
+        "family_label_key": "UI_FAMILY_ABILITY_CRI_RES_IN_RATE",
+        "family_label_found": true,
+        "ui_family_label_raw": "Critical Resistance",
+        "family_label_raw": "Critical Resistance",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_CRI_RES_IN_RATE",
+        "hud_template_found": true,
+        "hud_template": "Critical Resistance: +{0}%",
+        "sign": "+",
+        "percent": true
+      },
+      "112": {
+        "ability_type": 112,
+        "ability_enum": "CRI_RES_DE_RATE",
+        "family_label_key": "UI_FAMILY_ABILITY_CRI_RES_DE_RATE",
+        "family_label_found": false,
+        "ui_family_label_raw": "",
+        "family_label_raw": "Critical Resistance",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_CRI_RES_DE_RATE",
+        "hud_template_found": true,
+        "hud_template": "Critical Resistance: -{0}%",
+        "sign": "-",
+        "percent": true
+      },
+      "116": {
+        "ability_type": 116,
+        "ability_enum": "BOSS_DEF_DE_RATE",
+        "family_label_key": "UI_FAMILY_ABILITY_BOSS_DEF_DE_RATE",
+        "family_label_found": false,
+        "ui_family_label_raw": "",
+        "family_label_raw": "Receiving Boss Damage Resistance",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_BOSS_DEF_DE_RATE",
+        "hud_template_found": true,
+        "hud_template": "Receiving Boss Damage Resistance: -{0}%",
+        "sign": "-",
+        "percent": true
+      },
+      "117": {
+        "ability_type": 117,
+        "ability_enum": "PVP_DEF_IN",
+        "family_label_key": "UI_FAMILY_ABILITY_PVP_DEF_IN",
+        "family_label_found": true,
+        "ui_family_label_raw": "Receiving PvP Damage Reduction",
+        "family_label_raw": "Receiving PvP Damage Resistance",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_PVP_DEF_IN",
+        "hud_template_found": true,
+        "hud_template": "Receiving PvP Damage Resistance: +{0}",
+        "sign": "+",
+        "percent": false
+      },
+      "118": {
+        "ability_type": 118,
+        "ability_enum": "PVP_DEF_IN_RATE",
+        "family_label_key": "UI_FAMILY_ABILITY_PVP_DEF_IN_RATE",
+        "family_label_found": true,
+        "ui_family_label_raw": "Receiving PvP Damage Resistance",
+        "family_label_raw": "Receiving PvP Damage Resistance",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_PVP_DEF_IN_RATE",
+        "hud_template_found": true,
+        "hud_template": "Receiving PvP Damage Resistance: +{0}%",
+        "sign": "+",
+        "percent": true
+      },
+      "122": {
+        "ability_type": 122,
+        "ability_enum": "CC_RES_PROB_IN_RATE",
+        "family_label_key": "UI_FAMILY_ABILITY_CC_RES_PROB_IN_RATE",
+        "family_label_found": true,
+        "ui_family_label_raw": "Status Effect Resistance",
+        "family_label_raw": "Status Effect Resistance",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_CC_RES_PROB_IN_RATE",
+        "hud_template_found": true,
+        "hud_template": "Status Effect Resistance: +{0}%",
+        "sign": "+",
+        "percent": true
+      },
+      "193": {
+        "ability_type": 193,
+        "ability_enum": "CRI_ATK_RES_IN",
+        "family_label_key": "UI_FAMILY_ABILITY_CRI_ATK_RES_IN",
+        "family_label_found": true,
+        "ui_family_label_raw": "Critical Damage Reduction",
+        "family_label_raw": "Critical Damage Resistance",
+        "display_label_source": "hud_template_prefix",
+        "hud_template_key": "SKILL_HUD_BUFF_CRI_ATK_RES_IN",
+        "hud_template_found": true,
+        "hud_template": "Critical Damage Resistance: +{0}",
+        "sign": "+",
+        "percent": false
+      }
+    }
+  }
+}
