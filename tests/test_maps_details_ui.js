@@ -388,7 +388,7 @@ assertEqual(run(`__farmClick`), "map::WORLD_STARTONIABATTLE_01", "the Farm here 
 // ---- 6. Markup and style wiring ----
 assert(INDEX_HTML.includes('id="f2"') && INDEX_HTML.includes('id="map-level-min"') && INDEX_HTML.includes('id="map-level-max"') && INDEX_HTML.includes('id="map-boss-toggle"'), "index has map type, Recommended Level and Has field boss controls");
 assert(INDEX_HTML.includes("Recommended Level") && INDEX_HTML.includes("Has field boss"), "index labels the new map filters");
-assert(INDEX_HTML.includes("styles.css?v=17") && !INDEX_HTML.includes("styles.css?v=16"), "index bumps the stylesheet cache version to 17");
+assert(INDEX_HTML.includes("styles.css?v=18") && !INDEX_HTML.includes("styles.css?v=17"), "index bumps the stylesheet cache version to 18");
 assert(CSS.includes(".map-summary") && CSS.includes(".map-boss-row") && CSS.includes(".map-level-filter") && CSS.includes(".k87-map-filter") && CSS.includes(".map-farm-note"), "new map summary, boss row, map filter and farm filter styles exist");
 
 console.log("\nMaps details UI tests: " + passed + " passed, " + failed + " failed");

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the signed GEM Index beta Android APK from the local web app assets."""
+"""Build the signed GEM Index Android APK from the local web app assets."""
 from __future__ import annotations
 
 import os
@@ -18,7 +18,7 @@ BUILD_DIR = ANDROID_DIR / "build"
 WWW_DIR = BUILD_DIR / "assets" / "www"
 DIST_DIR = ROOT / "dist"
 MANIFEST = ANDROID_DIR / "AndroidManifest.xml"
-JAVA_SRC = ANDROID_DIR / "java" / "com" / "ian" / "gemindex" / "MainActivity.java"
+JAVA_SRC_DIR = ANDROID_DIR / "java"
 BRIDGE_SRC = ANDROID_DIR / "android-bridge.js"
 # Same favicon.ico as the web app and gem_companion/static; never Electron's build/icon.ico.
 ICON_SRC = ROOT / "static" / "favicon.ico"
@@ -237,13 +237,16 @@ def main():
     ])
 
     print("Compiling Java...")
+    java_sources = [str(p) for p in sorted(JAVA_SRC_DIR.rglob("*.java"))]
+    if not java_sources:
+        raise SystemExit(f"No Java sources found under {JAVA_SRC_DIR}")
     run([
         javac,
         "--release", "8",
         "-encoding", "UTF-8",
         "-classpath", str(android_jar),
         "-d", str(classes_dir),
-        str(JAVA_SRC),
+        *java_sources,
     ])
 
     print("Converting to DEX...")
@@ -267,7 +270,7 @@ def main():
     version_match = re.search(r'android:versionName="([^"]+)"', MANIFEST.read_text(encoding="utf-8"))
     if not version_match:
         raise SystemExit("AndroidManifest.xml has no android:versionName")
-    out_apk = DIST_DIR / f"GEM-Index-Beta-{version_match.group(1)}.apk"
+    out_apk = DIST_DIR / f"GEM-Index-{version_match.group(1)}.apk"
     run([
         java, "-jar", str(apksigner_jar), "sign",
         "--ks", str(KEYSTORE),

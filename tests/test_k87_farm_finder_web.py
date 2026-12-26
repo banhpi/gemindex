@@ -84,7 +84,7 @@ class K87FarmFinderWebTests(unittest.TestCase):
         self.assertIn('id="monster-sub-nav"', self.index)
         for sub in ("monsters", "farm", "bosses"):
             self.assertIn(f'data-sub="{sub}"', self.index)
-        self.assertIn("styles.css?v=17", self.index)
+        self.assertIn("styles.css?v=18", self.index)
         for cls in (".k87-farm-card", ".k87-window-box", ".k87-level-input", ".k87-ratio", ".k87-chip", ".k87-more", ".k87-missing", ".k87-ranking-note"):
             self.assertIn(cls, self.css)
         self.assertIn(".k87-level-field", self.css.split("@media (max-width: 600px)")[-1])

@@ -679,7 +679,7 @@ DB.heroDetails = __k84Payload;`);
   assert(app.includes("function k84UnresolvedHtml(tokens, scope)"), "unresolved placeholder helper is wired");
   assert(app.includes("function k84HeroMaxStats(heroDetail)"), "hero max-level calculation helper is wired");
   assert(html.includes('id="hero-compare-bar"') && html.includes('data-act="hero-compare-toggle"') && html.includes("Compare heroes"), "Heroes page has a Compare heroes button in the compare toolbar");
-  assert(html.includes('id="hero-compare-hint"') && html.includes("styles.css?v=17"), "compare toolbar has a hint area and cache version 17");
+  assert(html.includes('id="hero-compare-hint"') && html.includes("styles.css?v=18"), "compare toolbar has a hint area and cache version 18");
   assert(app.includes("function k84CompareHintHtml()") && app.includes("function toggleHeroCompareMode()") && app.includes("function pickHeroForCompare(id)") && app.includes("function k84CompareComboHtml(slot, selectedId)"), "compare mode and combobox helpers are wired");
   assert(app.includes('kind === "hero-compare-toggle"') && app.includes('kind === "hero-compare-select"') && app.includes('kind === "hero-compare-option"') && app.includes('kind === "hero-compare-open-list"') && app.includes('kind === "hero-compare-mode"') && app.includes('kind === "hero-compare-swap"'), "comparison click actions are wired");
   assert(app.includes('data-act="hero-compare-search"') && app.includes('kind === "hero-compare-search"') && app.includes('document.addEventListener("focusin"'), "combobox typing, focus and search wiring exists");

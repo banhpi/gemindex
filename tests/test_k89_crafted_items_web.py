@@ -133,7 +133,7 @@ class K89CraftedItemsWebTests(unittest.TestCase):
         self.assertIn("Items · crafting · equipment · sets", self.js)
         self.assertIn('if (itemSubView === "crafting")', self.js)
         self.assertIn("crafting: null, gameSets: null", self.js)
-        self.assertIn("styles.css?v=17", self.index)
+        self.assertIn("styles.css?v=18", self.index)
 
     def test_server_route_serves_export(self):
         self.assertIn('@app.get("/data/k89_crafted_items.json")', self.server)

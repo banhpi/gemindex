@@ -143,7 +143,7 @@ class K85EnhancementWebTests(unittest.TestCase):
 
     def test_index_subnav_css_and_cache_version(self):
         self.assertIn('<button class="sub-btn" data-act="subview" data-sub="enhance">Enhancement</button>', self.index)
-        self.assertIn("styles.css?v=17", self.index)
+        self.assertIn("styles.css?v=18", self.index)
         for cls in (".k85-slider", ".k85-range", ".k85-step-panel", ".k85-step-card", ".k85-rates", ".k85-upgrade-card", ".k85-ladder-card", ".k85-group-head", ".k85-linklike", ".k85-missing-note"):
             self.assertIn(cls, self.css)
         block = self.css.split("/* K85 item modal + Enhancement sub-view */")[1].split("/* ---------------- Crafting recipes")[0]

@@ -1,0 +1,423 @@
+// Tests for the GEM Index update feature (shared core, Electron updater,
+// Android packaging hooks and update modal UI).
+// Run: node tests/test_app_update.js
+"use strict";
+
+const assert = require("assert");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const vm = require("vm");
+
+const ROOT = path.resolve(__dirname, "..");
+const core = require(path.join(ROOT, "static", "js", "update-core.js"));
+const update = require(path.join(ROOT, "electron", "update.js"));
+const APP_JS = fs.readFileSync(path.join(ROOT, "static", "js", "app.js"), "utf8");
+const INDEX_HTML = fs.readFileSync(path.join(ROOT, "static", "index.html"), "utf8");
+const CSS = fs.readFileSync(path.join(ROOT, "static", "css", "styles.css"), "utf8");
+const MANIFEST = fs.readFileSync(path.join(ROOT, "android", "AndroidManifest.xml"), "utf8");
+const BUILD_APK = fs.readFileSync(path.join(ROOT, "android", "build_apk.py"), "utf8");
+const MAIN_JAVA = fs.readFileSync(path.join(ROOT, "android", "java", "com", "ian", "gemindex", "MainActivity.java"), "utf8");
+const APK_PROVIDER = fs.readFileSync(path.join(ROOT, "android", "java", "com", "ian", "gemindex", "ApkProvider.java"), "utf8");
+const MAIN_JS = fs.readFileSync(path.join(ROOT, "electron", "main.js"), "utf8");
+const PRELOAD_JS = fs.readFileSync(path.join(ROOT, "electron", "preload.js"), "utf8");
+const PACKAGE_JSON = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
+
+let passed = 0;
+let failed = 0;
+async function test(name, fn) {
+  try {
+    await fn();
+    passed++;
+  } catch (error) {
+    failed++;
+    console.error("FAIL: " + name + " - " + (error && error.message ? error.message : error));
+  }
+}
+
+function releaseFixture(overrides = {}) {
+  return {
+    tag_name: "v2.0.0",
+    name: "GEM Index 2.0.0",
+    body: "## What is new\n- Added the update button.\n- Fixed map notes.",
+    html_url: "https://github.com/banhpi/gemindex/releases/tag/v2.0.0",
+    published_at: "2026-12-26T10:00:00Z",
+    prerelease: false,
+    assets: [
+      {
+        name: "GEM-Index-2.0.0.apk",
+        size: 116000000,
+        content_type: "application/vnd.android.package-archive",
+        browser_download_url: "https://github.com/banhpi/gemindex/releases/download/v2.0.0/GEM-Index-2.0.0.apk",
+      },
+      {
+        name: "GEM-Index-Setup-2.0.0.exe",
+        size: 145000000,
+        content_type: "application/octet-stream",
+        browser_download_url: "https://github.com/banhpi/gemindex/releases/download/v2.0.0/GEM-Index-Setup-2.0.0.exe",
+      },
+      {
+        name: "GEM-Index-Setup-2.0.0.exe.blockmap",
+        size: 200000,
+        browser_download_url: "https://github.com/banhpi/gemindex/releases/download/v2.0.0/GEM-Index-Setup-2.0.0.exe.blockmap",
+      },
+      {
+        name: "latest.yml",
+        size: 900,
+        browser_download_url: "https://github.com/banhpi/gemindex/releases/download/v2.0.0/latest.yml",
+      },
+    ],
+    ...overrides,
+  };
+}
+
+(async () => {
+  await test("version comparison handles release and beta tags", () => {
+    assert.strictEqual(core.compareVersions("1.0.0", "1.0.0"), 0);
+    assert.strictEqual(core.compareVersions("v1.0.0", "1.0.0"), 0);
+    assert.strictEqual(core.compareVersions("1.0.0", "1.0.0-beta.6"), 1);
+    assert.strictEqual(core.compareVersions("1.0.0-beta.6", "1.0.0-beta.5"), 1);
+    assert.strictEqual(core.compareVersions("1.0.1", "1.0.0"), 1);
+    assert.strictEqual(core.compareVersions("1.10.0", "1.9.9"), 1);
+    assert.strictEqual(core.isNewerVersion("1.0.0-beta.6", "1.0.0"), true);
+    assert.strictEqual(core.isNewerVersion("1.0.0", "1.0.0"), false);
+    assert.strictEqual(core.isNewerVersion("2.0.0", "1.9.9"), false);
+    assert.strictEqual(core.parseVersion("not-a-version"), null);
+    assert.throws(() => core.compareVersions("not-a-version", "1.0.0"), /Invalid version/);
+  });
+
+  await test("platform asset selection picks APK for Android and installer EXE for Windows", () => {
+    const assets = releaseFixture().assets;
+    const apk = core.pickAsset(assets, "android");
+    assert.strictEqual(apk.name, "GEM-Index-2.0.0.apk");
+    assert.ok(apk.downloadUrl.endsWith(".apk"));
+    const exe = core.pickAsset(assets, "windows");
+    assert.strictEqual(exe.name, "GEM-Index-Setup-2.0.0.exe");
+    assert.ok(!exe.name.endsWith(".blockmap"));
+    assert.strictEqual(core.pickAsset([{ name: "GEM-Index.apk", browser_download_url: "https://github.com/x/y" }], "windows"), null);
+    assert.strictEqual(core.pickAsset([{ name: "GEM-Index-Setup.exe", browser_download_url: "https://github.com/x/y" }], "android"), null);
+    assert.strictEqual(core.pickAsset([], "android"), null);
+  });
+
+  await test("evaluateRelease reports update state per platform", () => {
+    const release = releaseFixture();
+    const oldAndroid = core.evaluateRelease("1.0.0-beta.6", release, "android");
+    assert.strictEqual(oldAndroid.updateAvailable, true);
+    assert.strictEqual(oldAndroid.currentVersion, "1.0.0-beta.6");
+    assert.strictEqual(oldAndroid.release.version, "2.0.0");
+    assert.strictEqual(oldAndroid.asset.name, "GEM-Index-2.0.0.apk");
+    const oldWindows = core.evaluateRelease("1.0.0", release, "windows");
+    assert.strictEqual(oldWindows.updateAvailable, true);
+    assert.strictEqual(oldWindows.asset.name, "GEM-Index-Setup-2.0.0.exe");
+    const current = core.evaluateRelease("2.0.0", release, "windows");
+    assert.strictEqual(current.updateAvailable, false);
+    const noRelease = core.evaluateRelease("1.0.0", null, "android");
+    assert.strictEqual(noRelease.release, null);
+    assert.strictEqual(noRelease.updateAvailable, false);
+    assert.throws(() => core.evaluateRelease("", release, "android"), /not valid/);
+    assert.throws(() => core.evaluateRelease("1.0.0", releaseFixture({ tag_name: "nightly" }), "android"), /invalid version tag/);
+  });
+
+  await test("release without the platform asset is reported with a null asset", () => {
+    const onlyApk = releaseFixture({ assets: [releaseFixture().assets[0]] });
+    const win = core.evaluateRelease("1.0.0", onlyApk, "windows");
+    assert.strictEqual(win.updateAvailable, true);
+    assert.strictEqual(win.release.version, "2.0.0");
+    assert.strictEqual(win.asset, null);
+  });
+
+  await test("fetchLatestRelease handles success, no release, rate limits, errors and network failure", async () => {
+    const calls = [];
+    const okFetch = async (url, options) => {
+      calls.push({ url, options });
+      return new Response(JSON.stringify(releaseFixture()), { status: 200, headers: { "content-type": "application/json" } });
+    };
+    const release = await core.fetchLatestRelease({ fetchImpl: okFetch, userAgent: "Test-Agent" });
+    assert.strictEqual(release.tag_name, "v2.0.0");
+    assert.strictEqual(calls[0].url, "https://api.github.com/repos/banhpi/gemindex/releases/latest");
+    assert.strictEqual(calls[0].options.headers["User-Agent"], "Test-Agent");
+    assert.strictEqual(calls[0].options.headers.Accept, "application/vnd.github+json");
+
+    assert.strictEqual(await core.fetchLatestRelease({ fetchImpl: async () => new Response("{}", { status: 404 }) }), null);
+    await assert.rejects(() => core.fetchLatestRelease({ fetchImpl: async () => new Response("{}", { status: 403 }) }), /rate limit/);
+    await assert.rejects(() => core.fetchLatestRelease({ fetchImpl: async () => new Response("{}", { status: 500 }) }), /HTTP 500/);
+    await assert.rejects(() => core.fetchLatestRelease({ fetchImpl: async () => { throw new Error("offline"); } }), /Could not reach GitHub/);
+    await assert.rejects(() => core.fetchLatestRelease({ fetchImpl: async () => { const e = new Error("aborted"); e.name = "AbortError"; throw e; } }), /timed out/);
+  });
+
+  await test("asset URL validation only accepts this repo's release assets for the right platform", () => {
+    const apkUrl = "https://github.com/banhpi/gemindex/releases/download/v2.0.0/GEM-Index-2.0.0.apk";
+    const exeUrl = "https://github.com/banhpi/gemindex/releases/download/v2.0.0/GEM-Index-Setup-2.0.0.exe";
+    assert.strictEqual(core.validateAssetUrl(apkUrl, "android"), apkUrl);
+    assert.strictEqual(core.validateAssetUrl(exeUrl, "windows"), exeUrl);
+    assert.throws(() => core.validateAssetUrl(exeUrl, "android"), /not a \.apk/);
+    assert.throws(() => core.validateAssetUrl("https://github.com/other/repo/releases/download/v1/app.exe", "windows"), /not from the GEM Index/);
+    assert.throws(() => core.validateAssetUrl("http://github.com/banhpi/gemindex/releases/download/v1/app.exe", "windows"), /not from the GEM Index/);
+    assert.throws(() => core.validateAssetUrl("https://example.com/app.exe", "windows"), /not from the GEM Index/);
+    assert.throws(() => core.validateAssetUrl("", "windows"), /not valid/);
+  });
+
+  await test("Electron checkForUpdates asks GitHub and returns the Windows installer", async () => {
+    let captured = null;
+    const result = await update.checkForUpdates({
+      currentVersion: "1.0.0",
+      fetchImpl: async (url, options) => {
+        captured = { url, options };
+        return new Response(JSON.stringify(releaseFixture()), { status: 200 });
+      },
+    });
+    assert.strictEqual(captured.url, core.RELEASE_API_URL);
+    assert.strictEqual(captured.options.headers["User-Agent"], "GEM-Index-Windows");
+    assert.strictEqual(result.platform, "windows");
+    assert.strictEqual(result.updateAvailable, true);
+    assert.strictEqual(result.asset.name, "GEM-Index-Setup-2.0.0.exe");
+  });
+
+  await test("Electron downloadUpdate streams the installer to disk with progress and rejects bad URLs", async () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "gemindex-update-"));
+    try {
+      const payload = Buffer.from("installer-bytes-here");
+      const progress = [];
+      const result = await update.downloadUpdate(
+        {
+          name: "GEM-Index-Setup-2.0.0.exe",
+          size: payload.length,
+          downloadUrl: "https://github.com/banhpi/gemindex/releases/download/v2.0.0/GEM-Index-Setup-2.0.0.exe",
+        },
+        {
+          destDir: tmp,
+          onProgress: (p) => progress.push(p),
+          fetchImpl: async () => new Response(payload, { status: 200, headers: { "content-length": String(payload.length) } }),
+        }
+      );
+      assert.strictEqual(result.fileName, "GEM-Index-Setup-2.0.0.exe");
+      assert.strictEqual(result.size, payload.length);
+      assert.strictEqual(fs.readFileSync(result.path, "utf8"), payload.toString());
+      assert.ok(progress.length >= 1);
+      assert.strictEqual(progress[progress.length - 1].received, payload.length);
+      assert.deepStrictEqual(fs.readdirSync(tmp), ["GEM-Index-Setup-2.0.0.exe"]);
+
+      await assert.rejects(
+        () => update.downloadUpdate({ name: "bad.exe", downloadUrl: "https://example.com/bad.exe" }, { destDir: tmp, fetchImpl: async () => new Response("x") }),
+        /not from the GEM Index/
+      );
+      await assert.rejects(
+        () => update.downloadUpdate(
+          { name: "GEM-Index-Setup-2.0.0.exe", downloadUrl: "https://github.com/banhpi/gemindex/releases/download/v2.0.0/GEM-Index-Setup-2.0.0.exe" },
+          { destDir: tmp, fetchImpl: async () => new Response("missing", { status: 404 }) }
+        ),
+        /HTTP 404/
+      );
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  await test("packaged version and artifact names are consistent", () => {
+    assert.strictEqual(PACKAGE_JSON.version, "1.0.0");
+    assert.strictEqual(PACKAGE_JSON.build.artifactName, "GEM-Index-Setup-${version}.${ext}");
+    assert.ok(MANIFEST.includes('android:versionCode="8"'));
+    assert.ok(MANIFEST.includes('android:versionName="1.0.0"'));
+    assert.ok(!MANIFEST.includes("1.0.0-beta"));
+    assert.ok(MANIFEST.includes("android.permission.INTERNET"));
+    assert.ok(MANIFEST.includes("android.permission.REQUEST_INSTALL_PACKAGES"));
+    assert.ok(MANIFEST.includes('android:name=".ApkProvider"'));
+    assert.ok(MANIFEST.includes('android:label="GEM Index"'));
+    assert.ok(!CSS.includes("GEM Index Beta"));
+    assert.ok(INDEX_HTML.includes('id="update-btn"'));
+    assert.ok(INDEX_HTML.includes("data-act=\"check-update\""));
+    assert.ok(INDEX_HTML.includes('<script src="static/js/update-core.js"></script>'));
+    assert.ok(INDEX_HTML.indexOf("update-core.js") < INDEX_HTML.indexOf("static/js/app.js"));
+    assert.ok(INDEX_HTML.includes("styles.css?v=18"));
+    assert.ok(CSS.includes(".update-chip") && CSS.includes(".modal-panel--update") && CSS.includes(".update-notes"));
+  });
+
+  await test("Android bridge, manifest and build script contain the APK update flow", () => {
+    assert.ok(MAIN_JAVA.includes("https://api.github.com/repos/banhpi/gemindex/releases/latest"));
+    assert.ok(MAIN_JAVA.includes("https://github.com/banhpi/gemindex/releases/download/"));
+    assert.ok(MAIN_JAVA.includes("public void checkUpdate(final String callbackId)"));
+    assert.ok(MAIN_JAVA.includes("public void downloadUpdate(final String assetUrl, final String assetName, final String callbackId)"));
+    assert.ok(MAIN_JAVA.includes("public String installUpdate()"));
+    assert.ok(MAIN_JAVA.includes("getVersionName()"));
+    assert.ok(MAIN_JAVA.includes("ApkProvider.AUTHORITY"));
+    assert.ok(APK_PROVIDER.includes("application/vnd.android.package-archive"));
+    assert.ok(BUILD_APK.includes('JAVA_SRC_DIR = ANDROID_DIR / "java"'));
+    assert.ok(BUILD_APK.includes('out_apk = DIST_DIR / f"GEM-Index-{version_match.group(1)}.apk"'));
+    const bridge = fs.readFileSync(path.join(ROOT, "android", "android-bridge.js"), "utf8");
+    assert.ok(bridge.includes("__gemAndroidUpdateRequest") && bridge.includes("__gemAndroidUpdateEvent"));
+    assert.ok(MAIN_JS.includes("update:check") && MAIN_JS.includes("update:download") && MAIN_JS.includes("update:install"));
+    assert.ok(MAIN_JS.includes("app.getPath('downloads')"));
+    assert.ok(PRELOAD_JS.includes("checkForUpdate") && PRELOAD_JS.includes("downloadUpdate") && PRELOAD_JS.includes("installUpdate"));
+  });
+
+  await test("update button, modal state machine, download and install work for Windows runtime", async () => {
+    const elements = {};
+    function makeEl(id) {
+      return {
+        id, hidden: false, innerHTML: "", textContent: "", className: "", attrs: {}, style: {},
+        setAttribute(k, v) { this.attrs[k] = String(v); },
+        getAttribute(k) { return this.attrs[k] != null ? this.attrs[k] : null; },
+        removeAttribute(k) { delete this.attrs[k]; },
+      };
+    }
+    ["update-btn", "toast", "modal", "modal-panel"].forEach((id) => { elements[id] = makeEl(id); });
+    elements.modal.hidden = true;
+    elements["update-btn"].hidden = true;
+    elements["modal-panel"].querySelector = function (selector) {
+      if (selector === "#update-modal-body") return this.innerHTML.includes('id="update-modal-body"') ? {} : null;
+      return { focus() {} };
+    };
+    const fake = {
+      version: "1.0.0",
+      calls: [],
+      checkResult: null,
+      progressHandler: null,
+      async checkForUpdate() {
+        if (this.checkResult instanceof Error) throw this.checkResult;
+        return this.checkResult;
+      },
+      async downloadUpdate(asset) {
+        this.calls.push({ method: "download", asset });
+        return { ok: true, path: "C:/Users/Test/Downloads/GEM-Index-Setup-2.0.0.exe", fileName: asset.name, size: 145000000 };
+      },
+      async installUpdate(filePath) {
+        this.calls.push({ method: "install", filePath });
+        return { ok: true };
+      },
+      onUpdateProgress(callback) { this.progressHandler = callback; },
+    };
+    fake.checkResult = {
+      ok: true,
+      currentVersion: "1.0.0",
+      platform: "windows",
+      updateAvailable: true,
+      release: {
+        version: "2.0.0", tag: "v2.0.0", name: "GEM Index 2.0.0", notes: "## What is new\n- Added the update button.",
+        htmlUrl: "https://github.com/banhpi/gemindex/releases/tag/v2.0.0", publishedAt: "2026-12-26T10:00:00Z",
+        asset: { name: "GEM-Index-Setup-2.0.0.exe", size: 145000000, downloadUrl: "https://github.com/banhpi/gemindex/releases/download/v2.0.0/GEM-Index-Setup-2.0.0.exe" },
+      },
+      asset: { name: "GEM-Index-Setup-2.0.0.exe", size: 145000000, downloadUrl: "https://github.com/banhpi/gemindex/releases/download/v2.0.0/GEM-Index-Setup-2.0.0.exe" },
+    };
+    const sandbox = {
+      console,
+      setTimeout: () => 0,
+      clearTimeout: () => {},
+      Date,
+      window: { gemminer: fake, GemUpdateCore: core, scrollTo() {} },
+      document: {
+        activeElement: null,
+        body: { style: {} },
+        head: { appendChild() {} },
+        addEventListener() {},
+        getElementById(id) { return elements[id] || null; },
+        querySelector(sel) { return sel && sel.startsWith("#") ? (elements[sel.slice(1)] || null) : null; },
+        querySelectorAll() { return []; },
+        createElement() { return { style: {}, setAttribute() {}, appendChild() {}, remove() {}, click() {} }; },
+      },
+    };
+    vm.createContext(sandbox);
+    vm.runInContext(APP_JS, sandbox, { filename: "static/js/app.js" });
+    const run = (code) => vm.runInContext(code, sandbox);
+
+    run("initUpdateUi()");
+    assert.strictEqual(elements["update-btn"].hidden, false);
+    assert.ok(elements["update-btn"].title.includes("1.0.0"));
+
+    run("openUpdateModal()");
+    await new Promise((resolve) => setImmediate(resolve));
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.strictEqual(run("UPDATE_STATE.phase"), "result");
+    assert.strictEqual(elements.modal.hidden, false);
+    assert.ok(elements["modal-panel"].className.includes("modal-panel--update"));
+    assert.ok(elements["modal-panel"].innerHTML.includes("Version 2.0.0 is available"));
+    assert.ok(elements["modal-panel"].innerHTML.includes("GEM-Index-Setup-2.0.0.exe"));
+    assert.ok(elements["modal-panel"].innerHTML.includes("Download update"));
+    assert.ok(elements["modal-panel"].innerHTML.includes("Added the update button"));
+
+    await run("startUpdateDownload()");
+    assert.strictEqual(fake.calls[0].method, "download");
+    assert.strictEqual(fake.calls[0].asset.name, "GEM-Index-Setup-2.0.0.exe");
+    assert.strictEqual(run("UPDATE_STATE.phase"), "result");
+    assert.ok(elements["modal-panel"].innerHTML.includes("Install update"));
+    assert.ok(elements["modal-panel"].innerHTML.includes("Saved to C:/Users/Test/Downloads/GEM-Index-Setup-2.0.0.exe"));
+
+    await run("startUpdateInstall()");
+    assert.strictEqual(fake.calls[1].method, "install");
+    assert.strictEqual(fake.calls[1].filePath, "C:/Users/Test/Downloads/GEM-Index-Setup-2.0.0.exe");
+    assert.ok(elements["modal-panel"].innerHTML.includes("installer is opening"));
+
+    fake.checkResult = {
+      ok: true, currentVersion: "2.0.0", platform: "windows", updateAvailable: false,
+      release: { version: "2.0.0", tag: "v2.0.0", name: "GEM Index 2.0.0", notes: "Latest build.", publishedAt: "", asset: fake.checkResult.asset },
+      asset: fake.checkResult.asset,
+    };
+    await run("runUpdateCheck()");
+    assert.ok(elements["modal-panel"].innerHTML.includes("You have the latest version (v2.0.0)"));
+    assert.ok(!elements["modal-panel"].innerHTML.includes("data-act=\"update-download\""));
+
+    fake.checkResult = new Error("Could not reach GitHub. Check your internet connection.");
+    await run("runUpdateCheck()");
+    assert.strictEqual(run("UPDATE_STATE.phase"), "error");
+    assert.ok(elements["modal-panel"].innerHTML.includes("Could not reach GitHub"));
+    assert.ok(elements["modal-panel"].innerHTML.includes("Try again"));
+  });
+
+  await test("Android runtime checks the repo and selects the APK asset", async () => {
+    const calls = [];
+    const androidRelease = releaseFixture();
+    const sandbox = {
+      console,
+      setTimeout: () => 0,
+      clearTimeout: () => {},
+      Date,
+      window: {
+        GemUpdateCore: core,
+        GemAndroid: {
+          getVersionName: () => "1.0.0",
+          installUpdate: () => JSON.stringify({ ok: false, permissionRequired: true, message: "Allow installs from GEM Index, then tap Install update again." }),
+        },
+        async __gemAndroidUpdateRequest(method, args, onEvent, timeoutMs) {
+          calls.push({ method, args, timeoutMs });
+          if (method === "checkUpdate") return { ok: true, status: 200, body: JSON.stringify(androidRelease) };
+          if (method === "downloadUpdate") return { ok: true, path: "/data/user/0/com.ian.gemindex/files/updates/update.apk", fileName: args[1], bytes: 116000000 };
+          return { ok: false, error: "unexpected" };
+        },
+        scrollTo() {},
+      },
+      document: {
+        activeElement: null,
+        body: { style: {} },
+        head: { appendChild() {} },
+        addEventListener() {},
+        getElementById() { return null; },
+        querySelector() { return null; },
+        querySelectorAll() { return []; },
+        createElement() { return { style: {}, setAttribute() {}, appendChild() {}, remove() {}, click() {} }; },
+      },
+    };
+    vm.createContext(sandbox);
+    vm.runInContext(APP_JS, sandbox, { filename: "static/js/app.js" });
+    const runtime = vm.runInContext("detectUpdateRuntime()", sandbox);
+    assert.ok(runtime, "Android runtime is detected");
+    assert.strictEqual(runtime.platform, "android");
+    assert.strictEqual(runtime.getVersion(), "1.0.0");
+    const result = await runtime.check();
+    assert.strictEqual(calls[0].method, "checkUpdate");
+    assert.strictEqual(result.updateAvailable, true);
+    assert.strictEqual(result.asset.name, "GEM-Index-2.0.0.apk");
+    const downloaded = await runtime.download(result.asset, () => {});
+    assert.strictEqual(calls[1].method, "downloadUpdate");
+    assert.strictEqual(calls[1].args[0], result.asset.downloadUrl);
+    assert.strictEqual(calls[1].args[1], "GEM-Index-2.0.0.apk");
+    assert.ok(calls[1].timeoutMs >= 60000);
+    assert.ok(downloaded.path.endsWith("update.apk"));
+    const install = await runtime.install(downloaded);
+    assert.strictEqual(install.permissionRequired, true);
+  });
+
+  console.log("\nApp update tests: " + passed + " passed, " + failed + " failed");
+  process.exit(failed > 0 ? 1 : 0);
+})().catch((error) => {
+  console.error("Fatal test error:", error);
+  process.exit(1);
+});

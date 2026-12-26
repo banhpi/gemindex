@@ -1,7 +1,47 @@
-/* GEM Index Android beta bridge: local API + Android back button. */
+/* GEM Index Android bridge: local API, app updates and Android back button. */
 (function () {
   if (window.__gemAndroidBridgeInstalled) return;
   window.__gemAndroidBridgeInstalled = true;
+
+  var updatePending = {};
+  var updateSequence = 0;
+
+  window.__gemAndroidUpdateEvent = function (id, payload) {
+    var entry = updatePending[id];
+    if (!entry) return;
+    if (payload && payload.type === "progress") {
+      if (typeof entry.onEvent === "function") {
+        try { entry.onEvent(payload); } catch (e) { /* ignore */ }
+      }
+      return;
+    }
+    delete updatePending[id];
+    if (entry.timer) clearTimeout(entry.timer);
+    if (payload && (payload.ok || payload.status === 404)) entry.resolve(payload);
+    else entry.reject(new Error((payload && (payload.error || payload.message)) || "Android update request failed."));
+  };
+
+  window.__gemAndroidUpdateRequest = function (method, args, onEvent, timeoutMs) {
+    var nativeBridge = window.GemAndroid;
+    if (!nativeBridge || typeof nativeBridge[method] !== "function") {
+      return Promise.reject(new Error("Android update method is not available: " + method));
+    }
+    var id = "update" + (++updateSequence) + "_" + Date.now();
+    return new Promise(function (resolve, reject) {
+      var timer = setTimeout(function () {
+        delete updatePending[id];
+        reject(new Error("Android update request timed out."));
+      }, timeoutMs || 15000);
+      updatePending[id] = { resolve: resolve, reject: reject, onEvent: onEvent || null, timer: timer };
+      try {
+        nativeBridge[method].apply(nativeBridge, (args || []).concat([id]));
+      } catch (e) {
+        delete updatePending[id];
+        clearTimeout(timer);
+        reject(new Error(e && e.message ? e.message : "Android update request failed."));
+      }
+    });
+  };
 
   var bridge = window.GemAndroid;
   if (bridge) {

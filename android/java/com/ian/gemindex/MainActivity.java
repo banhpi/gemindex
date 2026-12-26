@@ -1,11 +1,14 @@
 package com.ian.gemindex;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.AssetManager;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.util.Log;
 import android.webkit.ConsoleMessage;
 import android.webkit.JavascriptInterface;
@@ -20,9 +23,16 @@ import android.webkit.WebViewClient;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -33,6 +43,10 @@ public class MainActivity extends Activity {
     private static final String START_URL = "https://gemindex.local/index.html";
     private static final String PREFS = "gem_index_beta";
     private static final String KEY_STATE = "state";
+    private static final String UPDATE_API_URL = "https://api.github.com/repos/banhpi/gemindex/releases/latest";
+    private static final String UPDATE_APK_PREFIX = "https://github.com/banhpi/gemindex/releases/download/";
+    private static final int UPDATE_CONNECT_TIMEOUT_MS = 15000;
+    private static final int UPDATE_READ_TIMEOUT_MS = 60000;
 
     private WebView webView;
     private AssetManager assets;
@@ -213,6 +227,33 @@ public class MainActivity extends Activity {
         prefs.edit().putString(KEY_STATE, state.toString()).apply();
     }
 
+    private void notifyUpdateEvent(final String callbackId, final JSONObject payload) {
+        final String script = "window.__gemAndroidUpdateEvent && window.__gemAndroidUpdateEvent("
+            + JSONObject.quote(callbackId) + "," + payload.toString() + ");";
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (webView != null) {
+                    webView.evaluateJavascript(script, null);
+                }
+            }
+        });
+    }
+
+    private static String readAll(InputStream stream) throws IOException {
+        if (stream == null) return "";
+        StringBuilder builder = new StringBuilder();
+        BufferedReader reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8));
+        char[] buffer = new char[8192];
+        int count;
+        while ((count = reader.read(buffer)) != -1) {
+            builder.append(buffer, 0, count);
+            if (builder.length() > 1024 * 1024) break;
+        }
+        reader.close();
+        return builder.toString();
+    }
+
     private class StoreBridge {
         @JavascriptInterface
         public String getState() {
@@ -261,6 +302,210 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 return "{\"error\":\"Error\"}";
             }
+        }
+
+        @JavascriptInterface
+        public String getPlatform() {
+            return "android";
+        }
+
+        @JavascriptInterface
+        public String getVersionName() {
+            try {
+                String version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+                return version != null ? version : "1.0.0";
+            } catch (Exception e) {
+                return "1.0.0";
+            }
+        }
+
+        @JavascriptInterface
+        public void checkUpdate(final String callbackId) {
+            Log.d(TAG, "Update check requested");
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    JSONObject payload = new JSONObject();
+                    HttpURLConnection connection = null;
+                    try {
+                        URL url = new URL(UPDATE_API_URL);
+                        connection = (HttpURLConnection) url.openConnection();
+                        connection.setConnectTimeout(UPDATE_CONNECT_TIMEOUT_MS);
+                        connection.setReadTimeout(UPDATE_READ_TIMEOUT_MS);
+                        connection.setRequestProperty("Accept", "application/vnd.github+json");
+                        connection.setRequestProperty("User-Agent", "GEM-Index-Android");
+                        int status = connection.getResponseCode();
+                        boolean ok = status >= 200 && status < 300;
+                        payload.put("ok", ok);
+                        payload.put("status", status);
+                        if (ok) {
+                            payload.put("body", readAll(connection.getInputStream()));
+                            Log.d(TAG, "Update check: HTTP " + status);
+                        } else {
+                            String message = (status == 403 || status == 429)
+                                ? "GitHub rate limit reached. Try again later."
+                                : "GitHub returned HTTP " + status + ".";
+                            payload.put("error", message);
+                            Log.d(TAG, "Update check failed: HTTP " + status);
+                        }
+                    } catch (Exception e) {
+                        try {
+                            payload = new JSONObject();
+                            payload.put("ok", false);
+                            payload.put("status", 0);
+                            payload.put("error", "Could not reach GitHub. Check your internet connection.");
+                        } catch (Exception ignored) {}
+                        Log.d(TAG, "Update check network error: " + e.getClass().getSimpleName());
+                    } finally {
+                        if (connection != null) connection.disconnect();
+                    }
+                    notifyUpdateEvent(callbackId, payload);
+                }
+            }).start();
+        }
+
+        @JavascriptInterface
+        public void downloadUpdate(final String assetUrl, final String assetName, final String callbackId) {
+            Log.d(TAG, "Update download requested");
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    JSONObject payload = new JSONObject();
+                    HttpURLConnection connection = null;
+                    FileOutputStream output = null;
+                    File partFile = null;
+                    try {
+                        String urlText = assetUrl == null ? "" : assetUrl;
+                        String name = assetName == null ? "" : assetName;
+                        if (!urlText.startsWith(UPDATE_APK_PREFIX) || !name.toLowerCase(Locale.US).endsWith(".apk")) {
+                            payload.put("ok", false);
+                            payload.put("error", "Update link is not a GEM Index APK release.");
+                            notifyUpdateEvent(callbackId, payload);
+                            return;
+                        }
+                        File dir = new File(getFilesDir(), ApkProvider.UPDATE_DIR);
+                        if (!dir.exists() && !dir.mkdirs()) {
+                            payload.put("ok", false);
+                            payload.put("error", "Could not create the update folder.");
+                            notifyUpdateEvent(callbackId, payload);
+                            return;
+                        }
+                        File destFile = new File(dir, ApkProvider.UPDATE_FILE);
+                        partFile = new File(dir, ApkProvider.UPDATE_FILE + ".part");
+                        connection = (HttpURLConnection) new URL(urlText).openConnection();
+                        connection.setInstanceFollowRedirects(true);
+                        connection.setConnectTimeout(UPDATE_CONNECT_TIMEOUT_MS);
+                        connection.setReadTimeout(UPDATE_READ_TIMEOUT_MS);
+                        connection.setRequestProperty("User-Agent", "GEM-Index-Android");
+                        int status = connection.getResponseCode();
+                        if (status != HttpURLConnection.HTTP_OK) {
+                            payload.put("ok", false);
+                            payload.put("error", "Download failed (HTTP " + status + ").");
+                            notifyUpdateEvent(callbackId, payload);
+                            return;
+                        }
+                        long total = connection.getContentLengthLong();
+                        InputStream input = connection.getInputStream();
+                        output = new FileOutputStream(partFile);
+                        byte[] buffer = new byte[65536];
+                        long received = 0;
+                        long lastReport = 0;
+                        int count;
+                        while ((count = input.read(buffer)) != -1) {
+                            output.write(buffer, 0, count);
+                            received += count;
+                            long now = System.currentTimeMillis();
+                            if (total > 0 && (now - lastReport >= 300 || received >= total)) {
+                                lastReport = now;
+                                JSONObject progress = new JSONObject();
+                                progress.put("type", "progress");
+                                progress.put("received", received);
+                                progress.put("total", total);
+                                notifyUpdateEvent(callbackId, progress);
+                            }
+                        }
+                        output.flush();
+                        output.close();
+                        output = null;
+                        input.close();
+                        if (destFile.exists()) destFile.delete();
+                        if (!partFile.renameTo(destFile)) {
+                            payload.put("ok", false);
+                            payload.put("error", "Could not save the downloaded APK.");
+                            notifyUpdateEvent(callbackId, payload);
+                            return;
+                        }
+                        payload.put("ok", true);
+                        payload.put("type", "done");
+                        payload.put("path", destFile.getAbsolutePath());
+                        payload.put("bytes", received);
+                        payload.put("fileName", name);
+                        Log.d(TAG, "Update download complete: " + received + " bytes");
+                    } catch (Exception e) {
+                        try {
+                            payload = new JSONObject();
+                            payload.put("ok", false);
+                            payload.put("error", "Could not download the update. Check your connection and try again.");
+                        } catch (Exception ignored) {}
+                        Log.d(TAG, "Update download failed: " + e.getClass().getSimpleName());
+                    } finally {
+                        if (output != null) {
+                            try { output.close(); } catch (Exception ignored) {}
+                        }
+                        if (connection != null) connection.disconnect();
+                    }
+                    notifyUpdateEvent(callbackId, payload);
+                }
+            }).start();
+        }
+
+        @JavascriptInterface
+        public String installUpdate() {
+            JSONObject result = new JSONObject();
+            try {
+                File apk = new File(new File(getFilesDir(), ApkProvider.UPDATE_DIR), ApkProvider.UPDATE_FILE);
+                if (!apk.exists() || apk.length() == 0) {
+                    result.put("ok", false);
+                    result.put("message", "Update file not found. Download it again.");
+                    return result.toString();
+                }
+                if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+                    final Intent settingsIntent = new Intent(
+                        Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                        Uri.parse("package:" + getPackageName()));
+                    settingsIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            try { startActivity(settingsIntent); } catch (Exception ignored) {}
+                        }
+                    });
+                    result.put("ok", false);
+                    result.put("permissionRequired", true);
+                    result.put("message", "Allow installs from GEM Index, then tap Install update again.");
+                    return result.toString();
+                }
+                final Intent installIntent = new Intent(Intent.ACTION_VIEW);
+                installIntent.setDataAndType(
+                    Uri.parse("content://" + ApkProvider.AUTHORITY + "/" + ApkProvider.UPDATE_FILE),
+                    "application/vnd.android.package-archive");
+                installIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        try { startActivity(installIntent); } catch (Exception e) { Log.d(TAG, "Installer launch failed"); }
+                    }
+                });
+                result.put("ok", true);
+                Log.d(TAG, "Update installer launched");
+            } catch (Exception e) {
+                try {
+                    result = new JSONObject();
+                    result.put("ok", false);
+                    result.put("message", "Could not start the Android installer.");
+                } catch (Exception ignored) {}
+            }
+            return result.toString();
         }
     }
 }

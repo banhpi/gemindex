@@ -1800,6 +1800,7 @@ function navigate(section) {
 async function boot() {
   bindStatic();
   initShellControls();
+  initUpdateUi();
   try {
     const data = await fetch("/data/gem_loot_finder.json").then((r) => {
       if (!r.ok) throw new Error("dataset not found - run build_loot_finder_data.py");
@@ -5707,6 +5708,340 @@ function showToast(msg, type = "ok") {
   toastTimer = setTimeout(() => { t.hidden = true; }, 2600);
 }
 
+/* ---------------- App updates (GitHub releases: APK / EXE) ---------------- */
+const UPDATE_STATE = {
+  runtime: null,
+  phase: "idle",
+  currentVersion: "",
+  result: null,
+  downloaded: null,
+  progress: null,
+  error: "",
+  notice: "",
+  progressHooked: false,
+};
+
+function updateCoreApi() {
+  if (typeof window !== "undefined" && window.GemUpdateCore) return window.GemUpdateCore;
+  if (typeof GemUpdateCore !== "undefined") return GemUpdateCore;
+  return null;
+}
+
+function detectUpdateRuntime() {
+  const em = typeof window !== "undefined" ? window.gemminer : null;
+  if (em && typeof em.checkForUpdate === "function" && typeof em.downloadUpdate === "function" && typeof em.installUpdate === "function") {
+    return {
+      platform: "windows",
+      getVersion: () => String(em.version || "0.0.0"),
+      check: async () => {
+        const response = await em.checkForUpdate();
+        if (!response || !response.ok) throw new Error((response && response.error) || "Update check failed.");
+        return response;
+      },
+      download: async (asset) => {
+        const response = await em.downloadUpdate({ name: asset.name, downloadUrl: asset.downloadUrl, size: asset.size });
+        if (!response || !response.ok) throw new Error((response && response.error) || "Update download failed.");
+        return response;
+      },
+      install: async (downloaded) => {
+        const response = await em.installUpdate(downloaded.path);
+        if (!response || !response.ok) throw new Error((response && response.error) || "Could not open the installer.");
+        return response;
+      },
+    };
+  }
+  const gem = typeof window !== "undefined" ? window.GemAndroid : null;
+  const core = updateCoreApi();
+  if (gem && core && typeof gem.getVersionName === "function" && typeof window.__gemAndroidUpdateRequest === "function") {
+    return {
+      platform: "android",
+      getVersion: () => String(gem.getVersionName() || "0.0.0"),
+      check: async () => {
+        const payload = await window.__gemAndroidUpdateRequest("checkUpdate", [], null, 20000);
+        if (payload && payload.status === 404) return core.evaluateRelease(gem.getVersionName(), null, "android");
+        if (!payload || !payload.ok) throw new Error((payload && payload.error) || "Update check failed.");
+        let release;
+        try { release = JSON.parse(payload.body); } catch (e) { throw new Error("GitHub returned an unreadable response."); }
+        return core.evaluateRelease(gem.getVersionName(), release, "android");
+      },
+      download: async (asset, onProgress) => {
+        const payload = await window.__gemAndroidUpdateRequest("downloadUpdate", [asset.downloadUrl, asset.name], onProgress, 15 * 60 * 1000);
+        if (!payload || !payload.ok) throw new Error((payload && payload.error) || "Update download failed.");
+        return { path: payload.path || "", fileName: payload.fileName || asset.name, size: Number(payload.bytes) || 0 };
+      },
+      install: async () => {
+        let response;
+        try { response = JSON.parse(gem.installUpdate()); } catch (e) { throw new Error("Could not start the Android installer."); }
+        if (response && response.permissionRequired) {
+          return { permissionRequired: true, message: response.message || "Allow installs from GEM Index, then tap Install update again." };
+        }
+        if (!response || !response.ok) throw new Error((response && (response.message || response.error)) || "Could not start the Android installer.");
+        return response;
+      },
+    };
+  }
+  return null;
+}
+
+function updateVersionText(runtime) {
+  try {
+    const value = String(runtime.getVersion() || "").replace(/^v/i, "").trim();
+    return value || "unknown";
+  } catch (e) {
+    return "unknown";
+  }
+}
+
+function formatUpdateBytes(bytes) {
+  const core = updateCoreApi();
+  if (core && typeof core.formatBytes === "function") return core.formatBytes(bytes);
+  const value = Number(bytes) || 0;
+  return value > 0 ? (value / (1024 * 1024)).toFixed(1) + " MB" : "0 B";
+}
+
+function formatUpdateDate(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (isNaN(date.getTime())) return "";
+  try { return date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); }
+  catch (e) { return date.toISOString().slice(0, 10); }
+}
+
+function updatePlatformName(platform) {
+  const core = updateCoreApi();
+  if (core && typeof core.platformLabel === "function") return core.platformLabel(platform);
+  if (platform === "windows") return "Windows desktop";
+  if (platform === "android") return "Android";
+  return "App";
+}
+
+function initUpdateUi() {
+  const btn = document.getElementById("update-btn");
+  const runtime = detectUpdateRuntime();
+  UPDATE_STATE.runtime = runtime;
+  if (!btn) return;
+  if (!runtime) {
+    btn.hidden = true;
+    return;
+  }
+  btn.hidden = false;
+  const version = updateVersionText(runtime);
+  btn.title = `Check for updates (current v${version})`;
+  btn.setAttribute("aria-label", `Check for updates, current version ${version}`);
+  if (!UPDATE_STATE.progressHooked && typeof window !== "undefined" && window.gemminer && typeof window.gemminer.onUpdateProgress === "function") {
+    UPDATE_STATE.progressHooked = true;
+    try {
+      window.gemminer.onUpdateProgress((progress) => {
+        if (UPDATE_STATE.phase !== "downloading" || !progress) return;
+        UPDATE_STATE.progress = {
+          received: Number(progress.received) || 0,
+          total: Number(progress.total) || Number(UPDATE_STATE.result && UPDATE_STATE.result.asset && UPDATE_STATE.result.asset.size) || 0,
+        };
+        renderUpdateModal();
+      });
+    } catch (e) { /* progress events are optional */ }
+  }
+}
+
+function openUpdateModal() {
+  const runtime = UPDATE_STATE.runtime || detectUpdateRuntime();
+  if (!runtime) return;
+  UPDATE_STATE.runtime = runtime;
+  UPDATE_STATE.currentVersion = updateVersionText(runtime);
+  UPDATE_STATE.result = null;
+  UPDATE_STATE.phase = "checking";
+  UPDATE_STATE.error = "";
+  UPDATE_STATE.notice = "";
+  UPDATE_STATE.progress = null;
+  openModal(updateModalHtml(), "modal-panel--update");
+  runUpdateCheck();
+}
+
+function renderUpdateModal() {
+  const modal = document.getElementById("modal");
+  const panel = document.getElementById("modal-panel");
+  if (!modal || modal.hidden || !panel) return;
+  if (!panel.querySelector("#update-modal-body")) return;
+  panel.innerHTML = updateModalHtml();
+}
+
+async function runUpdateCheck() {
+  const runtime = UPDATE_STATE.runtime;
+  if (!runtime) return;
+  UPDATE_STATE.phase = "checking";
+  UPDATE_STATE.error = "";
+  UPDATE_STATE.notice = "";
+  UPDATE_STATE.progress = null;
+  renderUpdateModal();
+  try {
+    const version = updateVersionText(runtime);
+    UPDATE_STATE.currentVersion = version;
+    const result = await runtime.check();
+    if (!result || typeof result !== "object") throw new Error("Update check returned no data.");
+    const normalized = Object.assign({}, result);
+    normalized.currentVersion = String(normalized.currentVersion || version).replace(/^v/i, "");
+    if (normalized.release && normalized.release.version) {
+      normalized.release.version = String(normalized.release.version).replace(/^v/i, "");
+    }
+    UPDATE_STATE.result = normalized;
+    UPDATE_STATE.currentVersion = normalized.currentVersion;
+    const latest = normalized.release ? normalized.release.version : null;
+    if (UPDATE_STATE.downloaded && UPDATE_STATE.downloaded.version !== latest) UPDATE_STATE.downloaded = null;
+    UPDATE_STATE.phase = "result";
+    renderUpdateModal();
+  } catch (e) {
+    UPDATE_STATE.error = e && e.message ? e.message : "Update check failed.";
+    UPDATE_STATE.result = null;
+    UPDATE_STATE.phase = "error";
+    renderUpdateModal();
+  }
+}
+
+function updateProgressInfo(progress, fallbackTotal) {
+  const received = Number(progress && progress.received) || 0;
+  const total = Number(progress && progress.total) || Number(fallbackTotal) || 0;
+  const pct = total > 0 ? Math.max(0, Math.min(100, Math.round((received / total) * 100))) : null;
+  if (pct == null) return { pct: null, text: received > 0 ? `${formatUpdateBytes(received)} downloaded` : "Starting download…" };
+  return { pct, text: `${pct}% (${formatUpdateBytes(received)} of ${formatUpdateBytes(total)})` };
+}
+
+async function startUpdateDownload() {
+  const st = UPDATE_STATE;
+  const runtime = st.runtime;
+  if (!runtime || !st.result || !st.result.release || !st.result.asset) return;
+  if (st.phase === "downloading") return;
+  const asset = st.result.asset;
+  const version = st.result.release.version;
+  st.phase = "downloading";
+  st.error = "";
+  st.notice = "";
+  st.progress = { received: 0, total: Number(asset.size) || 0 };
+  renderUpdateModal();
+  try {
+    const downloaded = await runtime.download(asset, (progress) => {
+      if (st.phase !== "downloading" || !progress) return;
+      st.progress = { received: Number(progress.received) || 0, total: Number(progress.total) || Number(asset.size) || 0 };
+      renderUpdateModal();
+    });
+    st.downloaded = {
+      version,
+      path: (downloaded && downloaded.path) || "",
+      fileName: (downloaded && downloaded.fileName) || asset.name,
+      size: (downloaded && downloaded.size) || Number(asset.size) || 0,
+    };
+    st.progress = null;
+    st.phase = "result";
+    renderUpdateModal();
+    showToast("Update downloaded");
+  } catch (e) {
+    st.progress = null;
+    st.phase = "result";
+    st.error = e && e.message ? e.message : "Update download failed.";
+    renderUpdateModal();
+  }
+}
+
+async function startUpdateInstall() {
+  const st = UPDATE_STATE;
+  const runtime = st.runtime;
+  if (!runtime || !st.downloaded) return;
+  st.phase = "installing";
+  st.error = "";
+  st.notice = "";
+  renderUpdateModal();
+  try {
+    const response = await runtime.install(st.downloaded);
+    st.phase = "result";
+    if (response && response.permissionRequired) {
+      st.notice = response.message || "Allow installs from GEM Index, then tap Install update again.";
+    } else if (runtime.platform === "windows") {
+      st.notice = "The installer is opening. GEM Index will close so the update can finish.";
+    } else {
+      st.notice = "The Android installer is opening. Follow the on-screen steps to finish the update.";
+    }
+    renderUpdateModal();
+  } catch (e) {
+    st.phase = "result";
+    st.error = e && e.message ? e.message : "Could not start the installer.";
+    renderUpdateModal();
+  }
+}
+
+function updateNotesText(notes) {
+  const text = String(notes || "").trim();
+  if (!text) return "No release notes.";
+  return text.length > 6000 ? text.slice(0, 6000) + "\n…" : text;
+}
+
+function updateModalHtml() {
+  const st = UPDATE_STATE;
+  const runtime = st.runtime || { platform: "unknown", getVersion: () => "" };
+  const platformName = updatePlatformName(runtime.platform);
+  const current = st.currentVersion || updateVersionText(runtime) || "unknown";
+  const result = st.result;
+  const release = result && result.release;
+  const asset = result && result.asset;
+  const isWindows = runtime.platform === "windows";
+  let html = `<button class="btn sm modal-close" data-close aria-label="Close">×</button><div id="update-modal-body">`;
+  html += `<div class="update-head"><div><h3>App Update</h3><p class="update-sub">${esc(platformName)} · current version v${esc(current)}</p></div></div>`;
+
+  if (st.phase === "checking") {
+    html += `<div class="update-checking">Checking GitHub for the latest release…</div>`;
+  } else if (st.phase === "error") {
+    html += `<div class="update-error">${esc(st.error || "Update check failed.")}</div>`;
+    html += `<div class="update-actions"><button class="btn sm" type="button" data-act="update-retry">Try again</button><button class="btn sm ghost" type="button" data-close>Close</button></div>`;
+  } else if (st.phase === "downloading") {
+    const info = updateProgressInfo(st.progress, asset && asset.size);
+    html += `<div class="update-status">Downloading ${esc(asset ? asset.name : "update")}…</div>`;
+    html += `<div class="update-progress-track"><div class="update-progress-fill" style="width:${info.pct == null ? 8 : info.pct}%"></div></div>`;
+    html += `<div class="update-progress-text">${esc(info.text)}</div>`;
+  } else if (st.phase === "installing") {
+    html += `<div class="update-checking">Opening the installer…</div>`;
+  } else if (result) {
+    if (!release) {
+      html += `<div class="update-status">No release has been published on GitHub yet.</div>`;
+      html += `<div class="update-actions"><button class="btn sm" type="button" data-act="update-retry">Try again</button><button class="btn sm ghost" type="button" data-close>Close</button></div>`;
+    } else {
+      if (result.updateAvailable) {
+        html += `<div class="update-status update-status--warn">Version ${esc(release.version)} is available. You have v${esc(current)}.</div>`;
+      } else {
+        html += `<div class="update-status update-status--ok">You have the latest version (v${esc(current)}).</div>`;
+      }
+      if (st.notice) html += `<div class="update-status update-status--warn">${esc(st.notice)}</div>`;
+      if (st.error) html += `<div class="update-error">${esc(st.error)}</div>`;
+      const published = formatUpdateDate(release.publishedAt);
+      html += `<dl class="update-meta-grid"><dt>Latest release</dt><dd>v${esc(release.version)}</dd>${published ? `<dt>Published</dt><dd>${esc(published)}</dd>` : ""}</dl>`;
+      if (result.updateAvailable) {
+        if (!asset) {
+          html += `<div class="update-error">This release has no ${isWindows ? "Windows installer (.exe)" : "Android APK (.apk)"} asset yet.</div>`;
+          html += `<div class="update-actions"><button class="btn sm" type="button" data-act="update-retry">Check again</button><button class="btn sm ghost" type="button" data-close>Close</button></div>`;
+        } else {
+          const downloaded = st.downloaded && st.downloaded.version === release.version ? st.downloaded : null;
+          html += `<dl class="update-meta-grid"><dt>${isWindows ? "Installer" : "APK"}</dt><dd>${esc(asset.name)}${asset.size ? ` · ${esc(formatUpdateBytes(asset.size))}` : ""}</dd></dl>`;
+          if (downloaded) {
+            html += `<div class="update-status update-status--ok">Update downloaded: ${esc(downloaded.fileName || asset.name)}. Tap Install update to finish.</div>`;
+            html += `<div class="update-actions"><button class="btn sm" type="button" data-act="update-install">Install update</button><button class="btn sm ghost" type="button" data-act="update-retry">Check again</button></div>`;
+            if (isWindows && downloaded.path) html += `<div class="update-downloaded">Saved to ${esc(downloaded.path)}</div>`;
+          } else {
+            html += `<div class="update-actions"><button class="btn sm" type="button" data-act="update-download">${st.error ? "Try download again" : "Download update"}</button><button class="btn sm ghost" type="button" data-act="update-retry">Check again</button></div>`;
+          }
+        }
+      } else {
+        html += `<div class="update-actions"><button class="btn sm" type="button" data-act="update-retry">Check again</button><button class="btn sm ghost" type="button" data-close>Close</button></div>`;
+      }
+      if (release.name || release.notes) {
+        html += `<div class="update-release-heading">Release notes</div>`;
+        html += `<div class="update-release-name">${esc(release.name || "v" + release.version)}</div>`;
+        html += `<div class="update-notes">${esc(updateNotesText(release.notes)).replace(/\r?\n/g, "<br>")}</div>`;
+      }
+    }
+  } else {
+    html += `<div class="update-status">Press Check for updates to look for a new release.</div>`;
+  }
+  html += `</div>`;
+  return html;
+}
+
 /* ---------------- Global click and keyboard delegation ---------------- */
 function onKeydownDelegate(e) {
   if (handleHeroCompareSearchKeydown(e)) return;
@@ -5742,6 +6077,10 @@ function onClickDelegate(e) {
   if (!act) return;
   const kind = act.getAttribute("data-act");
   if (kind === "close-global-search") { closeGlobalSearch(); return; }
+  if (kind === "check-update") { openUpdateModal(); return; }
+  if (kind === "update-download") { startUpdateDownload(); return; }
+  if (kind === "update-install") { startUpdateInstall(); return; }
+  if (kind === "update-retry") { runUpdateCheck(); return; }
   const id = act.getAttribute("data-id");
   if (kind === "clear-filter") clearFilterChip(act.getAttribute("data-filter"));
   else if (kind === "home") navigate("home");

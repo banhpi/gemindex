@@ -1,9 +1,11 @@
 // GemMiner Companion - Electron main process
 // Spawns the local FastAPI backend (server.py), waits for it to be ready,
 // opens a dark-mode BrowserWindow, and tears everything down on quit.
-const { app, BrowserWindow, dialog } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain, shell } = require('electron');
+const fs = require('fs');
 const path = require('path');
 const { backendArgs, startBackend, waitForServer } = require('./backend');
+const update = require('./update');
 
 const PORT = 8000;
 const URL = `http://127.0.0.1:${PORT}`;
@@ -11,6 +13,7 @@ let backend = null;
 let backendError = null;
 let backendReady = false;
 let mainWindow = null;
+let updateDownloadBusy = false;
 
 function spawnBackend() {
   const result = startBackend({ appPath: app.getAppPath(), port: PORT });
@@ -74,14 +77,9 @@ function createWindow() {
     },
   });
 
-  // Production (app.asar): load the bundled frontend directly via file:// so the
-  // window is never blank even when the Python backend can't start from the
-  // asar archive. Development: load from the local FastAPI backend.
-  if (app.isPackaged) {
-    mainWindow.loadFile(path.join(__dirname, '..', 'static', 'index.html'));
-  } else {
-    mainWindow.loadURL(URL);
-  }
+  // Always load the app from the local FastAPI backend so relative /static,
+  // /data and /api requests resolve in both development and packaged builds.
+  mainWindow.loadURL(URL);
 
   // Surface load failures (e.g. blank/white window) in the console.
   mainWindow.webContents.on('did-fail-load', (event, errorCode, errorDescription, validatedURL) => {
@@ -91,23 +89,97 @@ function createWindow() {
   mainWindow.on('closed', () => { mainWindow = null; });
 }
 
+// ---- App update bridge (Windows installer from GitHub releases) ----
+ipcMain.on('app:version', (event) => {
+  event.returnValue = app.getVersion();
+});
+
+ipcMain.handle('update:check', async () => {
+  try {
+    const result = await update.checkForUpdates({
+      currentVersion: app.getVersion(),
+      platform: 'windows',
+    });
+    return { ok: true, ...result };
+  } catch (error) {
+    return { ok: false, error: error && error.message ? error.message : 'Update check failed.' };
+  }
+});
+
+ipcMain.handle('update:download', async (_event, asset) => {
+  if (updateDownloadBusy) {
+    return { ok: false, error: 'An update is already downloading.' };
+  }
+  updateDownloadBusy = true;
+  try {
+    const result = await update.downloadUpdate(asset, {
+      destDir: app.getPath('downloads'),
+      onProgress: (progress) => {
+        if (mainWindow && !mainWindow.isDestroyed()) {
+          mainWindow.webContents.send('update:progress', progress);
+        }
+      },
+    });
+    return { ok: true, ...result };
+  } catch (error) {
+    return { ok: false, error: error && error.message ? error.message : 'Update download failed.' };
+  } finally {
+    updateDownloadBusy = false;
+  }
+});
+
+ipcMain.handle('update:install', async (_event, filePath) => {
+  try {
+    const downloadsDir = path.resolve(app.getPath('downloads'));
+    const resolved = path.resolve(String(filePath || ''));
+    const downloadsRoot = downloadsDir.endsWith(path.sep) ? downloadsDir : downloadsDir + path.sep;
+    if (!resolved.toLowerCase().startsWith(downloadsRoot.toLowerCase())) {
+      return { ok: false, error: 'Installer path is outside the Downloads folder.' };
+    }
+    if (!/\.exe$/i.test(resolved) || !fs.existsSync(resolved)) {
+      return { ok: false, error: 'Installer file was not found. Download it again.' };
+    }
+    const openError = await shell.openPath(resolved);
+    if (openError) {
+      return { ok: false, error: 'Could not open the installer: ' + openError };
+    }
+    setTimeout(() => { app.quit(); }, 1200);
+    return { ok: true };
+  } catch (error) {
+    return { ok: false, error: error && error.message ? error.message : 'Could not open the installer.' };
+  }
+});
+
+async function hasGemIndexServer() {
+  try {
+    const response = await fetch(URL, { method: 'GET' });
+    if (!response.ok) return false;
+    const html = await response.text();
+    return html.includes('GEM Index');
+  } catch (_error) {
+    return false;
+  }
+}
+
 app.whenReady().then(async () => {
-  const started = spawnBackend();
-  // If no local interpreter was found, still allow an already-running backend.
-  // If our child fails before the port opens, abort instead of waiting 20s.
-  const ready = await waitForServer(URL, started ? 20000 : 1500, {
-    shouldAbort: started ? () => backendError !== null : null,
-  });
-  if (!ready) {
-    dialog.showErrorBox(
-      'GemMiner Companion',
-      'Backend did not start.\n\n' +
-        (backendError ? backendError + '\n\n' : '') +
-        'Install the Python dependencies:\n  python -m pip install -r requirements.txt\n\n' +
-        'Or run the backend manually:\n  npm run backend'
-    );
-    app.quit();
-    return;
+  // Reuse a GEM Index backend that is already running on port 8000.
+  if (!(await hasGemIndexServer())) {
+    const started = spawnBackend();
+    // If our child fails before the port opens, abort instead of waiting 20s.
+    const ready = await waitForServer(URL, started ? 20000 : 1500, {
+      shouldAbort: started ? () => backendError !== null : null,
+    });
+    if (!ready) {
+      dialog.showErrorBox(
+        'GemMiner Companion',
+        'Backend did not start.\n\n' +
+          (backendError ? backendError + '\n\n' : '') +
+          'Install the Python dependencies:\n  python -m pip install -r requirements.txt\n\n' +
+          'Or run the backend manually:\n  npm run backend'
+      );
+      app.quit();
+      return;
+    }
   }
   backendReady = true;
   createWindow();
