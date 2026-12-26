@@ -5765,8 +5765,18 @@ function detectUpdateRuntime() {
         return core.evaluateRelease(gem.getVersionName(), release, "android");
       },
       download: async (asset, onProgress) => {
-        const payload = await window.__gemAndroidUpdateRequest("downloadUpdate", [asset.downloadUrl, asset.name], onProgress, 15 * 60 * 1000);
+        const expectedSize = String(Number(asset.size) || 0);
+        const expectedDigest = String(asset.digest || "").replace(/^sha256:/i, "");
+        const payload = await window.__gemAndroidUpdateRequest(
+          "downloadUpdate",
+          [asset.downloadUrl, asset.name, expectedSize, expectedDigest],
+          onProgress,
+          15 * 60 * 1000
+        );
         if (!payload || !payload.ok) throw new Error((payload && payload.error) || "Update download failed.");
+        if (Number(asset.size) > 0 && Number(payload.bytes) !== Number(asset.size)) {
+          throw new Error("Downloaded file size does not match the release asset.");
+        }
         return { path: payload.path || "", fileName: payload.fileName || asset.name, size: Number(payload.bytes) || 0 };
       },
       install: async () => {
@@ -5973,6 +5983,50 @@ function updateNotesText(notes) {
   return text.length > 6000 ? text.slice(0, 6000) + "\n…" : text;
 }
 
+function updateNotesInline(escaped) {
+  return escaped
+    .replace(/`([^`\n]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+}
+
+function updateNotesHtml(notes, releaseName) {
+  const text = updateNotesText(notes);
+  if (text === "No release notes.") return esc(text);
+  const lines = text.split(/\r?\n/);
+  let start = 0;
+  while (start < lines.length && !lines[start].trim()) start++;
+  const firstHeading = /^#{1,6}\s+(.*)$/.exec((lines[start] || "").trim());
+  if (firstHeading) {
+    const id = (value) => String(value || "").trim().replace(/^gem index\s+/i, "").toLowerCase();
+    if (id(firstHeading[1]) === id(releaseName)) start++;
+  }
+  const html = [];
+  let inList = false;
+  for (let i = start; i < lines.length; i++) {
+    const trimmed = lines[i].trim();
+    if (!trimmed) {
+      if (inList) { html.push("</ul>"); inList = false; }
+      continue;
+    }
+    const heading = /^#{1,6}\s+(.*)$/.exec(trimmed);
+    if (heading) {
+      if (inList) { html.push("</ul>"); inList = false; }
+      html.push(`<div class="update-notes-heading">${updateNotesInline(esc(heading[1]))}</div>`);
+      continue;
+    }
+    const bullet = /^[-*]\s+(.*)$/.exec(trimmed);
+    if (bullet) {
+      if (!inList) { html.push("<ul class=\"update-notes-list\">"); inList = true; }
+      html.push(`<li>${updateNotesInline(esc(bullet[1]))}</li>`);
+      continue;
+    }
+    if (inList) { html.push("</ul>"); inList = false; }
+    html.push(`<p>${updateNotesInline(esc(trimmed))}</p>`);
+  }
+  if (inList) html.push("</ul>");
+  return html.join("");
+}
+
 function updateModalHtml() {
   const st = UPDATE_STATE;
   const runtime = st.runtime || { platform: "unknown", getVersion: () => "" };
@@ -6032,7 +6086,7 @@ function updateModalHtml() {
       if (release.name || release.notes) {
         html += `<div class="update-release-heading">Release notes</div>`;
         html += `<div class="update-release-name">${esc(release.name || "v" + release.version)}</div>`;
-        html += `<div class="update-notes">${esc(updateNotesText(release.notes)).replace(/\r?\n/g, "<br>")}</div>`;
+        html += `<div class="update-notes">${updateNotesHtml(release.notes, release.name)}</div>`;
       }
     }
   } else {

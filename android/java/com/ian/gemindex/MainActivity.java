@@ -33,6 +33,7 @@ import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -234,7 +235,9 @@ public class MainActivity extends Activity {
             @Override
             public void run() {
                 if (webView != null) {
-                    webView.evaluateJavascript(script, null);
+                    try {
+                        webView.evaluateJavascript(script, null);
+                    } catch (Exception ignored) {}
                 }
             }
         });
@@ -251,6 +254,20 @@ public class MainActivity extends Activity {
             if (builder.length() > 1024 * 1024) break;
         }
         reader.close();
+        return builder.toString();
+    }
+
+    private static String normalizeSha256(String digest) {
+        String value = digest == null ? "" : digest.trim().toLowerCase(Locale.US);
+        if (value.startsWith("sha256:")) value = value.substring(7);
+        return value.matches("[0-9a-f]{64}") ? value : "";
+    }
+
+    private static String toHex(byte[] bytes) {
+        StringBuilder builder = new StringBuilder(bytes.length * 2);
+        for (byte value : bytes) {
+            builder.append(String.format(Locale.US, "%02x", value & 0xff));
+        }
         return builder.toString();
     }
 
@@ -365,7 +382,7 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void downloadUpdate(final String assetUrl, final String assetName, final String callbackId) {
+        public void downloadUpdate(final String assetUrl, final String assetName, final String expectedSizeText, final String expectedDigest, final String callbackId) {
             Log.d(TAG, "Update download requested");
             new Thread(new Runnable() {
                 @Override
@@ -383,6 +400,11 @@ public class MainActivity extends Activity {
                             notifyUpdateEvent(callbackId, payload);
                             return;
                         }
+                        long expectedSize = 0;
+                        try {
+                            expectedSize = Long.parseLong(expectedSizeText == null ? "0" : expectedSizeText.trim());
+                        } catch (Exception ignored) {}
+                        String expectedSha256 = normalizeSha256(expectedDigest);
                         File dir = new File(getFilesDir(), ApkProvider.UPDATE_DIR);
                         if (!dir.exists() && !dir.mkdirs()) {
                             payload.put("ok", false);
@@ -405,6 +427,13 @@ public class MainActivity extends Activity {
                             return;
                         }
                         long total = connection.getContentLengthLong();
+                        if (total > 0 && expectedSize > 0 && total != expectedSize) {
+                            payload.put("ok", false);
+                            payload.put("error", "Update file size does not match the release asset.");
+                            notifyUpdateEvent(callbackId, payload);
+                            return;
+                        }
+                        MessageDigest digest = expectedSha256.isEmpty() ? null : MessageDigest.getInstance("SHA-256");
                         InputStream input = connection.getInputStream();
                         output = new FileOutputStream(partFile);
                         byte[] buffer = new byte[65536];
@@ -413,14 +442,16 @@ public class MainActivity extends Activity {
                         int count;
                         while ((count = input.read(buffer)) != -1) {
                             output.write(buffer, 0, count);
+                            if (digest != null) digest.update(buffer, 0, count);
                             received += count;
                             long now = System.currentTimeMillis();
-                            if (total > 0 && (now - lastReport >= 300 || received >= total)) {
+                            long progressTotal = total > 0 ? total : expectedSize;
+                            if (progressTotal > 0 && (now - lastReport >= 300 || received >= progressTotal)) {
                                 lastReport = now;
                                 JSONObject progress = new JSONObject();
                                 progress.put("type", "progress");
                                 progress.put("received", received);
-                                progress.put("total", total);
+                                progress.put("total", progressTotal);
                                 notifyUpdateEvent(callbackId, progress);
                             }
                         }
@@ -428,6 +459,24 @@ public class MainActivity extends Activity {
                         output.close();
                         output = null;
                         input.close();
+                        String failure = null;
+                        if (total > 0 && received != total) {
+                            failure = "Update download was incomplete.";
+                        } else if (expectedSize > 0 && received != expectedSize) {
+                            failure = "Update file size does not match the release asset.";
+                        } else if (digest != null) {
+                            String actualSha256 = toHex(digest.digest());
+                            if (!expectedSha256.equals(actualSha256)) {
+                                failure = "Update file failed verification. Try again.";
+                            }
+                        }
+                        if (failure != null) {
+                            partFile.delete();
+                            payload.put("ok", false);
+                            payload.put("error", failure);
+                            notifyUpdateEvent(callbackId, payload);
+                            return;
+                        }
                         if (destFile.exists()) destFile.delete();
                         if (!partFile.renameTo(destFile)) {
                             payload.put("ok", false);
@@ -442,6 +491,7 @@ public class MainActivity extends Activity {
                         payload.put("fileName", name);
                         Log.d(TAG, "Update download complete: " + received + " bytes");
                     } catch (Exception e) {
+                        if (partFile != null) partFile.delete();
                         try {
                             payload = new JSONObject();
                             payload.put("ok", false);

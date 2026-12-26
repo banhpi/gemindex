@@ -2857,6 +2857,7 @@ button.k87-chip:hover { border-color: var(--gold); color: #fff; }
   .k89-mode-bar { flex-direction: column; align-items: stretch; }
   .k89-mode-buttons { width: 100%; }
   .k89-mode-buttons .sub-btn { flex: 1 1 0; min-height: 44px; }
+  .update-notes { max-height: 150px; }
   .k87-chip, button.k87-chip { min-height: 36px; }
   .k87-farm-card .card-top { flex-wrap: wrap; gap: 8px; }
   .k87-farm-card .k87-farm-title { min-width: 92px; flex: 1 1 92px; }
@@ -2961,11 +2962,17 @@ button.k87-chip:hover { border-color: var(--gold); color: #fff; }
 .update-release-heading { margin: 14px 0 4px; font-size: 10px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); }
 .update-release-name { margin-bottom: 4px; font-size: 13px; font-weight: 700; color: #f3e7a8; }
 .update-notes { max-height: 190px; margin-bottom: 12px; padding: 10px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-2); color: var(--text); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.update-notes p { margin: 0 0 8px; }
+.update-notes p:last-child { margin-bottom: 0; }
+.update-notes-heading { margin: 9px 0 4px; font-weight: 700; color: #f3e7a8; }
+.update-notes > .update-notes-heading:first-child { margin-top: 0; }
+.update-notes-list { margin: 0 0 8px; padding-left: 18px; }
+.update-notes-list li { margin: 0 0 3px; }
+.update-notes code { padding: 1px 4px; border-radius: 4px; background: rgba(255, 255, 255, .07); font-size: 11px; }
 .update-progress-track { height: 8px; margin: 8px 0 6px; overflow: hidden; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-2); }
 .update-progress-fill { height: 100%; background: var(--gold); transition: width .2s ease; }
 .update-progress-text { font-size: 12px; color: var(--muted); }
 .update-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .update-downloaded { margin-top: 8px; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
-@media (max-width: 600px) { .update-notes { max-height: 150px; } }
 @media (prefers-reduced-motion: reduce) { .update-checking::before { animation: none; } }
 

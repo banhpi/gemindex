@@ -4,6 +4,7 @@
 "use strict";
 
 const assert = require("assert");
+const crypto = require("crypto");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
@@ -22,6 +23,9 @@ const APK_PROVIDER = fs.readFileSync(path.join(ROOT, "android", "java", "com", "
 const MAIN_JS = fs.readFileSync(path.join(ROOT, "electron", "main.js"), "utf8");
 const PRELOAD_JS = fs.readFileSync(path.join(ROOT, "electron", "preload.js"), "utf8");
 const PACKAGE_JSON = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
+const BRIDGE_JS = fs.readFileSync(path.join(ROOT, "android", "android-bridge.js"), "utf8");
+const EXE_DIGEST = "sha256:" + "a".repeat(64);
+const APK_DIGEST = "sha256:" + "b".repeat(64);
 
 let passed = 0;
 let failed = 0;
@@ -48,12 +52,14 @@ function releaseFixture(overrides = {}) {
         name: "GEM-Index-2.0.0.apk",
         size: 116000000,
         content_type: "application/vnd.android.package-archive",
+        digest: APK_DIGEST,
         browser_download_url: "https://github.com/banhpi/gemindex/releases/download/v2.0.0/GEM-Index-2.0.0.apk",
       },
       {
         name: "GEM-Index-Setup-2.0.0.exe",
         size: 145000000,
         content_type: "application/octet-stream",
+        digest: EXE_DIGEST,
         browser_download_url: "https://github.com/banhpi/gemindex/releases/download/v2.0.0/GEM-Index-Setup-2.0.0.exe",
       },
       {
@@ -93,6 +99,8 @@ function releaseFixture(overrides = {}) {
     assert.ok(apk.downloadUrl.endsWith(".apk"));
     const exe = core.pickAsset(assets, "windows");
     assert.strictEqual(exe.name, "GEM-Index-Setup-2.0.0.exe");
+    assert.strictEqual(exe.digest, EXE_DIGEST);
+    assert.strictEqual(apk.digest, APK_DIGEST);
     assert.ok(!exe.name.endsWith(".blockmap"));
     assert.strictEqual(core.pickAsset([{ name: "GEM-Index.apk", browser_download_url: "https://github.com/x/y" }], "windows"), null);
     assert.strictEqual(core.pickAsset([{ name: "GEM-Index-Setup.exe", browser_download_url: "https://github.com/x/y" }], "android"), null);
@@ -177,11 +185,13 @@ function releaseFixture(overrides = {}) {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "gemindex-update-"));
     try {
       const payload = Buffer.from("installer-bytes-here");
+      const payloadDigest = "sha256:" + crypto.createHash("sha256").update(payload).digest("hex");
       const progress = [];
       const result = await update.downloadUpdate(
         {
           name: "GEM-Index-Setup-2.0.0.exe",
           size: payload.length,
+          digest: payloadDigest,
           downloadUrl: "https://github.com/banhpi/gemindex/releases/download/v2.0.0/GEM-Index-Setup-2.0.0.exe",
         },
         {
@@ -197,6 +207,28 @@ function releaseFixture(overrides = {}) {
       assert.strictEqual(progress[progress.length - 1].received, payload.length);
       assert.deepStrictEqual(fs.readdirSync(tmp), ["GEM-Index-Setup-2.0.0.exe"]);
 
+      await assert.rejects(
+        () => update.downloadUpdate(
+          { name: "GEM-Index-Setup-2.0.0.exe", size: payload.length, digest: "sha256:" + "c".repeat(64), downloadUrl: "https://github.com/banhpi/gemindex/releases/download/v2.0.0/GEM-Index-Setup-2.0.0.exe" },
+          { destDir: tmp, fetchImpl: async () => new Response(payload, { status: 200, headers: { "content-length": String(payload.length) } }) }
+        ),
+        /failed verification/
+      );
+      assert.deepStrictEqual(fs.readdirSync(tmp), ["GEM-Index-Setup-2.0.0.exe"], "a failed hash check leaves no partial file");
+      await assert.rejects(
+        () => update.downloadUpdate(
+          { name: "GEM-Index-Setup-2.0.0.exe", size: payload.length + 1, digest: payloadDigest, downloadUrl: "https://github.com/banhpi/gemindex/releases/download/v2.0.0/GEM-Index-Setup-2.0.0.exe" },
+          { destDir: tmp, fetchImpl: async () => new Response(payload, { status: 200, headers: { "content-length": String(payload.length) } }) }
+        ),
+        /size does not match/
+      );
+      assert.strictEqual(update.normalizeSha256("SHA256:" + "A".repeat(64)), "a".repeat(64));
+      assert.strictEqual(update.normalizeSha256("bad"), "");
+      assert.strictEqual(update.isAllowedInstallerPath(path.join(tmp, "GEM-Index-Setup-2.0.0.exe"), tmp), true);
+      assert.strictEqual(update.isAllowedInstallerPath(path.join(tmp, "..", "evil.exe"), tmp), false);
+      assert.strictEqual(update.isAllowedInstallerPath(path.join(tmp, "..", "Other", "evil.exe"), tmp), false);
+      assert.strictEqual(update.isAllowedInstallerPath(path.join(tmp, "notes.txt"), tmp), false);
+      assert.strictEqual(update.isAllowedInstallerPath(tmp, tmp), false);
       await assert.rejects(
         () => update.downloadUpdate({ name: "bad.exe", downloadUrl: "https://example.com/bad.exe" }, { destDir: tmp, fetchImpl: async () => new Response("x") }),
         /not from the GEM Index/
@@ -216,6 +248,10 @@ function releaseFixture(overrides = {}) {
   await test("packaged version and artifact names are consistent", () => {
     assert.strictEqual(PACKAGE_JSON.version, "1.0.0");
     assert.strictEqual(PACKAGE_JSON.build.artifactName, "GEM-Index-Setup-${version}.${ext}");
+    assert.strictEqual(PACKAGE_JSON.build.asar, false, "packaged backend files must be loose so Python can read them");
+    assert.ok(PACKAGE_JSON.build.files.includes("boss_icons/**/*") && PACKAGE_JSON.build.files.includes("loot_icons/**/*"));
+    assert.ok(PACKAGE_JSON.build.files.includes("data/research/k84_hero_details_pipeline/web/k84_hero_details_web.json"));
+    assert.ok(!PACKAGE_JSON.build.files.includes("data/**/*"), "unused research and rollback data must stay out of the installer");
     assert.ok(MANIFEST.includes('android:versionCode="8"'));
     assert.ok(MANIFEST.includes('android:versionName="1.0.0"'));
     assert.ok(!MANIFEST.includes("1.0.0-beta"));
@@ -236,14 +272,17 @@ function releaseFixture(overrides = {}) {
     assert.ok(MAIN_JAVA.includes("https://api.github.com/repos/banhpi/gemindex/releases/latest"));
     assert.ok(MAIN_JAVA.includes("https://github.com/banhpi/gemindex/releases/download/"));
     assert.ok(MAIN_JAVA.includes("public void checkUpdate(final String callbackId)"));
-    assert.ok(MAIN_JAVA.includes("public void downloadUpdate(final String assetUrl, final String assetName, final String callbackId)"));
+    assert.ok(MAIN_JAVA.includes("public void downloadUpdate(final String assetUrl, final String assetName, final String expectedSizeText, final String expectedDigest, final String callbackId)"));
+    assert.ok(MAIN_JAVA.includes("MessageDigest.getInstance(\"SHA-256\")"));
+    assert.ok(MAIN_JAVA.includes("Update file failed verification. Try again."));
+    assert.ok(MAIN_JS.includes("process.env.GEM_INDEX_PORT") && MAIN_JS.includes("update.isAllowedInstallerPath"));
     assert.ok(MAIN_JAVA.includes("public String installUpdate()"));
     assert.ok(MAIN_JAVA.includes("getVersionName()"));
     assert.ok(MAIN_JAVA.includes("ApkProvider.AUTHORITY"));
     assert.ok(APK_PROVIDER.includes("application/vnd.android.package-archive"));
     assert.ok(BUILD_APK.includes('JAVA_SRC_DIR = ANDROID_DIR / "java"'));
     assert.ok(BUILD_APK.includes('out_apk = DIST_DIR / f"GEM-Index-{version_match.group(1)}.apk"'));
-    const bridge = fs.readFileSync(path.join(ROOT, "android", "android-bridge.js"), "utf8");
+    const bridge = BRIDGE_JS;
     assert.ok(bridge.includes("__gemAndroidUpdateRequest") && bridge.includes("__gemAndroidUpdateEvent"));
     assert.ok(MAIN_JS.includes("update:check") && MAIN_JS.includes("update:download") && MAIN_JS.includes("update:install"));
     assert.ok(MAIN_JS.includes("app.getPath('downloads')"));
@@ -319,6 +358,13 @@ function releaseFixture(overrides = {}) {
     vm.runInContext(APP_JS, sandbox, { filename: "static/js/app.js" });
     const run = (code) => vm.runInContext(code, sandbox);
 
+    const notesSource = JSON.stringify("## GEM Index 2.0.0\n\nFirst line with **bold** and `code`.\n### Downloads\n- **Android:** `app.apk`\n<script>alert(1)</script>");
+    const notesHtml = run(`updateNotesHtml(${notesSource}, "GEM Index 2.0.0")`);
+    assert.ok(notesHtml.includes("<strong>bold</strong>") && notesHtml.includes("<code>code</code>"));
+    assert.ok(notesHtml.includes("update-notes-list") && notesHtml.includes("update-notes-heading"));
+    assert.ok(!notesHtml.includes("GEM Index 2.0.0") && !notesHtml.includes("<script>"));
+    assert.ok(notesHtml.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
+
     run("initUpdateUi()");
     assert.strictEqual(elements["update-btn"].hidden, false);
     assert.ok(elements["update-btn"].title.includes("1.0.0"));
@@ -333,6 +379,7 @@ function releaseFixture(overrides = {}) {
     assert.ok(elements["modal-panel"].innerHTML.includes("GEM-Index-Setup-2.0.0.exe"));
     assert.ok(elements["modal-panel"].innerHTML.includes("Download update"));
     assert.ok(elements["modal-panel"].innerHTML.includes("Added the update button"));
+    assert.ok(elements["modal-panel"].innerHTML.includes("update-notes-heading"));
 
     await run("startUpdateDownload()");
     assert.strictEqual(fake.calls[0].method, "download");
@@ -409,10 +456,52 @@ function releaseFixture(overrides = {}) {
     assert.strictEqual(calls[1].method, "downloadUpdate");
     assert.strictEqual(calls[1].args[0], result.asset.downloadUrl);
     assert.strictEqual(calls[1].args[1], "GEM-Index-2.0.0.apk");
+    assert.strictEqual(calls[1].args[2], "116000000");
+    assert.strictEqual(calls[1].args[3], "b".repeat(64), "asset digest is passed to the native downloader");
     assert.ok(calls[1].timeoutMs >= 60000);
     assert.ok(downloaded.path.endsWith("update.apk"));
     const install = await runtime.install(downloaded);
     assert.strictEqual(install.permissionRequired, true);
+  });
+
+  await test("Android bridge resolves 404, rejects errors, forwards progress and times out", async () => {
+    const sandbox = {
+      console,
+      setTimeout,
+      clearTimeout,
+      URL,
+      Response,
+      Promise,
+      fetch: async () => new Response("{}"),
+      document: { getElementById() { return null; }, addEventListener() {} },
+    };
+    sandbox.window = sandbox;
+    sandbox.GemAndroid = {
+      check404(id) { setTimeout(() => sandbox.__gemAndroidUpdateEvent(id, { ok: false, status: 404, error: "GitHub returned HTTP 404." }), 0); },
+      checkFail(id) { setTimeout(() => sandbox.__gemAndroidUpdateEvent(id, { ok: false, status: 500, error: "GitHub returned HTTP 500." }), 0); },
+      downloadProgress(url, name, size, digest, id) {
+        sandbox.__gemAndroidUpdateEvent(id, { type: "progress", received: 5, total: 10 });
+        sandbox.__gemAndroidUpdateEvent(id, { ok: true, bytes: 10 });
+      },
+      hang() {},
+    };
+    vm.createContext(sandbox);
+    vm.runInContext(BRIDGE_JS, sandbox, { filename: "android/android-bridge.js" });
+    assert.strictEqual(typeof sandbox.__gemAndroidUpdateRequest, "function");
+    const notFound = await sandbox.__gemAndroidUpdateRequest("check404", [], null, 500);
+    assert.strictEqual(notFound.status, 404);
+    await assert.rejects(() => sandbox.__gemAndroidUpdateRequest("checkFail", [], null, 500), /HTTP 500/);
+    const progress = [];
+    const done = await sandbox.__gemAndroidUpdateRequest(
+      "downloadProgress",
+      ["https://github.com/banhpi/gemindex/releases/download/v2.0.0/GEM-Index-2.0.0.apk", "GEM-Index-2.0.0.apk", "10", "digest"],
+      (p) => progress.push(p),
+      500
+    );
+    assert.strictEqual(done.ok, true);
+    assert.strictEqual(progress.length, 1);
+    assert.strictEqual(progress[0].received, 5);
+    await assert.rejects(() => sandbox.__gemAndroidUpdateRequest("hang", [], null, 30), /timed out/);
   });
 
   console.log("\nApp update tests: " + passed + " passed, " + failed + " failed");

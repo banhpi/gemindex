@@ -1,5 +1,6 @@
 // GEM Index Windows updater: checks the public GitHub release and downloads
 // the latest Windows installer (.exe) into the user's Downloads folder.
+const crypto = require('crypto');
 const fs = require('fs');
 const fsp = fs.promises;
 const path = require('path');
@@ -30,6 +31,20 @@ function safeInstallerName(asset) {
   return base;
 }
 
+function normalizeSha256(digest) {
+  const value = String(digest || '').trim().toLowerCase().replace(/^sha256:/, '');
+  return /^[0-9a-f]{64}$/.test(value) ? value : '';
+}
+
+function isAllowedInstallerPath(filePath, downloadsDir) {
+  if (!filePath || !downloadsDir) return false;
+  const root = path.resolve(downloadsDir);
+  const resolved = path.resolve(String(filePath));
+  const prefix = root.endsWith(path.sep) ? root : root + path.sep;
+  if (!resolved.toLowerCase().startsWith(prefix.toLowerCase())) return false;
+  return /\.exe$/i.test(resolved);
+}
+
 async function downloadUpdate(asset, options = {}) {
   core.validateAssetUrl(asset && asset.downloadUrl, 'windows');
   const destDir = options.destDir;
@@ -57,12 +72,20 @@ async function downloadUpdate(asset, options = {}) {
     throw new Error('Update download failed: GitHub returned an empty file.');
   }
 
-  const total = Number(response.headers.get('content-length')) || Number(asset.size) || 0;
+  const expectedSize = Number(asset.size) || 0;
+  const contentLength = Number(response.headers.get('content-length')) || 0;
+  if (expectedSize > 0 && contentLength > 0 && contentLength !== expectedSize) {
+    throw new Error('Update file size does not match the release asset.');
+  }
+  const expectedSha256 = normalizeSha256(asset.digest);
+  const hash = expectedSha256 ? crypto.createHash('sha256') : null;
+  const total = expectedSize || contentLength || 0;
   let received = 0;
   let lastReport = 0;
   const counter = new Transform({
     transform(chunk, _encoding, callback) {
       received += chunk.length;
+      if (hash) hash.update(chunk);
       const now = Date.now();
       if (typeof options.onProgress === 'function' && (now - lastReport >= 250 || (total > 0 && received >= total))) {
         lastReport = now;
@@ -74,11 +97,25 @@ async function downloadUpdate(asset, options = {}) {
 
   try {
     await pipeline(Readable.fromWeb(response.body), counter, fs.createWriteStream(part));
+    if (expectedSize > 0 && received !== expectedSize) {
+      throw new Error('Update file size does not match the release asset.');
+    }
+    if (contentLength > 0 && received !== contentLength) {
+      throw new Error('Update download was incomplete.');
+    }
+    if (hash) {
+      const actual = hash.digest('hex');
+      if (actual !== expectedSha256) {
+        throw new Error('Update file failed verification. Try again.');
+      }
+    }
     await fsp.rm(dest, { force: true });
     await fsp.rename(part, dest);
   } catch (error) {
     try { await fsp.rm(part, { force: true }); } catch (_cleanupError) { /* ignore */ }
-    throw new Error('Could not save the update file: ' + (error && error.message ? error.message : 'unknown error'));
+    const message = error && error.message ? error.message : 'unknown error';
+    if (/verification|size does not match|incomplete/i.test(message)) throw new Error(message);
+    throw new Error('Could not save the update file: ' + message);
   }
   return { path: dest, fileName, size: received, total };
 }
@@ -87,4 +124,6 @@ module.exports = {
   checkForUpdates,
   downloadUpdate,
   safeInstallerName,
+  normalizeSha256,
+  isAllowedInstallerPath,
 };

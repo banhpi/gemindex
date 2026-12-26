@@ -21,6 +21,7 @@
     "appId": "com.ian.gemminer",
     "productName": "GemMiner Companion",
     "artifactName": "GEM-Index-Setup-${version}.${ext}",
+    "asar": false,
     "electronVersion": "31.0.0",
     "files": [
       "build/icon.ico",
@@ -28,7 +29,24 @@
       "static/**/*",
       "server.py",
       "requirements.txt",
-      "data/**/*"
+      "boss_icons/**/*",
+      "loot_icons/**/*",
+      "data/gem_loot_finder.json",
+      "data/monster_map_exact.json",
+      "data/monster_map_complete.json",
+      "data/map_spawn_regions.json",
+      "data/map_monster_spawn_audit.json",
+      "data/monster_map_spawn_drop_verified.json",
+      "data/research/k78_hero_pipeline/web/k78_heroes_web.json",
+      "data/research/k78_crafting_pipeline/web/k78_crafting_web.json",
+      "data/research/k81_equipment_sets_pipeline/web/k81_equipment_sets_web.json",
+      "data/research/k82_equipment_base_stats_pipeline/web/k82_equipment_base_stats_web.json",
+      "data/research/k83_monster_profiles_pipeline/web/k83_monster_profiles_web.json",
+      "data/research/k84_hero_details_pipeline/web/k84_hero_details_web.json",
+      "data/research/k85_enhancement_pipeline/web/k85_enhancement_web.json",
+      "data/research/k87_farm_finder_pipeline/web/k87_farm_finder_web.json",
+      "data/research/k88_field_bosses_pipeline/web/k88_field_bosses_web.json",
+      "data/research/k89_crafted_items_pipeline/web/k89_crafted_items_web.json"
     ],
     "directories": {
       "output": "dist"

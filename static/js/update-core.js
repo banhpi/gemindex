@@ -114,6 +114,7 @@
       size: Number(picked.size) || 0,
       downloadUrl: String(picked.browser_download_url || picked.url),
       contentType: String(picked.content_type || ""),
+      digest: String(picked.digest || ""),
     };
   }
 

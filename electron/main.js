@@ -7,7 +7,7 @@ const path = require('path');
 const { backendArgs, startBackend, waitForServer } = require('./backend');
 const update = require('./update');
 
-const PORT = 8000;
+const PORT = Number(process.env.GEM_INDEX_PORT) || 8000;
 const URL = `http://127.0.0.1:${PORT}`;
 let backend = null;
 let backendError = null;
@@ -130,13 +130,12 @@ ipcMain.handle('update:download', async (_event, asset) => {
 
 ipcMain.handle('update:install', async (_event, filePath) => {
   try {
-    const downloadsDir = path.resolve(app.getPath('downloads'));
+    const downloadsDir = app.getPath('downloads');
     const resolved = path.resolve(String(filePath || ''));
-    const downloadsRoot = downloadsDir.endsWith(path.sep) ? downloadsDir : downloadsDir + path.sep;
-    if (!resolved.toLowerCase().startsWith(downloadsRoot.toLowerCase())) {
+    if (!update.isAllowedInstallerPath(resolved, downloadsDir)) {
       return { ok: false, error: 'Installer path is outside the Downloads folder.' };
     }
-    if (!/\.exe$/i.test(resolved) || !fs.existsSync(resolved)) {
+    if (!fs.existsSync(resolved)) {
       return { ok: false, error: 'Installer file was not found. Download it again.' };
     }
     const openError = await shell.openPath(resolved);
