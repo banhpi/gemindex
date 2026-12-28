@@ -25,7 +25,7 @@ let itemCollectionStatus = "active"; // active | expired
 let itemCollectionCraftable = false;
 let collectionBookmarksOnly = false;
 let monsterSubView = "monsters"; // monsters | collection | farm | bosses (inside Monsters)
-let monsterCollectionAreaFilter = "all"; // all | map.area inside Monster Collection Book
+let monsterCollectionAreaFilter = ""; // map.area inside Monster Collection Book; empty = first area
 let farmLevel = 80;              // Farm finder level input; level window is ±5
 let farmMapFilter = null;        // { id, worldKey, name } set by "Farm here" on a map
 let craftMode = "recipes";       // recipes | items (inside Crafting)
@@ -1810,7 +1810,7 @@ function navigate(section) {
     itemSubView = "items"; monsterSubView = "monsters"; craftMode = "recipes";
     itemCollectionTab = "attack"; itemCollectionStatus = "active"; itemCollectionCraftable = false;
     collectionBookmarksOnly = false;
-    monsterCollectionAreaFilter = "all";
+    monsterCollectionAreaFilter = "";
   }
   monsterRegion = null;
   monsterShowAll = false;
@@ -4331,8 +4331,8 @@ function collectionSubText() {
   return `${stats.maxed}/${stats.monsters} monsters maxed · ${stats.levelsDone}/${stats.levelsTotal} levels checked · ${groups.length} regions`;
 }
 
-function collEmptyHtml(message) {
-  return `<div class="coll-empty"><div class="big">🔎</div><div>${esc(message)}</div></div>`;
+function collEmptyHtml(message, extraHtml) {
+  return `<div class="coll-empty"><div class="big">🔎</div><div>${esc(message)}</div>${extraHtml || ""}</div>`;
 }
 
 /* ---------------- Hero Collection tab ---------------- */
@@ -4638,6 +4638,23 @@ function monsterCollectionAreaGroups(groups) {
   return { areas, byArea };
 }
 
+function monsterCollectionAreaSelection(value) {
+  const groups = (DB.collections && DB.collections.monsters && DB.collections.monsters.groups) || [];
+  const areas = monsterCollectionAreaGroups(groups).areas;
+  return areas.includes(value) ? value : (areas[0] || "");
+}
+
+function selectMonsterArea(value) {
+  monsterCollectionAreaFilter = monsterCollectionAreaSelection(value);
+  render();
+  const btn = typeof document !== "undefined" && document.querySelector
+    ? document.querySelector(`.coll-region-tabs [data-act="coll-monster-area"][data-area="${monsterCollectionAreaFilter}"]`)
+    : null;
+  if (!btn) return;
+  if (typeof btn.focus === "function") btn.focus({ preventScroll: true });
+  if (typeof btn.scrollIntoView === "function") btn.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+
 function renderMonsterCollectionView() {
   const data = DB.collections.monsters;
   const groups = data.groups || [];
@@ -4645,14 +4662,20 @@ function renderMonsterCollectionView() {
   const bookmarked = groups.filter((g) => collectionBookmarks.has(monsterBookmarkKey(g))).length;
   const q = (filters.search || "").trim().toLowerCase();
   const allGrouped = monsterCollectionAreaGroups(groups);
-  const selectedArea = monsterCollectionAreaFilter !== "all" && allGrouped.byArea.has(monsterCollectionAreaFilter) ? monsterCollectionAreaFilter : "all";
-  const list = groups.filter((g) => {
+  const areaKeys = allGrouped.areas;
+  const areaOptions = areaKeys.map((area) => ({ key: area, label: area, count: (allGrouped.byArea.get(area) || []).length }));
+  const selectedArea = monsterCollectionAreaSelection(monsterCollectionAreaFilter);
+  const areaGroups = selectedArea ? (allGrouped.byArea.get(selectedArea) || []) : [];
+  const matchesFilters = (g) => {
     if (collectionBookmarksOnly && !collectionBookmarks.has(monsterBookmarkKey(g))) return false;
-    if (selectedArea !== "all" && monsterCollectionAreaName(g) !== selectedArea) return false;
     return !q || monsterGroupSearchText(g).includes(q);
-  });
-  const areaButtons = [{ key: "all", label: "All regions", count: groups.length }, ...allGrouped.areas.map((area) => ({ key: area, label: area, count: (allGrouped.byArea.get(area) || []).length }))]
-    .map((a) => `<button type="button" class="coll-pill${selectedArea === a.key ? " active" : ""}" data-act="coll-monster-area" data-area="${esc(a.key)}" aria-pressed="${selectedArea === a.key}">${esc(a.label)} <span class="coll-pill-count">${a.count}</span></button>`).join("");
+  };
+  const list = areaGroups.filter(matchesFilters);
+  const otherAreas = (q || collectionBookmarksOnly)
+    ? areaKeys.filter((a) => a !== selectedArea).map((a) => ({ key: a, count: (allGrouped.byArea.get(a) || []).filter(matchesFilters).length })).filter((a) => a.count > 0)
+    : [];
+  const regionTabs = areaOptions
+    .map((a) => `<button type="button" class="coll-tab${selectedArea === a.key ? " active" : ""}" data-act="coll-monster-area" data-area="${esc(a.key)}" aria-pressed="${selectedArea === a.key}">${esc(a.label)} <span class="coll-tab-count">${a.count}</span></button>`).join("");
   const summary = `<div class="coll-summary coll-summary--monster">
     <div class="coll-summary-grid">
       <div class="coll-stat"><div class="v">${stats.maxed}/${stats.monsters}</div><div class="k">Monsters maxed</div></div>
@@ -4660,15 +4683,14 @@ function renderMonsterCollectionView() {
       <div class="coll-stat"><div class="v">${bookmarked}</div><div class="k">Bookmarked regions</div></div>
     </div>
     ${collProgressHtml(stats.levelsDone, stats.levelsTotal)}
-    <div class="coll-summary-note">Cards are grouped by region. Top progress counts monsters with all 5 levels checked. Each region card shows its own monsters maxed and levels checked. Shard costs use the raw native item values (${collNum(1)} to ${collNum(10000)}).</div>
+    <div class="coll-summary-note">Pick one area to keep the codex small. Top progress counts all regions; each card shows its own monsters maxed and levels checked. Shard costs use the raw native item values (${collNum(1)} to ${collNum(10000)}).</div>
   </div>`;
-  const controls = `<div class="coll-tools-row"><div class="coll-pills coll-region-pills" role="group" aria-label="Filter monster collection by region">${areaButtons}</div><div class="coll-tools">${collToggleToolButton("coll-bookmarks-only", collectionBookmarksOnly, "★ Bookmarked only")}<span class="coll-muted">${list.length}/${groups.length} regions shown</span></div></div>`;
+  const controls = `<div class="coll-tools-row"><div class="coll-tabs coll-tabs--sub coll-region-tabs" role="group" aria-label="Monster codex areas">${regionTabs}</div><div class="coll-tools">${collToggleToolButton("coll-bookmarks-only", collectionBookmarksOnly, "★ Bookmarked only")}<span class="coll-muted coll-result-count">${list.length}/${areaGroups.length} regions shown</span></div></div>`;
   const renderCard = (g) => {
     const gDoneLevels = g.monsters.reduce((n, m) => n + m.levels.filter((l) => collectionOwned.has(monsterOwnedKey(g, m, l.level))).length, 0);
     const gMaxed = g.monsters.filter((m) => m.levels.length > 0 && m.levels.every((l) => collectionOwned.has(monsterOwnedKey(g, m, l.level)))).length;
     const mark = collectionBookmarks.has(monsterBookmarkKey(g));
     const mapInApp = g.map && byId.map && byId.map.has(g.map.id);
-    const mapName = g.map ? g.map.area || g.map.name : "";
     const tiersHtml = (g.bonus_tiers || []).map((t) => `<div class="coll-bonus-tier"><span class="coll-tier-th">Lv ${esc(t.level_value)}</span><span class="coll-tier-bonuses">${collBonusChips(t.bonuses)}</span></div>`).join("");
     const monstersHtml = g.monsters.map((m) => {
       const done = m.levels.filter((l) => collectionOwned.has(monsterOwnedKey(g, m, l.level))).length;
@@ -4702,19 +4724,23 @@ function renderMonsterCollectionView() {
       <div class="coll-monster-rows">${monstersHtml}</div>
     </article>`;
   };
-  const grouped = monsterCollectionAreaGroups(list);
-  const sections = grouped.areas.map((area) => {
-    const areaGroups = grouped.byArea.get(area);
-    const areaStats = monsterCollectionStats(areaGroups);
-    return `<section class="coll-monster-region" data-area="${esc(area)}" aria-label="${esc(area)} collection regions">
+  if (!selectedArea || !areaGroups.length) return `${summary}${controls}${collEmptyHtml("No monster codex regions are available.")}`;
+  if (!list.length) {
+    const otherAreasHtml = otherAreas.length
+      ? `<div class="coll-muted">${collectionBookmarksOnly ? "Bookmarked regions" : "Search matches"} in other areas:</div><div class="coll-pills">${otherAreas.map((a) => `<button type="button" class="coll-pill" data-act="coll-monster-area" data-area="${esc(a.key)}">${esc(a.key)} <span class="coll-pill-count">${a.count}</span></button>`).join("")}</div>`
+      : "";
+    const emptyMsg = collectionBookmarksOnly ? `No bookmarked monster regions in ${selectedArea}.` : `No monster regions match your search in ${selectedArea}.`;
+    return `${summary}${controls}${collEmptyHtml(emptyMsg, otherAreasHtml)}`;
+  }
+  const areaStats = monsterCollectionStats(areaGroups);
+  const sectionHtml = `<div class="coll-monster-regions"><section class="coll-monster-region" data-area="${esc(selectedArea)}" aria-label="${esc(selectedArea)} collection regions">
       <div class="coll-region-head">
-        <div class="coll-region-title-row"><h3 class="coll-region-title">${esc(area)}</h3><span class="coll-region-meta">${areaGroups.length} region${areaGroups.length === 1 ? "" : "s"} · ${areaStats.monsters} monsters · ${collNum(areaStats.levelsDone)}/${collNum(areaStats.levelsTotal)} levels</span></div>
+        <div class="coll-region-title-row"><h3 class="coll-region-title">${esc(selectedArea)}</h3><span class="coll-region-meta">${areaGroups.length} region${areaGroups.length === 1 ? "" : "s"} · ${areaStats.monsters} monsters · ${collNum(areaStats.levelsDone)}/${collNum(areaStats.levelsTotal)} levels</span></div>
         <div class="coll-region-progress">${collProgressHtml(areaStats.levelsDone, areaStats.levelsTotal)}</div>
       </div>
-      <div class="coll-monster-grid">${areaGroups.map(renderCard).join("")}</div>
-    </section>`;
-  }).join("");
-  return `${summary}${controls}${list.length ? `<div class="coll-monster-regions">${sections}</div>` : collEmptyHtml(collectionBookmarksOnly ? "No bookmarked monster regions match." : "No monster regions match your search.")}`;
+      <div class="coll-monster-grid">${list.map(renderCard).join("")}</div>
+    </section></div>`;
+  return `${summary}${controls}${sectionHtml}`;
 }
 
 /* ---------------- Pet detail modal ---------------- */
@@ -8279,10 +8305,7 @@ function onClickDelegate(e) {
     itemCollectionTab = act.getAttribute("data-tab") || "attack";
     render();
   }
-  else if (kind === "coll-monster-area") {
-    monsterCollectionAreaFilter = act.getAttribute("data-area") || "all";
-    render();
-  }
+  else if (kind === "coll-monster-area") selectMonsterArea(act.getAttribute("data-area"));
   else if (kind === "coll-item-status") {
     itemCollectionStatus = act.getAttribute("data-status") === "expired" ? "expired" : "active";
     render();

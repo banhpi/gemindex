@@ -362,65 +362,108 @@ run(`collectionOwned.clear(); collectionBookmarks.clear(); __renderCalls = 0; __
   run(`collectionBookmarksOnly = false; collectionBookmarks.delete("item-group:2001");`);
 
   // ---- 7. Monster Collection Book ----
-  run(`currentSection = "monsters"; monsterSubView = "collection"; filters.search = ""; collectionBookmarksOnly = false; monsterCollectionAreaFilter = "all"; collectionOwned.clear(); collectionBookmarks.clear();`);
+  const monsterAreaOf = (g) => (g.map && g.map.area) ? g.map.area : "Other regions";
+  const monsterAreaGroups = (area) => coll.monsters.groups.filter((g) => monsterAreaOf(g) === area);
+  const monsterAreaLevels = (area) => monsterAreaGroups(area).reduce((n, g) => n + g.total_levels, 0);
+  run(`currentSection = "monsters"; monsterSubView = "collection"; filters.search = ""; collectionBookmarksOnly = false; monsterCollectionAreaFilter = ""; collectionOwned.clear(); collectionBookmarks.clear();`);
   html = run(`collectionViewHtml()`);
   text = plain(html);
-  assertEqual(count(html, /class="coll-card coll-monster-card/g), 41, "41 monster collection regions render");
-  assertEqual(count(html, /class="coll-monster-region"/g), 4, "Monster regions are grouped into four area sections");
-  assertEqual(count(html, /class="coll-monster-grid"/g), 4, "Each area section has its own region card grid");
-  assertEqual(count(html, /data-act="coll-monster-area"/g), 5, "All plus four region filter buttons render");
-  assert(html.includes('data-act="coll-monster-area" data-area="all" aria-pressed="true"'), "All regions filter is active by default");
-  assert(html.includes('data-area="Cite de Reboldoeux" aria-pressed="false">Cite de Reboldoeux <span class="coll-pill-count">13</span>'), "Cite de Reboldoeux filter shows its 13 regions");
-  assert(html.includes('data-area="The Port of Coimbra" aria-pressed="false">The Port of Coimbra <span class="coll-pill-count">17</span>'), "The Port of Coimbra filter shows its 17 regions");
-  assert(html.includes('data-area="City of Auch" aria-pressed="false">City of Auch <span class="coll-pill-count">9</span>'), "City of Auch filter shows its 9 regions");
-  assert(html.includes('data-area="Los Toldos" aria-pressed="false">Los Toldos <span class="coll-pill-count">2</span>'), "Los Toldos filter shows its 2 regions");
-  assert(text.includes("Cite de Reboldoeux") && text.includes("The Port of Coimbra") && text.includes("City of Auch") && text.includes("Los Toldos"), "Area section headings render");
-  const coimbraSection = (html.match(/<section class="coll-monster-region" data-area="The Port of Coimbra"[\s\S]*?<\/section>/) || [""])[0];
-  assertEqual(count(coimbraSection, /class="coll-card coll-monster-card/g), 17, "Coimbra section contains its 17 region cards");
-  assert(coimbraSection.includes("17 regions · 110 monsters"), "Coimbra section heading shows region and monster totals");
-  assert(CSS.includes(".coll-monster-region") && CSS.includes(".coll-region-head") && CSS.includes("columns: 390px"), "Region sections and balanced card columns are styled");
-  assertEqual(count(html, /data-key="m:/g), 1495, "1495 monster level check-off buttons render");
-  assert(text.includes("0/299") && text.includes("0/1,495"), "Monster summary clearly labels monsters maxed and levels checked");
-  assert(text.includes("El Lago de Tres Hermanas"), "El Lago de Tres Hermanas region renders");
+  assertEqual(count(html, /class="coll-card coll-monster-card/g), 13, "Monster codex starts with the first area and its 13 region cards");
+  assertEqual(count(html, /class="coll-monster-region"/g), 1, "Monster codex shows one area section at a time");
+  assertEqual(count(html, /class="coll-monster-grid"/g), 1, "The selected area has one region card grid");
+  assertEqual(count(html, /data-act="coll-monster-area"/g), 4, "Four region tabs render");
+  assert(!html.includes('data-area="all"'), "Monster codex has no all-regions control");
+  assert(html.includes('class="coll-tabs coll-tabs--sub coll-region-tabs" role="group" aria-label="Monster codex areas"'), "Region tabs use pressed-button group semantics");
+  assert(html.includes('class="coll-tab active" data-act="coll-monster-area" data-area="Cite de Reboldoeux" aria-pressed="true"'), "Cite de Reboldoeux tab is active by default");
+  assert(html.includes('data-area="Cite de Reboldoeux" aria-pressed="true">Cite de Reboldoeux <span class="coll-tab-count">13</span>'), "Cite de Reboldoeux tab shows its 13 regions");
+  assert(html.includes('data-act="coll-monster-area" data-area="The Port of Coimbra" aria-pressed="false">The Port of Coimbra <span class="coll-tab-count">17</span>'), "The Port of Coimbra tab shows its 17 regions");
+  assert(html.includes('data-act="coll-monster-area" data-area="City of Auch" aria-pressed="false">City of Auch <span class="coll-tab-count">9</span>'), "City of Auch tab shows its 9 regions");
+  assert(html.includes('data-act="coll-monster-area" data-area="Los Toldos" aria-pressed="false">Los Toldos <span class="coll-tab-count">2</span>'), "Los Toldos tab shows its 2 regions");
+  assert(text.includes("Pick one area to keep the codex small."), "Summary note names the area picker");
+  assert(html.includes('data-area="Cite de Reboldoeux" aria-label="Cite de Reboldoeux collection regions"'), "Selected region section is labeled with the active area");
+  assert(text.includes("13 regions · 95 monsters · 0/475 levels"), "Cite de Reboldoeux heading shows its region, monster and level totals");
+  assert(text.includes("13/13 regions shown"), "Selected tab shows the visible region count");
+  assert(CSS.includes(".coll-monster-region") && CSS.includes(".coll-region-head") && CSS.includes("columns: 390px"), "Region section and balanced card columns are styled");
+  assert(CSS.includes(".coll-empty .coll-pills"), "Empty-state area jump links are centered");
+  assertEqual(count(html, /data-key="m:/g), monsterAreaLevels("Cite de Reboldoeux"), "Only the selected area's monster level check-off buttons render");
+  assertEqual(count(html, /data-key="m:/g), 475, "Cite de Reboldoeux renders its 475 level check-offs");
+  assert(text.includes("0/299") && text.includes("0/1,495"), "Monster summary counts all regions");
+  assert(!text.includes("El Lago de Tres Hermanas"), "Regions from other areas are hidden on the default tab");
+
+  // Region tab click switches the visible area and keeps focus on the active tab.
+  run(`__focused = null; __scrolled = null; __origQuerySelector = document.querySelector; document.querySelector = function (sel) { if (String(sel).indexOf('data-area="City of Auch"') !== -1) return { focus(opts) { __focused = opts; }, scrollIntoView(opts) { __scrolled = opts; } }; return __origQuerySelector.call(document, sel); };`);
+  run(`__renderCalls = 0;`);
+  run(`onClickDelegate({ target: { closest(sel) { if (sel === "[data-act]") return { getAttribute(k) { return k === "data-act" ? "coll-monster-area" : k === "data-area" ? "City of Auch" : null; } }; return null; } } });`);
+  assertEqual(run(`monsterCollectionAreaFilter`), "City of Auch", "Region tab click selects the clicked area");
+  assert(run(`__renderCalls`) >= 1, "Region tab click re-renders the codex");
+  assertEqual(run(`__focused && __focused.preventScroll`), true, "Area switch restores focus to the active tab without vertical scroll");
+  assertEqual(run(`__scrolled && __scrolled.inline`), "nearest", "Area switch scrolls the active tab into view");
+  run(`document.querySelector = __origQuerySelector;`);
+  html = run(`renderMonsterCollectionView()`);
+  text = plain(html);
+  assertEqual(count(html, /class="coll-card coll-monster-card/g), 9, "City of Auch tab shows its 9 region cards");
+  assertEqual(count(html, /class="coll-monster-region"/g), 1, "City of Auch tab shows one area section");
+  assert(html.includes('class="coll-tab active" data-act="coll-monster-area" data-area="City of Auch" aria-pressed="true"'), "City of Auch tab is marked active");
+  assert(text.includes("9 regions · 73 monsters · 0/365 levels"), "City of Auch heading shows its region, monster and level totals");
+  assertEqual(count(html, /data-key="m:/g), 365, "City of Auch renders its 365 level check-offs");
+  assert(text.includes("El Lago de Tres Hermanas"), "El Lago de Tres Hermanas region renders in its own area tab");
   assert(html.includes('data-act="map" data-id="map::WORLD_AUCHBATTLE2_01"'), "Region links to the app map modal");
   assertEqual(count(html, /data-key="m:7030:/g), 45, "El Lago region has 45 level check-offs");
-  text = plain(html);
   assert(text.includes("Status Effect Resistance +5") && text.includes("Critical Resistance +4") && text.includes("Critical Damage +22") && text.includes("Cooldown -5"), "Monster bonus tiers render native values");
 
-  // Search filters to one region and keeps its 45 levels.
-  run(`filters.search = "El Lago";`);
-  html = run(`renderMonsterCollectionView()`);
-  assertEqual(count(html, /class="coll-card coll-monster-card/g), 1, "Monster search filters to El Lago");
-  assertEqual(count(html, /data-key="m:7030:/g), 45, "Filtered El Lago region still shows its 45 levels");
-  run(`filters.search = "";`);
-
-  // Region filter splits the codex to one area first.
+  // Each remaining tab shows only its own area.
   run(`monsterCollectionAreaFilter = "The Port of Coimbra";`);
   html = run(`renderMonsterCollectionView()`);
   text = plain(html);
-  assertEqual(count(html, /class="coll-card coll-monster-card/g), 17, "Coimbra filter shows its 17 regions");
-  assertEqual(count(html, /class="coll-monster-region"/g), 1, "Region filter shows one area section");
-  assert(html.includes('data-area="The Port of Coimbra" aria-pressed="true"'), "Selected region filter is marked pressed");
-  assert(text.includes("The Port of Coimbra") && !text.includes("El Lago de Tres Hermanas"), "Region filter hides other regions");
+  assertEqual(count(html, /class="coll-card coll-monster-card/g), 17, "The Port of Coimbra tab shows its 17 regions");
+  assertEqual(count(html, /class="coll-monster-region"/g), 1, "Coimbra tab shows one area section");
+  assert(html.includes('data-act="coll-monster-area" data-area="The Port of Coimbra" aria-pressed="true"'), "Selected Coimbra tab is marked pressed");
+  assert(text.includes("17 regions · 110 monsters · 0/550 levels"), "Coimbra heading shows its region, monster and level totals");
+  assert(text.includes("The Port of Coimbra") && !text.includes("El Lago de Tres Hermanas"), "Coimbra tab hides regions from other areas");
+  run(`monsterCollectionAreaFilter = "Los Toldos";`);
+  html = run(`renderMonsterCollectionView()`);
+  assertEqual(count(html, /class="coll-card coll-monster-card/g), 2, "Los Toldos tab shows its 2 regions");
   run(`monsterCollectionAreaFilter = "No Such Area";`);
   html = run(`renderMonsterCollectionView()`);
-  assertEqual(count(html, /class="coll-card coll-monster-card/g), 41, "Unknown region filter falls back to all regions");
-  run(`monsterCollectionAreaFilter = "all";`);
+  text = plain(html);
+  assertEqual(count(html, /class="coll-card coll-monster-card/g), 13, "Unknown region filter falls back to the first area");
+  assert(html.includes('data-area="Cite de Reboldoeux" aria-pressed="true"'), "Fallback marks the first area tab pressed");
+
+  // Search filters inside the selected area.
+  run(`monsterCollectionAreaFilter = "City of Auch"; filters.search = "El Lago";`);
+  html = run(`renderMonsterCollectionView()`);
+  assertEqual(count(html, /class="coll-card coll-monster-card/g), 1, "Monster search filters the selected area to El Lago");
+  assertEqual(count(html, /data-key="m:7030:/g), 45, "Filtered El Lago region still shows its 45 levels");
+  run(`monsterCollectionAreaFilter = "Cite de Reboldoeux";`);
+  html = run(`renderMonsterCollectionView()`);
+  text = plain(html);
+  assertEqual(count(html, /class="coll-card coll-monster-card/g), 0, "Search stays inside the selected area");
+  assert(text.includes("No monster regions match your search in Cite de Reboldoeux."), "Empty search state names the selected area limit");
+  assert(text.includes("Search matches in other areas:"), "Empty search state points to other areas");
+  assert(html.includes('class="coll-pill" data-act="coll-monster-area" data-area="City of Auch">City of Auch <span class="coll-pill-count">1</span>'), "Empty search state offers a jump to the area with the match");
+  run(`filters.search = "";`);
 
   // Check one full monster: maxed count and level count update.
-  run(`${JSON.stringify(elLagoLevelKeys)}.forEach((k) => collectionOwned.add(k));`);
+  run(`monsterCollectionAreaFilter = "City of Auch"; ${JSON.stringify(elLagoLevelKeys)}.forEach((k) => collectionOwned.add(k));`);
   html = run(`renderMonsterCollectionView()`);
   text = plain(html);
   assert(text.includes("1/299") && text.includes("5/1,495"), "Monster top summary updates after maxing one monster");
   assert(text.includes("1/9 monsters maxed") && text.includes("5/45 levels"), "El Lago region card shows its own maxed/level counts");
   assert(html.includes("coll-monster-row is-complete"), "Maxed monster row gets the complete style");
 
-  // Bookmark filter.
+  // Bookmark filter stays inside the selected area.
   run(`collectionBookmarks.add("monster-group:7030"); collectionBookmarksOnly = true;`);
   html = run(`renderMonsterCollectionView()`);
   assertEqual(count(html, /class="coll-card coll-monster-card/g), 1, "Bookmarked-only shows only the bookmarked monster region");
   assert(html.includes('data-key="monster-group:7030"'), "Bookmarked monster region keeps its star button");
-  run(`collectionBookmarksOnly = false; collectionBookmarks.delete("monster-group:7030"); collectionOwned.clear();`);
+  run(`monsterCollectionAreaFilter = "Cite de Reboldoeux";`);
+  html = run(`renderMonsterCollectionView()`);
+  text = plain(html);
+  assertEqual(count(html, /class="coll-card coll-monster-card/g), 0, "Bookmarked-only hides areas with no bookmarks");
+  assert(text.includes("No bookmarked monster regions in Cite de Reboldoeux."), "Empty bookmark state names the selected area limit");
+  assert(text.includes("Bookmarked regions in other areas:"), "Empty bookmark state points to other areas");
+  assert(html.includes('class="coll-pill" data-act="coll-monster-area" data-area="City of Auch">City of Auch <span class="coll-pill-count">1</span>'), "Empty bookmark state offers a jump to the bookmarked area");
+  run(`collectionBookmarksOnly = false; collectionBookmarks.delete("monster-group:7030"); collectionOwned.clear(); monsterCollectionAreaFilter = "";`);
 
   console.log(`\nCollection Book UI tests: ${passed} passed, ${failed} failed`);
   if (failed) process.exit(1);

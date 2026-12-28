@@ -3310,6 +3310,7 @@ button.k87-chip:hover { border-color: var(--gold); color: #fff; }
 .coll-view { display: flex; flex-direction: column; gap: 14px; max-width: 1480px; margin: 0 auto; }
 .coll-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 46px 18px; color: var(--muted); text-align: center; background: var(--panel); border: 1px dashed var(--border-2); border-radius: var(--radius); font-size: 13px; }
 .coll-empty .big { font-size: 34px; opacity: .65; }
+.coll-empty .coll-pills { justify-content: center; }
 .coll-muted { color: var(--muted); font-size: 12px; line-height: 1.4; }
 .coll-note { margin: 8px 0 0; padding: 8px 10px; color: var(--muted); font-size: 12px; line-height: 1.5; background: rgba(255,255,255,.025); border: 1px solid var(--border); border-radius: 8px; }
 .coll-note--event { border-color: rgba(232,95,208,.4); color: #ffd0f6; background: rgba(232,95,208,.08); }
