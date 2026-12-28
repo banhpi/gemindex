@@ -466,6 +466,7 @@ def main() -> None:
                     "native_drop_index": nrec.get("drop_index"),
                 })
             notes = []
+            short_note = ""
             if mid == hound_id:
                 pt = points[0]
                 hq_spawn = hound_quest["spawn_point"]
@@ -481,6 +482,10 @@ def main() -> None:
                 hunt_records = hq_hunt_table["records_targeting_210015"]
                 record_phrase = "one" if hunt_records == 1 else str(hunt_records)
                 kill_phrase = "once" if hq_hunt["hunt_count"] == 1 else f"{hq_hunt['hunt_count']} times"
+                short_note = (
+                    f"The open-field check saw no {mon.get('monster_name') or (db or {}).get('name') or 'monster'}. "
+                    f"Scout quest {hq_loc[hq_basic['quest_title_key']]} targets it here, which fits a quest-only target."
+                )
                 grade_label = nrec.get("grade_label") if nrec else None
                 drop_index = nrec.get("drop_index") if nrec else None
                 csv_phrase = (
@@ -551,6 +556,8 @@ def main() -> None:
                 "notes": notes,
                 "spawn_points": points,
             }
+            if short_note:
+                mout["short_note"] = short_note
             monsters_out.append(mout)
             total_refs += len(points)
             if single_point:

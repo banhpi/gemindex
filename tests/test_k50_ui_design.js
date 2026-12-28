@@ -239,7 +239,7 @@ const fs = require("fs");
 // K68 section is included in the map detail body
 {
   const js = fs.readFileSync("static/js/app.js", "utf8");
-  assertContains(js, "${k68Html}", "K68 section injected into map detail bodyHtml");
+  assertContains(js, "if (k68Html) dataNotesParts.push(k68Html);", "K68 section injected into map detail Data notes");
 }
 
 // CSS has K68 styles

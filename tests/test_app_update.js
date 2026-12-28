@@ -264,7 +264,7 @@ function releaseFixture(overrides = {}) {
     assert.ok(INDEX_HTML.includes("data-act=\"check-update\""));
     assert.ok(INDEX_HTML.includes('<script src="static/js/update-core.js"></script>'));
     assert.ok(INDEX_HTML.indexOf("update-core.js") < INDEX_HTML.indexOf("static/js/app.js"));
-    assert.ok(INDEX_HTML.includes("styles.css?v=18"));
+    assert.ok(INDEX_HTML.includes("styles.css?v=27"));
     assert.ok(CSS.includes(".update-chip") && CSS.includes(".modal-panel--update") && CSS.includes(".update-notes"));
   });
 

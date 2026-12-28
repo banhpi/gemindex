@@ -1,0 +1,1391 @@
+{
+ "schema": "gem_index.rion_dungeon_audit.v1",
+ "generated_at": "2026-12-28T04:30:15.431860+00:00",
+ "description": "Native K77 roster and PatchTable cDropTable audit for the three Rion Dungeon maps. Corrects the Land of the Dead map-label collision on map index 5007 and replaces the stale old CSV drops for monsters 260065..260084 with their native drop pools.",
+ "sources": {
+  "k77_roster": "data/research/k77_monster_map_pipeline/monster_map_roster_k77.json",
+  "native_drop_records": "data/research/native_drop_pipeline/native_drop_records.json",
+  "localization": "data/probes/patchtable_full_keys.json",
+  "patchtable": {
+   "file": "PatchTable_latest.bin",
+   "sha256": "d37ebf8a3c9af1bc25e901eea70602a86b3f521faea891382b236ebed37a3959",
+   "cDropTable_rows": 6486,
+   "keys_verified": [
+    151,
+    152,
+    153
+   ]
+  }
+ },
+ "summary": {
+  "maps": 3,
+  "monsters": 20,
+  "drop_rows": 50,
+  "drop_items": 22,
+  "drop_keys": [
+   151,
+   152,
+   153
+  ],
+  "missing_item_ids": [
+   4070111005
+  ],
+  "corrected_item_names": {
+   "4020713006": {
+    "app_name_en": "Leon's Ordinary Material Bundle Box",
+    "native_name_en": "Rion's Ordinary Material Bundle Box"
+   },
+   "4020713007": {
+    "app_name_en": "Leon's Rare Material Bundle Box",
+    "native_name_en": "Rion's Rare Material Bundle Box"
+   },
+   "4020713008": {
+    "app_name_en": "Leon's Precious Materials Bundle Box",
+    "native_name_en": "Rion's Valuable Material Bundle Box"
+   }
+  },
+  "legacy_conflict_monster_ids": [
+   260079,
+   260080,
+   260081,
+   260082,
+   260083,
+   260084
+  ],
+  "legacy_wrong_world_key": "WORLD_DEADMANGROUND_01",
+  "legacy_collision": "monster_map_complete.json attaches patch map_index 5007 and spawn table MonsterSpawnListTable_5007 to WORLD_DEADMANGROUND_01. Native map 5007 is WORLD_RIONDUNGEON_03 (Rion Dungeon Hollow). The four Land of the Dead entries in that legacy file are shifted: 01 -> 5007, 02 -> 5101, 03 -> 5102, 04 -> 5103.",
+  "old_drops_removed_by_map": {
+   "WORLD_RIONDUNGEON_01": [
+    4020110002,
+    4020713007,
+    4020713104
+   ],
+   "WORLD_RIONDUNGEON_02": [
+    4020110002,
+    4020713006,
+    4020713104
+   ],
+   "WORLD_RIONDUNGEON_03": [
+    4020110003,
+    4020713009,
+    4020713104,
+    4070110701,
+    4070110702,
+    4070110703
+   ]
+  },
+  "old_drop_item_ids_removed": [
+   4020110002,
+   4020110003,
+   4020713006,
+   4020713007,
+   4020713009,
+   4020713104,
+   4070110701,
+   4070110702,
+   4070110703
+  ]
+ },
+ "legacy_conflicts": [
+  {
+   "monster_id": 260079,
+   "legacy_world_key": "WORLD_DEADMANGROUND_01",
+   "legacy_spawn_table": "MonsterSpawnListTable_5007",
+   "legacy_patch_map_index": 5007,
+   "native_world_key": "WORLD_RIONDUNGEON_03",
+   "native_map_index": 5007
+  },
+  {
+   "monster_id": 260080,
+   "legacy_world_key": "WORLD_DEADMANGROUND_01",
+   "legacy_spawn_table": "MonsterSpawnListTable_5007",
+   "legacy_patch_map_index": 5007,
+   "native_world_key": "WORLD_RIONDUNGEON_03",
+   "native_map_index": 5007
+  },
+  {
+   "monster_id": 260081,
+   "legacy_world_key": "WORLD_DEADMANGROUND_01",
+   "legacy_spawn_table": "MonsterSpawnListTable_5007",
+   "legacy_patch_map_index": 5007,
+   "native_world_key": "WORLD_RIONDUNGEON_03",
+   "native_map_index": 5007
+  },
+  {
+   "monster_id": 260082,
+   "legacy_world_key": "WORLD_DEADMANGROUND_01",
+   "legacy_spawn_table": "MonsterSpawnListTable_5007",
+   "legacy_patch_map_index": 5007,
+   "native_world_key": "WORLD_RIONDUNGEON_03",
+   "native_map_index": 5007
+  },
+  {
+   "monster_id": 260083,
+   "legacy_world_key": "WORLD_DEADMANGROUND_01",
+   "legacy_spawn_table": "MonsterSpawnListTable_5007",
+   "legacy_patch_map_index": 5007,
+   "native_world_key": "WORLD_RIONDUNGEON_03",
+   "native_map_index": 5007
+  },
+  {
+   "monster_id": 260084,
+   "legacy_world_key": "WORLD_DEADMANGROUND_01",
+   "legacy_spawn_table": "MonsterSpawnListTable_5007",
+   "legacy_patch_map_index": 5007,
+   "native_world_key": "WORLD_RIONDUNGEON_03",
+   "native_map_index": 5007
+  }
+ ],
+ "maps": {
+  "WORLD_RIONDUNGEON_01": {
+   "world_key": "WORLD_RIONDUNGEON_01",
+   "map_index": 5005,
+   "title_key": "MAP_NAME_DEMONIC_05",
+   "name_en": "Rion Dungeon, Corridor",
+   "area_name_en": "Dungeon",
+   "map_asset_key": "MAP_ALQUELTMOREZADUNGEON4_01",
+   "zone_art_key": "MAP_ZONE_ALQUELTMOREZADUNGEON4_01",
+   "drop_index": 151,
+   "drop_rows": 12,
+   "drop_count": 12,
+   "drops": [
+    {
+     "item_id": 101,
+     "native_item_id": 102,
+     "name_en": "Vis",
+     "type": "Currency",
+     "category": "Currency",
+     "rarity": "Normal",
+     "rate_pct": 100.0,
+     "raw_rate": 1000000,
+     "drop_type": "Division",
+     "drop_key": 151,
+     "sub_key": 1
+    },
+    {
+     "item_id": 4070111005,
+     "native_item_id": 4070111005,
+     "name_en": "Pioneer Support Ticket",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate_pct": 6.0,
+     "raw_rate": 60000,
+     "drop_type": "Participation",
+     "drop_key": 151,
+     "sub_key": 2
+    },
+    {
+     "item_id": 401,
+     "native_item_id": 401,
+     "name_en": "Title Contribution",
+     "type": "Currency",
+     "category": "Currency",
+     "rarity": "Normal",
+     "rate_pct": 2.5,
+     "raw_rate": 25000,
+     "drop_type": "Participation",
+     "drop_key": 151,
+     "sub_key": 3
+    },
+    {
+     "item_id": 4070111001,
+     "native_item_id": 4070116001,
+     "name_en": "Hatching Catalyst",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate_pct": 0.12,
+     "raw_rate": 1200,
+     "drop_type": "Basic",
+     "drop_key": 151,
+     "sub_key": 4
+    },
+    {
+     "item_id": 4070410001,
+     "native_item_id": 4070415001,
+     "name_en": "Bronze Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate_pct": 0.18,
+     "raw_rate": 1800,
+     "drop_type": "Basic",
+     "drop_key": 151,
+     "sub_key": 5
+    },
+    {
+     "item_id": 4020713006,
+     "native_item_id": 4020713006,
+     "name_en": "Rion's Ordinary Material Bundle Box",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Normal",
+     "rate_pct": 0.3935,
+     "raw_rate": 3935,
+     "drop_type": "Basic",
+     "drop_key": 151,
+     "sub_key": 6
+    },
+    {
+     "item_id": 4070110501,
+     "native_item_id": 4070110501,
+     "name_en": "Constellation Map (Cite de Reboldoeux)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate_pct": 1.8323,
+     "raw_rate": 18323,
+     "drop_type": "Basic",
+     "drop_key": 151,
+     "sub_key": 7
+    },
+    {
+     "item_id": 4070110502,
+     "native_item_id": 4070110502,
+     "name_en": "Constellation Chart (The Port of Coimbra)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate_pct": 1.5268,
+     "raw_rate": 15268,
+     "drop_type": "Basic",
+     "drop_key": 151,
+     "sub_key": 8
+    },
+    {
+     "item_id": 4070110503,
+     "native_item_id": 4070110503,
+     "name_en": "Constellation Dice (City of Auch)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate_pct": 1.2373,
+     "raw_rate": 12373,
+     "drop_type": "Basic",
+     "drop_key": 151,
+     "sub_key": 9
+    },
+    {
+     "item_id": 4070130501,
+     "native_item_id": 4070130501,
+     "name_en": "Constellation Sphere (Cite de Reboldoeux)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate_pct": 0.0916,
+     "raw_rate": 916,
+     "drop_type": "Basic",
+     "drop_key": 151,
+     "sub_key": 10
+    },
+    {
+     "item_id": 4070130502,
+     "native_item_id": 4070130502,
+     "name_en": "Constellation Compass (The Port of Coimbra)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate_pct": 0.0763,
+     "raw_rate": 763,
+     "drop_type": "Basic",
+     "drop_key": 151,
+     "sub_key": 11
+    },
+    {
+     "item_id": 4070130503,
+     "native_item_id": 4070130503,
+     "name_en": "Constellation Pendulum (City of Auch)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate_pct": 0.0619,
+     "raw_rate": 619,
+     "drop_type": "Basic",
+     "drop_key": 151,
+     "sub_key": 12
+    }
+   ],
+   "monster_count": 7,
+   "monsters": [
+    {
+     "monster_id": 260065,
+     "name": "Corridor Mekos",
+     "level": 30,
+     "grade": "Normal",
+     "native_drop_index": 151,
+     "spawn_point_count": 37,
+     "divisions": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "spawn_list_indices": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "spawn_list_row_count": 4
+    },
+    {
+     "monster_id": 260066,
+     "name": "Corridor Sabre Boar",
+     "level": 30,
+     "grade": "Normal",
+     "native_drop_index": 151,
+     "spawn_point_count": 37,
+     "divisions": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "spawn_list_indices": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "spawn_list_row_count": 4
+    },
+    {
+     "monster_id": 260067,
+     "name": "Corridor Wolf",
+     "level": 30,
+     "grade": "Normal",
+     "native_drop_index": 151,
+     "spawn_point_count": 29,
+     "divisions": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "spawn_list_indices": [
+      9,
+      11,
+      13,
+      15
+     ],
+     "spawn_list_row_count": 4
+    },
+    {
+     "monster_id": 260068,
+     "name": "Corridor Black Bear",
+     "level": 30,
+     "grade": "Normal",
+     "native_drop_index": 151,
+     "spawn_point_count": 29,
+     "divisions": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "spawn_list_indices": [
+      10,
+      12,
+      14,
+      16
+     ],
+     "spawn_list_row_count": 4
+    },
+    {
+     "monster_id": 260069,
+     "name": "Corridor Scythe Dragonfly",
+     "level": 30,
+     "grade": "Normal",
+     "native_drop_index": 151,
+     "spawn_point_count": 69,
+     "divisions": [
+      9,
+      10,
+      11,
+      12
+     ],
+     "spawn_list_indices": [
+      17,
+      19,
+      21,
+      24
+     ],
+     "spawn_list_row_count": 4
+    },
+    {
+     "monster_id": 260070,
+     "name": "Corridor Komodo",
+     "level": 30,
+     "grade": "Normal",
+     "native_drop_index": 151,
+     "spawn_point_count": 69,
+     "divisions": [
+      9,
+      10,
+      11,
+      12
+     ],
+     "spawn_list_indices": [
+      18,
+      20,
+      22,
+      25
+     ],
+     "spawn_list_row_count": 4
+    },
+    {
+     "monster_id": 260071,
+     "name": "Corridor Phobitan",
+     "level": 30,
+     "grade": "Normal",
+     "native_drop_index": 151,
+     "spawn_point_count": 15,
+     "divisions": [
+      11,
+      12
+     ],
+     "spawn_list_indices": [
+      23,
+      26
+     ],
+     "spawn_list_row_count": 2
+    }
+   ],
+   "spawn_point_rows_native": 135,
+   "spawn_list_row_count": 26,
+   "spawn_point_references": 135,
+   "roster_source": "K77 native cMonsterSpawnListTable + cMonsterSpawnPointTable (PatchTable)",
+   "drop_source": "cDropTable Drop_Index 151 (PatchTable_latest.bin; verified against native_drop_records.json)"
+  },
+  "WORLD_RIONDUNGEON_02": {
+   "world_key": "WORLD_RIONDUNGEON_02",
+   "map_index": 5006,
+   "title_key": "MAP_NAME_DEMONIC_06",
+   "name_en": "Rion Dungeon, Cursed Corridor",
+   "area_name_en": "Dungeon",
+   "map_asset_key": "MAP_ALQUELTMOREZADUNGEON4_01",
+   "zone_art_key": "MAP_ZONE_ALQUELTMOREZADUNGEON4_01",
+   "drop_index": 152,
+   "drop_rows": 18,
+   "drop_count": 18,
+   "drops": [
+    {
+     "item_id": 101,
+     "native_item_id": 102,
+     "name_en": "Vis",
+     "type": "Currency",
+     "category": "Currency",
+     "rarity": "Normal",
+     "rate_pct": 100.0,
+     "raw_rate": 1000000,
+     "drop_type": "Division",
+     "drop_key": 152,
+     "sub_key": 1
+    },
+    {
+     "item_id": 4070111005,
+     "native_item_id": 4070111005,
+     "name_en": "Pioneer Support Ticket",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate_pct": 6.0,
+     "raw_rate": 60000,
+     "drop_type": "Participation",
+     "drop_key": 152,
+     "sub_key": 2
+    },
+    {
+     "item_id": 401,
+     "native_item_id": 401,
+     "name_en": "Title Contribution",
+     "type": "Currency",
+     "category": "Currency",
+     "rarity": "Normal",
+     "rate_pct": 2.5,
+     "raw_rate": 25000,
+     "drop_type": "Participation",
+     "drop_key": 152,
+     "sub_key": 3
+    },
+    {
+     "item_id": 4070111001,
+     "native_item_id": 4070116001,
+     "name_en": "Hatching Catalyst",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate_pct": 0.288,
+     "raw_rate": 2880,
+     "drop_type": "Basic",
+     "drop_key": 152,
+     "sub_key": 4
+    },
+    {
+     "item_id": 4070410001,
+     "native_item_id": 4070415001,
+     "name_en": "Bronze Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate_pct": 0.432,
+     "raw_rate": 4320,
+     "drop_type": "Basic",
+     "drop_key": 152,
+     "sub_key": 5
+    },
+    {
+     "item_id": 4020713007,
+     "native_item_id": 4020713007,
+     "name_en": "Rion's Rare Material Bundle Box",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Normal",
+     "rate_pct": 0.4443,
+     "raw_rate": 4443,
+     "drop_type": "Basic",
+     "drop_key": 152,
+     "sub_key": 6
+    },
+    {
+     "item_id": 4070140004,
+     "native_item_id": 4070140004,
+     "name_en": "Idge Weapon Blueprint Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Epic",
+     "rate_pct": 0.0084,
+     "raw_rate": 84,
+     "drop_type": "Basic",
+     "drop_key": 152,
+     "sub_key": 7
+    },
+    {
+     "item_id": 4070140005,
+     "native_item_id": 4070140005,
+     "name_en": "Idge Armor Blueprint Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Epic",
+     "rate_pct": 0.0338,
+     "raw_rate": 338,
+     "drop_type": "Basic",
+     "drop_key": 152,
+     "sub_key": 8
+    },
+    {
+     "item_id": 4070140006,
+     "native_item_id": 4070140006,
+     "name_en": "Idge Accessory Blueprint Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Epic",
+     "rate_pct": 0.0253,
+     "raw_rate": 253,
+     "drop_type": "Basic",
+     "drop_key": 152,
+     "sub_key": 9
+    },
+    {
+     "item_id": 4070150004,
+     "native_item_id": 4070150004,
+     "name_en": "Claude Weapon Blueprint Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate_pct": 0.0041,
+     "raw_rate": 41,
+     "drop_type": "Basic",
+     "drop_key": 152,
+     "sub_key": 10
+    },
+    {
+     "item_id": 4070150005,
+     "native_item_id": 4070150005,
+     "name_en": "Claude Armor Blueprint Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate_pct": 0.0162,
+     "raw_rate": 162,
+     "drop_type": "Basic",
+     "drop_key": 152,
+     "sub_key": 11
+    },
+    {
+     "item_id": 4070150006,
+     "native_item_id": 4070150006,
+     "name_en": "Claude Accessory Blueprint Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate_pct": 0.0122,
+     "raw_rate": 122,
+     "drop_type": "Basic",
+     "drop_key": 152,
+     "sub_key": 12
+    },
+    {
+     "item_id": 4070110501,
+     "native_item_id": 4070110501,
+     "name_en": "Constellation Map (Cite de Reboldoeux)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate_pct": 2.0231,
+     "raw_rate": 20231,
+     "drop_type": "Basic",
+     "drop_key": 152,
+     "sub_key": 13
+    },
+    {
+     "item_id": 4070110502,
+     "native_item_id": 4070110502,
+     "name_en": "Constellation Chart (The Port of Coimbra)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate_pct": 1.6858,
+     "raw_rate": 16858,
+     "drop_type": "Basic",
+     "drop_key": 152,
+     "sub_key": 14
+    },
+    {
+     "item_id": 4070110503,
+     "native_item_id": 4070110503,
+     "name_en": "Constellation Dice (City of Auch)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate_pct": 1.3661,
+     "raw_rate": 13661,
+     "drop_type": "Basic",
+     "drop_key": 152,
+     "sub_key": 15
+    },
+    {
+     "item_id": 4070130501,
+     "native_item_id": 4070130501,
+     "name_en": "Constellation Sphere (Cite de Reboldoeux)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate_pct": 0.1012,
+     "raw_rate": 1012,
+     "drop_type": "Basic",
+     "drop_key": 152,
+     "sub_key": 16
+    },
+    {
+     "item_id": 4070130502,
+     "native_item_id": 4070130502,
+     "name_en": "Constellation Compass (The Port of Coimbra)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate_pct": 0.0843,
+     "raw_rate": 843,
+     "drop_type": "Basic",
+     "drop_key": 152,
+     "sub_key": 17
+    },
+    {
+     "item_id": 4070130503,
+     "native_item_id": 4070130503,
+     "name_en": "Constellation Pendulum (City of Auch)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate_pct": 0.0683,
+     "raw_rate": 683,
+     "drop_type": "Basic",
+     "drop_key": 152,
+     "sub_key": 18
+    }
+   ],
+   "monster_count": 7,
+   "monsters": [
+    {
+     "monster_id": 260072,
+     "name": "Corridor Czechos",
+     "level": 50,
+     "grade": "Normal",
+     "native_drop_index": 152,
+     "spawn_point_count": 37,
+     "divisions": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "spawn_list_indices": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "spawn_list_row_count": 4
+    },
+    {
+     "monster_id": 260073,
+     "name": "Corridor Komodo",
+     "level": 50,
+     "grade": "Normal",
+     "native_drop_index": 152,
+     "spawn_point_count": 37,
+     "divisions": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "spawn_list_indices": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "spawn_list_row_count": 4
+    },
+    {
+     "monster_id": 260074,
+     "name": "Corridor Czechos",
+     "level": 50,
+     "grade": "Normal",
+     "native_drop_index": 152,
+     "spawn_point_count": 29,
+     "divisions": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "spawn_list_indices": [
+      9,
+      11,
+      13,
+      15
+     ],
+     "spawn_list_row_count": 4
+    },
+    {
+     "monster_id": 260075,
+     "name": "Corridor Black Bear",
+     "level": 50,
+     "grade": "Normal",
+     "native_drop_index": 152,
+     "spawn_point_count": 29,
+     "divisions": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "spawn_list_indices": [
+      10,
+      12,
+      14,
+      16
+     ],
+     "spawn_list_row_count": 4
+    },
+    {
+     "monster_id": 260076,
+     "name": "Corridor Wolf",
+     "level": 50,
+     "grade": "Normal",
+     "native_drop_index": 152,
+     "spawn_point_count": 69,
+     "divisions": [
+      9,
+      10,
+      11,
+      12
+     ],
+     "spawn_list_indices": [
+      17,
+      19,
+      21,
+      24
+     ],
+     "spawn_list_row_count": 4
+    },
+    {
+     "monster_id": 260077,
+     "name": "Corridor Tiger Hornet",
+     "level": 50,
+     "grade": "Normal",
+     "native_drop_index": 152,
+     "spawn_point_count": 69,
+     "divisions": [
+      9,
+      10,
+      11,
+      12
+     ],
+     "spawn_list_indices": [
+      18,
+      20,
+      22,
+      25
+     ],
+     "spawn_list_row_count": 4
+    },
+    {
+     "monster_id": 260078,
+     "name": "Corridor Hell Hound",
+     "level": 50,
+     "grade": "Normal",
+     "native_drop_index": 152,
+     "spawn_point_count": 15,
+     "divisions": [
+      11,
+      12
+     ],
+     "spawn_list_indices": [
+      23,
+      26
+     ],
+     "spawn_list_row_count": 2
+    }
+   ],
+   "spawn_point_rows_native": 135,
+   "spawn_list_row_count": 26,
+   "spawn_point_references": 135,
+   "roster_source": "K77 native cMonsterSpawnListTable + cMonsterSpawnPointTable (PatchTable)",
+   "drop_source": "cDropTable Drop_Index 152 (PatchTable_latest.bin; verified against native_drop_records.json)"
+  },
+  "WORLD_RIONDUNGEON_03": {
+   "world_key": "WORLD_RIONDUNGEON_03",
+   "map_index": 5007,
+   "title_key": "MAP_NAME_DEMONIC_07",
+   "name_en": "Rion Dungeon Hollow",
+   "area_name_en": "Dungeon",
+   "map_asset_key": "MAP_ALQUELTMOREZADUNGEON5_01",
+   "zone_art_key": "MAP_ZONE_ALQUELTMOREZADUNGEON5_01",
+   "drop_index": 153,
+   "drop_rows": 20,
+   "drop_count": 20,
+   "drops": [
+    {
+     "item_id": 101,
+     "native_item_id": 102,
+     "name_en": "Vis",
+     "type": "Currency",
+     "category": "Currency",
+     "rarity": "Normal",
+     "rate_pct": 100.0,
+     "raw_rate": 1000000,
+     "drop_type": "Division",
+     "drop_key": 153,
+     "sub_key": 1
+    },
+    {
+     "item_id": 4070111005,
+     "native_item_id": 4070111005,
+     "name_en": "Pioneer Support Ticket",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate_pct": 6.0,
+     "raw_rate": 60000,
+     "drop_type": "Participation",
+     "drop_key": 153,
+     "sub_key": 2
+    },
+    {
+     "item_id": 401,
+     "native_item_id": 401,
+     "name_en": "Title Contribution",
+     "type": "Currency",
+     "category": "Currency",
+     "rarity": "Normal",
+     "rate_pct": 2.5,
+     "raw_rate": 25000,
+     "drop_type": "Participation",
+     "drop_key": 153,
+     "sub_key": 3
+    },
+    {
+     "item_id": 4070111001,
+     "native_item_id": 4070116001,
+     "name_en": "Hatching Catalyst",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate_pct": 0.6048,
+     "raw_rate": 6048,
+     "drop_type": "Basic",
+     "drop_key": 153,
+     "sub_key": 4
+    },
+    {
+     "item_id": 4070111002,
+     "native_item_id": 4070116002,
+     "name_en": "Hatching Tonic",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate_pct": 0.0804,
+     "raw_rate": 804,
+     "drop_type": "Basic",
+     "drop_key": 153,
+     "sub_key": 5
+    },
+    {
+     "item_id": 4070410001,
+     "native_item_id": 4070415001,
+     "name_en": "Bronze Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate_pct": 0.4838,
+     "raw_rate": 4838,
+     "drop_type": "Basic",
+     "drop_key": 153,
+     "sub_key": 6
+    },
+    {
+     "item_id": 4070410002,
+     "native_item_id": 4070415002,
+     "name_en": "Silver Bar",
+     "type": "Etc",
+     "category": "Miscellaneous Item",
+     "rarity": "Normal",
+     "rate_pct": 0.3024,
+     "raw_rate": 3024,
+     "drop_type": "Basic",
+     "drop_key": 153,
+     "sub_key": 7
+    },
+    {
+     "item_id": 4020713008,
+     "native_item_id": 4020713008,
+     "name_en": "Rion's Valuable Material Bundle Box",
+     "type": "Consumable",
+     "category": "Random Box",
+     "rarity": "Normal",
+     "rate_pct": 0.5212,
+     "raw_rate": 5212,
+     "drop_type": "Basic",
+     "drop_key": 153,
+     "sub_key": 8
+    },
+    {
+     "item_id": 4070140004,
+     "native_item_id": 4070140004,
+     "name_en": "Idge Weapon Blueprint Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Epic",
+     "rate_pct": 0.0105,
+     "raw_rate": 105,
+     "drop_type": "Basic",
+     "drop_key": 153,
+     "sub_key": 9
+    },
+    {
+     "item_id": 4070140005,
+     "native_item_id": 4070140005,
+     "name_en": "Idge Armor Blueprint Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Epic",
+     "rate_pct": 0.0419,
+     "raw_rate": 419,
+     "drop_type": "Basic",
+     "drop_key": 153,
+     "sub_key": 10
+    },
+    {
+     "item_id": 4070140006,
+     "native_item_id": 4070140006,
+     "name_en": "Idge Accessory Blueprint Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Epic",
+     "rate_pct": 0.0314,
+     "raw_rate": 314,
+     "drop_type": "Basic",
+     "drop_key": 153,
+     "sub_key": 11
+    },
+    {
+     "item_id": 4070150004,
+     "native_item_id": 4070150004,
+     "name_en": "Claude Weapon Blueprint Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate_pct": 0.005,
+     "raw_rate": 50,
+     "drop_type": "Basic",
+     "drop_key": 153,
+     "sub_key": 12
+    },
+    {
+     "item_id": 4070150005,
+     "native_item_id": 4070150005,
+     "name_en": "Claude Armor Blueprint Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate_pct": 0.0201,
+     "raw_rate": 201,
+     "drop_type": "Basic",
+     "drop_key": 153,
+     "sub_key": 13
+    },
+    {
+     "item_id": 4070150006,
+     "native_item_id": 4070150006,
+     "name_en": "Claude Accessory Blueprint Piece",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Legendary",
+     "rate_pct": 0.0151,
+     "raw_rate": 151,
+     "drop_type": "Basic",
+     "drop_key": 153,
+     "sub_key": 14
+    },
+    {
+     "item_id": 4070110501,
+     "native_item_id": 4070110501,
+     "name_en": "Constellation Map (Cite de Reboldoeux)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate_pct": 2.6531,
+     "raw_rate": 26531,
+     "drop_type": "Basic",
+     "drop_key": 153,
+     "sub_key": 15
+    },
+    {
+     "item_id": 4070110502,
+     "native_item_id": 4070110502,
+     "name_en": "Constellation Chart (The Port of Coimbra)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate_pct": 2.2108,
+     "raw_rate": 22108,
+     "drop_type": "Basic",
+     "drop_key": 153,
+     "sub_key": 16
+    },
+    {
+     "item_id": 4070110503,
+     "native_item_id": 4070110503,
+     "name_en": "Constellation Dice (City of Auch)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Normal",
+     "rate_pct": 1.7916,
+     "raw_rate": 17916,
+     "drop_type": "Basic",
+     "drop_key": 153,
+     "sub_key": 17
+    },
+    {
+     "item_id": 4070130501,
+     "native_item_id": 4070130501,
+     "name_en": "Constellation Sphere (Cite de Reboldoeux)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate_pct": 0.1327,
+     "raw_rate": 1327,
+     "drop_type": "Basic",
+     "drop_key": 153,
+     "sub_key": 18
+    },
+    {
+     "item_id": 4070130502,
+     "native_item_id": 4070130502,
+     "name_en": "Constellation Compass (The Port of Coimbra)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate_pct": 0.1105,
+     "raw_rate": 1105,
+     "drop_type": "Basic",
+     "drop_key": 153,
+     "sub_key": 19
+    },
+    {
+     "item_id": 4070130503,
+     "native_item_id": 4070130503,
+     "name_en": "Constellation Pendulum (City of Auch)",
+     "type": "Etc",
+     "category": "Material",
+     "rarity": "Rare",
+     "rate_pct": 0.0896,
+     "raw_rate": 896,
+     "drop_type": "Basic",
+     "drop_key": 153,
+     "sub_key": 20
+    }
+   ],
+   "monster_count": 6,
+   "monsters": [
+    {
+     "monster_id": 260079,
+     "name": "Extreme Flame Cockatrice",
+     "level": 70,
+     "grade": "Normal",
+     "native_drop_index": 153,
+     "spawn_point_count": 61,
+     "divisions": [
+      1,
+      2
+     ],
+     "spawn_list_indices": [
+      1,
+      3
+     ],
+     "spawn_list_row_count": 2
+    },
+    {
+     "monster_id": 260080,
+     "name": "Rion Croc",
+     "level": 70,
+     "grade": "Normal",
+     "native_drop_index": 153,
+     "spawn_point_count": 61,
+     "divisions": [
+      1,
+      2
+     ],
+     "spawn_list_indices": [
+      2,
+      4
+     ],
+     "spawn_list_row_count": 2
+    },
+    {
+     "monster_id": 260081,
+     "name": "Extreme Cockatrice",
+     "level": 70,
+     "grade": "Normal",
+     "native_drop_index": 153,
+     "spawn_point_count": 59,
+     "divisions": [
+      3,
+      4
+     ],
+     "spawn_list_indices": [
+      5,
+      7
+     ],
+     "spawn_list_row_count": 2
+    },
+    {
+     "monster_id": 260082,
+     "name": "Rion Bear",
+     "level": 70,
+     "grade": "Normal",
+     "native_drop_index": 153,
+     "spawn_point_count": 59,
+     "divisions": [
+      3,
+      4
+     ],
+     "spawn_list_indices": [
+      6,
+      8
+     ],
+     "spawn_list_row_count": 2
+    },
+    {
+     "monster_id": 260083,
+     "name": "Cockatrice of Thunder",
+     "level": 70,
+     "grade": "Normal",
+     "native_drop_index": 153,
+     "spawn_point_count": 68,
+     "divisions": [
+      5,
+      6,
+      7
+     ],
+     "spawn_list_indices": [
+      9,
+      11,
+      13
+     ],
+     "spawn_list_row_count": 3
+    },
+    {
+     "monster_id": 260084,
+     "name": "Rion Grizzly",
+     "level": 70,
+     "grade": "Normal",
+     "native_drop_index": 153,
+     "spawn_point_count": 68,
+     "divisions": [
+      5,
+      6,
+      7
+     ],
+     "spawn_list_indices": [
+      10,
+      12,
+      14
+     ],
+     "spawn_list_row_count": 3
+    }
+   ],
+   "spawn_point_rows_native": 188,
+   "spawn_list_row_count": 14,
+   "spawn_point_references": 188,
+   "roster_source": "K77 native cMonsterSpawnListTable + cMonsterSpawnPointTable (PatchTable)",
+   "drop_source": "cDropTable Drop_Index 153 (PatchTable_latest.bin; verified against native_drop_records.json)"
+  }
+ },
+ "drop_items": {
+  "101": {
+   "name_en": "Vis",
+   "type": "Currency",
+   "category": "Currency",
+   "rarity": "Normal"
+  },
+  "4070111005": {
+   "name_en": "Pioneer Support Ticket",
+   "type": "Etc",
+   "category": "Material",
+   "rarity": "Normal"
+  },
+  "401": {
+   "name_en": "Title Contribution",
+   "type": "Currency",
+   "category": "Currency",
+   "rarity": "Normal"
+  },
+  "4070111001": {
+   "name_en": "Hatching Catalyst",
+   "type": "Etc",
+   "category": "Material",
+   "rarity": "Normal"
+  },
+  "4070410001": {
+   "name_en": "Bronze Bar",
+   "type": "Etc",
+   "category": "Miscellaneous Item",
+   "rarity": "Normal"
+  },
+  "4020713006": {
+   "name_en": "Rion's Ordinary Material Bundle Box",
+   "type": "Consumable",
+   "category": "Random Box",
+   "rarity": "Normal"
+  },
+  "4070110501": {
+   "name_en": "Constellation Map (Cite de Reboldoeux)",
+   "type": "Etc",
+   "category": "Material",
+   "rarity": "Normal"
+  },
+  "4070110502": {
+   "name_en": "Constellation Chart (The Port of Coimbra)",
+   "type": "Etc",
+   "category": "Material",
+   "rarity": "Normal"
+  },
+  "4070110503": {
+   "name_en": "Constellation Dice (City of Auch)",
+   "type": "Etc",
+   "category": "Material",
+   "rarity": "Normal"
+  },
+  "4070130501": {
+   "name_en": "Constellation Sphere (Cite de Reboldoeux)",
+   "type": "Etc",
+   "category": "Material",
+   "rarity": "Rare"
+  },
+  "4070130502": {
+   "name_en": "Constellation Compass (The Port of Coimbra)",
+   "type": "Etc",
+   "category": "Material",
+   "rarity": "Rare"
+  },
+  "4070130503": {
+   "name_en": "Constellation Pendulum (City of Auch)",
+   "type": "Etc",
+   "category": "Material",
+   "rarity": "Rare"
+  },
+  "4020713007": {
+   "name_en": "Rion's Rare Material Bundle Box",
+   "type": "Consumable",
+   "category": "Random Box",
+   "rarity": "Normal"
+  },
+  "4070140004": {
+   "name_en": "Idge Weapon Blueprint Piece",
+   "type": "Etc",
+   "category": "Material",
+   "rarity": "Epic"
+  },
+  "4070140005": {
+   "name_en": "Idge Armor Blueprint Piece",
+   "type": "Etc",
+   "category": "Material",
+   "rarity": "Epic"
+  },
+  "4070140006": {
+   "name_en": "Idge Accessory Blueprint Piece",
+   "type": "Etc",
+   "category": "Material",
+   "rarity": "Epic"
+  },
+  "4070150004": {
+   "name_en": "Claude Weapon Blueprint Piece",
+   "type": "Etc",
+   "category": "Material",
+   "rarity": "Legendary"
+  },
+  "4070150005": {
+   "name_en": "Claude Armor Blueprint Piece",
+   "type": "Etc",
+   "category": "Material",
+   "rarity": "Legendary"
+  },
+  "4070150006": {
+   "name_en": "Claude Accessory Blueprint Piece",
+   "type": "Etc",
+   "category": "Material",
+   "rarity": "Legendary"
+  },
+  "4070111002": {
+   "name_en": "Hatching Tonic",
+   "type": "Etc",
+   "category": "Material",
+   "rarity": "Normal"
+  },
+  "4070410002": {
+   "name_en": "Silver Bar",
+   "type": "Etc",
+   "category": "Miscellaneous Item",
+   "rarity": "Normal"
+  },
+  "4020713008": {
+   "name_en": "Rion's Valuable Material Bundle Box",
+   "type": "Consumable",
+   "category": "Random Box",
+   "rarity": "Normal"
+  }
+ },
+ "notes": [
+  "Every Rion Dungeon monster has one native Drop_Index per map: 151 (Corridor), 152 (Cursed Corridor), 153 (Hollow).",
+  "The workspace PatchTable cDropTable rows for keys 151..153 match the decoded live native drop records row for row.",
+  "Old CSV rows for these 20 monsters included drops that are not in their native cDropTable: Page Promotion Scroll Pieces, Leon's Exclusive Material Bundle Box, Large/Medium HP Potion, Leon's Ordinary Blueprint Bundle Box and old rates.",
+  "Removed old drops remain in the item catalogue but lose these Rion monster sources; for example Scout Page Promotion Scroll Piece has no drop sources after the correction.",
+  "The existing monster_map_complete.json and gem_loot_finder.json files are kept unchanged because older tests pin their record counts; the UI applies this audit overlay at load.",
+  "The three Rion material bundle boxes use the native English names: Rion's Ordinary/Rare/Valuable Material Bundle Box."
+ ]
+}

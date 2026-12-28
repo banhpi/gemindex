@@ -6,15 +6,26 @@
    ========================================================================= */
 "use strict";
 
-const DB = { items: [], monsters: [], characters: [], maps: [], monster_codex: [], stats: {}, monsterMap: null, heroDataMode: "preview", crafting: null, gameSets: null, equipmentBaseStats: null, monsterProfiles: null, heroDetails: null, enhancement: null, farmFinder: null, fieldBosses: null, craftedItems: null };
+const DB = { items: [], monsters: [], characters: [], maps: [], monster_codex: [], stats: {}, monsterMap: null, heroDataMode: "preview", crafting: null, gameSets: null, equipmentBaseStats: null, monsterProfiles: null, heroDetails: null, enhancement: null, farmFinder: null, fieldBosses: null, craftedItems: null, collections: null };
 const byId = { item: new Map(), monster: new Map(), map: new Map() };
 const monsterByName = new Map(); // name -> first monster (drop sources reference by name)
 const monstersByName = new Map(); // name -> [monster, ...] for accurate per-item drop rates
 let monsterView = [];            // deduped + merged monster list for the Monsters tab
+const MERGED_MONSTER_BY_ID = new Map(); // representative monster ID -> merged Monsters-tab record
 const owned = new Set();
+const collectionOwned = new Set();
+const collectionBookmarks = new Set();
 let currentSection = "home";     // home | characters | items | monsters | maps
-let itemSubView = "items";       // items | crafting | sets | enhance (inside Item Collection)
-let monsterSubView = "monsters"; // monsters | farm | bosses (inside Monsters)
+let characterSubView = "characters"; // characters | collection (inside Heroes)
+let heroCollectionTab = "hero";  // hero | pets (inside the Heroes Collection Book)
+let petGradeFilter = "all";      // all | 1..5 | event
+let itemSubView = "items";       // items | collection | crafting | sets | enhance (inside Item Collection)
+let itemCollectionTab = "attack"; // attack | defense | etc | event
+let itemCollectionStatus = "active"; // active | expired
+let itemCollectionCraftable = false;
+let collectionBookmarksOnly = false;
+let monsterSubView = "monsters"; // monsters | collection | farm | bosses (inside Monsters)
+let monsterCollectionAreaFilter = "all"; // all | map.area inside Monster Collection Book
 let farmLevel = 80;              // Farm finder level input; level window is ±5
 let farmMapFilter = null;        // { id, worldKey, name } set by "Farm here" on a map
 let craftMode = "recipes";       // recipes | items (inside Crafting)
@@ -34,6 +45,11 @@ const MAP_META = {};             // world_key -> flat map metadata incl. canonic
 const WORLD_MONSTER_IDS = {};    // world_key -> Set(canonical monster ids)
 const GEM_MAP_BY_WK = new Map(); // world_key -> gem_loot_finder map entry (counts/images)
 const K68_BY_WORLD_KEY = {};     // world_key -> { map_index, authority, total_verified, spawns[] } (K68 PatchTable verified spawns)
+// Rion Dungeon audit overlay (K77 native rosters + cDropTable keys 151..153).
+const RION_DUNGEON_AUDIT = { schema: "", maps: {}, drop_items: {}, legacy_conflicts: [] };
+const NATIVE_EXTRA_MAPS = {};    // world_key -> native K77 map roster outside the 52 app-map regions
+// Native map Peace/PvP tags from cMapBasicTable PK_TYPE (tools/build_map_pvp_tags.py).
+const MAP_PVP_TAGS = { schema: "", maps: {}, pk_types: {} };
 
 const filters = {
   search: "", f1: "", f2: "", f3: "", sort: "name",
@@ -766,7 +782,7 @@ function k84CompareHintHtml() {
 
 function syncHeroCompareUi() {
   const bar = document.getElementById("hero-compare-bar");
-  if (bar) bar.hidden = currentSection !== "characters";
+  if (bar) bar.hidden = currentSection !== "characters" || isCollectionView();
   const btn = document.getElementById("hero-compare-btn");
   if (btn) {
     const active = Boolean(heroCompare.picking);
@@ -777,7 +793,7 @@ function syncHeroCompareUi() {
   const hint = document.getElementById("hero-compare-hint");
   if (hint) hint.innerHTML = k84CompareHintHtml();
   const grid = document.getElementById("grid");
-  if (grid) grid.classList.toggle("grid--compare-mode", currentSection === "characters" && Boolean(heroCompare.picking));
+  if (grid) grid.classList.toggle("grid--compare-mode", currentSection === "characters" && !isCollectionView() && Boolean(heroCompare.picking));
 }
 
 function toggleHeroCompareMode() {
@@ -1639,10 +1655,18 @@ async function api(url, opts = {}) {
   return res.json();
 }
 
+function applyCollectionState(s) {
+  collectionOwned.clear();
+  ((s && s.collection_owned) || []).forEach((key) => collectionOwned.add(String(key)));
+  collectionBookmarks.clear();
+  ((s && s.collection_bookmarks) || []).forEach((key) => collectionBookmarks.add(String(key)));
+}
+
 async function refreshState() {
   const s = await api("/api/state");
   owned.clear();
   (s.owned || []).forEach((id) => owned.add(id));
+  applyCollectionState(s);
   const topOwned = $("#top-owned-count"); if (topOwned) topOwned.textContent = owned.size ? `${owned.size}` : "0";
   renderFavoritesPanel();
   render();
@@ -1721,6 +1745,10 @@ function bindStatic() {
   document.addEventListener("click", onClickDelegate);
   document.addEventListener("input", onInputDelegate);
   document.addEventListener("keydown", onKeydownDelegate);
+  document.addEventListener("pointerover", showMapLocHint);
+  document.addEventListener("pointerout", clearMapLocHint);
+  document.addEventListener("focusin", showMapLocHint);
+  document.addEventListener("focusout", clearMapLocHint);
   document.addEventListener("keydown", (e) => {
     const overlayOpen = Boolean(document.getElementById("global-search-overlay"));
     const modalOpen = Boolean($("#modal") && !$("#modal").hidden);
@@ -1777,7 +1805,13 @@ function navigate(section) {
     heroCompare.picking = false;
     heroCompare.picked = [];
   }
-  if (section !== "home") { itemSubView = "items"; monsterSubView = "monsters"; craftMode = "recipes"; }
+  if (section !== "home") {
+    characterSubView = "characters"; heroCollectionTab = "hero"; petGradeFilter = "all";
+    itemSubView = "items"; monsterSubView = "monsters"; craftMode = "recipes";
+    itemCollectionTab = "attack"; itemCollectionStatus = "active"; itemCollectionCraftable = false;
+    collectionBookmarksOnly = false;
+    monsterCollectionAreaFilter = "all";
+  }
   monsterRegion = null;
   monsterShowAll = false;
   clearTopSearch();
@@ -1910,7 +1944,10 @@ async function boot() {
       const farmRes = await fetch("/data/k87_farm_finder.json");
       if (farmRes.ok) {
         const farmFinder = await farmRes.json();
-        if (farmFinder && Array.isArray(farmFinder.rows)) DB.farmFinder = farmFinder;
+        if (farmFinder && Array.isArray(farmFinder.rows)) {
+          DB.farmFinder = farmFinder;
+          if (typeof applyRionFarmFinderOverlay === "function") applyRionFarmFinderOverlay();
+        }
       }
     } catch (e) { /* K87 farm finder export unavailable */ }
     try {
@@ -1927,6 +1964,16 @@ async function boot() {
         if (craftedItems && craftedItems.items) DB.craftedItems = craftedItems;
       }
     } catch (e) { /* K89 crafted items export unavailable */ }
+    // Native Collection Book data: hero, item, pet and monster collection
+    // tables from PatchTable. Best-effort; the Collection Book tabs show a
+    // clear message when this file has not been built yet.
+    try {
+      const collRes = await fetch("/data/collection_data.json");
+      if (collRes.ok) {
+        const collData = await collRes.json();
+        if (collData && collData.heroes && collData.items && collData.pets && collData.monsters) DB.collections = collData;
+      }
+    } catch (e) { /* Collection Book data unavailable */ }
     DB.items.forEach((x) => byId.item.set(x.id, x));
     DB.monsters.forEach((x) => byId.monster.set(x.id, x));
     DB.maps.forEach((x) => byId.map.set(x.id, x));
@@ -1963,6 +2010,31 @@ async function boot() {
         Object.entries(nd.maps || {}).forEach(([wk, m]) => { NATIVE_MAP_SPAWNS[wk] = m; });
       }
     } catch (e) { /* native map spawn data unavailable — legacy map wiring remains */ }
+
+    // Native map exits and zone points (best-effort). Missing data hides the
+    // Connections section on every map page.
+    try {
+      const lr = await fetch("/data/map_locations.json");
+      if (lr.ok) {
+        const ld = await lr.json();
+        Object.entries(ld.maps || {}).forEach(([wk, m]) => { MAP_LOCATIONS[wk] = m; });
+      }
+    } catch (e) { /* map location data unavailable — connections section stays hidden */ }
+
+    // Hero Trials weekly dungeon schedule and allowed heroes (best-effort).
+    // Missing data hides the weekly dungeon section on map pages.
+    try {
+      const wr = await fetch("/data/weekly_dungeons.json");
+      if (wr.ok) {
+        const wd = await wr.json();
+        if (wd && Array.isArray(wd.days)) {
+          Object.assign(WEEKLY_DUNGEONS, wd);
+          applyWeeklyDungeonDrops();
+          monsterView = dedupeMonsters();
+          startWeeklyClock();
+        }
+      }
+    } catch (e) { /* weekly dungeon data unavailable — weekly section stays hidden */ }
 
     // Load monster_map_complete.json for verified map/zone wiring (best-effort;
     // the app remains fully functional without it — fallbacks handle missing data).
@@ -2075,6 +2147,31 @@ async function boot() {
       }
     } catch (e) { /* monster_map_complete.json unavailable — map wiring degraded */ }
 
+    // Rion Dungeon audit overlay: native K77 rosters and cDropTable drops for
+    // maps 5005..5007. Corrects the legacy Land of the Dead map-index collision
+    // and the stale old CSV drops for monsters 260065..260084. Best-effort.
+    try {
+      const rr = await fetch("/data/rion_dungeon_audit.json");
+      if (rr.ok) {
+        const rd = await rr.json();
+        if (rd && rd.maps && Object.keys(rd.maps).length) {
+          Object.assign(RION_DUNGEON_AUDIT, rd);
+          applyRionDungeonAudit();
+          monsterView = dedupeMonsters();
+        }
+      }
+    } catch (e) { /* Rion Dungeon audit overlay unavailable — legacy data remains */ }
+
+    // Native map Peace/PvP tags from cMapBasicTable PK_TYPE (best-effort).
+    // Missing data hides the map tags; the rest of the app is unchanged.
+    try {
+      const pkr = await fetch("/data/map_pvp_tags.json");
+      if (pkr.ok) {
+        const pkd = await pkr.json();
+        if (pkd && pkd.maps && Object.keys(pkd.maps).length) Object.assign(MAP_PVP_TAGS, pkd);
+      }
+    } catch (e) { /* map PvP tag data unavailable — map tags stay hidden */ }
+
     // K68: PatchTable-verified spawn drops (read-only). Best-effort; the app
     // remains fully functional without it. Aggregates verified spawns by world_key
     // so multiple map indices sharing a world key are displayed together.
@@ -2104,6 +2201,7 @@ async function boot() {
     const s = await api("/api/state");
     owned.clear();
     (s.owned || []).forEach((id) => owned.add(id));
+    applyCollectionState(s);
     const topOwnedCount = $("#top-owned-count"); if (topOwnedCount) topOwnedCount.textContent = owned.size ? `${owned.size}` : "0";
     renderFavoritesPanel();
 
@@ -2184,11 +2282,11 @@ function renderHome() {
     <div class="home-card" data-act="section" data-section="maps" role="button" tabindex="0" aria-label="Open World and Maps">
       <div class="home-card-art">
         ${hubImg(mapPrimary, mapFallback, "🗺️")}
-        <span class="home-card-count">${mapCount} zones</span>
+        <span class="home-card-count">${mapCount} maps</span>
       </div>
       <div class="home-card-cap">
         <h3 class="home-card-title">World &amp; Maps</h3>
-        <p class="home-card-sub">Verified · patch-inferred · zones</p>
+        <p class="home-card-sub">Regions · spawn points · drops</p>
         <span class="home-card-arrow">→ Open</span>
       </div>
     </div>
@@ -2206,6 +2304,13 @@ function filterChipLabel(select) {
   const first = select && select.options && select.options[0] ? select.options[0].textContent.trim() : "";
   const rest = first.replace(/^All\s+/i, "");
   return rest ? rest.charAt(0).toUpperCase() + rest.slice(1) : "Filter";
+}
+
+function collectionToolbarVisible() {
+  if (isCollectionView()) return true;
+  const bar = document.getElementById("collection-toolbar");
+  if (!bar) return true;
+  return !bar.hidden;
 }
 
 function refreshFilterUi() {
@@ -2318,6 +2423,13 @@ function configureToolbar(section) {
   if (vsw) vsw.hidden = !((section === "monsters" && monsterSubView === "monsters") || section === "maps");
   const mlw = $("#map-level-wrap"); if (mlw) mlw.hidden = true;
   const mbw = $("#map-boss-wrap"); if (mbw) mbw.hidden = true;
+  if (isCollectionView()) {
+    const searchEl = $("#search"); if (searchEl) searchEl.placeholder = collectionSearchPlaceholder();
+    setSelect("fSort", [["name", "Sort: Name"]], "name");
+    const sortSel = $("#fSort"); if (sortSel) sortSel.hidden = true;
+    refreshFilterUi();
+    return;
+  }
   if (section === "items" && itemSubView === "items") {
     const types = [...new Set(DB.items.map((x) => x.type))].filter(Boolean).sort();
     const cats = [...new Set(DB.items.map((x) => x.category))].filter(Boolean).sort();
@@ -2361,7 +2473,7 @@ function configureToolbar(section) {
     setSelect("f2", [["", "All loot"], ["equipment", "Drops equipment"], ["codex", "Drops codex"]], ""); f2.hidden = false;
     setSelect("fSort", [["name", "Sort: Name"], ["level", "Sort: Level"], ["drops", "Sort: Most loot"]], filters.sort || "name");
   } else if (section === "maps") {
-    const areas = [...new Set(DB.maps.map((x) => x.area_en || x.area).filter(Boolean))].sort();
+    const areas = [...new Set(DB.maps.map((x) => mapGroupName(x)).filter(Boolean))].sort();
     setSelect("f1", [["", "All areas"], ...areas.map((a) => [a, a])], filters.f1 || ""); f1.hidden = false;
     setSelect("f2", [["", "All map types"], ["field", "Field / combat zone"], ["town", "Town / safe zone"], ["weekly", "Weekly dungeon"], ["unconfirmed", "Unconfirmed"]], filters.f2 || ""); f2.hidden = false;
     if (mlw) mlw.hidden = false;
@@ -2374,7 +2486,9 @@ function configureToolbar(section) {
 }
 
 function hasType(monsterId, type) {
-  return (byId.monster.get(monsterId)?.drops || []).some((iid) => {
+  const merged = MERGED_MONSTER_BY_ID.get(Number(monsterId));
+  const monster = merged || byId.monster.get(monsterId) || byId.monster.get(String(monsterId));
+  return ((monster && monster.drops) || []).some((iid) => {
     const it = byId.item.get(iid); if (!it) return false;
     if (type === "equipment") return it.type === "Equipment";
     if (type === "codex") return it.category === "Monster Piece" || it.is_codex_piece;
@@ -2401,6 +2515,7 @@ function dedupeMonsters() {
           Object.entries(m.drop_rates || {}).map(([id, rate]) => [String(id), rate])
         ),
         locs: new Set((m.map_locations || []).map(String)),
+        memberIds: new Set([Number(m.id)]),
         verifiedLocations: new Map(),
       };
       groups.set(key, g);
@@ -2413,6 +2528,7 @@ function dedupeMonsters() {
         }
       }
       (m.map_locations || []).forEach((l) => g.locs.add(String(l)));
+      g.memberIds.add(Number(m.id));
       if ((m.drops || []).length > (g.rep.drops || []).length) g.rep = m; // richest record wins
     }
     (m.verified_map_locations || []).forEach((loc) => {
@@ -2420,12 +2536,19 @@ function dedupeMonsters() {
     });
   }
   const out = [];
+  MERGED_MONSTER_BY_ID.clear();
   for (const g of groups.values()) {
-    g.rep.drops = [...g.drops];
-    g.rep.drop_rates = g.rates;
-    g.rep.map_locations = [...g.locs];
-    g.rep.verified_map_locations = [...g.verifiedLocations.values()];
-    out.push(g.rep);
+    // Keep the source monster (byId.monster) untouched: map pages read drops
+    // per monster ID, so a merged clone must not leak another variant's drops.
+    const merged = Object.assign({}, g.rep, {
+      drops: [...g.drops],
+      drop_rates: g.rates,
+      map_locations: [...g.locs],
+      verified_map_locations: [...g.verifiedLocations.values()],
+      merged_ids: [...g.memberIds],
+    });
+    MERGED_MONSTER_BY_ID.set(Number(merged.id), merged);
+    out.push(merged);
   }
   return out;
 }
@@ -2547,7 +2670,7 @@ function monsterSearchText(m) {
     for (const loc of nativeLocs) {
       parts.push(loc.mapName, loc.variant, loc.worldKey);
       const appMap = loc.mapId ? byId.map.get(loc.mapId) : null;
-      if (appMap) parts.push(appMap.name_en, appMap.name, appMap.area_en, appMap.area);
+      if (appMap) parts.push(appMap.name_en, appMap.name, appMap.area_en, appMap.area, mapGroupName(appMap));
     }
     return parts.filter((v) => v != null && v !== "").join(" ").toLowerCase();
   }
@@ -2563,10 +2686,18 @@ function monsterSearchText(m) {
 }
 
 function mapSearchText(mp) {
+  const weeklyDay = weeklyDungeonForWorld(mp.world_key);
+  // Weekly halls are not part of the Dungeon region for search: hide the raw
+  // area and world key (WORLD_WEEKLYDUNGEON*) so a "Dungeon" search does not
+  // pull Hero Trials back into the Maps results.
   const parts = [
-    mp.id, mp.name, mp.name_en, mp.name_ko, mp.area, mp.area_en, mp.region,
-    mp.floor, mp.world_key, mp.description_en,
+    mp.name, mp.name_en, mp.name_ko, mp.floor, mp.description_en, mapGroupName(mp),
   ];
+  if (weeklyDay) {
+    parts.push(weeklyDay.hall_name, weeklyDay.day_name, weeklyDay.day_key, "Hero Trials");
+  } else {
+    parts.push(mp.id, mp.area, mp.area_en, mp.region, mp.world_key);
+  }
   const native = NATIVE_MAP_SPAWNS[mp.world_key] || null;
   if (native) {
     for (const nm of native.monsters || []) {
@@ -2612,6 +2743,10 @@ function characterSearchText(g) {
 
 function currentList() {
   const t0 = performance.now();
+  if (isCollectionView()) {
+    SEARCH_BENCHMARK.record("filter", performance.now() - t0);
+    return [];
+  }
   const cached = _getCachedList();
   if (cached) {
     SEARCH_BENCHMARK.record("filter", performance.now() - t0);
@@ -2681,7 +2816,7 @@ function currentList() {
     list = groupCharactersByBase();
   } else if (currentSection === "maps") {
     list = visibleMaps();
-    if (filters.f1) list = list.filter((x) => (x.area_en || x.area) === filters.f1);
+    if (filters.f1) list = list.filter((x) => mapGroupName(x) === filters.f1);
     if (filters.f2) list = list.filter((x) => mapTypeInfo(x).key === filters.f2);
     const levelMin = mapFilterLevelValue(filters.mapLevelMin);
     const levelMax = mapFilterLevelValue(filters.mapLevelMax);
@@ -2758,7 +2893,7 @@ function currentList() {
     else if (s === "drops") list = [...list].sort((a, b) => (b.drops || []).length - (a.drops || []).length);
     else list = [...list].sort((a, b) => a.name.localeCompare(b.name));
   } else if (currentSection === "maps") {
-    if (s === "area") list = [...list].sort((a, b) => (a.area_en || a.area || "").localeCompare(b.area_en || b.area || "") || a.name.localeCompare(b.name));
+    if (s === "area") list = [...list].sort((a, b) => mapGroupName(a).localeCompare(mapGroupName(b)) || a.name.localeCompare(b.name));
     else list = [...list].sort((a, b) => a.name.localeCompare(b.name));
   } else if (currentSection === "characters") {
     list = [...list].sort((a, b) => a.baseName.localeCompare(b.baseName));
@@ -2769,6 +2904,7 @@ function currentList() {
 }
 
 function subFor(section, n, list) {
+  if (isCollectionView()) return collectionSubText();
   if (section === "items") {
     if (itemSubView === "sets") return `${n} game equipment set${n === 1 ? "" : "s"} · local PatchTable equipment + set-effect tables`;
     if (itemSubView === "crafting" && craftMode === "items") return `${n} crafted item${n === 1 ? "" : "s"} · K79 crafting, K82 exact-ID base stats when matched`;
@@ -2819,17 +2955,23 @@ function render() {
   const monsterBrowse = monsterRegionActive();
   const monsterRegionIndex = monsterBrowse && !monsterShowAll && !monsterRegion && list.length > 0;
   // Region cards are ordered by monster count, so hide the monster Sort control on the index (no inert control).
+  const collView = isCollectionView();
   const sortSel = document.getElementById("fSort");
-  if (sortSel) sortSel.hidden = monsterRegionIndex;
+  if (sortSel) sortSel.hidden = monsterRegionIndex || collView;
   const displayList = monsterBrowse && monsterRegion ? list.filter((m) => monsterInRegion(m, monsterRegion)) : list;
-  grid.classList.remove("grid--characters", "grid--regions", "grid--rows", "grid--monster-regions");
-  grid.classList.toggle("grid--characters", currentSection === "characters");
+  grid.classList.remove("grid--characters", "grid--regions", "grid--rows", "grid--monster-regions", "coll-grid");
+  grid.classList.toggle("grid--characters", currentSection === "characters" && !collView);
   grid.classList.toggle("grid--regions", currentSection === "maps");
   grid.classList.toggle("grid--rows", (currentSection === "items" && itemSubView === "items")
     || (currentSection === "monsters" && monsterSubView === "monsters" && !monsterRegionIndex));
   grid.classList.toggle("grid--monster-regions", monsterRegionIndex);
   grid.classList.toggle("grid--compare-mode", currentSection === "characters" && Boolean(heroCompare.picking));
   syncHeroCompareUi();
+  const charSubNav = $("#character-sub-nav");
+  if (charSubNav) {
+    charSubNav.hidden = currentSection !== "characters";
+    if (!charSubNav.hidden) [...charSubNav.querySelectorAll(".sub-btn")].forEach((b) => b.classList.toggle("active", b.dataset.sub === characterSubView));
+  }
   const subNav = $("#sub-nav");
   if (subNav) {
     subNav.hidden = currentSection !== "items";
@@ -2843,8 +2985,13 @@ function render() {
         b.classList.toggle("active", b.dataset.sub === itemSubView));
     }
   }
-  const title = $("#section-title"); if (title) title.textContent = SECTIONS[currentSection];
+  const title = $("#section-title"); if (title) title.textContent = collView ? collectionBookTitle() : SECTIONS[currentSection];
   const sub = $("#section-sub"); if (sub) sub.textContent = subFor(currentSection, displayList.length, displayList);
+  if (collView) {
+    grid.classList.add("coll-grid");
+    grid.innerHTML = collectionViewHtml();
+    return;
+  }
   if (currentSection === "monsters" && monsterSubView === "farm") {
     grid.innerHTML = farmViewHtml(list);
     return;
@@ -2951,7 +3098,7 @@ function monsterRow(m) {
   else if (info.hasVerified) status = '<span class="c-status c-status--verified" title="Verified map or spawn data">Verified</span>';
   else if (info.hasInferred) status = '<span class="c-status c-status--inferred" title="Patch table join; medium/low confidence">Inferred</span>';
   else status = '<span class="c-status c-status--unresolved" title="No verified or inferred map location">Unresolved</span>';
-  return `<div class="c-row c-row--monster g-${monsterGradeKey(m.grade)}" data-act="monster" data-id="${esc(m.id)}" role="button" tabindex="0" title="${esc(m.name)} · ID ${esc(m.id)}">
+  return `<div class="c-row c-row--monster g-${monsterGradeKey(m.grade)}" data-act="monster" data-id="${esc(m.id)}" data-merged="1" role="button" tabindex="0" title="${esc(m.name)} · ID ${esc(m.id)}">
     <div class="c-row-thumb">${iconInner("monster", m.id, true)}</div>
     <div class="c-row-main">
       <div class="c-row-name">${esc(m.name)}</div>
@@ -2991,8 +3138,9 @@ function monsterCard(m) {
   const drops = (m.drops || []).length;
   const hasCodex = hasType(m.id, "codex");
   const mmEntry = MONSTER_MAP_LOOKUP[m.id] || {};
-  const hasVerifiedSpawn = (m.verified_map_locations || []).length > 0 || (mmEntry.verified_locations || []).length > 0;
-  const hasInferredSpawn = (mmEntry.inferred_locations || []).length > 0;
+  const hasNativeMap = nativeMapsForMonster(m.id).length > 0;
+  const hasVerifiedSpawn = hasNativeMap || (m.verified_map_locations || []).length > 0 || (mmEntry.verified_locations || []).length > 0;
+  const hasInferredSpawn = !hasNativeMap && (mmEntry.inferred_locations || []).length > 0;
   let rateBadge;
   if (m.zero_loot) {
     rateBadge = '<span class="badge loot-confirmed-empty" title="No drops recorded in the local full drop CSV for this monster ID — not proof that it drops nothing">no recorded drops</span>';
@@ -3008,7 +3156,7 @@ function monsterCard(m) {
       rateBadge = '<span class="badge loot-data-unavailable" title="Drop rates not yet tracked for this monster">rates n/a</span>';
     }
   }
-  return `<div class="card g-${monsterGradeKey(m.grade)}" data-act="monster" data-id="${m.id}">
+  return `<div class="card g-${monsterGradeKey(m.grade)}" data-act="monster" data-id="${m.id}" data-merged="1">
     <div class="card-top">${thumbMonster(m.id)}
       <div class="card-name" title="${esc(m.name)}">${esc(m.name)}</div>
     </div>
@@ -3743,8 +3891,44 @@ function mapGemFor(map) {
   return GEM_MAP_BY_WK.get(effective.world_key) || map;
 }
 
+/* Native map zone tag: cMapBasicTable PK_TYPE. SAFE -> Peace; PK, FREE_PK,
+   FREE_PK_ALL and RVR -> PvP. The tag lookup follows a parent world key only
+   when the map itself has no direct record in the overlay. */
+function mapPvpEntry(map) {
+  const maps = (MAP_PVP_TAGS && MAP_PVP_TAGS.maps) || {};
+  const wk = map && map.world_key;
+  if (wk && maps[wk]) return maps[wk];
+  const parent = wk && MAP_META[wk] && MAP_META[wk].parent_world_key;
+  return parent && maps[parent] ? maps[parent] : null;
+}
+
+function mapPvpTagLabel(map) {
+  const entry = mapPvpEntry(map);
+  return entry && (entry.tag === "Peace" || entry.tag === "PvP") ? entry.tag : "";
+}
+
+function mapPvpTagTitle(entry) {
+  const bits = [`PK_TYPE ${entry.pk_type || "?"}`];
+  if (entry.pk_zone_label) bits.push(entry.pk_zone_label);
+  if (entry.map_index != null) bits.push(`map ${entry.map_index}`);
+  return `Map trigger: ${bits.join(" · ")}`;
+}
+
+function mapPvpTagBadge(map) {
+  const entry = mapPvpEntry(map);
+  const tag = mapPvpTagLabel(map);
+  if (!entry || !tag) return "";
+  const key = tag === "PvP" ? "pvp" : "peace";
+  return `<span class="badge map-pvp-badge map-pvp-badge--${key}" data-map-pvp="${key}" title="${esc(mapPvpTagTitle(entry))}">${tag}</span>`;
+}
+
 function mapAreaName(map) {
   return (map.area_en || map.area || map.region || "Other areas").trim() || "Other areas";
+}
+/* Maps category shown on the Maps hub. Weekly dungeon halls move out of the
+   Dungeon region into their own Hero Trials category. */
+function mapGroupName(map) {
+  return mapStats(map).weekly ? "Hero Trials" : mapAreaName(map);
 }
 function mapArtSrc(map) {
   const { effective, worldKey } = mapMetaFor(map);
@@ -3786,11 +3970,11 @@ function mapStats(map) {
 
 function mapVariantLabel(map) {
   const native = NATIVE_MAP_SPAWNS[map.world_key];
-  if (native && native.label && native.label.variant) return esc(native.label.variant);
+  const area = map.area_en || map.area || "";
+  if (native && native.label && native.label.variant && native.label.variant !== area) return esc(native.label.variant);
   const meta = MAP_META[map.world_key] || {};
   if (meta.variant) return esc(meta.variant);
   const name = map.name_en || map.name || "";
-  const area = map.area_en || map.area || "";
   if (!window.__DUPLICATE_MAP_NAMES || !window.__DUPLICATE_MAP_NAMES.has(name)) return "";
   if (area && area !== name) return esc(area);
   const wk = map.world_key || "";
@@ -3800,11 +3984,25 @@ function mapVariantLabel(map) {
 
 function mapCard(m) {
   const s = mapStats(m);
+  const pvpBadge = mapPvpTagBadge(m);
   const name = mapDisplayName(m);
-  const region = m.region || m.area || m.area_en || "";
+  const weeklyDay = s.weekly ? weeklyDungeonForWorld(s.worldKey) : null;
+  const region = weeklyDay ? "Hero Trials" : (m.region || m.area || m.area_en || "");
+  const metaBits = [];
+  if (weeklyDay && weeklyDay.hall_name) metaBits.push(`Hero Trials · ${esc(weeklyDay.hall_name)}`);
+  else if (region) metaBits.push(esc(region));
+  if (m.floor) metaBits.push(esc(m.floor));
+  const metaLine = metaBits.join(" · ");
+  const weeklyToday = !!(weeklyDay && weeklyDungeonClock().dayIndex + 1 === Number(weeklyDay.day_index));
+  const weeklyCardKey = weeklyDay ? String(weeklyDay.day_key || "") : "";
+  const weeklyHeroes = weeklyDay && Array.isArray(weeklyDay.heroes)
+    ? weeklyDay.heroes.map((hero) => (hero && hero.name) || "").filter(Boolean)
+    : [];
+  const allowedHeroesLine = weeklyHeroes.length
+    ? `<div class="map-roster-line map-allowed-heroes" title="Allowed heroes: ${esc(weeklyHeroes.join(", "))}"><span>Allowed heroes:</span> ${esc(weeklyHeroes.join(", "))}</div>`
+    : "";
   const entries = mapMonsterEntries(m);
   const positiveLootCount = entries.filter((monster) => (monster.drops || []).length > 0).length;
-  const floor = m.floor ? ` · ${esc(m.floor)}` : "";
   const desc = m.description_en ? `<div class="map-desc">${esc(m.description_en)}</div>` : "";
   const artSrc = mapArtSrc(m);
   const artContent = artSrc
@@ -3845,14 +4043,16 @@ function mapCard(m) {
     : "";
   const variant = s.weekly ? "" : mapVariantLabel(m);
   const hidden = isHiddenTestMap(m);
-  return `<div class="card map-card" data-act="map" data-id="${m.id}">
+  return `<div class="card map-card${weeklyToday ? " map-weekly-today" : ""}" data-act="map" data-id="${m.id}"${weeklyDay ? ` data-weekly-card="${esc(weeklyCardKey)}"` : ""}>
     ${artBlock}
     <div class="card-name" title="${esc(name)}">${esc(name)}</div>
-    ${m.name_ko ? `<div class="ko-name">${esc(m.name_ko)}</div>` : ""}
-    <div class="map-meta">${region ? esc(region) + floor : ""}</div>
+    <div class="map-meta">${metaLine}</div>
+    ${allowedHeroesLine}
     ${rosterLine}
     <div class="card-tags">
+      ${pvpBadge}
       ${badge}
+      ${weeklyCardBadge(m)}
       ${variant ? `<span class="badge ${s.weekly ? "weekly" : "variant"}">${variant}</span>` : ""}
       ${hidden ? '<span class="badge hidden-test">Hidden test map</span>' : ""}
     </div>
@@ -3864,7 +4064,7 @@ function mapCard(m) {
 function groupMapsByArea(list) {
   const groups = new Map();
   for (const map of list) {
-    const area = mapAreaName(map);
+    const area = mapGroupName(map);
     if (!groups.has(area)) groups.set(area, []);
     groups.get(area).push(map);
   }
@@ -3874,6 +4074,29 @@ function groupMapsByArea(list) {
       maps: maps.slice().sort((a, b) => (a.name_en || a.name || "").localeCompare(b.name_en || b.name || "")),
     }))
     .sort((a, b) => a.area.localeCompare(b.area));
+}
+
+/* Hub region-card summary of its map tags. A uniform region shows one Peace or
+   PvP badge (for example Hero Trials -> Peace, Katovic -> PvP); a mixed region
+   shows the count of Peace and PvP maps. */
+function regionPvpSummaryHtml(maps) {
+  const list = Array.isArray(maps) ? maps : [];
+  const counts = { Peace: 0, PvP: 0 };
+  list.forEach((m) => {
+    const tag = mapPvpTagLabel(m);
+    if (tag) counts[tag]++;
+  });
+  if (!list.length || (!counts.Peace && !counts.PvP)) return "";
+  if (!counts.Peace || !counts.PvP) {
+    const tag = counts.Peace ? "Peace" : "PvP";
+    const key = tag === "PvP" ? "pvp" : "peace";
+    const title = list.length === 1 ? `1 map tagged ${tag}` : `All ${list.length} maps tagged ${tag}`;
+    return `<div class="region-pvp-summary" aria-label="Map zone tags"><span class="badge map-pvp-badge map-pvp-badge--${key}" data-region-pvp="${key}" title="${title}">${tag}</span></div>`;
+  }
+  const parts = [];
+  if (counts.Peace) parts.push(`<span class="badge map-pvp-count map-pvp-count--peace" title="${counts.Peace} map${counts.Peace === 1 ? "" : "s"} tagged Peace">Peace ${counts.Peace}</span>`);
+  if (counts.PvP) parts.push(`<span class="badge map-pvp-count map-pvp-count--pvp" title="${counts.PvP} map${counts.PvP === 1 ? "" : "s"} tagged PvP">PvP ${counts.PvP}</span>`);
+  return `<div class="region-pvp-summary" aria-label="Map zone tags">${parts.join("")}</div>`;
 }
 
 function regionSummary(maps) {
@@ -3894,12 +4117,13 @@ function regionSummary(maps) {
 
 function mapRegionCard(group) {
   const summary = regionSummary(group.maps);
+  const isHeroTrials = group.area === "Hero Trials";
   const first = group.maps[0];
   const artSrc = first ? mapArtSrc(first) : null;
   const artContent = artSrc
     ? `<img class="region-artimg" src="${artSrc}" alt="${esc(group.area)} region map" loading="lazy" onerror="this.style.display='none'">`
     : '<span class="map-art-placeholder">Region preview unavailable</span>';
-  return `<div class="card region-card" data-act="region" data-area="${esc(group.area)}" tabindex="0" role="button" aria-label="Open ${esc(group.area)} maps">
+  return `<div class="card region-card" data-act="region" data-area="${esc(group.area)}" tabindex="0" role="button" aria-label="Open ${esc(group.area)} ${isHeroTrials ? "category" : "maps"}">
     <div class="region-artbox">${artContent}<div class="region-art-shade"></div><div class="region-art-title">${esc(group.area)}</div></div>
     <div class="region-card-body">
       <div class="region-card-stats">
@@ -3907,15 +4131,17 @@ function mapRegionCard(group) {
         <span><b>${summary.monsterCount}</b> monster${summary.monsterCount === 1 ? "" : "s"}</span>
         <span><b>${summary.itemCount}</b> drop${summary.itemCount === 1 ? "" : "s"}</span>
       </div>
+      ${regionPvpSummaryHtml(group.maps)}
       <div class="region-progress" title="Maps with spawn or safe-zone data: ${summary.pct}%"><div class="region-progress-fill" style="width:${summary.pct}%"></div></div>
-      <div class="region-card-foot"><span>Open region</span><span>${summary.pct}% mapped</span></div>
+      <div class="region-card-foot"><span>${isHeroTrials ? "Open category" : "Open region"}</span><span>${summary.pct}% mapped</span></div>
     </div>
   </div>`;
 }
 
 function openRegion(area) {
+  const isHeroTrials = area === "Hero Trials";
   let maps = DB.maps
-    .filter((m) => mapAreaName(m) === area && !isHiddenTestMap(m));
+    .filter((m) => mapGroupName(m) === area && !isHiddenTestMap(m));
   if (currentSection === "maps") {
     const visibleIds = new Set(currentList().map((m) => String(m.id)));
     maps = maps.filter((m) => visibleIds.has(String(m.id)));
@@ -3937,12 +4163,631 @@ function openRegion(area) {
     <div class="region-modal-head">
       ${art}
       <div><div class="m-title">${esc(area)}</div>
-      <div class="m-sub">Region maps · open a map for monsters, drops and spawn locations</div></div>
+      <div class="m-sub">${isHeroTrials ? "Hero Trials · weekly dungeons · one hall each day" : "Region maps · open a map for monsters, drops and spawn locations"}</div></div>
     </div>
     ${metrics}
     <div class="grid region-map-grid">${maps.map(mapCard).join("")}</div>
-    <div class="m-actions"><button class="btn sm" data-act="goto" data-id="maps">← All regions</button></div>`;
+    <div class="m-actions"><button class="btn sm" data-act="goto" data-id="maps">${isHeroTrials ? "← All maps" : "← All regions"}</button></div>`;
   openModal(html, "modal-panel--region");
+  if (isHeroTrials) {
+    // Bring the current Hero Trials hall into view on small screens, where the
+    // alphabetical card list can push today's card below the fold.
+    const panel = document.getElementById("modal-panel");
+    const todayCard = panel && typeof panel.querySelector === "function" ? panel.querySelector(".map-card.map-weekly-today") : null;
+    if (todayCard && typeof todayCard.scrollIntoView === "function") todayCard.scrollIntoView({ block: "center", inline: "nearest" });
+  }
+}
+
+/* =========================================================================
+   Native Collection Book (Hero, Item, Pet and Monster collections)
+   Data: data/collection_data.json (built by tools/build_collection_data.py).
+   Progress and bookmarks persist in user_state.json through /api/state.
+   ========================================================================= */
+const COLL_GRADES = [5, 4, 3, 2, 1];
+const COLL_GRADE_LABELS = { 1: "Normal", 2: "Magic", 3: "Rare", 4: "Epic", 5: "Legendary" };
+const COLL_ITEM_TABS = [
+  { key: "attack", label: "Attack" },
+  { key: "defense", label: "Defense" },
+  { key: "etc", label: "ETC" },
+  { key: "event", label: "Event" },
+];
+
+function collNum(n) {
+  const value = Number(n);
+  return Number.isFinite(value) ? value.toLocaleString("en-US") : String(n == null ? "" : n);
+}
+
+function isCollectionView() {
+  return (currentSection === "characters" && characterSubView === "collection")
+    || (currentSection === "items" && itemSubView === "collection")
+    || (currentSection === "monsters" && monsterSubView === "collection");
+}
+
+function collectionBookTitle() {
+  if (currentSection === "characters") return "Hero Collection Book";
+  if (currentSection === "items") return "Item Collection Book";
+  return "Monster Collection Book";
+}
+
+function collectionSearchPlaceholder() {
+  if (currentSection === "characters") return heroCollectionTab === "pets" ? "Search pets, bonuses or sources..." : "Search hero groups, heroes or bonuses...";
+  if (currentSection === "items") return "Search item collections, items or sources...";
+  return "Search regions, monsters or pieces...";
+}
+
+function collMissingHtml() {
+  return '<div class="coll-view"><div class="coll-empty"><div class="big">📖</div><div>Collection Book data is not loaded. Run <code>tools/build_collection_data.py</code> and reload.</div></div></div>';
+}
+
+function collPct(done, total) {
+  return total > 0 ? Math.max(0, Math.min(100, Math.round((done / total) * 100))) : 0;
+}
+
+function collProgressHtml(done, total) {
+  return `<div class="coll-progress" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><span style="width:${collPct(done, total)}%"></span></div>`;
+}
+
+function collBonusChips(bonuses, max) {
+  const list = Array.isArray(bonuses) ? bonuses : [];
+  if (!list.length) return '<span class="coll-muted">No listed bonus</span>';
+  const shown = max && list.length > max ? list.slice(0, max) : list;
+  const more = list.length - shown.length;
+  return shown.map((b) => `<span class="coll-bonus">${esc(b.display_text || b.label || "")}</span>`).join("")
+    + (more > 0 ? `<span class="coll-bonus coll-bonus--more" title="${esc(list.map((b) => b.display_text || b.label).join(" · "))}">+${more} more</span>` : "");
+}
+
+function collStarButton(key, label, extraAttrs) {
+  const on = collectionBookmarks.has(key);
+  return `<button type="button" class="coll-star${on ? " is-on" : ""}" data-act="coll-toggle" data-list="bookmarks" data-key="${esc(key)}" aria-pressed="${on}" aria-label="${esc(label)}" title="${esc(label)}"${extraAttrs || ""}>${on ? "★" : "☆"}</button>`;
+}
+
+function collCheckButton(key, checked, label, extraClass, extraAttrs) {
+  return `<button type="button" class="coll-check${extraClass ? " " + extraClass : ""}${checked ? " is-on" : ""}" data-act="coll-toggle" data-list="owned" data-key="${esc(key)}" aria-pressed="${checked}" aria-label="${esc(label)}" title="${esc(label)}"${extraAttrs || ""}><span class="coll-check-mark" aria-hidden="true">${checked ? "✓" : "○"}</span><span class="coll-check-label">${checked ? "Collected" : "Mark"}</span></button>`;
+}
+
+function collToggleToolButton(act, on, text, extraAttrs) {
+  return `<button type="button" class="coll-tool-btn${on ? " is-on" : ""}" data-act="${act}" aria-pressed="${on}"${extraAttrs || ""}>${text}</button>`;
+}
+
+function collMonsterButton(monsterId, name) {
+  const id = Number(monsterId);
+  if (byId.monster && (byId.monster.has(id) || byId.monster.has(monsterId))) {
+    return `<button type="button" class="coll-inline-link" data-act="monster" data-id="${esc(monsterId)}" data-merged="0">${esc(name)}</button>`;
+  }
+  return `<span>${esc(name)}</span>`;
+}
+
+function collItemButton(itemId, name, cls) {
+  const id = Number(itemId);
+  if (byId.item && byId.item.has(id)) {
+    return `<button type="button" class="coll-inline-link${cls ? " " + cls : ""}" data-act="item" data-id="${id}" title="Open ${esc(name)} item details">${esc(name)}</button>`;
+  }
+  return `<span class="${cls || ""}">${esc(name)}</span>`;
+}
+
+function collHeroButton(hero) {
+  return `<button type="button" class="coll-inline-link coll-hero-name" data-act="character" data-id="${esc(hero.id || hero.code || hero.hero_index)}">${esc(hero.name)}</button>`;
+}
+
+function collRecipeButton(recipeIndex) {
+  const recipes = (DB.crafting && DB.crafting.recipes) || [];
+  const found = recipes.some((r) => String(r.craft_index) === String(recipeIndex));
+  if (!found) return `<span class="coll-source-mini">Recipe ${esc(recipeIndex)}</span>`;
+  return `<button type="button" class="coll-inline-link" data-act="craft" data-id="${esc(recipeIndex)}">Recipe ${esc(recipeIndex)}</button>`;
+}
+
+/* ---------------- Collection Book top-level views ---------------- */
+function collectionViewHtml() {
+  if (!DB.collections) return collMissingHtml();
+  if (currentSection === "characters") {
+    const d = DB.collections.heroes;
+    const groups = d.groups || [];
+    const totalHeroes = groups.reduce((n, g) => n + g.hero_count, 0);
+    const ownedHeroes = groups.reduce((n, g) => n + g.heroes.filter((h) => collectionOwned.has(heroOwnedKey(g, h))).length, 0);
+    const pets = DB.collections.pets.pets || [];
+    const collectible = pets.filter((p) => p.collectible);
+    const ownedPets = collectible.filter((p) => collectionOwned.has(`p:${p.pet_index}`)).length;
+    const tabs = `<div class="coll-tabs" role="tablist" aria-label="Hero Collection Book tabs">
+      <button type="button" class="coll-tab${heroCollectionTab === "hero" ? " active" : ""}" data-act="coll-hero-tab" data-tab="hero" role="tab" aria-selected="${heroCollectionTab === "hero"}">Hero Collection <span class="coll-tab-count">${ownedHeroes}/${totalHeroes}</span></button>
+      <button type="button" class="coll-tab${heroCollectionTab === "pets" ? " active" : ""}" data-act="coll-hero-tab" data-tab="pets" role="tab" aria-selected="${heroCollectionTab === "pets"}">Pet Collection <span class="coll-tab-count">${ownedPets}/${collectible.length}</span></button>
+    </div>`;
+    return `<div class="coll-view coll-hero-view">${tabs}${heroCollectionTab === "pets" ? renderPetCollectionView() : renderHeroGroupsView()}</div>`;
+  }
+  if (currentSection === "items") return `<div class="coll-view coll-item-view">${renderItemCollectionView()}</div>`;
+  return `<div class="coll-view coll-monster-view">${renderMonsterCollectionView()}</div>`;
+}
+
+function heroOwnedKey(group, hero) { return `h:${group.connect_index}:${hero.hero_index}`; }
+function heroBookmarkKey(group) { return `hero-group:${group.collection_index}`; }
+function itemOwnedKey(group, row) { return `i:${group.collection_index}:${row.row_key}`; }
+function itemBookmarkKey(group) { return `item-group:${group.collection_index}`; }
+function monsterOwnedKey(group, monster, level) { return `m:${group.collection_index}:${monster.monster_index}:${level}`; }
+function monsterBookmarkKey(group) { return `monster-group:${group.collection_index}`; }
+function petOwnedKey(pet) { return `p:${pet.pet_index}`; }
+function petBookmarkKey(pet) { return `pet:${pet.pet_index}`; }
+
+function collectionSubText() {
+  if (!DB.collections) return "Collection Book data not loaded";
+  if (currentSection === "characters") {
+    if (heroCollectionTab === "pets") {
+      const pets = DB.collections.pets.pets || [];
+      const collectible = pets.filter((p) => p.collectible);
+      const owned = collectible.filter((p) => collectionOwned.has(petOwnedKey(p))).length;
+      return `${owned}/${collectible.length} collectible pets checked · ${pets.length - collectible.length} event pet · eggs, tickets and pet bonuses`;
+    }
+    const groups = DB.collections.heroes.groups || [];
+    const total = groups.reduce((n, g) => n + g.hero_count, 0);
+    const owned = groups.reduce((n, g) => n + g.heroes.filter((h) => collectionOwned.has(heroOwnedKey(g, h))).length, 0);
+    const done = groups.filter((g) => g.hero_count > 0 && g.heroes.every((h) => collectionOwned.has(heroOwnedKey(g, h)))).length;
+    return `${owned}/${total} heroes checked · ${done}/${groups.length} groups complete · native collection bonuses`;
+  }
+  if (currentSection === "items") {
+    const s = DB.collections.items.summary || {};
+    const checked = collectionOwned.size ? [...collectionOwned].filter((k) => k.startsWith("i:")).length : 0;
+    return `${s.active_groups || 0} active groups (${s.total_groups || 0} total) · ${checked}/${s.total_rows || 0} rows checked · craftable filter and source links`;
+  }
+  const groups = DB.collections.monsters.groups || [];
+  const stats = monsterCollectionStats(groups);
+  return `${stats.maxed}/${stats.monsters} monsters maxed · ${stats.levelsDone}/${stats.levelsTotal} levels checked · ${groups.length} regions`;
+}
+
+function collEmptyHtml(message) {
+  return `<div class="coll-empty"><div class="big">🔎</div><div>${esc(message)}</div></div>`;
+}
+
+/* ---------------- Hero Collection tab ---------------- */
+function renderHeroGroupsView() {
+  const groups = (DB.collections.heroes && DB.collections.heroes.groups) || [];
+  const totalHeroes = groups.reduce((n, g) => n + g.hero_count, 0);
+  const ownedHeroes = groups.reduce((n, g) => n + g.heroes.filter((h) => collectionOwned.has(heroOwnedKey(g, h))).length, 0);
+  const completeGroups = groups.filter((g) => g.hero_count > 0 && g.heroes.every((h) => collectionOwned.has(heroOwnedKey(g, h)))).length;
+  const bookmarked = groups.filter((g) => collectionBookmarks.has(heroBookmarkKey(g))).length;
+  const q = (filters.search || "").trim().toLowerCase();
+  const list = groups.filter((g) => {
+    if (collectionBookmarksOnly && !collectionBookmarks.has(heroBookmarkKey(g))) return false;
+    if (!q) return true;
+    const hay = [g.name, g.story, ...g.heroes.map((h) => `${h.name} ${h.code} ${h.source_label}`), ...(g.growth && g.growth.effect ? g.growth.effect.map((b) => b.display_text) : [])].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+  const summary = `<div class="coll-summary">
+    <div class="coll-summary-grid">
+      <div class="coll-stat"><div class="v">${ownedHeroes}/${totalHeroes}</div><div class="k">Heroes checked</div></div>
+      <div class="coll-stat"><div class="v">${completeGroups}/${groups.length}</div><div class="k">Groups complete</div></div>
+      <div class="coll-stat"><div class="v">${bookmarked}</div><div class="k">Bookmarked groups</div></div>
+    </div>
+    ${collProgressHtml(ownedHeroes, totalHeroes)}
+    <div class="coll-summary-note">Each hero counts once; a group completes when all its heroes are checked. Collection bonuses sum the native Level and Skill Level growth rows (raw values).</div>
+  </div>`;
+  const toolbar = `<div class="coll-tools-row"><div class="coll-tools">${collToggleToolButton("coll-bookmarks-only", collectionBookmarksOnly, "★ Bookmarked only")}</div></div>`;
+  const cards = list.map((g) => {
+    const done = g.heroes.filter((h) => collectionOwned.has(heroOwnedKey(g, h))).length;
+    const allDone = g.hero_count > 0 && done === g.hero_count;
+    const mark = collectionBookmarks.has(heroBookmarkKey(g));
+    const growth = g.growth || { types: [], effect: [] };
+    const growthRows = growth.types.map((t) => `<div class="coll-growth-type"><div class="coll-growth-label">${esc(t.label)}</div>${t.rows.map((r) => `<div class="coll-growth-row"><span class="coll-growth-step">${t.grow_type === 0 ? "Lv" : "Tier"} ${esc(r.value)}</span><span class="coll-growth-bonuses">${collBonusChips(r.bonuses)}</span></div>`).join("")}</div>`).join("");
+    return `<article class="coll-card coll-hero-card${allDone ? " is-complete" : ""}${mark ? " is-bookmarked" : ""}">
+      <div class="coll-card-head">
+        <div class="coll-card-title-row"><h3>${esc(g.name)}</h3>${collStarButton(heroBookmarkKey(g), "Bookmark " + g.name)}</div>
+        <div class="coll-meta-line"><span class="coll-progress-text">${done}/${g.hero_count} heroes${allDone ? " · Complete" : ""}</span></div>
+        ${collProgressHtml(done, g.hero_count)}
+      </div>
+      ${g.story ? `<p class="coll-story">${esc(g.story)}</p>` : ""}
+      <div class="coll-effect-row"><span class="coll-effect-label">Collection bonus</span><span class="coll-bonus-wrap">${collBonusChips(growth.effect)}</span></div>
+      <div class="coll-hero-list">${g.heroes.map((h) => {
+        const key = heroOwnedKey(g, h);
+        const checked = collectionOwned.has(key);
+        const portrait = h.portrait || h.icon || "";
+        return `<div class="coll-hero-row${checked ? " is-owned" : ""}">
+          <div class="coll-avatar"><span class="coll-avatar-fallback" aria-hidden="true">♙</span>${portrait ? `<img src="${esc(portrait)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}</div>
+          <div class="coll-hero-info">
+            <div class="coll-hero-name-line">${collHeroButton(h)}${h.code ? `<span class="coll-code">${esc(h.code)}</span>` : ""}</div>
+            <div class="coll-meta"><span class="coll-source-tag">${esc(h.source_label)}</span></div>
+          </div>
+          ${collCheckButton(key, checked, `${checked ? "Unmark" : "Mark"} ${h.name} as collected`, "coll-check--compact")}
+        </div>`;
+      }).join("")}</div>
+      ${growthRows ? `<details class="coll-details"><summary>Growth tiers (${growth.types.reduce((n, t) => n + t.rows.length, 0)})</summary><div class="coll-growth">${growthRows}</div>${growth.effect_note ? `<div class="coll-note">${esc(growth.effect_note)}</div>` : ""}</details>` : ""}
+    </article>`;
+  }).join("");
+  return `${summary}${toolbar}${list.length ? `<div class="coll-hero-grid">${cards}</div>` : collEmptyHtml(collectionBookmarksOnly ? "No bookmarked hero collection groups match." : "No hero collection groups match your search.")}`;
+}
+
+/* ---------------- Pet Collection tab ---------------- */
+function petBonusGroups(skills) {
+  const byName = new Map();
+  for (const skill of skills || []) {
+    const name = String((skill && skill.name) || "").trim() || "Pet passive";
+    const key = name.toLowerCase();
+    const group = byName.get(key) || { name, effects: [] };
+    byName.set(key, group);
+    for (const effect of (skill && skill.effects) || []) {
+      const text = String((effect && (effect.display_text || effect.label)) || "").trim();
+      if (!text || group.effects.some((e) => String((e.display_text || e.label) || "").trim() === text)) continue;
+      group.effects.push(effect);
+    }
+  }
+  return [...byName.values()];
+}
+
+function petGradeOwnedCount(grade) {
+  const pets = (DB.collections && DB.collections.pets && DB.collections.pets.pets) || [];
+  return pets.filter((p) => p.collectible && Number(p.grade) === Number(grade) && collectionOwned.has(petOwnedKey(p))).length;
+}
+
+function petGradeTotal(grade) {
+  const pets = (DB.collections && DB.collections.pets && DB.collections.pets.pets) || [];
+  return pets.filter((p) => p.collectible && Number(p.grade) === Number(grade)).length;
+}
+
+function petTiersHtml(grade, compact) {
+  const tiers = ((DB.collections.pets.tiers || []).find((t) => Number(t.grade) === Number(grade)) || {}).tiers || [];
+  if (!tiers.length) return `<div class="coll-muted">No collection tiers in the local table.</div>`;
+  const owned = petGradeOwnedCount(grade);
+  return `<div class="coll-tier-list${compact ? " coll-tier-list--compact" : ""}">${tiers.map((t) => {
+    const done = owned >= t.threshold;
+    return `<div class="coll-tier-row${done ? " is-done" : ""}"><span class="coll-tier-th" title="Required collected pets">${t.threshold}</span><span class="coll-tier-bonuses">${collBonusChips(t.bonuses)}</span><span class="coll-tier-mark" title="${done ? "Unlocked" : "Need " + Math.max(0, t.threshold - owned) + " more"}">${done ? "✓" : `need ${Math.max(0, t.threshold - owned)}`}</span></div>`;
+  }).join("")}</div>`;
+}
+
+function renderPetCollectionView() {
+  const data = DB.collections.pets;
+  const pets = data.pets || [];
+  const collectible = pets.filter((p) => p.collectible);
+  const owned = collectible.filter((p) => collectionOwned.has(petOwnedKey(p))).length;
+  const bookmarked = collectible.filter((p) => collectionBookmarks.has(petBookmarkKey(p))).length;
+  const eventPets = pets.filter((p) => !p.collectible).length;
+  const q = (filters.search || "").trim().toLowerCase();
+  const gradeOrder = [5, 4, 3, 2, 1];
+  const gradeFilters = [
+    { key: "all", label: "All" },
+    ...gradeOrder.map((g) => ({ key: String(g), label: COLL_GRADE_LABELS[g] })),
+    { key: "event", label: "Event" },
+  ];
+  const gradeButtons = gradeFilters.map((f) => {
+    const count = f.key === "all" ? collectible.length : f.key === "event" ? eventPets : petGradeTotal(Number(f.key));
+    return `<button type="button" class="coll-pill${petGradeFilter === f.key ? " active" : ""}" data-act="coll-pet-grade" data-grade="${f.key}" aria-pressed="${petGradeFilter === f.key}">${esc(f.label)} <span class="coll-pill-count">${count}</span></button>`;
+  }).join("");
+  const tierCards = gradeOrder.map((g) => {
+    const total = petGradeTotal(g);
+    const done = petGradeOwnedCount(g);
+    return `<div class="coll-pet-tier-card coll-grade-border--${g}">
+      <div class="coll-tier-head"><span class="coll-grade coll-grade--${g}">${COLL_GRADE_LABELS[g]}</span><span class="coll-tier-count">${done}/${total} collected</span></div>
+      ${collProgressHtml(done, total)}
+      ${petTiersHtml(g, true)}
+    </div>`;
+  }).join("");
+  const list = pets.filter((p) => {
+    if (collectionBookmarksOnly && !collectionBookmarks.has(petBookmarkKey(p))) return false;
+    if (petGradeFilter === "event" && p.collectible) return false;
+    if (petGradeFilter !== "all" && petGradeFilter !== "event" && Number(p.grade) !== Number(petGradeFilter)) return false;
+    if (!q) return true;
+    const effects = petBonusGroups(p.skills).flatMap((s) => [s.name, ...s.effects.map((e) => `${e.label || ""} ${e.display_text || e.label || ""}`)]);
+    const sources = [...(p.acquisition.specific || []), ...(p.acquisition.eggs || []), ...(p.acquisition.tickets || []), ...(p.acquisition.event_tickets || [])].map((s) => `${s.name} ${s.desc}`);
+    return [p.name, p.desc, p.grade_label, effects.join(" "), sources.join(" ")].join(" ").toLowerCase().includes(q);
+  });
+  const summary = `<div class="coll-summary">
+    <div class="coll-summary-grid">
+      <div class="coll-stat"><div class="v">${owned}/${collectible.length}</div><div class="k">Collectible pets checked</div></div>
+      <div class="coll-stat"><div class="v">5</div><div class="k">Grade collections</div></div>
+      <div class="coll-stat"><div class="v">${bookmarked}</div><div class="k">Bookmarked pets</div></div>
+    </div>
+    <div class="coll-summary-note">${esc(data.summary ? `${data.summary.pets_collectible} collectible pets + ${data.summary.pets_event} event pet` : "")} · Each checked pet counts toward its grade collection tiers. Select any pet for its bonuses and egg/ticket sources.</div>
+  </div>`;
+  const controls = `<div class="coll-tools-row"><div class="coll-pills" role="group" aria-label="Filter pets by grade">${gradeButtons}</div><div class="coll-tools">${collToggleToolButton("coll-bookmarks-only", collectionBookmarksOnly, "★ Bookmarked only")}</div></div>`;
+  const tiles = list.map((p) => {
+    const checked = collectionOwned.has(petOwnedKey(p));
+    const allEffects = petBonusGroups(p.skills).flatMap((s) => s.effects);
+    const preview = allEffects.slice(0, 2).map((b) => b.display_text).join(" · ");
+    const extra = allEffects.length > 2 ? ` +${allEffects.length - 2}` : "";
+    return `<article class="coll-pet-tile${checked ? " is-owned" : ""}" data-act="coll-pet" data-id="${p.pet_index}" role="button" tabindex="0" aria-label="Open ${esc(p.name)} details">
+      <div class="coll-pet-imgwrap coll-grade-border--${p.grade}">
+        <img src="${esc(p.icon)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.visibility='hidden'">
+        <span class="coll-grade coll-grade--${p.grade}">${esc(p.grade_label)}</span>
+        ${p.event ? '<span class="coll-event-badge">Event</span>' : ""}
+        ${checked ? '<span class="coll-owned-badge">✓ Collected</span>' : ""}
+      </div>
+      <div class="coll-pet-name">${esc(p.name)}</div>
+      <div class="coll-pet-effects" title="${esc(allEffects.map((b) => b.display_text).join(" · "))}">${esc(preview || "No listed bonuses")}${esc(extra)}</div>
+      <div class="coll-pet-actions">
+        ${p.collectible ? collCheckButton(petOwnedKey(p), checked, `${checked ? "Unmark" : "Mark"} ${p.name} as collected`, "coll-check--compact coll-check--icon") : '<span class="coll-muted coll-event-note">Not in standard pets</span>'}
+        ${collStarButton(petBookmarkKey(p), "Bookmark " + p.name)}
+      </div>
+    </article>`;
+  }).join("");
+  return `${summary}<div class="coll-pet-tiers">${tierCards}</div>${controls}${list.length ? `<div class="coll-pet-grid">${tiles}</div>` : collEmptyHtml(collectionBookmarksOnly ? "No bookmarked pets match these filters." : "No pets match these filters.")}`;
+}
+
+/* ---------------- Item Collection Book ---------------- */
+function itemGroupSearchText(g) {
+  const parts = [g.name, g.story, g.tab_label, g.date_start, g.date_end];
+  for (const b of g.bonuses || []) parts.push(b.display_text);
+  for (const r of g.rows || []) {
+    parts.push(r.item_name, r.alt_item_name, r.item_id, r.alt_item_id, r.item_name_source);
+    for (const d of r.drops || []) parts.push(d.monster_name);
+    for (const s of r.substitutes || []) parts.push(s.name);
+  }
+  return parts.filter((v) => v != null && v !== "").join(" ").toLowerCase();
+}
+
+function renderItemCollectionView() {
+  const data = DB.collections.items;
+  const groups = data.groups || [];
+  const status = itemCollectionStatus === "active" ? "active" : "expired";
+  const activeCount = groups.filter((g) => g.active).length;
+  const expiredCount = groups.length - activeCount;
+  const statusGroups = groups.filter((g) => (status === "active" ? g.active : !g.active));
+  const tabCounts = {};
+  for (const tab of COLL_ITEM_TABS) tabCounts[tab.key] = statusGroups.filter((g) => g.tab === tab.key).length;
+  const tabs = COLL_ITEM_TABS.map((t) => `<button type="button" class="coll-tab${itemCollectionTab === t.key ? " active" : ""}" data-act="coll-item-tab" data-tab="${t.key}" role="tab" aria-selected="${itemCollectionTab === t.key}">${esc(t.label)} <span class="coll-tab-count">${tabCounts[t.key] || 0}</span></button>`).join("");
+  const q = (filters.search || "").trim().toLowerCase();
+  const list = statusGroups.filter((g) => {
+    if (g.tab !== itemCollectionTab) return false;
+    if (itemCollectionCraftable && !g.craftable_count) return false;
+    if (collectionBookmarksOnly && !collectionBookmarks.has(itemBookmarkKey(g))) return false;
+    if (q && !itemGroupSearchText(g).includes(q)) return false;
+    return true;
+  });
+  const totalRows = list.reduce((n, g) => n + g.row_count, 0);
+  const checkedRows = list.reduce((n, g) => n + g.rows.filter((r) => collectionOwned.has(itemOwnedKey(g, r))).length, 0);
+  const completed = list.filter((g) => g.row_count > 0 && g.rows.every((r) => collectionOwned.has(itemOwnedKey(g, r)))).length;
+  const bookmarked = groups.filter((g) => collectionBookmarks.has(itemBookmarkKey(g))).length;
+  const summary = `<div class="coll-summary">
+    <div class="coll-summary-grid">
+      <div class="coll-stat"><div class="v">${checkedRows}/${totalRows}</div><div class="k">Rows checked (shown)</div></div>
+      <div class="coll-stat"><div class="v">${completed}/${list.length}</div><div class="k">Groups complete (shown)</div></div>
+      <div class="coll-stat"><div class="v">${bookmarked}</div><div class="k">Bookmarked groups</div></div>
+    </div>
+    ${collProgressHtml(checkedRows, totalRows)}
+    <div class="coll-summary-note">${data.summary ? `${data.summary.active_groups} active / ${data.summary.total_groups} total groups · ${data.summary.active_groups_with_craftable_item} active groups have a craftable item · data as of ${esc(data.summary.active_as_of)}` : ""} A group completes when every item row is checked.</div>
+  </div>`;
+  const statusButtons = `<div class="coll-segment" role="group" aria-label="Collection status">
+    <button type="button" class="coll-seg-btn${status === "active" ? " active" : ""}" data-act="coll-item-status" data-status="active" aria-pressed="${status === "active"}">Active <span class="coll-pill-count">${activeCount}</span></button>
+    <button type="button" class="coll-seg-btn${status === "expired" ? " active" : ""}" data-act="coll-item-status" data-status="expired" aria-pressed="${status === "expired"}">Expired <span class="coll-pill-count">${expiredCount}</span></button>
+  </div>`;
+  const controls = `<div class="coll-tools-row"><div class="coll-tabs coll-tabs--sub" role="tablist" aria-label="Item collection categories">${tabs}</div><div class="coll-tools">${statusButtons}${collToggleToolButton("coll-item-craftable", itemCollectionCraftable, "Craftable only")}${collToggleToolButton("coll-bookmarks-only", collectionBookmarksOnly, "★ Bookmarked only")}</div></div>`;
+  const cards = list.map((g) => {
+    const done = g.rows.filter((r) => collectionOwned.has(itemOwnedKey(g, r))).length;
+    const allDone = g.row_count > 0 && done === g.row_count;
+    const mark = collectionBookmarks.has(itemBookmarkKey(g));
+    const endDate = (g.date_end || "").slice(0, 10);
+    const rowsHtml = g.rows.map((r) => {
+      const key = itemOwnedKey(g, r);
+      const checked = collectionOwned.has(key);
+      const hasDb = byId.item && byId.item.has(Number(r.item_id));
+      const altDifferent = r.alt_item_id && r.alt_item_name && r.alt_item_name !== r.item_name;
+      const dropTitle = (r.drops || []).map((d) => d.monster_name).filter(Boolean).join(", ");
+      const dropLinks = (r.drops || []).slice(0, 2).map((d) => collMonsterButton(d.monster_id, d.monster_name || "Monster")).join(", ");
+      const moreDrops = r.drops_count > 2 ? ` +${r.drops_count - 2} more` : "";
+      const subHtml = (r.substitutes || []).length ? `<div class="coll-alt-line">or ${r.substitutes.map((s) => `${collItemButton(s.item_id, s.name)} ×${esc(s.value)}`).join(", ")}</div>` : "";
+      const titleText = hasDb ? `Open ${r.item_name} item details` : r.item_name;
+      return `<div class="coll-item-row${checked ? " is-owned" : ""}">
+        <div class="coll-item-thumb">${r.icon ? `<img src="${esc(r.icon)}" alt="" loading="lazy" onerror="this.style.display='none'"><span class="coll-thumb-fallback" aria-hidden="true">◈</span>` : '<span class="coll-thumb-fallback" aria-hidden="true">◈</span>'}</div>
+        <div class="coll-item-info">
+          <div class="coll-item-name-line">${collItemButton(r.item_id, r.item_name, "coll-item-name")}<span class="coll-source-id">#${esc(r.item_id)}</span></div>
+          <div class="coll-item-badges">
+            ${r.craftable ? '<span class="coll-badge coll-badge--craft">Craftable</span>' : ""}
+            ${r.drops_count ? `<span class="coll-badge" title="${esc(dropTitle)}">${r.drops_count} drop${r.drops_count === 1 ? "" : "s"}</span>` : ""}
+            ${r.known_source ? "" : '<span class="coll-badge coll-badge--warn">Source not in local data</span>'}
+            ${r.refine_value ? `<span class="coll-badge coll-badge--refine">Refine +${esc(r.refine_value)}</span>` : ""}
+            ${altDifferent ? `<span class="coll-alt" title="Alternative variant item ID ${esc(r.alt_item_id)}">Alt: ${esc(r.alt_item_name)}</span>` : (r.alt_item_id ? `<span class="coll-alt" title="Variant item ID ${esc(r.alt_item_id)}">Alt #${esc(r.alt_item_id)}</span>` : "")}
+          </div>
+          ${subHtml}
+          <div class="coll-source-line">
+            ${dropLinks ? `<span class="coll-source-label">Drops:</span> ${dropLinks}${moreDrops ? `<span class="coll-muted">${moreDrops}</span>` : ""}` : (r.craftable ? '<span class="coll-source-label">Source: Crafting</span>' : (r.known_source ? "" : '<span class="coll-muted">No drop or recipe recorded in local data.</span>'))}
+            ${(r.recipe_indices || []).length ? `<span class="coll-source-label">Recipe:</span> ${r.recipe_indices.map((idx) => collRecipeButton(idx)).join(", ")}` : ""}
+          </div>
+        </div>
+        ${collCheckButton(key, checked, `${checked ? "Unmark" : "Mark"} ${r.item_name} as collected`, "coll-check--compact")}
+      </div>`;
+    }).join("");
+    return `<article class="coll-card coll-item-card${allDone ? " is-complete" : ""}${mark ? " is-bookmarked" : ""}">
+      <div class="coll-card-head">
+        <div class="coll-card-title-row"><h3>${esc(g.name)}</h3>${collStarButton(itemBookmarkKey(g), "Bookmark " + g.name)}</div>
+        <div class="coll-meta-line"><span class="coll-progress-text">${done}/${g.row_count} items${allDone ? " · Complete" : ""}</span>${g.date_end ? `<span class="coll-date${g.active ? "" : " is-expired"}">${g.active ? "Ends" : "Ended"} ${esc(endDate)}</span>` : ""}${g.all_craftable ? '<span class="coll-badge coll-badge--craft">All craftable</span>' : ""}</div>
+        ${collProgressHtml(done, g.row_count)}
+      </div>
+      ${(g.bonuses || []).length ? `<div class="coll-effect-row"><span class="coll-effect-label">Collection bonus</span><span class="coll-bonus-wrap">${collBonusChips(g.bonuses)}</span></div>` : ""}
+      ${g.story ? `<p class="coll-story">${esc(g.story)}</p>` : ""}
+      <div class="coll-item-rows">${rowsHtml}</div>
+    </article>`;
+  }).join("");
+  const emptyMessage = collectionBookmarksOnly ? "No bookmarked item collections match these filters." : (itemCollectionCraftable ? "No craftable item collections match these filters." : "No item collections match these filters.");
+  return `${summary}${controls}${list.length ? `<div class="coll-item-grid">${cards}</div>` : collEmptyHtml(emptyMessage)}`;
+}
+
+/* ---------------- Monster Collection Book ---------------- */
+function monsterCollectionStats(groups) {
+  const stats = { monsters: 0, levelsTotal: 0, levelsDone: 0, maxed: 0 };
+  for (const g of groups || []) {
+    for (const m of g.monsters || []) {
+      stats.monsters += 1;
+      stats.levelsTotal += (m.levels || []).length;
+      const done = (m.levels || []).filter((l) => collectionOwned.has(monsterOwnedKey(g, m, l.level))).length;
+      stats.levelsDone += done;
+      if (done === (m.levels || []).length && (m.levels || []).length > 0) stats.maxed += 1;
+    }
+  }
+  return stats;
+}
+
+function monsterGroupSearchText(g) {
+  const parts = [g.display_name, g.name, g.map ? g.map.area : "", g.name_key];
+  for (const b of g.bonus_tiers || []) for (const bonus of b.bonuses || []) parts.push(bonus.display_text);
+  for (const m of g.monsters || []) {
+    parts.push(m.monster_name, m.piece_name, m.monster_index, m.piece_item_id);
+  }
+  return parts.filter((v) => v != null && v !== "").join(" ").toLowerCase();
+}
+
+function monsterCollectionAreaName(g) {
+  return (g && g.map && g.map.area) ? g.map.area : "Other regions";
+}
+
+function monsterCollectionAreaGroups(groups) {
+  const areas = [];
+  const byArea = new Map();
+  const ordered = (groups || []).slice().sort((a, b) => Number(a.collection_index) - Number(b.collection_index));
+  for (const g of ordered) {
+    const area = monsterCollectionAreaName(g);
+    if (!byArea.has(area)) {
+      byArea.set(area, []);
+      areas.push(area);
+    }
+    byArea.get(area).push(g);
+  }
+  return { areas, byArea };
+}
+
+function renderMonsterCollectionView() {
+  const data = DB.collections.monsters;
+  const groups = data.groups || [];
+  const stats = monsterCollectionStats(groups);
+  const bookmarked = groups.filter((g) => collectionBookmarks.has(monsterBookmarkKey(g))).length;
+  const q = (filters.search || "").trim().toLowerCase();
+  const allGrouped = monsterCollectionAreaGroups(groups);
+  const selectedArea = monsterCollectionAreaFilter !== "all" && allGrouped.byArea.has(monsterCollectionAreaFilter) ? monsterCollectionAreaFilter : "all";
+  const list = groups.filter((g) => {
+    if (collectionBookmarksOnly && !collectionBookmarks.has(monsterBookmarkKey(g))) return false;
+    if (selectedArea !== "all" && monsterCollectionAreaName(g) !== selectedArea) return false;
+    return !q || monsterGroupSearchText(g).includes(q);
+  });
+  const areaButtons = [{ key: "all", label: "All regions", count: groups.length }, ...allGrouped.areas.map((area) => ({ key: area, label: area, count: (allGrouped.byArea.get(area) || []).length }))]
+    .map((a) => `<button type="button" class="coll-pill${selectedArea === a.key ? " active" : ""}" data-act="coll-monster-area" data-area="${esc(a.key)}" aria-pressed="${selectedArea === a.key}">${esc(a.label)} <span class="coll-pill-count">${a.count}</span></button>`).join("");
+  const summary = `<div class="coll-summary coll-summary--monster">
+    <div class="coll-summary-grid">
+      <div class="coll-stat"><div class="v">${stats.maxed}/${stats.monsters}</div><div class="k">Monsters maxed</div></div>
+      <div class="coll-stat"><div class="v">${collNum(stats.levelsDone)}/${collNum(stats.levelsTotal)}</div><div class="k">Levels checked</div></div>
+      <div class="coll-stat"><div class="v">${bookmarked}</div><div class="k">Bookmarked regions</div></div>
+    </div>
+    ${collProgressHtml(stats.levelsDone, stats.levelsTotal)}
+    <div class="coll-summary-note">Cards are grouped by region. Top progress counts monsters with all 5 levels checked. Each region card shows its own monsters maxed and levels checked. Shard costs use the raw native item values (${collNum(1)} to ${collNum(10000)}).</div>
+  </div>`;
+  const controls = `<div class="coll-tools-row"><div class="coll-pills coll-region-pills" role="group" aria-label="Filter monster collection by region">${areaButtons}</div><div class="coll-tools">${collToggleToolButton("coll-bookmarks-only", collectionBookmarksOnly, "★ Bookmarked only")}<span class="coll-muted">${list.length}/${groups.length} regions shown</span></div></div>`;
+  const renderCard = (g) => {
+    const gDoneLevels = g.monsters.reduce((n, m) => n + m.levels.filter((l) => collectionOwned.has(monsterOwnedKey(g, m, l.level))).length, 0);
+    const gMaxed = g.monsters.filter((m) => m.levels.length > 0 && m.levels.every((l) => collectionOwned.has(monsterOwnedKey(g, m, l.level)))).length;
+    const mark = collectionBookmarks.has(monsterBookmarkKey(g));
+    const mapInApp = g.map && byId.map && byId.map.has(g.map.id);
+    const mapName = g.map ? g.map.area || g.map.name : "";
+    const tiersHtml = (g.bonus_tiers || []).map((t) => `<div class="coll-bonus-tier"><span class="coll-tier-th">Lv ${esc(t.level_value)}</span><span class="coll-tier-bonuses">${collBonusChips(t.bonuses)}</span></div>`).join("");
+    const monstersHtml = g.monsters.map((m) => {
+      const done = m.levels.filter((l) => collectionOwned.has(monsterOwnedKey(g, m, l.level))).length;
+      const hasMonsterDb = byId.monster && byId.monster.has(Number(m.monster_index));
+      const monsterName = hasMonsterDb
+        ? `<button type="button" class="coll-inline-link coll-monster-name" data-act="monster" data-id="${esc(m.monster_index)}" data-merged="0">${esc(m.monster_name)}</button>`
+        : `<span class="coll-monster-name">${esc(m.monster_name)}</span>`;
+      const levelButtons = m.levels.map((l) => {
+        const key = monsterOwnedKey(g, m, l.level);
+        const on = collectionOwned.has(key);
+        return `<button type="button" class="coll-lvl${on ? " is-on" : ""}" data-act="coll-toggle" data-list="owned" data-key="${esc(key)}" aria-pressed="${on}" title="Level ${l.level} · ${collNum(l.item_value)} ${esc(m.piece_name)} · ${on ? "Collected" : "Not collected"}" aria-label="Level ${l.level}, cost ${collNum(l.item_value)} ${esc(m.piece_name)}, ${on ? "collected" : "not collected"}"><span class="coll-lvl-no">Lv ${l.level}</span><span class="coll-lvl-cost">${collNum(l.item_value)}</span><span class="coll-lvl-mark" aria-hidden="true">${on ? "✓" : "○"}</span></button>`;
+      }).join("");
+      return `<div class="coll-monster-row${done === m.levels.length && m.levels.length ? " is-complete" : ""}">
+        <div class="coll-monster-main">
+          <div class="coll-monster-thumb">${m.icon ? `<img src="${esc(m.icon)}" alt="" loading="lazy" onerror="this.style.display='none'"><span class="coll-thumb-fallback" aria-hidden="true">☠</span>` : '<span class="coll-thumb-fallback" aria-hidden="true">☠</span>'}</div>
+          <div class="coll-monster-info">
+            <div class="coll-monster-name-line">${monsterName}<span class="coll-monster-progress">${done}/${m.levels.length}</span></div>
+            <div class="coll-meta"><span class="coll-source-label">Piece:</span> ${collItemButton(m.piece_item_id, m.piece_name)}<span class="coll-source-id">#${esc(m.piece_item_id)}</span></div>
+          </div>
+        </div>
+        <div class="coll-lvl-buttons" role="group" aria-label="${esc(m.monster_name)} collection levels">${levelButtons}</div>
+      </div>`;
+    }).join("");
+    return `<article class="coll-card coll-monster-card${mark ? " is-bookmarked" : ""}">
+      <div class="coll-card-head">
+        <div class="coll-card-title-row"><h3>${esc(g.display_name)}</h3>${collStarButton(monsterBookmarkKey(g), "Bookmark " + g.display_name)}</div>
+        <div class="coll-meta-line"><span class="coll-progress-text">${gMaxed}/${g.monster_count} monsters maxed</span><span class="coll-progress-text">${gDoneLevels}/${g.total_levels} levels</span>${mapInApp ? `<button type="button" class="coll-link-btn" data-act="map" data-id="${esc(g.map.id)}">Open map →</button>` : (g.map ? `<span class="coll-muted">${esc(g.map.area || "")}</span>` : "")}</div>
+        ${collProgressHtml(gDoneLevels, g.total_levels)}
+      </div>
+      <details class="coll-details coll-monster-bonus"><summary>Region bonus tiers (${(g.bonus_tiers || []).length})</summary><div class="coll-bonus-grid">${tiersHtml || '<div class="coll-muted">No bonus tiers in the local table.</div>'}</div></details>
+      <div class="coll-monster-rows">${monstersHtml}</div>
+    </article>`;
+  };
+  const grouped = monsterCollectionAreaGroups(list);
+  const sections = grouped.areas.map((area) => {
+    const areaGroups = grouped.byArea.get(area);
+    const areaStats = monsterCollectionStats(areaGroups);
+    return `<section class="coll-monster-region" data-area="${esc(area)}" aria-label="${esc(area)} collection regions">
+      <div class="coll-region-head">
+        <div class="coll-region-title-row"><h3 class="coll-region-title">${esc(area)}</h3><span class="coll-region-meta">${areaGroups.length} region${areaGroups.length === 1 ? "" : "s"} · ${areaStats.monsters} monsters · ${collNum(areaStats.levelsDone)}/${collNum(areaStats.levelsTotal)} levels</span></div>
+        <div class="coll-region-progress">${collProgressHtml(areaStats.levelsDone, areaStats.levelsTotal)}</div>
+      </div>
+      <div class="coll-monster-grid">${areaGroups.map(renderCard).join("")}</div>
+    </section>`;
+  }).join("");
+  return `${summary}${controls}${list.length ? `<div class="coll-monster-regions">${sections}</div>` : collEmptyHtml(collectionBookmarksOnly ? "No bookmarked monster regions match." : "No monster regions match your search.")}`;
+}
+
+/* ---------------- Pet detail modal ---------------- */
+function collSourceListHtml(items, kindLabel) {
+  if (!items || !items.length) return '<div class="coll-muted">None listed.</div>';
+  return `<ul class="coll-source-list">${items.map((s) => {
+    const ids = Array.isArray(s.item_ids) && s.item_ids.length ? s.item_ids : (s.item_id != null ? [s.item_id] : []);
+    return `<li class="coll-source-row"><div class="coll-source-top"><span class="coll-source-name">${esc(s.name)}</span><span class="coll-badge coll-badge--kind">${esc(kindLabel)}</span>${ids.length ? `<span class="coll-source-id">#${ids.map((id) => esc(id)).join(", #")}</span>` : ""}</div>${s.desc ? `<div class="coll-source-desc">${esc(s.desc)}</div>` : ""}</li>`;
+  }).join("")}</ul>`;
+}
+
+function openPetDetail(petIndex) {
+  if (!DB.collections || !DB.collections.pets) return;
+  const pet = (DB.collections.pets.pets || []).find((p) => Number(p.pet_index) === Number(petIndex));
+  if (!pet) return;
+  const key = petOwnedKey(pet);
+  const checked = collectionOwned.has(key);
+  const reopen = ` data-reopen-pet="${pet.pet_index}"`;
+  const skills = petBonusGroups(pet.skills).map((s) => {
+    const effects = s.effects.length
+      ? s.effects.map((e) => `<span class="coll-effect-pill">${esc(e.display_text || e.label || "")}</span>`).join("")
+      : '<span class="coll-muted">No listed effects.</span>';
+    return `<div class="coll-skill-row"><div class="coll-skill-name">${esc(s.name)}</div><div class="coll-effect-list">${effects}</div></div>`;
+  }).join("") || '<div class="coll-muted">No pet passive skill in the local data.</div>';
+  const acq = pet.acquisition || {};
+  const gradeTotal = pet.collectible ? petGradeTotal(pet.grade) : 0;
+  const gradeOwned = pet.collectible ? petGradeOwnedCount(pet.grade) : 0;
+  const tierSection = pet.collectible ? `<div class="section-title">Collection reward tiers · ${esc(pet.grade_label)}</div><div class="coll-tier-inline"><div class="coll-tier-inline-head"><span class="coll-progress-text">${gradeOwned}/${gradeTotal} ${esc(pet.grade_label)} pets checked</span>${collProgressHtml(gradeOwned, gradeTotal)}</div>${petTiersHtml(pet.grade, false)}<div class="coll-note">Tiers count checked pets of this grade in the Pet Collection book.</div></div>` : "";
+  const specificSection = (acq.specific || []).length
+    ? `<div class="coll-subhead">Named source${acq.specific.length === 1 ? "" : "s"} in item text</div>${collSourceListHtml(acq.specific, "Ticket")}`
+    : `<div class="coll-muted coll-specific-none">No egg or ticket description names this pet directly. It can come from the grade pools below.</div>`;
+  const eventSection = (acq.event_tickets || []).length ? `<div class="coll-subhead">Event summon tickets</div>${collSourceListHtml(acq.event_tickets, "Event ticket")}` : "";
+  const poolSections = pet.collectible
+    ? `${specificSection}<div class="coll-subhead">Eggs that can award ${esc(pet.grade_label)} pets</div>${collSourceListHtml(acq.eggs, "Egg")}<div class="coll-subhead">Tickets that can award ${esc(pet.grade_label)} pets</div>${collSourceListHtml(acq.tickets, "Ticket")}`
+    : `${eventSection}${specificSection}<div class="coll-note">Event pets are not in the standard egg or ticket pools listed for the 43 collectible pets.</div>`;
+  const html = `<button class="btn sm modal-close" data-close aria-label="Close">×</button>
+    <div class="coll-pet-modal-head">
+      <div class="coll-pet-modal-img coll-grade-border--${pet.grade}">
+        <img src="${esc(pet.icon)}" alt="${esc(pet.name)}" onerror="this.style.visibility='hidden'">
+      </div>
+      <div class="coll-pet-modal-info">
+        <div class="m-title">${esc(pet.name)}</div>
+        <div class="m-sub coll-pet-modal-badges"><span class="coll-grade coll-grade--${pet.grade}">${esc(pet.grade_label)}</span>${pet.event ? '<span class="coll-event-badge">Event pet</span>' : '<span class="coll-badge coll-badge--collect">Collectible pet</span>'}<span class="coll-source-id">Pet #${pet.pet_index}</span></div>
+        <div class="coll-modal-actions">${pet.collectible ? collCheckButton(key, checked, `${checked ? "Unmark" : "Mark"} ${pet.name} as collected`, "", reopen) : ""}${collStarButton(petBookmarkKey(pet), "Bookmark " + pet.name, reopen)}</div>
+      </div>
+    </div>
+    ${pet.desc ? `<p class="coll-pet-desc">${esc(pet.desc)}</p>` : ""}
+    ${pet.event ? '<div class="coll-note coll-note--event">Event pet. It is not counted in the 43 standard Pet Collection pets and has no check-off in the grade tiers.</div>' : ""}
+    <div class="section-title">Pet bonuses</div>
+    <div class="coll-skill-list">${skills}</div>
+    ${tierSection}
+    <div class="section-title">Acquisition</div>
+    <div class="coll-note">${esc(acq.note || "")}</div>
+    ${poolSections}
+    <div class="m-actions"><button class="btn sm" type="button" data-close>Close</button></div>`;
+  openModal(html, "modal-panel--pet");
+}
+
+async function toggleCollection(listName, key, reopenPetAttr) {
+  if (!key || (listName !== "owned" && listName !== "bookmarks")) return;
+  const target = listName === "owned" ? collectionOwned : collectionBookmarks;
+  const was = target.has(key);
+  try {
+    const s = await api("/api/state/collection/toggle", { method: "POST", body: { list: listName, key } });
+    collectionOwned.clear();
+    (s.collection_owned || []).forEach((k) => collectionOwned.add(String(k)));
+    collectionBookmarks.clear();
+    (s.collection_bookmarks || []).forEach((k) => collectionBookmarks.add(String(k)));
+    render();
+    const reopen = reopenPetAttr != null && reopenPetAttr !== "" ? parseInt(reopenPetAttr, 10) : null;
+    if (reopen != null && !Number.isNaN(reopen) && !$("#modal").hidden) openPetDetail(reopen);
+    showToast(listName === "owned" ? (was ? "Unmarked as collected" : "Marked as collected") : (was ? "Bookmark removed" : "Bookmark added"));
+  } catch (e) { showToast("Error: " + e.message, "err"); }
 }
 
 /* ---------------- Modal ---------------- */
@@ -3965,6 +4810,8 @@ function openModal(html) {
 function closeModal() {
   const modal = $("#modal");
   if (!modal || modal.hidden) return;
+  mapTrail = [];
+  currentMapId = null;
   modal.hidden = true;
   modal.removeAttribute("aria-modal");
   document.body.style.overflow = "";
@@ -4014,34 +4861,41 @@ function openItem(id) {
     : "";
   const srcRows = (it.drops_from || []).map((row) =>
     typeof row === "string"
-      ? { id: null, name: row, rate: null, level: null, grade: null }
+      ? { id: null, name: row, rate: null, level: null, grade: null, native: false }
       : { id: row.id != null ? row.id : null,
           name: row.name || row.monster || "",
           rate: row.rate != null ? row.rate : null,
           level: row.level != null ? row.level : null,
-          grade: row.grade || null }
+          grade: row.grade || null,
+          native: isNativeDropSource(row.source_type) }
   ).filter((r) => r.name);
   // Dedup by monster id (or name) keeping the best rate for that monster.
   const bySrc = new Map();
   for (const r of srcRows) {
     const key = r.id != null ? "id:" + r.id : "nm:" + r.name;
     const e = bySrc.get(key);
-    if (!e) bySrc.set(key, { id: r.id, name: r.name, rate: r.rate, level: r.level, grade: r.grade });
-    else if (r.rate != null && (e.rate == null || r.rate > e.rate)) e.rate = r.rate;
+    if (!e) bySrc.set(key, { id: r.id, name: r.name, rate: r.rate, level: r.level, grade: r.grade, native: r.native });
+    else {
+      if (r.rate != null && (e.rate == null || r.rate > e.rate)) e.rate = r.rate;
+      if (r.native) e.native = true;
+    }
   }
   const uniqueSrcs = [...bySrc.values()];
+  const srcNameCounts = new Map();
+  uniqueSrcs.forEach((e) => { if (e.name) srcNameCounts.set(e.name, (srcNameCounts.get(e.name) || 0) + 1); });
   const drops = uniqueSrcs.flatMap((e) => {
     const ms = monstersForDropSource(e);
     if (ms.length === 0) {
       const p = e.rate != null ? fmtPct(e.rate) : null;
-      const prov = dropRateProvenance(e.rate);
-      const provBadge = p ? `<span class="badge prov-${prov.label === PROVENANCE_LABEL.CSV_RECORDED ? "csv" : "unresolved"}" title="${prov.label}">${prov.display}</span>` : `<span class="badge prov-unresolved" title="Unresolved">Rate unavailable</span>`;
+      const prov = dropRateProvenance(e.rate, e.native);
+      const provBadge = p ? `<span class="badge ${provenanceBadgeClass(prov.label)}" title="${prov.label}">${prov.display}</span>` : `<span class="badge prov-unresolved" title="Unresolved">Rate unavailable</span>`;
       return `<div class="drop-row"><div class="d-name">${esc(e.name)}</div><span class="drop-pct ${p ? "" : "none"}">${p || "rate n/a"}</span>${provBadge}</div>`;
     }
     return ms.map((m) => {
       const p = e.rate != null ? fmtPct(e.rate) : null;
-      const prov = dropRateProvenance(e.rate);
-      const provBadge = p ? `<span class="badge prov-${prov.label === PROVENANCE_LABEL.CSV_RECORDED ? "csv" : "unresolved"}" title="${prov.label}">${prov.display}</span>` : `<span class="badge prov-unresolved" title="Unresolved">Rate unavailable</span>`;
+      const isNativeDrop = e.native || (m && isNativeDropSource(m.drop_source));
+      const prov = dropRateProvenance(e.rate, isNativeDrop);
+      const provBadge = p ? `<span class="badge ${provenanceBadgeClass(prov.label)}" title="${prov.label}">${prov.display}</span>` : `<span class="badge prov-unresolved" title="Unresolved">Rate unavailable</span>`;
       const lv = e.level != null ? e.level : m.level;
       const gr = m.grade || e.grade;
       const nativeLocs = nativeMapsForMonster(m.id);
@@ -4077,7 +4931,7 @@ function openItem(id) {
       const unreleasedBadge = isUnreleasedMonster(m)
         ? '<span class="badge unreleased" style="font-size:10px;margin-left:6px">Future Update (Lv.80+)</span>'
         : "";
-      const idBadge = ms.length > 1 ? `<span class="badge monster-id">ID ${m.id}</span>` : "";
+      const idBadge = (ms.length > 1 || (srcNameCounts.get(e.name) || 0) > 1) ? `<span class="badge monster-id">ID ${m.id}</span>` : "";
       return `<div class="drop-row" data-act="monster" data-id="${m.id}" style="cursor:pointer">
           <div class="d-thumb">${iconInner("monster", m.id, false)}</div>
           <div class="drop-item-info">
@@ -4151,6 +5005,26 @@ function k68SpawnRecordsForMonster(k68, m) {
   return spawns.filter((sp) => sp.monster_index != null && String(sp.monster_index) === mid);
 }
 
+/* When map art fails to load, hide the marker layer and its legend so they do
+   not sit on top of the placeholder. */
+function mapArtError(img) {
+  if (!img) return;
+  img.style.display = "none";
+  img.insertAdjacentHTML("afterend", '<span class="map-art-placeholder">Map preview unavailable</span>');
+  const box = img.closest ? img.closest(".map-artbox") : null;
+  const markers = box ? box.querySelector(".map-marker-layer") : null;
+  if (markers) markers.style.display = "none";
+  const panel = img.closest ? img.closest(".map-preview-panel") : null;
+  const legend = panel ? panel.querySelector(".map-loc-legend") : null;
+  if (legend) legend.style.display = "none";
+  const card = panel ? panel.querySelector("#map-waypoint-card") : null;
+  if (card) {
+    card.style.display = "none";
+    card.hidden = true;
+    card.innerHTML = "";
+  }
+}
+
 function buildNativeSpawnOverlay(worldKey) {
   const native = NATIVE_MAP_SPAWNS[worldKey] || null;
   const art = ZONE_ART[worldKey] || null;
@@ -4180,12 +5054,14 @@ function highlightMapMonsterIds(rawIds, label) {
   const cards = Array.from(document.querySelectorAll("#modal .k50-monster-card"));
   const anyCard = cards.some((card) => ids.has(String(card.getAttribute("data-monster-id") || "")));
   if (!regions.length && !anyCard) { clearMapHighlight(); return; }
+  const sharedIds = new Set();
   if (anyHit) {
     regions.forEach((region) => {
       const regionIds = String(region.getAttribute("data-monster-ids") || "").split(",").filter(Boolean);
       const hit = regionIds.some((id) => ids.has(id));
       region.classList.toggle("is-highlighted", hit);
       region.classList.toggle("is-dimmed", !hit);
+      if (hit) regionIds.forEach((rid) => { if (!ids.has(rid)) sharedIds.add(rid); });
     });
   } else {
     regions.forEach((region) => region.classList.remove("is-highlighted", "is-dimmed"));
@@ -4193,8 +5069,17 @@ function highlightMapMonsterIds(rawIds, label) {
   const status = $("#map-highlight-status");
   if (status) {
     const suffix = (regions.length && !anyHit) ? " · no visible spawn region on map art" : "";
-    status.textContent = `Highlighted: ${label || "spawn region"}${suffix}`;
+    const sharedNames = Array.from(sharedIds).map((rid) => {
+      const m = byId.monster.get(Number(rid)) || byId.monster.get(rid);
+      return m && m.name ? m.name : "";
+    }).filter(Boolean);
+    const shared = sharedNames.length
+      ? ` · shared with ${sharedNames.slice(0, 3).join(", ")}${sharedNames.length > 3 ? ` +${sharedNames.length - 3} more` : ""}`
+      : "";
+    status.textContent = `Highlighted: ${label || "spawn region"}${suffix}${shared}`;
   }
+  const hiddenHit = cards.some((card) => ids.has(String(card.getAttribute("data-monster-id") || "")) && card.hidden);
+  if (hiddenHit) setMapShowAll("monsters", true, null);
   cards.forEach((card) => {
     const hit = ids.has(String(card.getAttribute("data-monster-id") || ""));
     card.classList.toggle("is-map-highlighted", hit);
@@ -4228,20 +5113,1040 @@ function clearMapHighlight() {
   if (clearBtn) clearBtn.hidden = true;
 }
 
-function openMap(id) {
+/* Scroll the map modal panel to a given offset, honoring reduced-motion. */
+function scrollPanelTo(panel, top) {
+  if (!panel) return;
+  const target = Math.max(0, Math.round(top));
+  let reduce = false;
+  if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
+    try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { reduce = false; }
+  }
+  if (typeof panel.scrollTo === "function") {
+    try { panel.scrollTo({ top: target, behavior: reduce ? "auto" : "smooth" }); return; } catch (e) { /* fall back to scrollTop */ }
+  }
+  panel.scrollTop = target;
+}
+
+/* Jump links scroll the map modal to a section; Data notes opens when targeted. */
+function jumpToMapSection(targetId) {
+  const panel = document.getElementById("modal-panel");
+  const target = targetId ? document.getElementById(targetId) : null;
+  if (!panel || !target || typeof panel.getBoundingClientRect !== "function" || typeof target.getBoundingClientRect !== "function") return;
+  if (target.tagName && target.tagName.toLowerCase() === "details") target.open = true;
+  const mr = panel.getBoundingClientRect();
+  const tr = target.getBoundingClientRect();
+  scrollPanelTo(panel, tr.top - mr.top + panel.scrollTop - mapScrollOffset(panel));
+}
+
+/* Space above a jumped-to section or the map preview: sticky jump bar plus a small gap. */
+function mapScrollOffset(panel) {
+  const bar = panel && typeof panel.querySelector === "function" ? panel.querySelector(".map-jump-bar") : null;
+  return (bar && bar.offsetHeight ? bar.offsetHeight : 0) + 8;
+}
+
+/* After a monster highlight button, bring the map preview into view on mobile.
+   Desktop keeps the preview sticky beside the list, so no scroll is needed. */
+function revealMapPreview() {
+  const panel = document.getElementById("modal-panel");
+  const preview = panel && typeof panel.querySelector === "function" ? panel.querySelector(".map-preview-panel") : null;
+  if (!panel || !preview || typeof panel.getBoundingClientRect !== "function" || typeof preview.getBoundingClientRect !== "function") return;
+  let sticky = false;
+  if (typeof window !== "undefined" && typeof window.getComputedStyle === "function") {
+    try { sticky = window.getComputedStyle(preview).position === "sticky"; } catch (e) { sticky = false; }
+  }
+  if (sticky) return;
+  const mr = panel.getBoundingClientRect();
+  const pr = preview.getBoundingClientRect();
+  const bar = typeof panel.querySelector === "function" ? panel.querySelector(".map-jump-bar") : null;
+  const barBottom = bar && typeof bar.getBoundingClientRect === "function" ? bar.getBoundingClientRect().bottom : mr.top;
+  const fullyVisible = pr.top >= barBottom - 1 && pr.bottom <= mr.bottom + 1;
+  if (fullyVisible) return;
+  scrollPanelTo(panel, pr.top - mr.top + panel.scrollTop - mapScrollOffset(panel));
+}
+
+const MAP_LIST_PREVIEW = 5;
+
+function setMapShowAll(kind, showAll, button) {
+  const isItems = kind === "items";
+  const grid = document.getElementById(isItems ? "map-item-grid" : "map-monster-grid");
+  if (!grid) return;
+  grid.setAttribute("data-show-all", showAll ? "true" : "false");
+  if (!isItems) {
+    grid.querySelectorAll(".map-list-extra").forEach((el) => { el.hidden = !showAll; });
+  }
+  const btn = button || document.querySelector(`[data-act="show-all-map-${kind}"]`);
+  if (btn) {
+    const total = Number(btn.getAttribute("data-total") || 0);
+    const preview = Number(btn.getAttribute("data-preview") || MAP_LIST_PREVIEW);
+    const noun = isItems ? "items" : "monsters";
+    btn.textContent = showAll ? `Show top ${preview} ${noun}` : `Show all ${total} ${noun}`;
+    btn.setAttribute("aria-expanded", String(showAll));
+  }
+  if (isItems) applyMapItemFilter();
+}
+
+function toggleMapShowAll(kind, button) {
+  const grid = document.getElementById(kind === "items" ? "map-item-grid" : "map-monster-grid");
+  if (!grid) return;
+  setMapShowAll(kind, grid.getAttribute("data-show-all") !== "true", button);
+}
+
+/* Filter the map item list by text and/or item type. When a filter is active,
+   every matching item is shown; when it is cleared, the five-row preview returns. */
+function applyMapItemFilter() {
+  const grid = document.getElementById("map-item-grid");
+  if (!grid) return;
+  const input = document.getElementById("map-item-search");
+  const query = input && input.value ? String(input.value).trim().toLowerCase() : "";
+  const activeChip = document.querySelector("#map-item-chips .map-chip.is-active");
+  const type = activeChip ? (activeChip.getAttribute("data-type") || "all") : "all";
+  const searching = query !== "" || type !== "all";
+  const showAll = grid.getAttribute("data-show-all") === "true";
+  const tiles = Array.from(grid.querySelectorAll(".k50-item-tile"));
+  let visible = 0;
+  tiles.forEach((tile) => {
+    const index = Number(tile.getAttribute("data-item-index") || 0);
+    const text = String(tile.getAttribute("data-item-search") || "").toLowerCase();
+    const tileType = tile.getAttribute("data-item-type") || "";
+    const matches = (!query || text.includes(query)) && (type === "all" || tileType === type);
+    const hidden = !matches || (!searching && !showAll && index >= MAP_LIST_PREVIEW);
+    tile.hidden = hidden;
+    if (!hidden) visible++;
+  });
+  const empty = document.getElementById("map-item-empty");
+  if (empty) {
+    const noneRecorded = tiles.length === 0;
+    empty.textContent = noneRecorded ? "No obtainable items recorded for the monsters on this map." : "No items match your search.";
+    empty.hidden = noneRecorded ? false : !(searching && visible === 0);
+  }
+  const result = document.getElementById("map-item-result");
+  if (result) result.textContent = searching ? `${visible} of ${tiles.length} item${tiles.length === 1 ? "" : "s"} match` : "";
+  const more = document.getElementById("map-item-more");
+  if (more) more.hidden = searching;
+}
+
+function setMapItemType(type) {
+  const group = document.getElementById("map-item-chips");
+  if (!group) return;
+  group.querySelectorAll(".map-chip").forEach((chip) => {
+    const active = chip.getAttribute("data-type") === type;
+    chip.classList.toggle("is-active", active);
+    chip.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  applyMapItemFilter();
+}
+
+/* ---------------- Map exits, zone points and back trail ---------------- */
+let mapTrail = [];       // map ids visited through exit links, for the Back button
+let currentMapId = null; // map shown in the open map panel
+
+/* Inline icons that match the game's area map: an arch for an exit and a
+   swirl for a zone point. */
+function mapLocIconSvg(kind) {
+  if (kind === "exit") {
+    return '<svg class="map-loc-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.6 20v-8.2a6.4 6.4 0 0 1 12.8 0V20h-3.5v-8.2a2.9 2.9 0 0 0-5.8 0V20Z"/></svg>';
+  }
+  return '<svg class="map-loc-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4a8.6 8.6 0 1 1-8.6 8.6 5.8 5.8 0 0 1 5.8-5.8 3.6 3.6 0 0 1 3.6 3.6 2 2 0 0 1-2 2" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>';
+}
+
+function mapWaypointFeeText(price) {
+  const value = Number(price);
+  return Number.isFinite(value) && value > 0 ? `Fee ${value.toLocaleString("en-US")}` : "Free";
+}
+
+/* Keep markers 70 art pixels apart so every marker stays readable and
+   tappable. The CSS marker is clamp(22px, 6%, 32px) and positions clamp to
+   15px from the edge. On the smallest supported map square (170px, 280px
+   viewport) a marker is 66 art pixels wide and the inset is 45 art pixels,
+   so 70 art pixels and the 46..466 safe box keep all markers clear.
+   Markers that must move keep their true map pixel in data-map-px/py and
+   get a dashed line back to the true spot. */
+function mapMarkerPlacement(px, py, placed) {
+  const MIN_SEP = 70;
+  const LO = 46;
+  const HI = 466;
+  const clampSafe = (v) => Math.min(HI, Math.max(LO, v));
+  const ex = clampSafe(px);
+  const ey = clampSafe(py);
+  const clear = (x, y) => placed.every((p) => Math.hypot(x - p.x, y - p.y) >= MIN_SEP);
+  if (clear(ex, ey)) return { x: ex, y: ey, drawX: px, drawY: py, moved: false };
+  let near = placed[0];
+  let best = Infinity;
+  for (const p of placed) {
+    const d = Math.hypot(ex - p.x, ey - p.y);
+    if (d < best) { best = d; near = p; }
+  }
+  const base = best > 0.01 ? Math.atan2(ey - near.y, ex - near.x) : -Math.PI / 2;
+  for (const dist of [MIN_SEP, MIN_SEP + 12, MIN_SEP + 28, MIN_SEP + 48]) {
+    for (const offset of [0, 30, -30, 60, -60, 90, -90, 120, -120, 150, -150, 180]) {
+      const angle = base + offset * Math.PI / 180;
+      const cx = clampSafe(near.x + Math.cos(angle) * dist);
+      const cy = clampSafe(near.y + Math.sin(angle) * dist);
+      if (clear(cx, cy)) return { x: cx, y: cy, drawX: cx, drawY: cy, moved: true };
+    }
+  }
+  return { x: ex, y: ey, drawX: px, drawY: py, moved: false };
+}
+
+/* Draw exits and zone points on the 512x512 zone map image. Exit markers open
+   the linked map; zone point markers show their name and fee. */
+function mapMarkerOverlayHtml(worldKey) {
+  const info = worldKey ? MAP_LOCATIONS[worldKey] : null;
+  const exits = info && Array.isArray(info.exits) ? info.exits : [];
+  const waypoints = info && Array.isArray(info.waypoints) ? info.waypoints : [];
+  const hasPixel = (item) => item
+    && Number.isFinite(Number(item.map_px)) && Number.isFinite(Number(item.map_py));
+  const clamp = (v) => Math.min(508, Math.max(4, v));
+  const styleFor = (px, py) => {
+    const left = (px / 512 * 100).toFixed(2);
+    const top = (py / 512 * 100).toFixed(2);
+    return `left:clamp(15px, ${left}%, calc(100% - 15px));top:clamp(15px, ${top}%, calc(100% - 15px))`;
+  };
+  const placed = [];
+  const links = [];
+  const exitMarkers = [];
+  const waypointMarkers = [];
+  const linkFor = (trueX, trueY, place) => {
+    if (!place.moved) return;
+    links.push(`<line x1="${trueX.toFixed(2)}" y1="${trueY.toFixed(2)}" x2="${place.drawX.toFixed(2)}" y2="${place.drawY.toFixed(2)}"/><circle cx="${trueX.toFixed(2)}" cy="${trueY.toFixed(2)}" r="3"/>`);
+  };
+  exits.forEach((exit) => {
+    if (!exit || !exit.to_world_key || !hasPixel(exit)) return;
+    const dest = GEM_MAP_BY_WK.get(exit.to_world_key);
+    const label = dest ? mapDisplayName(dest) : (exit.to_name_en || "");
+    if (!label) return;
+    const trueX = clamp(Number(exit.map_px));
+    const trueY = clamp(Number(exit.map_py));
+    const place = mapMarkerPlacement(trueX, trueY, placed);
+    placed.push({ x: place.x, y: place.y });
+    linkFor(trueX, trueY, place);
+    const px = place.drawX;
+    const py = place.drawY;
+    const tip = `Exit to ${label}${exit.quest_required ? " · Quest required" : ""}`;
+    const cls = "map-loc-marker map-loc-marker--exit";
+    const attrs = `style="${styleFor(px, py)}" data-map-px="${esc(exit.map_px)}" data-map-py="${esc(exit.map_py)}" data-tip="${esc(tip)}" aria-label="${esc(tip)}"`;
+    if (dest) {
+      exitMarkers.push(`<button type="button" class="${cls}" ${attrs} data-act="map-exit" data-id="${esc(dest.id)}">${mapLocIconSvg("exit")}</button>`);
+    } else {
+      exitMarkers.push(`<span class="${cls} map-loc-marker--static" ${attrs} tabindex="0" role="note">${mapLocIconSvg("exit")}</span>`);
+    }
+  });
+  waypoints.forEach((wp, wpIndex) => {
+    if (!wp || !wp.name_en || !hasPixel(wp)) return;
+    const trueX = clamp(Number(wp.map_px));
+    const trueY = clamp(Number(wp.map_py));
+    const place = mapMarkerPlacement(trueX, trueY, placed);
+    placed.push({ x: place.x, y: place.y });
+    linkFor(trueX, trueY, place);
+    const px = place.drawX;
+    const py = place.drawY;
+    const tip = `Zone point: ${wp.name_en} · ${mapWaypointFeeText(wp.price)}`;
+    waypointMarkers.push(`<button type="button" class="map-loc-marker map-loc-marker--waypoint" style="${styleFor(px, py)}" data-map-px="${esc(wp.map_px)}" data-map-py="${esc(wp.map_py)}" data-tip="${esc(tip)}" aria-label="${esc(tip)}" aria-expanded="false" data-act="map-waypoint" data-wp="${wpIndex}">${mapLocIconSvg("waypoint")}</button>`);
+  });
+  if (!exitMarkers.length && !waypointMarkers.length) return { html: "", count: 0, exitCount: 0, waypointCount: 0, movedCount: 0 };
+  const linksSvg = links.length
+    ? `<svg class="map-loc-links" viewBox="0 0 512 512" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${links.join("")}</svg>`
+    : "";
+  return {
+    html: `<div class="map-marker-layer"><div class="map-marker-frame">${linksSvg}${waypointMarkers.join("")}${exitMarkers.join("")}</div></div>`,
+    count: exitMarkers.length + waypointMarkers.length,
+    exitCount: exitMarkers.length,
+    waypointCount: waypointMarkers.length,
+    movedCount: links.length,
+  };
+}
+
+function mapMarkerLegendHtml(markers) {
+  if (!markers || !markers.count) return "";
+  const exitText = `Exit${markers.exitCount === 1 ? "" : "s"} (${markers.exitCount})`;
+  const waypointText = `Zone point${markers.waypointCount === 1 ? "" : "s"} (${markers.waypointCount})`;
+  let hint = markers.exitCount
+    ? "Positions from native map tables. Select an exit marker to open its map."
+    : "Positions from native map tables.";
+  if (markers.movedCount) hint += " Dashed lines mark the exact spot of a moved marker.";
+  return `<div class="map-loc-legend" aria-label="Map markers">
+      ${markers.exitCount ? `<span class="map-loc-legend-item"><span class="map-loc-legend-icon map-loc-legend-icon--exit">${mapLocIconSvg("exit")}</span>${exitText}</span>` : ""}
+      ${markers.waypointCount ? `<span class="map-loc-legend-item"><span class="map-loc-legend-icon map-loc-legend-icon--waypoint">${mapLocIconSvg("waypoint")}</span>${waypointText}</span>` : ""}
+      <span class="map-loc-legend-hint" id="map-loc-hint" data-default="${esc(hint)}">${esc(hint)}</span>
+    </div>`;
+}
+
+/* Show a marker label in the legend hint on hover, focus or tap. While a zone
+   point is selected, leaving the marker keeps its label in the hint. */
+function updateMapLocHint(target, reset) {
+  const hint = document.getElementById("map-loc-hint");
+  if (!hint) return;
+  const marker = !reset && target && target.closest ? target.closest(".map-loc-marker") : null;
+  const selected = document.querySelector("#map-spawn-overlay .map-loc-marker--waypoint.is-selected");
+  const fallback = hint.getAttribute("data-default") || "";
+  const shown = marker || selected;
+  hint.textContent = shown ? (shown.getAttribute("data-tip") || fallback) : fallback;
+}
+
+function showMapLocHint(e) { updateMapLocHint(e.target, false); }
+function clearMapLocHint(e) { updateMapLocHint(e.target, true); }
+
+/* Zone points stay on the current map, so selecting one opens a detail card
+   under the map and marks the chosen marker. The Connections list reuses the
+   same action through data-wp. */
+function clearMapWaypoint(restoreFocus) {
+  const selected = document.querySelector("#map-spawn-overlay .map-loc-marker--waypoint.is-selected");
+  const markers = Array.from(document.querySelectorAll("#map-spawn-overlay .map-loc-marker--waypoint"));
+  markers.forEach((m) => {
+    if (m.classList) m.classList.remove("is-selected");
+    if (m.setAttribute) m.setAttribute("aria-expanded", "false");
+  });
+  const listButtons = Array.from(document.querySelectorAll(".map-waypoint-btn"));
+  listButtons.forEach((b) => { if (b.setAttribute) b.setAttribute("aria-expanded", "false"); });
+  const card = document.getElementById("map-waypoint-card");
+  if (card) { card.hidden = true; card.innerHTML = ""; }
+  const hint = document.getElementById("map-loc-hint");
+  if (hint) hint.textContent = hint.getAttribute("data-default") || "";
+  if (restoreFocus && selected && typeof selected.focus === "function") {
+    try { selected.focus(); } catch (e) { /* focus could not be restored */ }
+  }
+}
+
+function toggleMapWaypoint(act) {
+  if (!act || !act.getAttribute) return;
+  const isListButton = !!(act.classList && act.classList.contains("map-waypoint-btn"));
+  const wp = act.getAttribute("data-wp");
+  const markers = Array.from(document.querySelectorAll("#map-spawn-overlay .map-loc-marker--waypoint"));
+  const marker = act.classList && act.classList.contains("map-loc-marker")
+    ? act
+    : markers.find((m) => String(m.getAttribute("data-wp")) === String(wp));
+  const wasSelected = !!(marker && marker.classList && marker.classList.contains("is-selected"));
+  if (isListButton && wasSelected) { revealMapPreview(); return; }
+  clearMapWaypoint();
+  if (wasSelected || !marker) return;
+  const overlay = document.getElementById("map-spawn-overlay");
+  const worldKey = overlay ? overlay.getAttribute("data-world-key") : "";
+  const info = worldKey ? MAP_LOCATIONS[worldKey] : null;
+  const item = info && Array.isArray(info.waypoints) ? info.waypoints[Number(wp)] : null;
+  const card = document.getElementById("map-waypoint-card");
+  if (!card || !item || !item.name_en) return;
+  marker.classList.add("is-selected");
+  marker.setAttribute("aria-expanded", "true");
+  const listButtons = Array.from(document.querySelectorAll(".map-waypoint-btn"));
+  listButtons.forEach((b) => {
+    if (b.setAttribute) b.setAttribute("aria-expanded", String(String(b.getAttribute("data-wp")) === String(wp)));
+  });
+  const fee = mapWaypointFeeText(item.price);
+  card.innerHTML = `<span class="map-loc-legend-icon map-loc-legend-icon--waypoint map-waypoint-card-icon" aria-hidden="true">${mapLocIconSvg("waypoint")}</span><div class="map-waypoint-card-text"><div class="map-waypoint-card-title">${esc(item.name_en)}</div><div class="map-waypoint-card-meta">Zone point · ${esc(fee)}</div><div class="map-waypoint-card-note">In the game, this point warps you to another spot on this map. It does not open a different map.</div></div><button type="button" class="btn sm map-waypoint-card-close" data-act="map-waypoint-close" aria-label="Close zone point details">×</button>`;
+  card.hidden = false;
+  const hint = document.getElementById("map-loc-hint");
+  if (hint) hint.textContent = marker.getAttribute("data-tip") || hint.getAttribute("data-default") || "";
+  if (typeof card.scrollIntoView === "function") {
+    try { card.scrollIntoView({ block: "nearest" }); } catch (e) { /* older engines */ }
+  }
+  if (isListButton) revealMapPreview();
+}
+
+/* Connections section: clickable exits to other maps and named zone points.
+   Only exits whose destination map exists in this app become buttons; other
+   exits stay plain text. Returns an empty string when no data exists. */
+function mapConnectionsHtml(worldKey) {
+  const info = worldKey ? MAP_LOCATIONS[worldKey] : null;
+  if (!info) return "";
+  const exitItems = (Array.isArray(info.exits) ? info.exits : []).map((exit) => {
+    if (!exit || !exit.to_world_key) return "";
+    const dest = GEM_MAP_BY_WK.get(exit.to_world_key);
+    const label = dest ? mapDisplayName(dest) : (exit.to_name_en || "");
+    if (!label) return "";
+    const gates = [];
+    if (exit.quest_required) gates.push('<span class="map-exit-quest">Quest required</span>');
+    const familyLevel = Number(exit.req_family_level);
+    if (Number.isFinite(familyLevel) && familyLevel > 0) gates.push(`<span class="map-exit-gate">Family Lv ${familyLevel.toLocaleString("en-US")}</span>`);
+    const battlePower = Number(exit.req_battle_power);
+    if (Number.isFinite(battlePower) && battlePower > 0) gates.push(`<span class="map-exit-gate">Battle Power ${battlePower.toLocaleString("en-US")}</span>`);
+    const moneyCost = Number(exit.cost_money);
+    if (Number.isFinite(moneyCost) && moneyCost > 0) gates.push(`<span class="map-exit-gate">Cost ${moneyCost.toLocaleString("en-US")}</span>`);
+    const itemCount = Number(exit.cost_item_count);
+    if (Number.isFinite(itemCount) && itemCount > 0) gates.push(`<span class="map-exit-gate">Item cost ×${itemCount.toLocaleString("en-US")}</span>`);
+    const inner = `<span class="map-exit-name">${esc(label)}</span><span class="map-exit-arrow" aria-hidden="true">→</span>${gates.join("")}`;
+    if (dest) {
+      return `<button type="button" class="map-exit-btn" data-act="map-exit" data-id="${esc(dest.id)}" title="Open the ${esc(label)} map">${inner}</button>`;
+    }
+    return `<span class="map-exit-plain">${inner}</span>`;
+  }).filter(Boolean);
+  const waypointItems = (Array.isArray(info.waypoints) ? info.waypoints : []).map((wp, wpIndex) => {
+    if (!wp || !wp.name_en) return "";
+    return `<li class="map-waypoint"><button type="button" class="map-waypoint-btn" data-act="map-waypoint" data-wp="${wpIndex}" aria-expanded="false" aria-controls="map-waypoint-card" title="Show ${esc(wp.name_en)} on the map"><span class="map-waypoint-name">${esc(wp.name_en)}</span><span class="map-waypoint-fee">${esc(mapWaypointFeeText(wp.price))}</span></button></li>`;
+  }).filter(Boolean);
+  if (!exitItems.length && !waypointItems.length) return "";
+  const exitsHtml = exitItems.length
+    ? `<div class="map-conn-group"><div class="map-conn-head"><span class="map-conn-title">Exits (${exitItems.length})</span><span class="map-conn-sub">Open a linked map</span></div><div class="map-exit-list">${exitItems.join("")}</div></div>`
+    : "";
+  const waypointsHtml = waypointItems.length
+    ? `<div class="map-conn-group"><div class="map-conn-head"><span class="map-conn-title">Zone points (${waypointItems.length})</span><span class="map-conn-sub">Named travel points on this map</span></div><ul class="map-waypoint-list">${waypointItems.join("")}</ul></div>`
+    : "";
+  return `<details class="k50-collapsible-section map-connections" id="map-connections" open>
+      <summary class="k50-section-head">
+        <span class="k50-section-title">Connections</span>
+        <span class="k50-section-sub">Exits and zone points · native map tables</span>
+      </summary>
+      <div class="map-connections-body">${exitsHtml}${waypointsHtml}</div>
+    </details>`;
+}
+
+/* ---------------- Hero Trials weekly dungeon ---------------- */
+const WEEKLY_DAY_KEYS = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
+const WEEKLY_DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+function weeklyDungeonForWorld(worldKey) {
+  const days = Array.isArray(WEEKLY_DUNGEONS.days) ? WEEKLY_DUNGEONS.days : [];
+  return days.find((d) => d && d.world_key === worldKey) || null;
+}
+
+/* Maps grid card badges: name the weekly dungeon and its weekday, and mark
+   today's hall so the seven halls are easy to find in the Maps list. */
+function weeklyCardBadge(m) {
+  if (!m) return "";
+  const day = weeklyDungeonForWorld(m.world_key);
+  if (!day) return "";
+  const clock = weeklyDungeonClock();
+  const isToday = clock.dayIndex + 1 === Number(day.day_index);
+  const title = isToday ? "Today's weekly dungeon" : `Weekly dungeon open on ${day.day_name || ""}`;
+  return `<span class="badge weekly">Weekly Dungeon</span><span class="badge map-weekly-day-badge${isToday ? " is-today" : ""}" data-weekly-day="${esc(day.day_key || "")}" data-weekly-day-name="${esc(day.day_name || "")}" title="${esc(title)}">${esc(day.day_name || "")}${isToday ? " · Today" : ""}</span>`;
+}
+
+/* Drop pool text for one Hero Trials day card. */
+function weeklyDropPoolText(day) {
+  if (!day || !Array.isArray(day.drops) || !day.drops.length) return "";
+  const summary = day.drop_summary || {};
+  const unique = summary.unique_items != null ? summary.unique_items : day.drops.length;
+  const pieces = summary.monster_piece_items != null ? summary.monster_piece_items : 0;
+  const special = Array.isArray(summary.special_items) ? summary.special_items.filter(Boolean) : [];
+  const specialText = special.length ? ` · ${special.join(", ")}` : "";
+  const pieceText = pieces > 0
+    ? `${pieces} Monster Piece (codex) item${pieces === 1 ? "" : "s"}`
+    : "no Monster Piece (codex) drops";
+  return `${unique} items${specialText} · ${pieceText}`;
+}
+
+/* Apply the native cDropTable drop pool to each hall's monsters. The old CSV
+   lists had equipment and Magic Mineral Ore rows that are not in cDropTable for
+   the weekly drop indices; this replaces them per monster ID (same-name monsters
+   in different halls keep their own hall pool). */
+function applyWeeklyDungeonDrops() {
+  const days = Array.isArray(WEEKLY_DUNGEONS.days) ? WEEKLY_DUNGEONS.days : [];
+  const dropItems = WEEKLY_DUNGEONS.drop_items || {};
+  const dayMobs = new Map();
+  const weeklyMobIds = new Set();
+  for (const day of days) {
+    if (!day || !day.world_key) continue;
+    const native = NATIVE_MAP_SPAWNS[day.world_key] || null;
+    let ids = native && Array.isArray(native.monsters) ? native.monsters.map((nm) => Number(nm.monster_id)) : [];
+    if (!ids.length && MAP_META[day.world_key]) ids = (MAP_META[day.world_key].monster_ids || []).map(Number);
+    ids = ids.filter((id) => Number.isFinite(id) && id > 0);
+    dayMobs.set(day, ids);
+    ids.forEach((id) => weeklyMobIds.add(id));
+  }
+  if (!weeklyMobIds.size) return { monsters: 0, itemsAdded: 0, days: 0 };
+  let itemsAdded = 0;
+  const usedIds = new Set();
+  for (const day of days) {
+    (Array.isArray(day.drops) ? day.drops : []).forEach((drop) => usedIds.add(Number(drop.item_id)));
+  }
+  for (const id of usedIds) {
+    if (byId.item.has(id)) continue;
+    const meta = dropItems[String(id)];
+    if (!meta) continue;
+    const item = {
+      id, name_en: meta.name_en || `Item ${id}`, name_ko: "", type: meta.type || "Etc",
+      category: meta.category || "", rarity: meta.rarity || "Normal", stats: null,
+      main_ability: {}, minor_abilities: [], secondary_options: [], enchant: {},
+      set_index: null, set_key: null, set_bonuses: {}, set_note: "", refine: {}, exclusive: {},
+      skills: [], stat_provenance: {}, drops_from: [], source_type: "native_weekly_cDropTable",
+      source_verified: true, source_note: "Hero Trials weekly dungeon native cDropTable drop pool.",
+      total_sources: 0, is_codex_piece: (meta.category || "") === "Monster Piece",
+    };
+    item.name = item.name_en;
+    DB.items.push(item);
+    byId.item.set(id, item);
+    itemsAdded++;
+  }
+  // Remove old weekly monster links from every item before adding native ones.
+  for (const item of DB.items) {
+    if (!Array.isArray(item.drops_from) || !item.drops_from.length) continue;
+    item.drops_from = item.drops_from.filter((src) => !(src && src.id != null && weeklyMobIds.has(Number(src.id))));
+    item.total_sources = item.drops_from.length;
+  }
+  const weeklySources = new Map();
+  let monsterCount = 0;
+  for (const day of days) {
+    const drops = (Array.isArray(day.drops) ? day.drops : []).filter((drop) => drop && byId.item.has(Number(drop.item_id)));
+    if (!drops.length) continue;
+    const itemIds = drops.map((drop) => Number(drop.item_id));
+    const rates = {};
+    drops.forEach((drop) => { rates[String(Number(drop.item_id))] = drop.rate_pct; });
+    for (const id of (dayMobs.get(day) || [])) {
+      const mob = byId.monster.get(id);
+      if (!mob) continue;
+      mob.drops = itemIds.slice();
+      mob.drop_rates = Object.assign({}, rates);
+      mob.zero_loot = false;
+      mob.drop_source = "native_weekly_cDropTable";
+      mob.drop_index = day.drop_index != null ? day.drop_index : null;
+      monsterCount++;
+      drops.forEach((drop) => {
+        const itemId = Number(drop.item_id);
+        if (!weeklySources.has(itemId)) weeklySources.set(itemId, []);
+        weeklySources.get(itemId).push({
+          id: mob.id, name: mob.name || mob.name_en || "", level: mob.level, grade: mob.grade, rate: drop.rate_pct,
+          source_type: "native_weekly_cDropTable",
+        });
+      });
+    }
+  }
+  for (const [itemId, sources] of weeklySources.entries()) {
+    const item = byId.item.get(itemId);
+    if (!item) continue;
+    if (!Array.isArray(item.drops_from)) item.drops_from = [];
+    const seen = new Set(item.drops_from.map((src) => (src && src.id != null ? String(src.id) : "")));
+    sources.forEach((src) => {
+      if (seen.has(String(src.id))) return;
+      item.drops_from.push(src);
+      seen.add(String(src.id));
+    });
+    item.total_sources = item.drops_from.length;
+  }
+  return { monsters: monsterCount, itemsAdded, days: days.length };
+}
+
+/* Native cDropTable-backed drop sources carry this provenance badge. */
+function isNativeDropSource(sourceType) {
+  return sourceType === "native_weekly_cDropTable" || sourceType === "native_rion_cDropTable";
+}
+
+/* Apply the Rion Dungeon native audit overlay.
+   - Replaces the Land of the Dead mislabel for map 5007 monsters with their K77
+     native maps: Rion Dungeon, Corridor / Cursed Corridor / Rion Dungeon Hollow.
+   - Replaces the stale old CSV drops for monsters 260065..260084 with the
+     native cDropTable pools for Drop_Index 151, 152 and 153.
+   - Adds/repairs native-only drop items and their reverse item -> monster links.
+   - Filters the wrong Rion IDs out of the legacy Land of the Dead metadata and
+     re-applies the native data to the Farm Finder rows. */
+function rionAuditMapList() {
+  return Object.values((RION_DUNGEON_AUDIT || {}).maps || {}).filter((m) => m && m.world_key);
+}
+
+function applyRionFarmFinderOverlay() {
+  const data = DB.farmFinder;
+  const maps = rionAuditMapList();
+  if (!data || !Array.isArray(data.rows) || !maps.length) return 0;
+  const dropItems = (RION_DUNGEON_AUDIT || {}).drop_items || {};
+  const byMob = new Map();
+  maps.forEach((mp) => {
+    (mp.monsters || []).forEach((mon) => {
+      const mid = Number(mon.monster_id);
+      if (mid) byMob.set(mid, { map: mp, mon });
+    });
+  });
+  let changed = 0;
+  data.rows.forEach((row) => {
+    const hit = byMob.get(Number(row.id));
+    if (!hit) return;
+    const mp = hit.map;
+    const mon = hit.mon;
+    const appMap = GEM_MAP_BY_WK.get(mp.world_key);
+    row.maps = [{
+      world_key: mp.world_key,
+      map_name: mp.name_en || mp.world_key,
+      app_map_id: appMap ? appMap.id : null,
+      spawn_points: Number(mon.spawn_point_count) || 0,
+      divisions: Array.isArray(mon.divisions) ? mon.divisions.slice() : [],
+    }];
+    row.map_note = "";
+    const drops = (mp.drops || []).map((drop) => {
+      const meta = dropItems[String(drop.item_id)] || {};
+      return {
+        id: Number(drop.item_id),
+        name: meta.name_en || drop.name_en || `Item ${drop.item_id}`,
+        rarity: meta.rarity || drop.rarity || "Normal",
+        rate: drop.rate_pct,
+      };
+    });
+    row.drops = drops;
+    row.drop_count = drops.length;
+    changed++;
+  });
+  data._rionAuditApplied = true;
+  return changed;
+}
+
+function scrubRionLegacyWorldMeta(worldKey, rionMobIds) {
+  if (!worldKey) return;
+  const meta = MAP_META[worldKey];
+  if (!meta) return;
+  const strip = (list) => (Array.isArray(list) ? list : []).map(Number).filter((id) => !rionMobIds.has(id));
+  ["monster_ids", "verified_monster_ids", "patch_inferred_monster_ids",
+    "high_confidence_patch_monster_ids", "medium_low_patch_monster_ids",
+    "patch_monster_ids", "base_monster_ids", "exact_verified_monster_ids"].forEach((key) => {
+    if (Array.isArray(meta[key])) meta[key] = strip(meta[key]);
+  });
+  if (Array.isArray(meta.patch_zones)) {
+    meta.patch_zones = meta.patch_zones.map((zone) => Object.assign({}, zone, {
+      monster_ids: strip(zone.monster_ids),
+      spawn_list_indices: [],
+      party_indices: [],
+    })).filter((zone) => (zone.monster_ids || []).length > 0);
+  }
+  if (Array.isArray(meta.patch_map_indices)) {
+    meta.patch_map_indices = meta.patch_map_indices.filter((entry) => {
+      const ids = (entry && entry.monster_ids ? entry.monster_ids : []).map(Number);
+      return !(Number(entry && entry.map_index) === 5007 || (ids.length && ids.every((id) => rionMobIds.has(id))));
+    });
+  }
+  if (String(meta.spawn_list_table || "").includes("5007")) meta.spawn_list_table = "";
+  meta.monster_count = (meta.monster_ids || []).length;
+  meta.patch_record_count = 0;
+  meta.patch_unique_monsters = 0;
+  const native = NATIVE_MAP_SPAWNS[worldKey] || null;
+  if (native && Array.isArray(native.monsters)) {
+    const nativeIds = native.monsters.map((nm) => Number(nm.monster_id)).filter((id) => Number.isFinite(id));
+    meta.monster_ids = nativeIds;
+    meta.monster_count = nativeIds.length;
+    meta.verified_monster_ids = [];
+    meta.patch_inferred_monster_ids = [];
+    meta.patch_zones = [];
+    meta.patch_map_indices = [];
+    meta.patch_monster_ids = [];
+    meta.merge_status = "native_roster";
+    meta.source = "Native K77 map roster";
+    WORLD_MONSTER_IDS[worldKey] = new Set(nativeIds);
+  } else {
+    WORLD_MONSTER_IDS[worldKey] = new Set((meta.monster_ids || []).map(Number));
+  }
+}
+
+function applyRionDungeonAudit() {
+  const audit = RION_DUNGEON_AUDIT || {};
+  const maps = rionAuditMapList();
+  if (!maps.length) return { maps: 0, monsters: 0, itemsAdded: 0 };
+  const SOURCE_TYPE = "native_rion_cDropTable";
+  const dropItems = audit.drop_items || {};
+  let itemsAdded = 0;
+
+  // Register the native Rion maps in DB.maps / NATIVE_MAP_SPAWNS so map pages,
+  // search, clickable location rows and the Farm Finder all share one source.
+  const rionMobIds = new Set();
+  for (const map of maps) {
+    const id = Number(map.map_index);
+    const areaName = map.area_name_en || "Dungeon";
+    const mapId = `map::${map.world_key}`;
+    let appMap = GEM_MAP_BY_WK.get(map.world_key) || byId.map.get(mapId) || null;
+    if (!appMap) {
+      appMap = {
+        id: mapId, name_en: map.name_en || map.world_key, name: map.name_en || map.world_key,
+        name_ko: "", area_en: areaName, area: areaName, region: areaName,
+        floor: null, description_en: null, image: null, map_image: null,
+        world_key: map.world_key, map_string_key: map.title_key || "",
+        monsters: [], verified_monsters: [], monster_count: (map.monsters || []).length,
+        has_spawn_records: true, no_spawn_data: false,
+      };
+      DB.maps.push(appMap);
+      byId.map.set(mapId, appMap);
+      GEM_MAP_BY_WK.set(map.world_key, appMap);
+    }
+    const nativeMonsters = (map.monsters || []).map((mon) => ({
+      monster_id: Number(mon.monster_id),
+      name: mon.name || "",
+      level: mon.level,
+      grade: mon.grade || "Normal",
+      native_grade: mon.grade || "Normal",
+      spawn_point_count: Number(mon.spawn_point_count) || 0,
+      divisions: Array.isArray(mon.divisions) ? mon.divisions : [],
+      spawn_list_indices: Array.isArray(mon.spawn_list_indices) ? mon.spawn_list_indices : [],
+      spawn_list_row_count: Number(mon.spawn_list_row_count) || 0,
+      drop_count: Number(map.drop_count) || 0,
+      drop_status: "has_recorded_drops",
+      zero_loot: false,
+      native_drop_index: map.drop_index,
+      flags: [],
+      visible_region_count: 0,
+      land_check_available: false,
+      spawn_points: [],
+    }));
+    const divisions = new Set();
+    nativeMonsters.forEach((mon) => (mon.divisions || []).forEach((d) => divisions.add(Number(d))));
+    const extra = {
+      world_key: map.world_key,
+      map_index: id,
+      label: { display_name: map.name_en || "", variant: areaName },
+      monsters: nativeMonsters,
+      monster_count: nativeMonsters.length,
+      spawn_point_rows: Number(map.spawn_point_rows_native) || 0,
+      spawn_list_row_count: Number(map.spawn_list_row_count) || 0,
+      spawn_point_references: Number(map.spawn_point_references) || 0,
+      unused_spawn_points: 0,
+      division_count: divisions.size,
+      land_check_available: false,
+      visible_region_count: 0,
+      on_land_count: 0,
+      off_land_count: 0,
+      zone_art: { available: false },
+      regions: [],
+      notes: ["Native K77 roster overlay from the Rion Dungeon audit. No zone map image in local bundles, so spawn regions are listed as cards only."],
+      roster_source: map.roster_source || "K77 native map roster",
+      drop_index: map.drop_index,
+    };
+    NATIVE_MAP_SPAWNS[map.world_key] = extra;
+    NATIVE_EXTRA_MAPS[map.world_key] = extra;
+    MAP_META[map.world_key] = Object.assign({}, MAP_META[map.world_key] || {}, {
+      world_key: map.world_key,
+      map_name_en: map.name_en || "",
+      display_name: map.name_en || "",
+      area_name_en: areaName,
+      classification: "combat_zone",
+      map_index: id,
+      monster_ids: nativeMonsters.map((mon) => mon.monster_id),
+      monster_count: nativeMonsters.length,
+      verified_monster_ids: [],
+      patch_inferred_monster_ids: [],
+      patch_zones: [],
+      patch_map_indices: [],
+      is_weekly_dungeon: false,
+      hidden_test: false,
+      source: "K77 native map roster (Rion Dungeon audit)",
+    });
+    MAP_CLASSIFICATION[map.world_key] = MAP_META[map.world_key];
+    extra.monsters.forEach((mon) => { if (mon.monster_id) rionMobIds.add(mon.monster_id); });
+  }
+  for (const [idStr, meta] of Object.entries(dropItems)) {
+    const id = Number(idStr);
+    if (!Number.isFinite(id)) continue;
+    let item = byId.item.get(id);
+    if (!item) {
+      item = {
+        id, name_en: meta.name_en || `Item ${id}`, name_ko: "", type: meta.type || "Etc",
+        category: meta.category || "", rarity: meta.rarity || "Normal", stats: null,
+        main_ability: {}, minor_abilities: [], secondary_options: [], enchant: {},
+        set_index: null, set_key: null, set_bonuses: {}, set_note: "", refine: {}, exclusive: {},
+        skills: [], stat_provenance: {}, drops_from: [], source_type: SOURCE_TYPE,
+        source_verified: true, source_note: "Rion Dungeon native cDropTable drop pool (Drop_Index 151/152/153).",
+        total_sources: 0, is_codex_piece: (meta.category || "") === "Monster Piece",
+      };
+      item.name = item.name_en;
+      DB.items.push(item);
+      byId.item.set(id, item);
+      itemsAdded++;
+    } else if (meta.name_en && item.name_en !== meta.name_en) {
+      item.name_en = meta.name_en;
+      item.name = meta.name_en;
+    }
+  }
+
+  // Drop the wrong Land of the Dead inferred location from the legacy lookup.
+  const wrongWorldKeys = new Set();
+  for (const conflict of audit.legacy_conflicts || []) {
+    const wrongKey = conflict.legacy_world_key;
+    if (wrongKey) wrongWorldKeys.add(wrongKey);
+    const lookup = MONSTER_MAP_LOOKUP[Number(conflict.monster_id)];
+    if (lookup && wrongKey && Array.isArray(lookup.inferred_locations)) {
+      lookup.inferred_locations = lookup.inferred_locations.filter((loc) => !loc || loc.world_key !== wrongKey);
+    }
+  }
+  for (const wrongKey of wrongWorldKeys) scrubRionLegacyWorldMeta(wrongKey, rionMobIds);
+
+  // Remove old Rion monster links from every item before adding native ones.
+  for (const item of DB.items) {
+    if (!Array.isArray(item.drops_from) || !item.drops_from.length) continue;
+    const before = item.drops_from.length;
+    item.drops_from = item.drops_from.filter((src) => !(src && src.id != null && rionMobIds.has(Number(src.id))));
+    if (item.drops_from.length !== before) item.total_sources = item.drops_from.length;
+  }
+
+  const rionSources = new Map();
+  let monsterCount = 0;
+  for (const map of maps) {
+    const drops = (Array.isArray(map.drops) ? map.drops : []).filter((drop) => drop && byId.item.has(Number(drop.item_id)));
+    if (!drops.length) continue;
+    const itemIds = drops.map((drop) => Number(drop.item_id));
+    const rates = {};
+    drops.forEach((drop) => { rates[String(Number(drop.item_id))] = drop.rate_pct; });
+    for (const mon of map.monsters || []) {
+      const mid = Number(mon.monster_id);
+      let mob = byId.monster.get(mid) || byId.monster.get(String(mid));
+      if (!mob) continue;
+      mob.drops = itemIds.slice();
+      mob.drop_rates = Object.assign({}, rates);
+      mob.zero_loot = false;
+      mob.drop_source = SOURCE_TYPE;
+      mob.drop_index = map.drop_index != null ? map.drop_index : null;
+      mob.native_drop_index = map.drop_index != null ? map.drop_index : null;
+      mob.native_spawn_world_key = map.world_key;
+      const lookup = MONSTER_MAP_LOOKUP[mid];
+      if (lookup) lookup.drops = itemIds.slice();
+      monsterCount++;
+      drops.forEach((drop) => {
+        const itemId = Number(drop.item_id);
+        if (!rionSources.has(itemId)) rionSources.set(itemId, []);
+        rionSources.get(itemId).push({
+          id: mob.id, name: mob.name || mob.name_en || "", level: mob.level, grade: mob.grade, rate: drop.rate_pct,
+          source_type: SOURCE_TYPE,
+        });
+      });
+    }
+  }
+  for (const [itemId, sources] of rionSources.entries()) {
+    const item = byId.item.get(itemId);
+    if (!item) continue;
+    if (!Array.isArray(item.drops_from)) item.drops_from = [];
+    const seen = new Set(item.drops_from.map((src) => (src && src.id != null ? String(src.id) : "")));
+    sources.forEach((src) => {
+      if (seen.has(String(src.id))) return;
+      item.drops_from.push(src);
+      seen.add(String(src.id));
+    });
+    item.total_sources = item.drops_from.length;
+  }
+  applyRionFarmFinderOverlay();
+  if (typeof MONSTER_REGION_INFO !== "undefined" && MONSTER_REGION_INFO.clear) MONSTER_REGION_INFO.clear();
+  return { maps: maps.length, monsters: monsterCount, itemsAdded };
+}
+
+/* Data-notes block for a weekly hall's native drop check. */
+function weeklyDropAuditHtml(day) {
+  if (!day || !Array.isArray(day.drops) || !day.drops.length) return "";
+  const summary = day.drop_summary || {};
+  const native = NATIVE_MAP_SPAWNS[day.world_key] || null;
+  const mobCount = native && Array.isArray(native.monsters) ? native.monsters.length : 0;
+  const special = Array.isArray(summary.special_items) ? summary.special_items.filter(Boolean) : [];
+  const pieces = summary.monster_piece_items != null ? Number(summary.monster_piece_items) : 0;
+  const pieceNote = pieces > 0
+    ? `${pieces} Monster Piece (codex) item${pieces === 1 ? "" : "s"} are in the shared hall pool.`
+    : "No Monster Piece (codex) items are in this hall's drop table.";
+  const rows = summary.rows != null ? summary.rows : day.drops.length;
+  return `<div class="map-weekly-drop-audit">
+      <div class="k50-section-title">Weekly dungeon drop check</div>
+      <div class="k50-section-sub">cMonsterBasicTable Drop_Index ${esc(day.drop_index)} → cDropTable · ${esc(rows)} rows · ${esc(day.drops.length)} items · ${esc(mobCount)} monsters on this map</div>
+      <div class="map-weekly-drop-audit-body">Drops: ${esc(special.join(", "))}${special.length ? " · " : ""}${esc(pieceNote)} No equipment drops and no Magic Mineral Ore. The old CSV drop rows for these monsters are replaced by the native cDropTable pool.</div>
+    </div>`;
+}
+
+function weeklyOpenHourUtc() {
+  const hourRaw = WEEKLY_DUNGEONS.open_hour_utc;
+  if (hourRaw != null && Number.isFinite(Number(hourRaw))) return Number(hourRaw);
+  const summaryHour = WEEKLY_DUNGEONS.summary ? Number(WEEKLY_DUNGEONS.summary.open_hour_utc) : NaN;
+  return Number.isFinite(summaryHour) ? summaryHour : 4;
+}
+
+/* Game day for the weekly dungeon. The game day changes at open_hour_utc
+   (04:00 UTC in the native descriptions), so subtract those hours from UTC
+   time and take the weekday. */
+function weeklyDungeonClock(now) {
+  const date = now instanceof Date ? now : new Date();
+  const hour = weeklyOpenHourUtc();
+  const shifted = new Date(date.getTime() - hour * 3600000);
+  const dayIndex = (shifted.getUTCDay() + 6) % 7;
+  const days = Array.isArray(WEEKLY_DUNGEONS.days) ? WEEKLY_DUNGEONS.days : [];
+  const today = days.find((d) => d && Number(d.day_index) === dayIndex + 1) || null;
+  const next = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), hour, 0, 0, 0));
+  if (next.getTime() <= date.getTime()) next.setUTCDate(next.getUTCDate() + 1);
+  return {
+    dayIndex,
+    dayKey: WEEKLY_DAY_KEYS[dayIndex],
+    dayName: (today && today.day_name) || WEEKLY_DAY_NAMES[dayIndex],
+    today,
+    msUntilChange: next.getTime() - date.getTime(),
+    resetAt: next.getTime(),
+  };
+}
+
+function weeklyDurationText(ms) {
+  const totalMin = Math.max(0, Math.floor(ms / 60000));
+  const d = Math.floor(totalMin / 1440);
+  const h = Math.floor((totalMin % 1440) / 60);
+  const m = totalMin % 60;
+  if (d > 0) return `${d}d ${h}h`;
+  if (h > 0) return `${h}h ${m}m`;
+  return `${m}m`;
+}
+
+function weeklyHeroChipHtml(hero) {
+  if (!hero || !hero.id || !hero.name) return "";
+  const known = (DB.characters || []).find((c) => c && (String(c.id) === String(hero.id) || String(c.code) === String(hero.id)));
+  const icon = known && known.icon
+    ? `<img src="${esc(known.icon)}" alt="" loading="lazy" onerror="this.style.display='none'">`
+    : "";
+  return `<button type="button" class="map-weekly-hero" data-act="character" data-id="${esc(hero.id)}" title="Open ${esc(hero.name)} hero details">${icon}<span>${esc(hero.name)}</span></button>`;
+}
+
+/* Reset time in the viewer's local time plus the native 04:00 UTC time.
+   In winter (EST, UTC-5) 04:00 UTC is 11:00 PM EST; in summer (EDT) it is 12:00 AM EDT. */
+function weeklyResetTimeText(clock) {
+  const hour = weeklyOpenHourUtc();
+  const utc = `${String(hour).padStart(2, "0")}:00 UTC`;
+  const at = new Date(clock && clock.resetAt != null ? clock.resetAt : Date.now());
+  let local = "";
+  try {
+    if (typeof Intl !== "undefined" && Intl.DateTimeFormat) {
+      local = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit", timeZoneName: "short" }).format(at);
+    }
+  } catch (e) { local = ""; }
+  local = String(local || "").replace(/\s+/g, " ").trim();
+  return local && local !== utc ? `${local} (${utc})` : utc;
+}
+
+function weeklyDungeonHtml(worldKey, now) {
+  const days = Array.isArray(WEEKLY_DUNGEONS.days) ? WEEKLY_DUNGEONS.days : [];
+  const current = weeklyDungeonForWorld(worldKey);
+  if (!days.length || !current) return "";
+  const clock = weeklyDungeonClock(now);
+  const resetText = weeklyResetTimeText(clock);
+  const nextDayIndex = (clock.dayIndex + 1) % 7;
+  const nextDay = days.find((d) => d && Number(d.day_index) === nextDayIndex + 1) || null;
+  const nextDayName = nextDay ? nextDay.day_name : WEEKLY_DAY_NAMES[nextDayIndex];
+  const summary = WEEKLY_DUNGEONS.summary || {};
+  const ruleBits = [];
+  if (summary.family_level != null) ruleBits.push(`Family Lv ${Number(summary.family_level).toLocaleString("en-US")}`);
+  if (summary.encourage_power != null) ruleBits.push(`Recommended Battle Power ${Number(summary.encourage_power).toLocaleString("en-US")}`);
+  if (summary.free_minutes_per_week != null) ruleBits.push(`${Number(summary.free_minutes_per_week).toLocaleString("en-US")} min free each week`);
+  if (summary.max_reserve_hours != null) ruleBits.push(`up to ${summary.max_reserve_hours} h reserve`);
+  let todayHtml = "";
+  if (clock.today) {
+    const todayDest = GEM_MAP_BY_WK.get(clock.today.world_key);
+    const label = `${clock.today.dungeon_label} · ${clock.today.hall_name}`;
+    todayHtml = todayDest
+      ? `<button type="button" class="map-weekly-open map-weekly-open--today" data-act="map-exit" data-id="${esc(todayDest.id)}" title="Open the ${esc(clock.today.hall_name)} map">${esc(label)} <span aria-hidden="true">→</span></button>`
+      : `<span class="map-weekly-now-hall">${esc(label)}</span>`;
+  }
+  // Only the selected map's hall is shown here. Its weekday, open day, drop pool
+  // and allowed heroes stay in one card. The today banner still links to the
+  // current Hero Trials hall so the daily shortcut stays on every weekly map.
+  const isToday = clock.dayIndex + 1 === Number(current.day_index);
+  const badges = [
+    isToday ? '<span class="badge map-weekly-badge map-weekly-badge--today">Today · open now</span>' : "",
+    '<span class="badge map-weekly-badge map-weekly-badge--current">This map</span>',
+  ].join("");
+  const heroes = (Array.isArray(current.heroes) ? current.heroes : []).map(weeklyHeroChipHtml).join("");
+  const heroCount = Array.isArray(current.heroes) ? current.heroes.length : 0;
+  const dropText = weeklyDropPoolText(current);
+  const dayCard = `<li class="map-weekly-day${isToday ? " is-today" : ""} is-current" data-weekly-day="${esc(current.day_key || "")}">
+      <div class="map-weekly-day-head">
+        <div class="map-weekly-day-title"><span class="map-weekly-day-name">${esc(current.day_name || "")}</span>${badges}</div>
+        <span class="map-weekly-hall">${esc(current.hall_name || "")}</span>
+      </div>
+      <div class="map-weekly-day-sub">${esc(current.dungeon_label || "")} · ${esc(current.map_name || "")} · Open only on ${esc(current.day_name || "")}</div>
+      <p class="map-weekly-day-desc">${esc(current.description || "")}</p>
+      ${dropText ? `<div class="map-weekly-day-drops"><span>Drop pool:</span> ${esc(dropText)}</div>` : ""}
+      <div class="map-weekly-heroes"><span class="map-weekly-heroes-label">Allowed heroes (${heroCount})</span>${heroes}</div>
+    </li>`;
+  return `<details class="k50-collapsible-section map-weekly-section" id="map-weekly-section" data-weekly-clock-day="${esc(clock.dayKey)}" open>
+      <summary class="k50-section-head">
+        <span class="k50-section-title">Hero Trials weekly dungeon · ${esc(current.day_name || "")}</span>
+        <span class="k50-section-sub">Open only on ${esc(current.day_name || "")} · day changes at ${esc(resetText)}</span>
+      </summary>
+      <div class="map-weekly-body">
+        <div class="map-weekly-now" role="status">
+          <span class="map-weekly-now-label">Today in game</span>
+          <strong class="map-weekly-now-day">${esc(clock.dayName)}</strong>
+          ${todayHtml}
+          <span class="map-weekly-now-when" data-weekly-next-day="${esc(nextDayName)}" data-weekly-next-at="${esc(resetText)}" data-until="${clock.resetAt}">Game day changes to ${esc(nextDayName)} at ${esc(resetText)} · in ${weeklyDurationText(clock.msUntilChange)}</span>
+        </div>
+        ${ruleBits.length ? `<div class="map-weekly-rules">${ruleBits.map((b) => `<span class="map-weekly-rule">${esc(b)}</span>`).join("")}</div>` : ""}
+        <ol class="map-weekly-days">${dayCard}</ol>
+        <div class="map-weekly-source">Open days, requirements and heroes come from cMapLimitTable, cMapLimitKeyTable and cCharLimitTable. Drop pools come from cDropTable for each hall's drop index (= map index); the old CSV equipment and Magic Mineral Ore rows are not in the current table. This panel shows only this map's hall, open day and allowed heroes. Use the today link above to open today's hall.</div>
+      </div>
+    </details>`;
+}
+
+/* Refresh the weekly dungeon banner, day highlight and Maps card badges when
+   the UTC game day changes (04:00 UTC) or the countdown ticks down. */
+function refreshWeeklyTodayDom(clock) {
+  if (typeof document.querySelectorAll !== "function") return;
+  const badges = Array.from(document.querySelectorAll(".map-weekly-day-badge[data-weekly-day]"));
+  badges.forEach((badge) => {
+    const isToday = badge.getAttribute("data-weekly-day") === clock.dayKey;
+    const name = badge.getAttribute("data-weekly-day-name") || "";
+    if (badge.classList && typeof badge.classList.toggle === "function") badge.classList.toggle("is-today", isToday);
+    badge.textContent = name + (isToday ? " · Today" : "");
+    if (badge.setAttribute) badge.setAttribute("title", isToday ? "Today's weekly dungeon" : `Weekly dungeon open on ${name}`);
+  });
+  const cards = Array.from(document.querySelectorAll(".map-card[data-weekly-card]"));
+  cards.forEach((card) => {
+    const isToday = card.getAttribute("data-weekly-card") === clock.dayKey;
+    if (card.classList && typeof card.classList.toggle === "function") card.classList.toggle("map-weekly-today", isToday);
+  });
+}
+
+function weeklyTick() {
+  const clock = weeklyDungeonClock();
+  const sec = document.getElementById("map-weekly-section");
+  if (sec && sec.getAttribute("data-weekly-clock-day") !== clock.dayKey) {
+    const panel = document.getElementById("modal-panel");
+    const map = currentMapId ? byId.map.get(currentMapId) : null;
+    const html = map ? weeklyDungeonHtml(map.world_key, new Date()) : "";
+    if (html) {
+      const top = panel && typeof panel.scrollTop === "number" ? panel.scrollTop : 0;
+      sec.outerHTML = html;
+      if (panel && typeof panel.scrollTop === "number") panel.scrollTop = top;
+    }
+  }
+  const countdowns = typeof document.querySelectorAll === "function"
+    ? Array.from(document.querySelectorAll(".map-weekly-now-when[data-until]"))
+    : [];
+  countdowns.forEach((el) => {
+    const until = Number(el.getAttribute("data-until"));
+    if (!Number.isFinite(until)) return;
+    const nextDay = el.getAttribute("data-weekly-next-day") || "";
+    const nextAt = el.getAttribute("data-weekly-next-at") || "";
+    el.textContent = `Game day changes to ${nextDay} at ${nextAt} · in ${weeklyDurationText(until - Date.now())}`;
+  });
+  if (clock.dayKey !== weeklyShownDayKey) {
+    weeklyShownDayKey = clock.dayKey;
+    refreshWeeklyTodayDom(clock);
+  }
+}
+
+function startWeeklyClock() {
+  if (typeof setInterval !== "function") return;
+  weeklyShownDayKey = weeklyDungeonClock().dayKey;
+  if (weeklyClockTimer) clearInterval(weeklyClockTimer);
+  weeklyClockTimer = setInterval(weeklyTick, 30000);
+  weeklyTick();
+}
+
+function openMapExit(id) {
+  const dest = byId.map.get(id);
+  if (!dest) return;
+  openMap(id, "exit");
+}
+
+function mapGoBack() {
+  while (mapTrail.length) {
+    const prev = mapTrail.pop();
+    if (byId.map.get(prev)) { openMap(prev, "back"); return; }
+  }
+}
+
+function openMap(id, nav) {
   const map = byId.map.get(id); if (!map) return;
+  if (nav === "exit") {
+    if (currentMapId && currentMapId !== id) mapTrail.push(currentMapId);
+  } else if (nav !== "back") {
+    mapTrail = [];
+  }
+  currentMapId = id;
   const s = mapStats(map);
   const worldKey = s.worldKey;
+  const weeklyDay = s.weekly ? weeklyDungeonForWorld(worldKey) : null;
   const k68 = K68_BY_WORLD_KEY[worldKey] || null;
   const native = NATIVE_MAP_SPAWNS[worldKey] || null;
   const spawnPoints = (k68 && k68.spawns) || [];
   const name = mapDisplayName(map);
-  const region = map.region || map.area || map.area_en || "";
-  const floor = map.floor ? ` · ${esc(map.floor)}` : "";
+  const pvpBadge = mapPvpTagBadge(map);
+  const region = weeklyDay ? "Hero Trials" : (map.region || map.area || map.area_en || "");
+  const subRegion = weeklyDay && weeklyDay.hall_name ? `${region} · ${weeklyDay.hall_name}` : region;
+  const floor = !weeklyDay && map.floor ? ` · ${esc(map.floor)}` : "";
   const artSrc = mapArtSrc(map);
   const overlay = buildNativeSpawnOverlay(worldKey);
+  const locMarkers = artSrc && ZONE_ART[s.worldKey]
+    ? mapMarkerOverlayHtml(worldKey)
+    : { html: "", count: 0, exitCount: 0, waypointCount: 0, movedCount: 0 };
   const previewArt = artSrc
-    ? `<div class="map-artbox map-artbox--detail${ZONE_ART[s.worldKey] ? " map-artbox--zone" : ""}"><img class="map-artimg" src="${artSrc}" alt="${esc(name)}" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<span class=&quot;map-art-placeholder&quot;>Map preview unavailable</span>')"><div class="map-spawn-overlay" id="map-spawn-overlay" data-world-key="${esc(worldKey)}">${overlay.html}</div></div>`
+    ? `<div class="map-artbox map-artbox--detail${ZONE_ART[s.worldKey] ? " map-artbox--zone" : ""}"><img class="map-artimg" src="${artSrc}" alt="${esc(name)}" onerror="mapArtError(this)"><div class="map-spawn-overlay" id="map-spawn-overlay" data-world-key="${esc(worldKey)}">${overlay.html}${locMarkers.html}</div></div>`
     : `<div class="map-artbox map-artbox--detail map-artbox--empty"><span class="map-art-placeholder">Map preview unavailable${native ? " · no zone map image in local bundles" : (map.image ? ` · art: ${esc(map.image)}` : "")}</span><div class="map-spawn-overlay" id="map-spawn-overlay" data-world-key="${esc(worldKey)}">${overlay.html}</div></div>`;
   let markerNote;
   if (native) {
@@ -4256,11 +6161,15 @@ function openMap(id) {
   } else {
     markerNote = '<div class="map-spawn-note">No native K77 spawn table row is linked to this map, so no spawn regions are drawn.</div>';
   }
+  const waypointCardHtml = locMarkers.waypointCount
+    ? '<div class="map-waypoint-card" id="map-waypoint-card" role="status" aria-live="polite" hidden></div>'
+    : "";
   const previewPanel = `<aside class="map-preview-panel">
     <div class="map-stage">${previewArt}</div>
+    ${mapMarkerLegendHtml(locMarkers)}
+    ${waypointCardHtml}
     <div class="map-marker-head"><span class="k50-section-title">Spawn regions</span><span id="map-highlight-status">All monsters</span></div>
     <div class="map-spawn-legend"><span class="legend-swatch legend-swatch--normal"></span> Spawn region <span class="legend-swatch legend-swatch--highlight"></span> Highlighted <button type="button" id="map-clear-highlight" class="btn sm map-clear-highlight" data-act="clear-map-highlight" hidden>Clear highlight</button></div>
-    ${markerNote}
   </aside>`;
 
   // ---- Build data (read-only, no mutation of source files) ----
@@ -4274,7 +6183,8 @@ function openMap(id) {
   const zeroLootCount = roster.filter((e) => e.zeroLoot).length;
 
   // ---- Monster cards: native spawn regions highlight + expandable drop details ----
-  const monsterCards = roster.map((entry) => {
+  // Only the first MAP_LIST_PREVIEW cards show by default; "Show all" reveals the rest.
+  const monsterCards = roster.map((entry, index) => {
     const m = entry.monster;
     const nm = entry.native || null;
     const drops = m.drops || [];
@@ -4293,13 +6203,14 @@ function openMap(id) {
           : `<span class="badge">${drops.length} drop${drops.length === 1 ? "" : "s"}</span>`));
     // Inline expandable drop details (collapsed by default)
     let dropDetails = "";
+    const detailIdHtml = `<div class="k50-detail-id">Monster ID ${m.id}</div>`;
     if (hasLoot) {
       const dropRows = drops.map((itemId) => {
         const it = byId.item.get(itemId);
         if (!it) return "";
         const rv = (m.drop_rates || {})[String(itemId)];
-        const prov = dropRateProvenance(rv);
-        const provCls = prov.label === PROVENANCE_LABEL.CSV_RECORDED ? "prov-csv" : "prov-unresolved";
+        const prov = dropRateProvenance(rv, isNativeDropSource(m.drop_source));
+        const provCls = provenanceBadgeClass(prov.label);
         const p = rv != null ? fmtPct(rv) : null;
         return `<div class="k50-drop-row" data-act="item" data-id="${itemId}" style="cursor:pointer">
           <div class="k50-drop-thumb">${iconInner("item", itemId, false)}</div>
@@ -4314,12 +6225,14 @@ function openMap(id) {
       dropDetails = `
         <div class="k50-monster-detail-panel" id="k50-monster-detail-${m.id}" hidden>
           <div class="k50-section-title">Drops (${drops.length})</div>
+          ${detailIdHtml}
           <div class="k50-drop-list">${dropRows}</div>
         </div>`;
     } else if (isUnidentified) {
       dropDetails = `
         <div class="k50-monster-detail-panel" id="k50-monster-detail-${m.id}" hidden>
           <div class="k50-section-title">Drops</div>
+          ${detailIdHtml}
           <div class="k50-map-empty">This native spawn row has no monster identity or drop table entry in local data; drops cannot be resolved.</div>
         </div>`;
     } else if (zeroLoot) {
@@ -4341,12 +6254,14 @@ function openMap(id) {
       dropDetails = `
         <div class="k50-monster-detail-panel" id="k50-monster-detail-${m.id}" hidden>
           <div class="k50-section-title">Drops</div>
+          ${detailIdHtml}
           <div class="k50-map-empty">${emptyText}</div>
         </div>`;
     } else {
       dropDetails = `
         <div class="k50-monster-detail-panel" id="k50-monster-detail-${m.id}" hidden>
           <div class="k50-section-title">Drops</div>
+          ${detailIdHtml}
           <div class="k50-map-empty">Loot data not yet available — not confirmed empty.</div>
         </div>`;
     }
@@ -4363,38 +6278,43 @@ function openMap(id) {
       if (!hasNativeArt) {
         actionHtml = `<span class="map-no-spawn-note">No zone map image — region highlight unavailable (${spawnCount} native ${ptWord})</span>`;
       } else if (visibleRegions > 0) {
-        const offNote = nm.off_land_points > 0 ? `<span class="map-off-land-note">${nm.off_land_points} of ${spawnCount} ${ptWord} outside map art</span>` : "";
-        actionHtml = `<button type="button" class="btn sm map-highlight-btn" data-act="highlight-map-monster" data-id="${m.id}">◎ Highlight spawn region${visibleRegions === 1 ? "" : "s"} (${visibleRegions})</button>${offNote}`;
+        const offNote = nm.off_land_points > 0 ? `<span class="map-off-land-note">${nm.off_land_points} of ${spawnCount} spawn ${ptWord} outside map art</span>` : "";
+        const regionTitle = `Highlight ${visibleRegions} map region${visibleRegions === 1 ? "" : "s"} drawn from ${spawnCount} native ${ptWord}`;
+        actionHtml = `<button type="button" class="btn sm map-highlight-btn" data-act="highlight-map-monster" data-id="${m.id}" title="${regionTitle}">◎ Highlight on map (${visibleRegions} region${visibleRegions === 1 ? "" : "s"})</button>${offNote}`;
       } else {
         actionHtml = `<span class="map-no-spawn-note">Native spawn ${ptWord} project outside visible map art — no region on map</span>`;
       }
     } else if (spawnCount) {
-      actionHtml = `<button type="button" class="btn sm map-highlight-btn" data-act="highlight-map-monster" data-id="${m.id}">◎ Highlight spawn regions (${spawnCount})</button>`;
+      actionHtml = `<button type="button" class="btn sm map-highlight-btn" data-act="highlight-map-monster" data-id="${m.id}">◎ Highlight on map (${spawnCount})</button>`;
     } else {
       actionHtml = '<span class="map-no-spawn-note">No spawn points</span>';
     }
-    const auditNote = nm && (nm.notes || []).length ? `<div class="map-monster-audit-note">${nm.notes.map(esc).join("<br>")}</div>` : "";
-    return `<div class="k50-monster-card map-roster-card g-${monsterGradeKey(m.grade)}" data-monster-id="${m.id}">
+    const shortNote = nm && nm.short_note ? `<div class="map-monster-audit-note">${esc(nm.short_note)}</div>` : "";
+    const extraCls = index >= MAP_LIST_PREVIEW ? " map-list-extra" : "";
+    const extraHidden = index >= MAP_LIST_PREVIEW ? " hidden" : "";
+    return `<div class="k50-monster-card map-roster-card g-${monsterGradeKey(m.grade)}${extraCls}" data-monster-id="${m.id}"${extraHidden}>
       <button type="button" class="k50-monster-toggle" data-act="toggle-k50-monster" data-id="${m.id}" aria-expanded="false" aria-controls="k50-monster-detail-${m.id}" style="width:100%;border:none;background:inherit;padding:0;text-align:left;cursor:pointer;display:flex;align-items:center;gap:8px">
         <div class="k50-monster-thumb">${iconInner("monster", m.id, false)}</div>
         <div class="k50-monster-info" style="flex:1;min-width:0">
           <div class="k50-monster-name">${esc(m.name)}</div>
-          <div class="k50-monster-meta"><span>Lv ${esc(m.level ?? "—")}</span>${monsterGradeTagHtml(m.grade)}<span>ID ${m.id}</span></div>
+          <div class="k50-monster-meta"><span>Lv ${esc(m.level ?? "—")}</span>${monsterGradeTagHtml(m.grade)}</div>
           <div class="map-roster-badges">${evidenceBadgeHtml(entry.evidence)}${spawnCount ? `<span class="badge map-spawn-count">${spawnCount} spawn point${spawnCount === 1 ? "" : "s"}</span>` : ""}${nativeBadges}${rateBadge}${isUnreleasedMonster(m) ? '<span class="badge unreleased" style="font-size:10px">Future Update</span>' : ""}</div>
         </div>
         <span class="k50-disclosure" aria-hidden="true">▸</span>
       </button>
       <div class="map-roster-actions">${actionHtml}</div>
-      ${auditNote}
+      ${shortNote}
       ${dropDetails}
     </div>`;
   }).join("");
 
   // ---- Item tiles: compact, each expandable to show inline drop sources ----
-  const itemTiles = itemGrid.map((entry) => {
+  const itemTiles = itemGrid.map((entry, index) => {
     const it = entry.item;
     const rateSummary = k50ItemRateSummary(entry.sources);
     const sourceCount = rateSummary.sourceCount;
+    const isExtra = index >= MAP_LIST_PREVIEW;
+    const itemSearch = [it.name, it.type, mapItemMetaText(it), mapItemTypeLabel(it.type), it.category, it.rarity, it.id].filter(Boolean).join(" ").toLowerCase();
     // Inline expandable drop sources (collapsed by default)
     const sourceRows = entry.sources.map((src) => {
       const m = src.monster;
@@ -4405,29 +6325,48 @@ function openMap(id) {
           <div class="k50-drop-name">${esc(m.name)}</div>
           <div class="k50-drop-meta"><span>Lv ${esc(m.level)}</span>${monsterGradeTagHtml(m.grade)}<span>ID ${m.id}</span></div>
         </div>
-        <span class="badge ${src.provenance === PROVENANCE_LABEL.CSV_RECORDED ? "prov-csv" : "prov-unresolved"}" title="${src.provenance}">${src.display}</span>
+        <span class="badge ${provenanceBadgeClass(src.provenance)}" title="${src.provenance}">${src.display}</span>
       </div>`;
     }).join("");
-    return `<div class="k50-item-tile">
+    return `<div class="k50-item-tile${isExtra ? " map-list-extra" : ""}" data-item-index="${index}" data-item-type="${esc(it.type || "Other")}" data-item-search="${esc(itemSearch)}"${isExtra ? " hidden" : ""}>
       <button type="button" class="k50-item-toggle" data-act="toggle-k50-item" data-id="${it.id}" aria-expanded="false" aria-controls="k50-item-detail-${it.id}" style="width:100%;border:none;background:inherit;padding:0;text-align:left;cursor:pointer;display:flex;align-items:center;gap:8px">
         <div class="k50-item-thumb">${iconInner("item", it.id, false)}</div>
         <div class="k50-item-info" style="flex:1;min-width:0">
           <div class="k50-item-name">${esc(it.name)}</div>
-          <div class="k50-item-meta">${esc(it.type)} · ${esc(it.category)} · ID ${it.id}</div>
+          <div class="k50-item-meta">${esc(mapItemMetaText(it))}</div>
           <div class="k50-item-badges">
             <span class="badge rarity ${esc(it.rarity)}">${esc(it.rarity)}</span>
             <span class="badge">${sourceCount} source${sourceCount === 1 ? "" : "s"}</span>
-            <span class="badge ${rateSummary.available ? "prov-csv" : "prov-unresolved"}" title="${esc(rateSummary.title)}">${esc(rateSummary.text)}</span>
+            <span class="badge ${rateSummary.cls}" title="${esc(rateSummary.title)}">${esc(rateSummary.text)}</span>
           </div>
         </div>
         <span class="k50-disclosure" aria-hidden="true">▸</span>
       </button>
       <div class="k50-item-detail-panel" id="k50-item-detail-${it.id}" hidden>
         <div class="k50-section-title">Drop sources (${sourceCount})</div>
+        <div class="k50-detail-id">Item ID ${it.id}</div>
         <div class="k50-drop-list">${sourceRows}</div>
       </div>
     </div>`;
   }).join("");
+
+  // ---- Item search and type chips (shown when the map has more items than the preview) ----
+  const itemTypeCounts = new Map();
+  itemGrid.forEach((entry) => {
+    const type = (entry.item && entry.item.type) || "Other";
+    itemTypeCounts.set(type, (itemTypeCounts.get(type) || 0) + 1);
+  });
+  const itemTypes = [...itemTypeCounts.entries()].sort((a, b) => mapItemTypeRank(a[0]) - mapItemTypeRank(b[0]) || b[1] - a[1] || a[0].localeCompare(b[0]));
+  const itemToolsHtml = itemGrid.length > MAP_LIST_PREVIEW
+    ? `<div class="map-item-tools">
+        <input type="search" id="map-item-search" class="input map-item-search" data-act="map-item-search" placeholder="Search items on this map" aria-label="Search items on this map" aria-controls="map-item-grid" autocomplete="off" enterkeyhint="search" />
+        <div class="map-item-chips" id="map-item-chips" role="group" aria-label="Item types">
+          <button type="button" class="map-chip is-active" data-act="map-item-type" data-type="all" aria-controls="map-item-grid" aria-pressed="true">All (${itemGrid.length})</button>
+          ${itemTypes.map(([type, count]) => `<button type="button" class="map-chip" data-act="map-item-type" data-type="${esc(type)}" aria-controls="map-item-grid" aria-pressed="false">${esc(mapItemTypeLabel(type))} (${count})</button>`).join("")}
+        </div>
+        <div class="map-item-result" id="map-item-result" role="status" aria-live="polite" aria-atomic="true"></div>
+      </div>`
+    : "";
 
   // ---- Data coverage (summary counts live in the map summary panel) ----
   const coverageHtml = native
@@ -4460,10 +6399,13 @@ function openMap(id) {
     const rows = native.monsters.map((nm) => {
       const idxs = nm.spawn_list_indices || [];
       const sl = `${nm.spawn_list_row_count} row${nm.spawn_list_row_count === 1 ? "" : "s"}${idxs.length ? ` · #${idxs.slice(0, 6).join(", #")}${idxs.length > 6 ? "…" : ""}` : ""}`;
-      const dropCell = nm.drop_count > 0
-        ? `${nm.drop_count} drop${nm.drop_count === 1 ? "" : "s"}`
-        : (nm.drop_status === "unidentified_no_monster_definition" ? "unidentified" : "no recorded drops");
       const m = byId.monster.get(Number(nm.monster_id)) || byId.monster.get(String(nm.monster_id)) || null;
+      const liveDropCount = m && Array.isArray(m.drops) ? m.drops.length : null;
+      const dropCell = weeklyDay && liveDropCount != null
+        ? `${liveDropCount} native drop${liveDropCount === 1 ? "" : "s"}`
+        : (nm.drop_count > 0
+          ? `${nm.drop_count} drop${nm.drop_count === 1 ? "" : "s"}`
+          : (nm.drop_status === "unidentified_no_monster_definition" ? "unidentified" : "no recorded drops"));
       const datasetGrade = (m && m.grade) || nm.grade || "";
       const nativeGrade = nm.native_grade || "";
       // The K77 audit snapshot can carry a pre-fix "native_grade_differs" flag;
@@ -4472,9 +6414,14 @@ function openMap(id) {
       if (datasetGrade && nativeGrade && monsterGradeLabel(datasetGrade) !== monsterGradeLabel(nativeGrade)) {
         flags.push("native_grade_differs");
       }
-      const noteCell = (nm.notes && nm.notes.length)
-        ? nm.notes.map(esc).join("<br>")
-        : (flags.map((f) => esc(flagLabel[f] || f)).join(", ") || "—");
+      const weeklyPieces = weeklyDay && weeklyDay.drop_summary ? Number(weeklyDay.drop_summary.monster_piece_items) || 0 : 0;
+      const noteCell = weeklyDay
+        ? esc(weeklyPieces > 0
+          ? `Native cDropTable ${weeklyDay.drop_index}: ${weeklyPieces} Monster Pieces in the shared hall pool.`
+          : `Native cDropTable ${weeklyDay.drop_index}: no Monster Pieces; Vis, Crystal and Hero Piece RandomBox only.`)
+        : ((nm.notes && nm.notes.length)
+          ? nm.notes.map(esc).join("<br>")
+          : (flags.map((f) => esc(flagLabel[f] || f)).join(", ") || "—"));
       const rankGrade = nativeGrade || datasetGrade;
       return `<tr>
         <td>${esc(nm.name || `Monster ${nm.monster_id}`)}</td>
@@ -4566,47 +6513,102 @@ function openMap(id) {
     const sectionSub = native
       ? `${native.monster_count} native monsters · ${native.spawn_point_rows} native spawn points${native.land_check_available ? (native.off_land_count ? ` · ${native.off_land_count} off map art` : " · all points on visible map art") : " · no map art"}`
       : `${verifiedCount} verified · ${inferredCount} inferred · ${unresolvedCount} unresolved`;
+    const monsterMoreHtml = roster.length > MAP_LIST_PREVIEW
+      ? `<div class="map-list-more"><button type="button" class="btn sm map-show-all" data-act="show-all-map-monsters" data-total="${roster.length}" data-preview="${MAP_LIST_PREVIEW}" aria-controls="map-monster-grid" aria-expanded="false">Show all ${roster.length} monsters</button></div>`
+      : "";
+    const itemMoreHtml = itemGrid.length > MAP_LIST_PREVIEW
+      ? `<div class="map-list-more" id="map-item-more"><button type="button" class="btn sm map-show-all" data-act="show-all-map-items" data-total="${itemGrid.length}" data-preview="${MAP_LIST_PREVIEW}" aria-controls="map-item-grid" aria-expanded="false">Show all ${itemGrid.length} items</button></div>`
+      : "";
     bodyHtml = `
-      ${coverageHtml}
-      ${nativeAuditHtml}
-      <details class="k50-collapsible-section" open>
+      <details class="k50-collapsible-section map-monsters-section" id="map-monsters-section" open>
         <summary class="k50-section-head">
           <span class="k50-section-title">Monsters here (${roster.length})</span>
           <span class="k50-section-sub">${esc(sectionSub)}</span>
         </summary>
-        <div class="k50-monster-grid">${monsterCards}</div>
+        <div class="k50-monster-grid" id="map-monster-grid" data-show-all="false">${monsterCards}</div>
+        ${monsterMoreHtml}
       </details>
-      <details class="k50-collapsible-section" open>
+      <details class="k50-collapsible-section map-items-section" id="map-items-section" open>
         <summary class="k50-section-head">
           <span class="k50-section-title">Obtainable items (${itemGrid.length})</span>
           <span class="k50-section-sub">Drops from monsters on this map · each item shown once</span>
         </summary>
-        <div class="k50-item-grid">${itemTiles}</div>
+        ${itemToolsHtml}
+        <div class="k50-item-grid" id="map-item-grid" data-show-all="false">${itemTiles}</div>
+        <div class="k50-map-empty map-item-empty" id="map-item-empty"${itemGrid.length ? " hidden" : ""}>${itemGrid.length ? "No items match your search." : "No obtainable items recorded for the monsters on this map."}</div>
+        ${itemMoreHtml}
       </details>`;
   }
 
+  // ---- Data notes: coverage, technical spawn notes, source names and audit tables (closed by default) ----
+  const dataNotesParts = [];
+  if (map.name_ko) {
+    dataNotesParts.push(`<div class="map-source-name"><span class="map-fact-label">Source map name</span><span lang="ko">${esc(map.name_ko)}</span></div>`);
+  }
+  if (roster.length > 0) dataNotesParts.push(coverageHtml);
+  dataNotesParts.push(markerNote);
+  if (weeklyDay && Array.isArray(weeklyDay.drops) && weeklyDay.drops.length) dataNotesParts.push(weeklyDropAuditHtml(weeklyDay));
+  if (nativeAuditHtml) dataNotesParts.push(nativeAuditHtml);
+  if (k68Html) dataNotesParts.push(k68Html);
+  const dataNotesHtml = dataNotesParts.length
+    ? `<details class="k50-collapsible-section map-data-notes" id="map-data-notes">
+        <summary class="k50-section-head">
+          <span class="k50-section-title">Data notes &amp; source details</span>
+          <span class="k50-section-sub">Coverage · spawn data · verification</span>
+        </summary>
+        <div class="map-data-notes-body">${dataNotesParts.join("")}</div>
+      </details>`
+    : "";
+  const connectionsHtml = mapConnectionsHtml(worldKey);
+  const weeklyHtml = weeklyDungeonHtml(worldKey);
+  const mapDescriptionHtml = `${map.description_en ? `<div class="map-description">${esc(map.description_en)}</div>` : ""}${hidden ? '<div class="map-hidden-note">Hidden test map — excluded from the Maps grid/search.</div>' : ""}`;
+  const jumpLinks = [];
+  if (weeklyHtml) jumpLinks.push(`<button type="button" class="map-jump-btn" data-act="map-jump" data-target="map-weekly-section" aria-controls="map-weekly-section">Weekly dungeon</button>`);
+  if (connectionsHtml) jumpLinks.push(`<button type="button" class="map-jump-btn" data-act="map-jump" data-target="map-connections" aria-controls="map-connections">Connections</button>`);
+  if (roster.length > 0) jumpLinks.push(`<button type="button" class="map-jump-btn" data-act="map-jump" data-target="map-monsters-section" aria-controls="map-monsters-section">Monsters (${roster.length})</button>`);
+  if (itemGrid.length > 0) jumpLinks.push(`<button type="button" class="map-jump-btn" data-act="map-jump" data-target="map-items-section" aria-controls="map-items-section">Items (${itemGrid.length})</button>`);
+  if (dataNotesHtml) jumpLinks.push(`<button type="button" class="map-jump-btn" data-act="map-jump" data-target="map-data-notes" aria-controls="map-data-notes">Data notes</button>`);
+  const jumpBarHtml = jumpLinks.length >= 2 ? `<nav class="map-jump-bar" aria-label="Map sections">${jumpLinks.join("")}</nav>` : "";
+
+  const backId = mapTrail.length ? mapTrail[mapTrail.length - 1] : null;
+  const backMap = backId ? byId.map.get(backId) : null;
+  const backHtml = backMap
+    ? `<div class="map-back-row"><button type="button" class="btn sm map-back-btn" data-act="map-back">← Back to ${esc(mapDisplayName(backMap))}</button></div>`
+    : "";
   const html = `
     <button class="btn sm modal-close" data-close aria-label="Close">×</button>
+    ${backHtml}
     <div class="m-head">
       <div class="m-thumb"><span style="font-size:30px">🗺️</span></div>
       <div>
-        <div class="m-title">${esc(name)}${map.name_ko ? ` <span class="ko-name">${esc(map.name_ko)}</span>` : ""}${variant ? ` <span class="badge ${s.weekly ? "weekly" : "variant"}">${variant}</span>` : ""}${hidden ? ' <span class="badge hidden-test">Hidden test map</span>' : ""}</div>
-        <div class="m-sub">${region ? esc(region) : ""}${floor}</div>
+        <div class="m-title" tabindex="-1">${esc(name)}${pvpBadge ? ` ${pvpBadge}` : ""}${variant ? ` <span class="badge ${s.weekly ? "weekly" : "variant"}">${variant}</span>` : ""}${hidden ? ' <span class="badge hidden-test">Hidden test map</span>' : ""}</div>
+        <div class="m-sub">${subRegion ? esc(subRegion) : ""}${floor}</div>
       </div>
     </div>
+    ${jumpBarHtml}
     <div class="map-detail-layout">
+      <div class="map-detail-top">
+        ${mapDescriptionHtml}
+        ${mapSummaryHtml(map, roster.length, itemGrid.length, lvRange, s.native ? Number(s.native.spawn_point_rows || 0) : spawnPoints.length)}
+      </div>
       ${previewPanel}
       <div class="map-detail-main">
-        ${map.description_en ? `<div style="color:var(--muted);font-size:13px;margin:0 0 10px">${esc(map.description_en)}</div>` : ""}
-        ${hidden ? '<div style="color:var(--muted);font-size:12px;margin:0 0 8px">Hidden test map — excluded from the Maps grid/search.</div>' : ""}
-        ${mapSummaryHtml(map, roster.length, itemGrid.length, lvRange, s.native ? Number(s.native.spawn_point_rows || 0) : spawnPoints.length)}
+        ${weeklyHtml}
+        ${connectionsHtml}
         ${mapBossSectionHtml(mapFieldBossEntries(map))}
         ${bodyHtml}
-        ${k68Html}
+        ${dataNotesHtml}
         <div class="m-actions"><button class="btn sm" data-act="goto" data-id="monsters">Browse all monsters</button><button class="btn sm" data-act="goto" data-id="items">Browse all items</button></div>
       </div>
     </div>`;
   openModal(html, "modal-panel--map");
+  // After an exit or Back hop, focus the map title so keyboard and screen-reader
+  // users hear which map opened instead of landing back on the Close button.
+  if (nav === "exit" || nav === "back") {
+    const panel = document.getElementById("modal-panel");
+    const heading = panel && typeof panel.querySelector === "function" ? panel.querySelector(".m-title") : null;
+    if (heading && typeof heading.focus === "function") heading.focus();
+  }
 }
 
 function toggleMapMonster(button) {
@@ -4665,6 +6667,12 @@ function mapMonsterEntries(map) {
 
 /* Evidence classification labels per monster on a specific map. */
 const NATIVE_MAP_SPAWNS = {};
+/* Native map exits and zone points (data/map_locations.json), keyed by world key. */
+const MAP_LOCATIONS = {};
+/* Hero Trials weekly dungeon schedule and allowed heroes (data/weekly_dungeons.json). */
+const WEEKLY_DUNGEONS = { days: [], summary: {}, rules: {}, open_hour_utc: 4 };
+let weeklyClockTimer = null;
+let weeklyShownDayKey = "";
 
 const EVIDENCE_LABEL = {
   RAW_SPAWN_VERIFIED: "RAW_SPAWN_VERIFIED",
@@ -4678,6 +6686,7 @@ const EVIDENCE_LABEL = {
 /* Drop-rate provenance labels. */
 const PROVENANCE_LABEL = {
   CSV_RECORDED: "CSV Recorded",
+  NATIVE_DROP_TABLE: "Native cDropTable",
   NATIVE_VERIFIED: "Native Verified",
   UNRESOLVED: "Unresolved",
 };
@@ -4739,34 +6748,42 @@ function evidenceBadgeHtml(classification) {
 
 /* Drop-rate provenance label.
    gem_loot_finder drop_rates originate from CSV-derived datasets (CSV Recorded).
-   Native Verified requires independent native game-data evidence (not present in local artifacts).
+   Hero Trials weekly rates come from the native cDropTable (Native cDropTable).
    Missing rates show "Rate unavailable" — never 0%. */
-function dropRateProvenance(rate) {
+function dropRateProvenance(rate, nativeSource) {
   if (rate == null) return { label: PROVENANCE_LABEL.UNRESOLVED, display: "Rate unavailable" };
   const n = Number(rate);
   if (!Number.isFinite(n)) return { label: PROVENANCE_LABEL.UNRESOLVED, display: "Rate unavailable" };
+  if (nativeSource) return { label: PROVENANCE_LABEL.NATIVE_DROP_TABLE, display: fmtPct(n) };
   return { label: PROVENANCE_LABEL.CSV_RECORDED, display: fmtPct(n) };
 }
 
-/* Summarize the CSV drop rates for one obtainable item tile.
+function provenanceBadgeClass(label) {
+  if (label === PROVENANCE_LABEL.NATIVE_DROP_TABLE) return "prov-native";
+  if (label === PROVENANCE_LABEL.CSV_RECORDED) return "prov-csv";
+  return "prov-unresolved";
+}
+
+/* Summarize the drop rates for one obtainable item tile.
    Equal rates show one number; mixed rates show a min-max range. */
 function k50ItemRateSummary(sources) {
   const list = Array.isArray(sources) ? sources : [];
   const sourceCount = list.length;
-  const rates = list
-    .map((src) => (src ? src.rate : null))
-    .filter((v) => v != null && v !== "" && Number.isFinite(Number(v)))
-    .map(Number);
+  const rated = list.filter((src) => src && src.rate != null && src.rate !== "" && Number.isFinite(Number(src.rate)));
+  const rates = rated.map((src) => Number(src.rate));
+  const nativeCount = rated.filter((src) => src.provenance === PROVENANCE_LABEL.NATIVE_DROP_TABLE).length;
+  const allNative = rated.length > 0 && nativeCount === rated.length;
   const minRate = rates.length ? Math.min(...rates) : null;
   const maxRate = rates.length ? Math.max(...rates) : null;
   const isRange = minRate != null && maxRate != null && minRate !== maxRate;
   const text = minRate == null
     ? "Rate unavailable"
     : (isRange ? `${fmtPct(minRate)}–${fmtPct(maxRate)}` : fmtPct(minRate));
+  const label = allNative ? "Native cDropTable" : "CSV";
   const title = minRate == null
-    ? `No CSV drop rate recorded for ${sourceCount} source${sourceCount === 1 ? "" : "s"}`
-    : `${isRange ? "Drop rate range" : "Drop rate"} across ${rates.length} of ${sourceCount} source${sourceCount === 1 ? "" : "s"} · CSV recorded · open to see sources`;
-  return { sourceCount, ratedCount: rates.length, minRate, maxRate, isRange, text, title, available: minRate != null };
+    ? `No ${label === "CSV" ? "CSV" : "native cDropTable"} drop rate recorded for ${sourceCount} source${sourceCount === 1 ? "" : "s"}`
+    : `${isRange ? "Drop rate range" : "Drop rate"} across ${rates.length} of ${sourceCount} source${sourceCount === 1 ? "" : "s"} · ${allNative ? "Native cDropTable recorded" : "CSV recorded"} · open to see sources`;
+  return { sourceCount, ratedCount: rates.length, minRate, maxRate, isRange, text, title, available: minRate != null, cls: minRate == null ? "prov-unresolved" : (allNative ? "prov-native" : "prov-csv") };
 }
 
 /* Build the complete monster roster for a map.
@@ -4871,7 +6888,7 @@ function buildMapItemGrid(worldKey) {
         itemMap.set(itemId, { item: it, sources: [] });
       }
       const rate = rates[String(itemId)] != null ? rates[String(itemId)] : null;
-      const prov = dropRateProvenance(rate);
+      const prov = dropRateProvenance(rate, isNativeDropSource(m.drop_source));
       itemMap.get(itemId).sources.push({
         monster: m,
         rate: rate,
@@ -4884,8 +6901,41 @@ function buildMapItemGrid(worldKey) {
   }
 
   const grid = [...itemMap.values()];
-  grid.sort((a, b) => a.item.name.localeCompare(b.item.name));
+  grid.sort((a, b) => mapItemCategoryRank(a.item) - mapItemCategoryRank(b.item)
+    || String(a.item.category || "").localeCompare(String(b.item.category || ""))
+    || String(a.item.name || "").localeCompare(String(b.item.name || "")));
   return grid;
+}
+
+/* Player-first item rules: one table owns row order, chip order and player-facing labels. */
+const MAP_ITEM_TYPE_RULES = {
+  Etc: { typeRank: 0, defaultRank: 3, label: "Materials and pieces", categoryRanks: { Material: 0, "Monster Piece": 2 } },
+  Consumable: { typeRank: 1, defaultRank: 1, label: "Consumables" },
+  Equipment: { typeRank: 3, defaultRank: 4, label: "Equipment" },
+};
+function mapItemCategoryRank(item) {
+  const type = (item && item.type) || "";
+  const category = String((item && item.category) || "");
+  const rule = MAP_ITEM_TYPE_RULES[type];
+  if (!rule) return 3;
+  if (rule.categoryRanks && Object.prototype.hasOwnProperty.call(rule.categoryRanks, category)) return rule.categoryRanks[category];
+  return rule.defaultRank;
+}
+function mapItemTypeRank(type) {
+  const rule = MAP_ITEM_TYPE_RULES[type];
+  return rule ? rule.typeRank : 2;
+}
+function mapItemTypeLabel(type) {
+  const rule = MAP_ITEM_TYPE_RULES[type];
+  return rule ? rule.label : (type || "Other");
+}
+/* Rows show the item category instead of the raw Etc type. */
+function mapItemMetaText(item) {
+  const type = (item && item.type) || "";
+  const category = String((item && item.category) || "");
+  if (type === "Etc") return category || "Other item";
+  if (!type) return category || "Other";
+  return category ? `${type} · ${category}` : type;
 }
 
 /* Level range across all monsters on a map. */
@@ -5009,17 +7059,26 @@ function mapSummaryHtml(map, rosterCount, itemCount, rec, spawnPoints) {
   const farmTitle = farmLoaded && farmCount
     ? "Open Farm Finder filtered to this map"
     : "Opens Farm Finder with no ranked rows for this map";
+  const pvpEntry = mapPvpEntry(map);
+  const pvpTag = mapPvpTagLabel(map);
+  const pvpDetail = pvpEntry
+    ? [pvpEntry.pk_zone_label, `PK_TYPE ${pvpEntry.pk_type}`].filter(Boolean).join(" · ")
+    : "";
+  const pvpFact = pvpEntry && pvpTag
+    ? `<div class="map-fact"><span class="map-fact-label">Zone tag</span><span class="map-fact-value">${mapPvpTagBadge(map)} <span class="map-pvp-detail">${esc(pvpDetail)}</span></span></div>`
+    : "";
   return `<div class="map-summary" aria-label="Map summary">
     <div class="map-summary-facts">
-      <div class="map-fact"><span class="map-fact-label">Region</span><span class="map-fact-value">${esc(mapAreaName(map))}</span></div>
+      <div class="map-fact"><span class="map-fact-label">Region</span><span class="map-fact-value">${esc(mapGroupName(map))}</span></div>
       <div class="map-fact"><span class="map-fact-label">Map type</span><span class="badge map-type-badge ${type.cls}">${esc(type.label)}</span></div>
+      ${pvpFact}
       <div class="map-fact"><span class="map-fact-label">Recommended Level</span><b class="map-fact-value map-rec-level">${esc(recText)}</b></div>
     </div>
     <div class="map-summary-counts" aria-label="Map counts">
-      <div class="map-count"><b>${rosterCount}</b><span>Monsters</span></div>
-      <div class="map-count"><b>${itemCount}</b><span>Items</span></div>
-      <div class="map-count"><b>${bossCount}</b><span>Field bosses</span></div>
-      <div class="map-count"><b>${spawnPoints}</b><span>Spawn points</span></div>
+      <div class="map-count" title="Monsters linked to this map"><b>${rosterCount}</b><span>Monsters</span></div>
+      <div class="map-count" title="Unique items from recorded drops of this map's monsters"><b>${itemCount}</b><span>Obtainable items</span></div>
+      <div class="map-count" title="Field bosses on this map"><b>${bossCount}</b><span>Field bosses</span></div>
+      <div class="map-count" title="Spawn point rows in the map data; one map region can hold several points"><b>${spawnPoints}</b><span>Spawn points</span></div>
     </div>
     <div class="map-summary-actions">
       <button type="button" class="btn sm ${farmCls} map-farm-btn" data-act="farm-here" data-id="${esc(map.id)}" title="${esc(farmTitle)}">Farm here</button>
@@ -5074,10 +7133,10 @@ function mapLocationRowHtml(loc, m, kind) {
   </div>`;
 }
 
-function nativeMapsForMonster(monsterId) {
+function nativeMapLocationsFrom(store, monsterId) {
   const id = Number(monsterId);
   const out = [];
-  Object.values(NATIVE_MAP_SPAWNS).forEach((nm) => {
+  Object.values(store || {}).forEach((nm) => {
     const hit = (nm.monsters || []).find((mon) => Number(mon.monster_id) === id);
     if (!hit) return;
     const appMap = GEM_MAP_BY_WK.get(nm.world_key);
@@ -5089,6 +7148,20 @@ function nativeMapsForMonster(monsterId) {
       hit, native: nm,
     });
   });
+  return out;
+}
+
+function nativeMapsForMonster(monsterId) {
+  const out = [];
+  const seen = new Set();
+  for (const loc of [
+    ...nativeMapLocationsFrom(NATIVE_MAP_SPAWNS, monsterId),
+    ...nativeMapLocationsFrom(NATIVE_EXTRA_MAPS, monsterId),
+  ]) {
+    if (seen.has(loc.worldKey)) continue;
+    seen.add(loc.worldKey);
+    out.push(loc);
+  }
   return out.sort((a, b) => String(a.mapName).localeCompare(String(b.mapName)) || a.worldKey.localeCompare(b.worldKey));
 }
 
@@ -5099,7 +7172,7 @@ const MONSTER_REGION_INFO = new Map();
 function monsterAreaForWorldKey(wk) {
   if (!wk) return "";
   const appMap = GEM_MAP_BY_WK.get(wk);
-  if (appMap) return mapAreaName(appMap);
+  if (appMap) return mapGroupName(appMap);
   const meta = MAP_META[wk] || {};
   return String(meta.area_name_en || "").trim();
 }
@@ -5115,7 +7188,7 @@ function monsterRegionInfo(m) {
   const areas = new Set();
   for (const loc of native) {
     const appMap = loc.mapId ? byId.map.get(loc.mapId) : GEM_MAP_BY_WK.get(loc.worldKey);
-    const area = appMap ? mapAreaName(appMap) : monsterAreaForWorldKey(loc.worldKey);
+    const area = appMap ? mapGroupName(appMap) : monsterAreaForWorldKey(loc.worldKey);
     if (area) areas.add(area);
   }
   if (!areas.size) {
@@ -5179,7 +7252,7 @@ function monsterRegionGroups(list) {
 function monsterRegionCardHtml(group) {
   const { area, monsters } = group;
   const unknown = area === MONSTER_REGION_UNKNOWN;
-  const firstMap = unknown ? null : DB.maps.find((mp) => mapAreaName(mp) === area);
+  const firstMap = unknown ? null : DB.maps.find((mp) => mapGroupName(mp) === area);
   const artSrc = firstMap ? mapArtSrc(firstMap) : null;
   const art = artSrc
     ? `<img class="region-artimg" src="${artSrc}" alt="" loading="lazy" onerror="this.style.display='none'">`
@@ -5238,15 +7311,17 @@ function showAllMonsters() {
   if (sv) sv.scrollTop = 0;
 }
 
-function openMonster(id) {
-  const m = byId.monster.get(id); if (!m) return;
+function openMonster(id, mergedView) {
+  const m = (mergedView && MERGED_MONSTER_BY_ID.get(Number(id))) || byId.monster.get(id) || byId.monster.get(String(id));
+  if (!m) return;
   const rates = m.drop_rates || {};
+  const nativeDropSource = isNativeDropSource(m.drop_source);
   const drops = (m.drops || []).map((iid) => {
     const it = byId.item.get(iid); if (!it) return "";
     const rv = rates[String(iid)] != null ? rates[String(iid)] : null;
     const p = rv != null ? fmtPct(rv) : null;
-    const prov = dropRateProvenance(rv);
-    const provBadge = rv != null ? `<span class="badge prov-${prov.label === PROVENANCE_LABEL.CSV_RECORDED ? "csv" : "unresolved"}" title="${prov.label}">${prov.display}</span>` : `<span class="badge prov-unresolved" title="Unresolved">Rate unavailable</span>`;
+    const prov = dropRateProvenance(rv, nativeDropSource);
+    const provBadge = rv != null ? `<span class="badge ${provenanceBadgeClass(prov.label)}" title="${prov.label}">${prov.display}</span>` : `<span class="badge prov-unresolved" title="Unresolved">Rate unavailable</span>`;
     const highlights = itemDropHighlights(it);
     const planningBadges = owned.has(Number(iid)) ? '<span class="badge wishlist-badge">★ Wishlist</span>' : "";
     const highlighted = highlights ? " drop-row--high-value" : "";
@@ -5261,7 +7336,31 @@ function openMonster(id) {
       ${provBadge}
     </div>`;
   }).join("");
-  const nativeMapLocs = nativeMapsForMonster(id);
+  const mergedIds = mergedView && Array.isArray(m.merged_ids) && m.merged_ids.length ? m.merged_ids : [id];
+  const rawNativeLocs = mergedIds.length > 1
+    ? mergedIds.flatMap((mid) => nativeMapsForMonster(mid))
+    : nativeMapsForMonster(id);
+  // One native map row per world key; merged variants share a map and add
+  // their spawn points and division ranges to that row.
+  const nativeMapLocs = [];
+  const nativeLocByKey = new Map();
+  rawNativeLocs.forEach((loc) => {
+    const key = loc.worldKey || "";
+    const existing = key ? nativeLocByKey.get(key) : null;
+    if (!existing) {
+      const copy = Object.assign({}, loc, { hit: Object.assign({}, loc.hit) });
+      copy.hit.divisions = Array.isArray(loc.hit && loc.hit.divisions) ? loc.hit.divisions.slice() : [];
+      if (key) nativeLocByKey.set(key, copy);
+      nativeMapLocs.push(copy);
+      return;
+    }
+    existing.hit.spawn_point_count = (Number(existing.hit.spawn_point_count) || 0) + (Number(loc.hit && loc.hit.spawn_point_count) || 0);
+    const divs = new Set([...(existing.hit.divisions || []), ...((loc.hit && loc.hit.divisions) || [])].map(Number));
+    existing.hit.divisions = [...divs].sort((a, b) => a - b);
+  });
+  const mergedNote = mergedView && mergedIds.length > 1
+    ? `<div class="location-unconfirmed">Merged view: drops and spawn locations cover all ${mergedIds.length} monster IDs with this name, level and grade. Open a map page to see one hall's own drops.</div>`
+    : "";
   const combinedMapLocations = nativeMapLocs.length ? [] : [...new Set(m.map_locations || [])];
   const maps = combinedMapLocations.map((x) => {
     const mapId = mapIdByName(x);
@@ -5279,12 +7378,17 @@ function openMonster(id) {
   }).join("");
 
   // --- Verified map/zone wiring from monster_map_complete.json ----------------
-  const mmEntry = MONSTER_MAP_LOOKUP[id] || {};
+  const lookupEntries = mergedIds.map((mid) => MONSTER_MAP_LOOKUP[mid] || {});
+  const mmEntry = {
+    verified_locations: lookupEntries.flatMap((e) => e.verified_locations || []),
+    inferred_locations: lookupEntries.flatMap((e) => e.inferred_locations || []),
+  };
   const mmLocations = mmEntry.verified_locations || [];
   const mmLocationRows = mmLocations.map((loc) => mapLocationRowHtml(loc, m, "verified")).join("");
   const nativeLocationRows = nativeMapLocs.map((loc) => {
     const label = `${loc.mapName}${loc.variant ? ` (${loc.variant})` : ""}`;
-    const clickable = loc.mapId ? ` data-act="map" data-id="${loc.mapId}" data-highlight-monster="${m.id}" style="cursor:pointer"` : "";
+    const hitMonsterId = loc.hit && loc.hit.monster_id != null ? loc.hit.monster_id : m.id;
+    const clickable = loc.mapId ? ` data-act="map" data-id="${loc.mapId}" data-highlight-monster="${hitMonsterId}" style="cursor:pointer"` : "";
     const conflict = (loc.hit.flags || []).includes("field_check_conflict") ? ' <span class="badge map-conflict" title="User field check did not observe this monster; native row is kept with a conflict flag">Field-check conflict</span>' : "";
     const questTarget = (loc.hit.flags || []).includes("quest_target") ? ' <span class="badge map-quest-target" title="Scout quest target: normal field absence fits a quest-only target">Quest target</span>' : "";
     return `<div class="map-location-row"${clickable} style="display:flex;align-items:center;gap:8px;margin:4px 0">
@@ -5332,6 +7436,7 @@ function openMonster(id) {
   const html = `
     <button class="btn sm modal-close" data-close aria-label="Close">×</button>
     <div class="monster-card">${profileCardHtml}</div>
+    ${mergedNote}
     ${maps ? `<div class="monster-map-row">${maps}</div>` : ""}
     ${verifiedMaps ? `<div class="monster-map-row">${verifiedMaps}</div>` : ""}
     ${nativeLocationBlock}${nativeMapLocs.length ? "" : mmLocationBlock + mmInferredBlock}
@@ -5546,16 +7651,20 @@ function openK78Character(character) {
     <button class="btn sm modal-close" data-close aria-label="Close hero details">×</button>
     <div class="k78-hero-layout">
       <aside class="k78-hero-side">
-        <div class="char-portrait k78-hero-portrait">${characterPortraitHtml(active)}</div>
-        ${hasArt ? "" : assetHtml}
-        <div class="k78-hero-tags">
-          <span class="badge k78-cat k78-cat--${catKey}">${esc(activeCat.label || "Hero")}</span>
-          ${rosterBadge}
-          <span class="badge char-code">${esc(active.code)}</span>
-          ${scoutVariantBadgeHtml(variants)}
+        <div class="k78-hero-head">
+          <div class="char-portrait k78-hero-portrait">${characterPortraitHtml(active)}</div>
+          <div class="k78-hero-id">
+            <div class="k78-hero-tags">
+              <span class="badge k78-cat k78-cat--${catKey}">${esc(activeCat.label || "Hero")}</span>
+              ${rosterBadge}
+              <span class="badge char-code">${esc(active.code)}</span>
+              ${scoutVariantBadgeHtml(variants)}
+            </div>
+            <h2 class="k78-hero-name">${esc(active.name)}</h2>
+            <div class="k78-hero-lede">${esc(lede)}</div>
+          </div>
         </div>
-        <h2 class="k78-hero-name">${esc(active.name)}</h2>
-        <div class="k78-hero-lede">${esc(lede)}</div>
+        ${hasArt ? "" : assetHtml}
         <div class="k78-chips">${chips}</div>
         ${bio}
         <dl class="k78-facts">
@@ -6141,7 +8250,11 @@ function onClickDelegate(e) {
   else if (kind === "section") navigate(act.getAttribute("data-section"));
   else if (kind === "subview") {
     const subName = act.getAttribute("data-sub");
-    if (currentSection === "monsters") monsterSubView = subName; else { itemSubView = subName; craftMode = "recipes"; }
+    if (currentSection === "characters") {
+      characterSubView = subName === "collection" ? "collection" : "characters";
+      heroCompare.picking = false; heroCompare.picked = [];
+    } else if (currentSection === "monsters") monsterSubView = subName;
+    else { itemSubView = subName; craftMode = "recipes"; }
     monsterRegion = null;
     monsterShowAll = false;
     clearTopSearch();
@@ -6150,6 +8263,40 @@ function onClickDelegate(e) {
     if (currentSection === "monsters" && monsterSubView === "bosses") filters.sort = "level";
     configureToolbar(currentSection);
     render();
+  }
+  else if (kind === "coll-hero-tab") {
+    heroCollectionTab = act.getAttribute("data-tab") === "pets" ? "pets" : "hero";
+    render();
+  }
+  else if (kind === "coll-pet") {
+    openPetDetail(parseInt(id, 10));
+  }
+  else if (kind === "coll-pet-grade") {
+    petGradeFilter = act.getAttribute("data-grade") || "all";
+    render();
+  }
+  else if (kind === "coll-item-tab") {
+    itemCollectionTab = act.getAttribute("data-tab") || "attack";
+    render();
+  }
+  else if (kind === "coll-monster-area") {
+    monsterCollectionAreaFilter = act.getAttribute("data-area") || "all";
+    render();
+  }
+  else if (kind === "coll-item-status") {
+    itemCollectionStatus = act.getAttribute("data-status") === "expired" ? "expired" : "active";
+    render();
+  }
+  else if (kind === "coll-item-craftable") {
+    itemCollectionCraftable = !itemCollectionCraftable;
+    render();
+  }
+  else if (kind === "coll-bookmarks-only") {
+    collectionBookmarksOnly = !collectionBookmarksOnly;
+    render();
+  }
+  else if (kind === "coll-toggle") {
+    toggleCollection(act.getAttribute("data-list") || "owned", act.getAttribute("data-key") || "", act.getAttribute("data-reopen-pet"));
   }
   else if (kind === "item") {
     if (act.closest && act.closest("#favorites-panel")) closeShellPanels();
@@ -6164,7 +8311,7 @@ function onClickDelegate(e) {
     configureToolbar("items");
     render();
   }
-  else if (kind === "monster") openMonster(parseInt(id, 10));
+  else if (kind === "monster") openMonster(parseInt(id, 10), act.getAttribute("data-merged") === "1");
   else if (kind === "character") {
     if (currentSection === "characters" && heroCompare.picking) pickHeroForCompare(id);
     else openCharacter(id);
@@ -6205,7 +8352,12 @@ function onClickDelegate(e) {
   else if (kind === "monster-all") showAllMonsters();
   else if (kind === "toggle-map-monster") toggleMapMonster(act);
   else if (kind === "toggle-k50-monster") toggleK50Monster(act);
-  else if (kind === "highlight-map-monster") highlightMapMonster(act.getAttribute("data-id"));
+  else if (kind === "highlight-map-monster") { highlightMapMonster(act.getAttribute("data-id")); revealMapPreview(); }
+  else if (kind === "map-jump") jumpToMapSection(act.getAttribute("data-target"));
+  else if (kind === "map-exit") openMapExit(id);
+  else if (kind === "map-waypoint") toggleMapWaypoint(act);
+  else if (kind === "map-waypoint-close") clearMapWaypoint(true);
+  else if (kind === "map-back") mapGoBack();
   else if (kind === "highlight-map-marker") {
     const regionLabel = act.getAttribute("data-label") || "";
     if (regionLabel) highlightMapMonsterIds(act.getAttribute("data-monster-ids"), regionLabel);
@@ -6213,6 +8365,9 @@ function onClickDelegate(e) {
   }
   else if (kind === "clear-map-highlight") clearMapHighlight();
   else if (kind === "toggle-k50-item") toggleK50Item(act);
+  else if (kind === "show-all-map-monsters") toggleMapShowAll("monsters", act);
+  else if (kind === "show-all-map-items") toggleMapShowAll("items", act);
+  else if (kind === "map-item-type") setMapItemType(act.getAttribute("data-type") || "all");
   else if (kind === "gset") openGameSet(id);
   else if (kind === "own" || kind === "unown") toggleOwned(parseInt(id, 10));
   else if (kind === "farm-here") { showFarmForMap(id); }
@@ -6227,6 +8382,7 @@ function onInputDelegate(e) {
   if (kind === "k85-slider") updateK85Slider(el);
   else if (kind === "k84-slider") updateK84Slider(el);
   else if (kind === "hero-compare-search") filterHeroCompareCombo(el, false);
+  else if (kind === "map-item-search") applyMapItemFilter();
 }
 
 function updateK85Slider(input) {
@@ -6415,7 +8571,7 @@ function buildSearchIndex() {
       type: "map",
       id: mp.id,
       name: (mp.name || mp.name_en || "").toLowerCase(),
-      area: (mp.area_en || mp.area || "").toLowerCase(),
+      area: mapGroupName(mp).toLowerCase(),
       ref: mp,
     }));
 }

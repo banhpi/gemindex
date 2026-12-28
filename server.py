@@ -14,6 +14,7 @@
 import io
 import json
 import os
+import re
 import tempfile
 import threading
 import time
@@ -46,6 +47,10 @@ MAX_IMPORT_MEMBER_BYTES = 2 * 1024 * 1024
 MAX_SETS = 1000
 MAX_SET_ITEMS = 1000
 MAX_OWNED = 10000
+MAX_COLLECTION_OWNED = 12000
+MAX_COLLECTION_BOOKMARKS = 2000
+COLLECTION_OWNED_RE = re.compile(r"^(?:h:\d+:\d+|i:\d+:\d+|p:\d+|m:\d+:\d+:\d+)$")
+COLLECTION_BOOKMARK_RE = re.compile(r"^(?:hero-group:\d+|item-group:\d+|pet:\d+|monster-group:\d+|monster:\d+:\d+)$")
 
 
 def _now_ms() -> int:
@@ -81,7 +86,23 @@ def _backup_corrupt_file(path: Path) -> Path | None:
 
 
 def _default_state() -> dict:
-    return {"sets": [], "owned": []}
+    return {"sets": [], "owned": [], "collection_owned": [], "collection_bookmarks": []}
+
+
+def _collection_key_list(value, pattern, label: str, limit: int) -> list:
+    if value is None:
+        return []
+    if not isinstance(value, list) or any(not isinstance(x, str) for x in value):
+        raise ValueError(f"user_state.json {label} must be a list of strings")
+    if len(value) > limit:
+        raise ValueError(f"user_state.json {label} can hold at most {limit} entries")
+    keys = []
+    for key in value:
+        if not pattern.fullmatch(key):
+            raise ValueError(f"user_state.json {label} has an invalid key")
+        if key not in keys:
+            keys.append(key)
+    return keys
 
 
 def load_state() -> dict:
@@ -100,6 +121,15 @@ def load_state() -> dict:
             raise ValueError("user_state.json owned must be a list of integer item IDs")
         data["sets"] = sets_value
         data["owned"] = owned_value
+        try:
+            data["collection_owned"] = _collection_key_list(
+                data.get("collection_owned", []), COLLECTION_OWNED_RE, "collection_owned", MAX_COLLECTION_OWNED
+            )
+            data["collection_bookmarks"] = _collection_key_list(
+                data.get("collection_bookmarks", []), COLLECTION_BOOKMARK_RE, "collection_bookmarks", MAX_COLLECTION_BOOKMARKS
+            )
+        except ValueError as exc:
+            raise ValueError(str(exc)) from exc
         return data
     except Exception as exc:
         backup = _backup_corrupt_file(STATE_FILE)
@@ -151,6 +181,11 @@ class SetModel(BaseModel):
     bonus_6: Optional[str] = ""
 
 
+class CollectionToggleModel(BaseModel):
+    list: str
+    key: str
+
+
 def _set_id(s: dict) -> str:
     return str(s.get("id", ""))
 
@@ -193,6 +228,46 @@ def get_native_map_spawn_audit():
     if not NATIVE_MAP_AUDIT_FILE.exists():
         raise HTTPException(404, "map_monster_spawn_audit.json not found - run tools/build_map_spawn_regions.py")
     return FileResponse(NATIVE_MAP_AUDIT_FILE, media_type="application/json")
+
+
+MAP_LOCATIONS_FILE = ROOT / "data" / "map_locations.json"
+
+
+@app.get("/data/map_locations.json")
+def get_map_locations():
+    if not MAP_LOCATIONS_FILE.exists():
+        raise HTTPException(404, "map_locations.json not found - run tools/build_map_locations.py")
+    return FileResponse(MAP_LOCATIONS_FILE, media_type="application/json")
+
+
+WEEKLY_DUNGEONS_FILE = ROOT / "data" / "weekly_dungeons.json"
+
+
+@app.get("/data/weekly_dungeons.json")
+def get_weekly_dungeons():
+    if not WEEKLY_DUNGEONS_FILE.exists():
+        raise HTTPException(404, "weekly_dungeons.json not found - run tools/build_weekly_dungeons.py")
+    return FileResponse(WEEKLY_DUNGEONS_FILE, media_type="application/json")
+
+
+RION_DUNGEON_AUDIT_FILE = ROOT / "data" / "rion_dungeon_audit.json"
+
+
+@app.get("/data/rion_dungeon_audit.json")
+def get_rion_dungeon_audit():
+    if not RION_DUNGEON_AUDIT_FILE.exists():
+        raise HTTPException(404, "rion_dungeon_audit.json not found - run tools/build_rion_dungeon_audit.py")
+    return FileResponse(RION_DUNGEON_AUDIT_FILE, media_type="application/json")
+
+
+MAP_PVP_TAGS_FILE = ROOT / "data" / "map_pvp_tags.json"
+
+
+@app.get("/data/map_pvp_tags.json")
+def get_map_pvp_tags():
+    if not MAP_PVP_TAGS_FILE.exists():
+        raise HTTPException(404, "map_pvp_tags.json not found - run tools/build_map_pvp_tags.py")
+    return FileResponse(MAP_PVP_TAGS_FILE, media_type="application/json")
 
 
 K68_SPAWN_FILE = ROOT / "data" / "monster_map_spawn_drop_verified.json"
@@ -396,6 +471,16 @@ def get_k89_crafted_items():
     return FileResponse(K89_CRAFTED_ITEMS_WEB_FILE, media_type="application/json")
 
 
+COLLECTION_DATA_FILE = ROOT / "data" / "collection_data.json"
+
+
+@app.get("/data/collection_data.json")
+def get_collection_data():
+    if not COLLECTION_DATA_FILE.exists():
+        raise HTTPException(404, "collection_data.json not found - run tools/build_collection_data.py")
+    return FileResponse(COLLECTION_DATA_FILE, media_type="application/json")
+
+
 @app.get("/api/stats")
 def get_stats():
     if not DATA_FILE.exists():
@@ -497,6 +582,33 @@ def toggle_owned(item_id: int):
             if len(state["owned"]) >= MAX_OWNED:
                 raise HTTPException(400, f"Wishlist can hold at most {MAX_OWNED} items")
             state["owned"].append(item_id)
+        save_state(state)
+        return state
+
+
+@app.post("/api/state/collection/toggle")
+def toggle_collection(payload: CollectionToggleModel):
+    list_name = (payload.list or "").strip()
+    key = (payload.key or "").strip()
+    if list_name == "owned":
+        field, pattern, limit = "collection_owned", COLLECTION_OWNED_RE, MAX_COLLECTION_OWNED
+        label = "Collection progress"
+    elif list_name == "bookmarks":
+        field, pattern, limit = "collection_bookmarks", COLLECTION_BOOKMARK_RE, MAX_COLLECTION_BOOKMARKS
+        label = "Collection bookmarks"
+    else:
+        raise HTTPException(400, "list must be 'owned' or 'bookmarks'")
+    if not key or len(key) > 80 or not pattern.fullmatch(key):
+        raise HTTPException(400, f"Invalid {label.lower()} key")
+    with _STATE_LOCK:
+        state = load_state()
+        values = state.get(field, [])
+        if key in values:
+            state[field] = [x for x in values if x != key]
+        else:
+            if len(values) >= limit:
+                raise HTTPException(400, f"{label} can hold at most {limit} entries")
+            state[field] = values + [key]
         save_state(state)
         return state
 
@@ -675,7 +787,18 @@ def _normalize_import_state(found: dict) -> dict:
             set_id = f"set_{_now_ms()}_{i}"
         sets.append({"id": set_id, "name": name or f"Set {i + 1}", "item_ids": item_ids, **extra})
     owned = list(dict.fromkeys(_import_int(x, "owned item ID") for x in owned_raw))
-    return {"sets": sets, "owned": owned}
+    collection_owned = _collection_key_list(
+        found.get("collection_owned", []), COLLECTION_OWNED_RE, "collection_owned", MAX_COLLECTION_OWNED
+    )
+    collection_bookmarks = _collection_key_list(
+        found.get("collection_bookmarks", []), COLLECTION_BOOKMARK_RE, "collection_bookmarks", MAX_COLLECTION_BOOKMARKS
+    )
+    return {
+        "sets": sets,
+        "owned": owned,
+        "collection_owned": collection_owned,
+        "collection_bookmarks": collection_bookmarks,
+    }
 
 
 @app.post("/api/import")
@@ -754,6 +877,8 @@ async def import_pack(file: UploadFile = File(...)):
         "message": "Imported successfully",
         "sets": len(normalized["sets"]),
         "owned": len(normalized["owned"]),
+        "collection_owned": len(normalized["collection_owned"]),
+        "collection_bookmarks": len(normalized["collection_bookmarks"]),
         "verified_spawn_snapshot": spawn_snapshot_result,
     }
 

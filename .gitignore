@@ -149,6 +149,10 @@ updater/state/
 /data/*
 !/data/ability_type_map.json
 !/data/gem_loot_finder.json
+!/data/map_locations.json
+!/data/weekly_dungeons.json
+!/data/rion_dungeon_audit.json
+!/data/map_pvp_tags.json
 !/data/map_monster_spawn_audit.json
 !/data/map_spawn_regions.json
 !/data/monster_drop_coverage_audit.json

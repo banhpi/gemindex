@@ -1,0 +1,3227 @@
+{
+ "schema": "gem_index.map_locations.v1",
+ "description": "Native map exits (cMapPortalTable + cPortalLinkTable, PORTAL_LIST=1) and named zone points (cWaypointTable) for the Maps pages. Exits link to other maps; waypoints are travel points on the same map. Every exit and waypoint includes its world X/Z position and its pixel position on the 512x512 zone map image.",
+ "source": {
+  "native_bin": "PatchTable_latest.bin",
+  "native_bytes": 53619518,
+  "native_sha256": "d37ebf8a3c9af1bc25e901eea70602a86b3f521faea891382b236ebed37a3959",
+  "tables": "cMapBasicTable, cMapPortalTable, cPortalLinkTable, cWaypointTable, TLV localization",
+  "schemas": "assetdump/AssetRipper_export_20261223_144226/Scripts/Assembly-CSharp/GEM/cMapPortalTable.cs, cPortalLinkTable.cs, cWaypointTable.cs"
+ },
+ "rules": {
+  "exits": "Only portals with PORTAL_LIST=1 are used. Links to the same map, to maps missing from cMapBasicTable, and duplicate destinations are skipped. Every link keeps its quest gate, family level, battle power, money cost, item cost and item count (0 = no requirement).",
+  "waypoints": "Rows need a WAYPOINT_MAP_* key, a map in cMapBasicTable and an English name in the TLV localization blob. Empty-name rows and duplicate names on one map are skipped.",
+  "map_pixels": "map_px and map_py use the client minimap formula on the cMapBasicTable bounds of the portal or waypoint map: sx = (512 - MAP_TOP_LEFT_X - MAP_BOTTOM_RIGHT_X) / FULL_SIZE_W, sy = (512 - MAP_TOP_LEFT_Y - MAP_BOTTOM_RIGHT_Y) / FULL_SIZE_H, px = (POS_X + OFFSET_SIZE_X) * sx + MAP_TOP_LEFT_X, py = (512 - MAP_TOP_LEFT_Y) - (POS_Z + OFFSET_SIZE_Z) * sy. The pixel pair addresses the 512x512 zone map image."
+ },
+ "summary": {
+  "map_basic_records": 135,
+  "shadow_map_records_skipped": 2,
+  "portal_records": 116,
+  "portal_list_visible": 84,
+  "portal_link_records": 116,
+  "maps_exported": 47,
+  "exits_exported": 82,
+  "maps_with_exits": 40,
+  "quest_gated_exits": 3,
+  "non_quest_gated_exits": 0,
+  "one_way_visible_map_pairs": 0,
+  "waypoint_records": 739,
+  "waypoints_exported": 129,
+  "maps_with_waypoints": 46,
+  "exits_with_map_pixel": 82,
+  "waypoints_with_map_pixel": 129,
+  "hidden_portal_links_skipped": 32,
+  "shadow_map_links_skipped": 0,
+  "self_links_skipped": 2,
+  "unknown_map_links_skipped": 0,
+  "duplicate_exits_skipped": 0,
+  "empty_waypoint_keys_skipped": 278,
+  "waypoints_without_english_name_skipped": 1,
+  "waypoints_on_unknown_maps_skipped": 329,
+  "shadow_map_waypoints_skipped": 0,
+  "duplicate_waypoints_skipped": 2
+ },
+ "maps": {
+  "WORLD_REBOLDOEUXCITY_01": {
+   "world_key": "WORLD_REBOLDOEUXCITY_01",
+   "map_index": 1,
+   "title_key": "MAP_NAME_1",
+   "exits": [
+    {
+     "portal_index": 1,
+     "to_map_index": 2,
+     "to_world_key": "WORLD_REBOLDOEUXFIELD_01",
+     "to_title_key": "MAP_NAME_2",
+     "to_name_en": "Cite de Reboldoeux Queen's Gate",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -44.89,
+     "pos_z": -183.86,
+     "map_px": 178.48,
+     "map_py": 490.3
+    },
+    {
+     "portal_index": 3,
+     "to_map_index": 3,
+     "to_world_key": "WORLD_REBOLDOEUXBATTLE_01",
+     "to_title_key": "MAP_NAME_3",
+     "to_name_en": "Reboldoeux Quarry",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 129.92,
+     "pos_z": 89.37,
+     "map_px": 400.97,
+     "map_py": 145.97
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 101,
+     "name_en": "Cite de Reboldoeux Square",
+     "name_key": "WAYPOINT_MAP_1_01",
+     "price": 0,
+     "pos_x": 47.984,
+     "pos_z": 2.467,
+     "map_px": 296.69,
+     "map_py": 255.49
+    }
+   ]
+  },
+  "WORLD_REBOLDOEUXFIELD_01": {
+   "world_key": "WORLD_REBOLDOEUXFIELD_01",
+   "map_index": 2,
+   "title_key": "MAP_NAME_2",
+   "exits": [
+    {
+     "portal_index": 2,
+     "to_map_index": 1,
+     "to_world_key": "WORLD_REBOLDOEUXCITY_01",
+     "to_title_key": "MAP_NAME_1",
+     "to_name_en": "Cite de Reboldoeux",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 0.0,
+     "pos_z": 105.51,
+     "map_px": 258.93,
+     "map_py": 110.82
+    },
+    {
+     "portal_index": 5,
+     "to_map_index": 3,
+     "to_world_key": "WORLD_REBOLDOEUXBATTLE_01",
+     "to_title_key": "MAP_NAME_3",
+     "to_name_en": "Reboldoeux Quarry",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -19.3,
+     "pos_z": -79.53,
+     "map_px": 224.6,
+     "map_py": 448.5
+    },
+    {
+     "portal_index": 85,
+     "to_map_index": 44,
+     "to_world_key": "WORLD_REBOLDOEUXBATTLE3_01",
+     "to_title_key": "MAP_NAME_44",
+     "to_name_en": "Rion Plains",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 32.941,
+     "pos_z": -77.475,
+     "map_px": 317.54,
+     "map_py": 444.75
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 201,
+     "name_en": "Gate of Queen",
+     "name_key": "WAYPOINT_MAP_2_01",
+     "price": 100,
+     "pos_x": 0.68,
+     "pos_z": -25.83,
+     "map_px": 260.14,
+     "map_py": 350.5
+    }
+   ]
+  },
+  "WORLD_REBOLDOEUXBATTLE_01": {
+   "world_key": "WORLD_REBOLDOEUXBATTLE_01",
+   "map_index": 3,
+   "title_key": "MAP_NAME_3",
+   "exits": [
+    {
+     "portal_index": 4,
+     "to_map_index": 1,
+     "to_world_key": "WORLD_REBOLDOEUXCITY_01",
+     "to_title_key": "MAP_NAME_1",
+     "to_name_en": "Cite de Reboldoeux",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -135.92,
+     "pos_z": 202.69,
+     "map_px": 135.09,
+     "map_py": 44.78
+    },
+    {
+     "portal_index": 6,
+     "to_map_index": 2,
+     "to_world_key": "WORLD_REBOLDOEUXFIELD_01",
+     "to_title_key": "MAP_NAME_2",
+     "to_name_en": "Cite de Reboldoeux Queen's Gate",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -73.59,
+     "pos_z": -155.52,
+     "map_px": 204.13,
+     "map_py": 436.68
+    },
+    {
+     "portal_index": 7,
+     "to_map_index": 4,
+     "to_world_key": "WORLD_REBOLDOEUXBATTLE4_01",
+     "to_title_key": "MAP_NAME_4",
+     "to_name_en": "Ferruccio Junction",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 125.98,
+     "pos_z": 130.99,
+     "map_px": 425.19,
+     "map_py": 123.22
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 301,
+     "name_en": "Quarry Entrance",
+     "name_key": "WAYPOINT_MAP_3_01",
+     "price": 100,
+     "pos_x": -72.81,
+     "pos_z": 152.9,
+     "map_px": 204.99,
+     "map_py": 99.25
+    },
+    {
+     "waypoint_index": 302,
+     "name_en": "Quarry East Gate",
+     "name_key": "WAYPOINT_MAP_3_02",
+     "price": 200,
+     "pos_x": 93.87,
+     "pos_z": -7.89,
+     "map_px": 389.62,
+     "map_py": 275.16
+    }
+   ]
+  },
+  "WORLD_REBOLDOEUXBATTLE4_01": {
+   "world_key": "WORLD_REBOLDOEUXBATTLE4_01",
+   "map_index": 4,
+   "title_key": "MAP_NAME_4",
+   "exits": [
+    {
+     "portal_index": 8,
+     "to_map_index": 3,
+     "to_world_key": "WORLD_REBOLDOEUXBATTLE_01",
+     "to_title_key": "MAP_NAME_3",
+     "to_name_en": "Reboldoeux Quarry",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 492.2,
+     "pos_z": -72.98,
+     "map_px": 465.64,
+     "map_py": 311.03
+    },
+    {
+     "portal_index": 9,
+     "to_map_index": 5,
+     "to_world_key": "WORLD_ALQUELTMOREZAFIELD_01",
+     "to_title_key": "MAP_NAME_5",
+     "to_name_en": "Al Quelt Moreza",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -466.54,
+     "pos_z": -16.15,
+     "map_px": 36.83,
+     "map_py": 285.26
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 401,
+     "name_en": "Ferruccio Junction Entrance",
+     "name_key": "WAYPOINT_MAP_4_01",
+     "price": 400,
+     "pos_x": 292.61,
+     "pos_z": -94.38,
+     "map_px": 376.37,
+     "map_py": 320.73
+    },
+    {
+     "waypoint_index": 402,
+     "name_en": "Ferruccio Junction Forest",
+     "name_key": "WAYPOINT_MAP_4_02",
+     "price": 400,
+     "pos_x": -6.03,
+     "pos_z": -266.63,
+     "map_px": 242.8,
+     "map_py": 398.83
+    },
+    {
+     "waypoint_index": 403,
+     "name_en": "Ferruccio Junction Statue",
+     "name_key": "WAYPOINT_MAP_4_03",
+     "price": 400,
+     "pos_x": 50.52,
+     "pos_z": 60.86,
+     "map_px": 268.09,
+     "map_py": 250.34
+    },
+    {
+     "waypoint_index": 404,
+     "name_en": "Ferruccio Junction Lumber Camp",
+     "name_key": "WAYPOINT_MAP_4_04",
+     "price": 400,
+     "pos_x": -305.55,
+     "pos_z": -52.42,
+     "map_px": 108.84,
+     "map_py": 301.7
+    }
+   ]
+  },
+  "WORLD_ALQUELTMOREZAFIELD_01": {
+   "world_key": "WORLD_ALQUELTMOREZAFIELD_01",
+   "map_index": 5,
+   "title_key": "MAP_NAME_5",
+   "exits": [
+    {
+     "portal_index": 10,
+     "to_map_index": 4,
+     "to_world_key": "WORLD_REBOLDOEUXBATTLE4_01",
+     "to_title_key": "MAP_NAME_4",
+     "to_name_en": "Ferruccio Junction",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 28.34,
+     "pos_z": -227.56,
+     "map_px": 265.25,
+     "map_py": 458.95
+    },
+    {
+     "portal_index": 11,
+     "to_map_index": 6,
+     "to_world_key": "WORLD_ALQUELTMOREZADUNGEON_01",
+     "to_title_key": "MAP_NAME_6",
+     "to_name_en": "Al Quelt Moreza Nartex",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 2.75,
+     "pos_z": 105.11,
+     "map_px": 233.34,
+     "map_py": 47.61
+    },
+    {
+     "portal_index": 17,
+     "to_map_index": 10,
+     "to_world_key": "WORLD_ALQUELTMOREZABATTLE_01",
+     "to_title_key": "MAP_NAME_10",
+     "to_name_en": "Cathari Falls",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 109.75,
+     "pos_z": -51.89,
+     "map_px": 366.77,
+     "map_py": 241.74
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 501,
+     "name_en": "Al Quelt Moreza Crossroads",
+     "name_key": "WAYPOINT_MAP_5_01",
+     "price": 1000,
+     "pos_x": -9.9,
+     "pos_z": -97.64,
+     "map_px": 217.56,
+     "map_py": 298.3
+    },
+    {
+     "waypoint_index": 502,
+     "name_en": "Al Quelt Moreza Cathedral Entrance",
+     "name_key": "WAYPOINT_MAP_5_02",
+     "price": 1000,
+     "pos_x": 8.52,
+     "pos_z": 35.04,
+     "map_px": 240.53,
+     "map_py": 134.25
+    },
+    {
+     "waypoint_index": 503,
+     "name_en": "Al Quelt Moreza East Valley",
+     "name_key": "WAYPOINT_MAP_5_03",
+     "price": 1000,
+     "pos_x": 106.063,
+     "pos_z": -128.37,
+     "map_px": 362.17,
+     "map_py": 336.3
+    }
+   ]
+  },
+  "WORLD_ALQUELTMOREZADUNGEON_01": {
+   "world_key": "WORLD_ALQUELTMOREZADUNGEON_01",
+   "map_index": 6,
+   "title_key": "MAP_NAME_6",
+   "exits": [
+    {
+     "portal_index": 12,
+     "to_map_index": 5,
+     "to_world_key": "WORLD_ALQUELTMOREZAFIELD_01",
+     "to_title_key": "MAP_NAME_5",
+     "to_name_en": "Al Quelt Moreza",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -281.5,
+     "pos_z": 179.13,
+     "map_px": 20.47,
+     "map_py": 45.73
+    },
+    {
+     "portal_index": 13,
+     "to_map_index": 8,
+     "to_world_key": "WORLD_ALQUELTMOREZADUNGEON3_01",
+     "to_title_key": "MAP_NAME_8",
+     "to_name_en": "Al Quelt Moreza Parsonage",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 208.66,
+     "pos_z": 150.0,
+     "map_px": 497.92,
+     "map_py": 74.16
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 601,
+     "name_en": "Al Quelt Moreza Nartex Entrance",
+     "name_key": "WAYPOINT_MAP_6_01",
+     "price": 2000,
+     "pos_x": -201.876,
+     "pos_z": 179.502,
+     "map_px": 98.03,
+     "map_py": 45.37
+    },
+    {
+     "waypoint_index": 602,
+     "name_en": "Al Quelt Moreza Nartex West Warehouse",
+     "name_key": "WAYPOINT_MAP_6_02",
+     "price": 2100,
+     "pos_x": -263.92,
+     "pos_z": -89.54,
+     "map_px": 37.6,
+     "map_py": 307.91
+    },
+    {
+     "waypoint_index": 603,
+     "name_en": "Al Quelt Moreza Nartex East Passageway",
+     "name_key": "WAYPOINT_MAP_6_03",
+     "price": 2200,
+     "pos_x": 0.63,
+     "pos_z": -70.03,
+     "map_px": 295.28,
+     "map_py": 288.87
+    }
+   ]
+  },
+  "WORLD_ALQUELTMOREZADUNGEON2_01": {
+   "world_key": "WORLD_ALQUELTMOREZADUNGEON2_01",
+   "map_index": 7,
+   "title_key": "MAP_NAME_7",
+   "exits": [
+    {
+     "portal_index": 16,
+     "to_map_index": 8,
+     "to_world_key": "WORLD_ALQUELTMOREZADUNGEON3_01",
+     "to_title_key": "MAP_NAME_8",
+     "to_name_en": "Al Quelt Moreza Parsonage",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 60.0,
+     "pos_z": 401.5,
+     "map_px": 291.96,
+     "map_py": 16.57
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 701,
+     "name_en": "Al Quelt Moreza Arcade Entrance",
+     "name_key": "WAYPOINT_MAP_7_01",
+     "price": 2400,
+     "pos_x": 85.04,
+     "pos_z": 343.94,
+     "map_px": 307.63,
+     "map_py": 53.03
+    },
+    {
+     "waypoint_index": 702,
+     "name_en": "Al Quelt Moreza Arcade Center Warehouse",
+     "name_key": "WAYPOINT_MAP_7_02",
+     "price": 2400,
+     "pos_x": -5.29,
+     "pos_z": -24.76,
+     "map_px": 251.12,
+     "map_py": 286.56
+    },
+    {
+     "waypoint_index": 703,
+     "name_en": "Al Quelt Moreza Arcade South Passageway",
+     "name_key": "WAYPOINT_MAP_7_03",
+     "price": 2500,
+     "pos_x": 4.03,
+     "pos_z": -248.71,
+     "map_px": 256.95,
+     "map_py": 428.41
+    }
+   ]
+  },
+  "WORLD_ALQUELTMOREZADUNGEON3_01": {
+   "world_key": "WORLD_ALQUELTMOREZADUNGEON3_01",
+   "map_index": 8,
+   "title_key": "MAP_NAME_8",
+   "exits": [
+    {
+     "portal_index": 14,
+     "to_map_index": 6,
+     "to_world_key": "WORLD_ALQUELTMOREZADUNGEON_01",
+     "to_title_key": "MAP_NAME_6",
+     "to_name_en": "Al Quelt Moreza Nartex",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -527.17,
+     "pos_z": -50.0,
+     "map_px": 7.31,
+     "map_py": 306.74
+    },
+    {
+     "portal_index": 15,
+     "to_map_index": 7,
+     "to_world_key": "WORLD_ALQUELTMOREZADUNGEON2_01",
+     "to_title_key": "MAP_NAME_7",
+     "to_name_en": "Al Quelt Moreza Arcade",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 448.42,
+     "pos_z": 140.15,
+     "map_px": 504.86,
+     "map_py": 209.57
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 801,
+     "name_en": "Al Quelt Moreza Parsonage Entrance",
+     "name_key": "WAYPOINT_MAP_8_01",
+     "price": 2200,
+     "pos_x": -506.64,
+     "pos_z": -41.54,
+     "map_px": 17.78,
+     "map_py": 302.42
+    },
+    {
+     "waypoint_index": 802,
+     "name_en": "Al Quelt Moreza Parsonage Center Hall",
+     "name_key": "WAYPOINT_MAP_8_02",
+     "price": 2300,
+     "pos_x": -0.057,
+     "pos_z": -49.95,
+     "map_px": 276.14,
+     "map_py": 306.72
+    },
+    {
+     "waypoint_index": 803,
+     "name_en": "Al Quelt Moreza Parsonage East Passageway",
+     "name_key": "WAYPOINT_MAP_8_03",
+     "price": 2300,
+     "pos_x": 374.565,
+     "pos_z": 140.01,
+     "map_px": 467.19,
+     "map_py": 209.65
+    }
+   ]
+  },
+  "WORLD_ALQUELTMOREZABATTLE_01": {
+   "world_key": "WORLD_ALQUELTMOREZABATTLE_01",
+   "map_index": 10,
+   "title_key": "MAP_NAME_10",
+   "exits": [
+    {
+     "portal_index": 18,
+     "to_map_index": 5,
+     "to_world_key": "WORLD_ALQUELTMOREZAFIELD_01",
+     "to_title_key": "MAP_NAME_5",
+     "to_name_en": "Al Quelt Moreza",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -175.6,
+     "pos_z": -135.44,
+     "map_px": 98.25,
+     "map_py": 397.93
+    },
+    {
+     "portal_index": 19,
+     "to_map_index": 11,
+     "to_world_key": "WORLD_TETRABATTLE2_01",
+     "to_title_key": "MAP_NAME_11",
+     "to_name_en": "Garden of Kings",
+     "quest_required": true,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 30101011860,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -120.87,
+     "pos_z": 200.78,
+     "map_px": 155.35,
+     "map_py": 46.49
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 1001,
+     "name_en": "Cathari Falls Entrance",
+     "name_key": "WAYPOINT_MAP_10_01",
+     "price": 1500,
+     "pos_x": -150.97,
+     "pos_z": -112.24,
+     "map_px": 123.94,
+     "map_py": 373.68
+    },
+    {
+     "waypoint_index": 1002,
+     "name_en": "Cathari Falls Cave",
+     "name_key": "WAYPOINT_MAP_10_02",
+     "price": 1500,
+     "pos_x": 37.235,
+     "pos_z": -55.767,
+     "map_px": 320.3,
+     "map_py": 314.65
+    },
+    {
+     "waypoint_index": 1003,
+     "name_en": "Cathari Falls Destroyed Sanctuary",
+     "name_key": "WAYPOINT_MAP_10_03",
+     "price": 1500,
+     "pos_x": 8.78,
+     "pos_z": 214.94,
+     "map_px": 290.62,
+     "map_py": 31.69
+    }
+   ]
+  },
+  "WORLD_TETRABATTLE2_01": {
+   "world_key": "WORLD_TETRABATTLE2_01",
+   "map_index": 11,
+   "title_key": "MAP_NAME_11",
+   "exits": [
+    {
+     "portal_index": 20,
+     "to_map_index": 10,
+     "to_world_key": "WORLD_ALQUELTMOREZABATTLE_01",
+     "to_title_key": "MAP_NAME_10",
+     "to_name_en": "Cathari Falls",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -332.29,
+     "pos_z": -117.33,
+     "map_px": 32.84,
+     "map_py": 359.91
+    },
+    {
+     "portal_index": 21,
+     "to_map_index": 12,
+     "to_world_key": "WORLD_COIMBRAFIELD_01",
+     "to_title_key": "MAP_NAME_12",
+     "to_name_en": "Port of Coimbra Nimrod Bridge",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 304.89,
+     "pos_z": 220.68,
+     "map_px": 449.0,
+     "map_py": 147.09
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 1101,
+     "name_en": "Garden of Kings Entrance",
+     "name_key": "WAYPOINT_MAP_11_01",
+     "price": 2600,
+     "pos_x": -263.73,
+     "pos_z": -57.76,
+     "map_px": 77.61,
+     "map_py": 322.41
+    },
+    {
+     "waypoint_index": 1102,
+     "name_en": "Garden of Kings Destroyed Ruins",
+     "name_key": "WAYPOINT_MAP_11_02",
+     "price": 2600,
+     "pos_x": -71.817,
+     "pos_z": 48.564,
+     "map_px": 202.96,
+     "map_py": 255.46
+    },
+    {
+     "waypoint_index": 1103,
+     "name_en": "Garden of Kings Valley Bridge",
+     "name_key": "WAYPOINT_MAP_11_03",
+     "price": 2600,
+     "pos_x": 192.32,
+     "pos_z": 55.89,
+     "map_px": 375.48,
+     "map_py": 250.85
+    }
+   ]
+  },
+  "WORLD_COIMBRAFIELD_01": {
+   "world_key": "WORLD_COIMBRAFIELD_01",
+   "map_index": 12,
+   "title_key": "MAP_NAME_12",
+   "exits": [
+    {
+     "portal_index": 22,
+     "to_map_index": 11,
+     "to_world_key": "WORLD_TETRABATTLE2_01",
+     "to_title_key": "MAP_NAME_11",
+     "to_name_en": "Garden of Kings",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -265.75,
+     "pos_z": -99.22,
+     "map_px": 168.17,
+     "map_py": 479.36
+    },
+    {
+     "portal_index": 23,
+     "to_map_index": 13,
+     "to_world_key": "WORLD_COIMBRACITY_01",
+     "to_title_key": "MAP_NAME_13",
+     "to_name_en": "The Port of Coimbra",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -172.84,
+     "pos_z": 135.03,
+     "map_px": 342.87,
+     "map_py": 33.81
+    },
+    {
+     "portal_index": 25,
+     "to_map_index": 14,
+     "to_world_key": "WORLD_TETRABATTLE_01",
+     "to_title_key": "MAP_NAME_14",
+     "to_name_en": "Tetra Hill",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -319.35,
+     "pos_z": -69.49,
+     "map_px": 67.39,
+     "map_py": 422.82
+    },
+    {
+     "portal_index": 39,
+     "to_map_index": 30,
+     "to_world_key": "WORLD_COIMBRABATTLE_01",
+     "to_title_key": "MAP_NAME_30",
+     "to_name_en": "Jezebel Glen",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -242.452,
+     "pos_z": 12.648,
+     "map_px": 211.98,
+     "map_py": 266.59
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 1201,
+     "name_en": "Nimrod Bridge Entrance",
+     "name_key": "WAYPOINT_MAP_12_01",
+     "price": 2700,
+     "pos_x": -266.622,
+     "pos_z": -86.877,
+     "map_px": 166.53,
+     "map_py": 455.89
+    },
+    {
+     "waypoint_index": 1202,
+     "name_en": "Nimrod Bridge Coastal Cliffs",
+     "name_key": "WAYPOINT_MAP_12_02",
+     "price": 2700,
+     "pos_x": -117.69,
+     "pos_z": 25.28,
+     "map_px": 446.57,
+     "map_py": 242.56
+    }
+   ]
+  },
+  "WORLD_COIMBRACITY_01": {
+   "world_key": "WORLD_COIMBRACITY_01",
+   "map_index": 13,
+   "title_key": "MAP_NAME_13",
+   "exits": [
+    {
+     "portal_index": 24,
+     "to_map_index": 12,
+     "to_world_key": "WORLD_COIMBRAFIELD_01",
+     "to_title_key": "MAP_NAME_12",
+     "to_name_en": "Port of Coimbra Nimrod Bridge",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -92.52,
+     "pos_z": 38.18,
+     "map_px": 46.25,
+     "map_py": 409.77
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 1303,
+     "name_en": "The Port of Coimbra Port Square",
+     "name_key": "WAYPOINT_MAP_13_01",
+     "price": 0,
+     "pos_x": 26.91,
+     "pos_z": 173.95,
+     "map_px": 310.38,
+     "map_py": 107.56
+    }
+   ]
+  },
+  "WORLD_TETRABATTLE_01": {
+   "world_key": "WORLD_TETRABATTLE_01",
+   "map_index": 14,
+   "title_key": "MAP_NAME_14",
+   "exits": [
+    {
+     "portal_index": 26,
+     "to_map_index": 12,
+     "to_world_key": "WORLD_COIMBRAFIELD_01",
+     "to_title_key": "MAP_NAME_12",
+     "to_name_en": "Port of Coimbra Nimrod Bridge",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 145.09,
+     "pos_z": -136.95,
+     "map_px": 284.47,
+     "map_py": 480.85
+    },
+    {
+     "portal_index": 27,
+     "to_map_index": 19,
+     "to_world_key": "WORLD_TETRAFIELD_01",
+     "to_title_key": "MAP_NAME_19",
+     "to_name_en": "Tetra Ruins",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 338.932,
+     "pos_z": 300.918,
+     "map_px": 476.92,
+     "map_py": 43.3
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 1401,
+     "name_en": "Tetra Hill Entrance",
+     "name_key": "WAYPOINT_MAP_14_01",
+     "price": 2800,
+     "pos_x": 99.37,
+     "pos_z": -130.42,
+     "map_px": 239.08,
+     "map_py": 474.32
+    },
+    {
+     "waypoint_index": 1402,
+     "name_en": "Destroyed Ruins",
+     "name_key": "WAYPOINT_MAP_14_02",
+     "price": 2800,
+     "pos_x": 185.66,
+     "pos_z": 65.86,
+     "map_px": 324.75,
+     "map_py": 278.19
+    },
+    {
+     "waypoint_index": 1403,
+     "name_en": "Theater Ruins",
+     "name_key": "WAYPOINT_MAP_14_03",
+     "price": 2800,
+     "pos_x": 187.63,
+     "pos_z": 163.92,
+     "map_px": 326.71,
+     "map_py": 180.2
+    }
+   ]
+  },
+  "WORLD_TETRADUNGEON_01": {
+   "world_key": "WORLD_TETRADUNGEON_01",
+   "map_index": 15,
+   "title_key": "MAP_NAME_15",
+   "exits": [
+    {
+     "portal_index": 30,
+     "to_map_index": 19,
+     "to_world_key": "WORLD_TETRAFIELD_01",
+     "to_title_key": "MAP_NAME_19",
+     "to_name_en": "Tetra Ruins",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -334.47,
+     "pos_z": 0.0,
+     "map_px": 9.26,
+     "map_py": 210.65
+    },
+    {
+     "portal_index": 33,
+     "to_map_index": 16,
+     "to_world_key": "WORLD_TETRADUNGEON2_01",
+     "to_title_key": "MAP_NAME_16",
+     "to_name_en": "Tetra Ruins, Catacomb",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 280.0,
+     "pos_z": -136.86,
+     "map_px": 492.78,
+     "map_py": 319.45
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 1501,
+     "name_en": "Grand Corridor Zone 2 Entrance",
+     "name_key": "WAYPOINT_MAP_15_01",
+     "price": 3000,
+     "pos_x": -130.54,
+     "pos_z": -16.73,
+     "map_px": 169.73,
+     "map_py": 223.95
+    },
+    {
+     "waypoint_index": 1502,
+     "name_en": "Grand Corridor Falls",
+     "name_key": "WAYPOINT_MAP_15_02",
+     "price": 3000,
+     "pos_x": 102.38,
+     "pos_z": -7.53,
+     "map_px": 353.01,
+     "map_py": 216.64
+    },
+    {
+     "waypoint_index": 1503,
+     "name_en": "Destroyed Angel Statue",
+     "name_key": "WAYPOINT_MAP_15_03",
+     "price": 3000,
+     "pos_x": 210.13,
+     "pos_z": -110.24,
+     "map_px": 437.8,
+     "map_py": 298.29
+    }
+   ]
+  },
+  "WORLD_TETRADUNGEON2_01": {
+   "world_key": "WORLD_TETRADUNGEON2_01",
+   "map_index": 16,
+   "title_key": "MAP_NAME_16",
+   "exits": [
+    {
+     "portal_index": 34,
+     "to_map_index": 15,
+     "to_world_key": "WORLD_TETRADUNGEON_01",
+     "to_title_key": "MAP_NAME_15",
+     "to_name_en": "Tetra Ruins, Corridor",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -588.47,
+     "pos_z": -309.82,
+     "map_px": 21.26,
+     "map_py": 406.2
+    },
+    {
+     "portal_index": 35,
+     "to_map_index": 17,
+     "to_world_key": "WORLD_TETRADUNGEON3_01",
+     "to_title_key": "MAP_NAME_17",
+     "to_name_en": "Tetra Ruins, Golden Road",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 220.0,
+     "pos_z": 225.59,
+     "map_px": 463.36,
+     "map_py": 113.84
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 1601,
+     "name_en": "Catacomb Entrance",
+     "name_key": "WAYPOINT_MAP_16_01",
+     "price": 3100,
+     "pos_x": -588.499,
+     "pos_z": -291.52,
+     "map_px": 21.24,
+     "map_py": 396.2
+    },
+    {
+     "waypoint_index": 1602,
+     "name_en": "Catacomb Small Assembly Hall",
+     "name_key": "WAYPOINT_MAP_16_02",
+     "price": 3100,
+     "pos_x": 79.97,
+     "pos_z": -210.0,
+     "map_px": 386.79,
+     "map_py": 351.69
+    },
+    {
+     "waypoint_index": 1603,
+     "name_en": "Catacomb Last Stairs",
+     "name_key": "WAYPOINT_MAP_16_03",
+     "price": 3100,
+     "pos_x": -23.98,
+     "pos_z": 209.0,
+     "map_px": 329.94,
+     "map_py": 122.9
+    }
+   ]
+  },
+  "WORLD_TETRADUNGEON3_01": {
+   "world_key": "WORLD_TETRADUNGEON3_01",
+   "map_index": 17,
+   "title_key": "MAP_NAME_17",
+   "exits": [
+    {
+     "portal_index": 36,
+     "to_map_index": 16,
+     "to_world_key": "WORLD_TETRADUNGEON2_01",
+     "to_title_key": "MAP_NAME_16",
+     "to_name_en": "Tetra Ruins, Catacomb",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -235.9,
+     "pos_z": 0.0,
+     "map_px": 10.54,
+     "map_py": 245.58
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 1701,
+     "name_en": "Golden Road Entrance",
+     "name_key": "WAYPOINT_MAP_17_01",
+     "price": 3200,
+     "pos_x": -236.03,
+     "pos_z": 23.25,
+     "map_px": 10.41,
+     "map_py": 223.65
+    },
+    {
+     "waypoint_index": 1702,
+     "name_en": "Golden Road Center",
+     "name_key": "WAYPOINT_MAP_17_02",
+     "price": 3200,
+     "pos_x": 55.76,
+     "pos_z": 0.01,
+     "map_px": 295.42,
+     "map_py": 245.57
+    }
+   ]
+  },
+  "WORLD_TETRAFIELD_01": {
+   "world_key": "WORLD_TETRAFIELD_01",
+   "map_index": 19,
+   "title_key": "MAP_NAME_19",
+   "exits": [
+    {
+     "portal_index": 28,
+     "to_map_index": 14,
+     "to_world_key": "WORLD_TETRABATTLE_01",
+     "to_title_key": "MAP_NAME_14",
+     "to_name_en": "Tetra Hill",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -78.85,
+     "pos_z": 196.9,
+     "map_px": 196.12,
+     "map_py": 45.08
+    },
+    {
+     "portal_index": 29,
+     "to_map_index": 15,
+     "to_world_key": "WORLD_TETRADUNGEON_01",
+     "to_title_key": "MAP_NAME_15",
+     "to_name_en": "Tetra Ruins, Corridor",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 33.09,
+     "pos_z": 3.41,
+     "map_px": 309.03,
+     "map_py": 241.85
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 1901,
+     "name_en": "Tetra Ruins Entrance",
+     "name_key": "WAYPOINT_MAP_19_01",
+     "price": 2900,
+     "pos_x": -86.08,
+     "pos_z": 147.89,
+     "map_px": 188.83,
+     "map_py": 94.93
+    },
+    {
+     "waypoint_index": 1902,
+     "name_en": "South Ruins",
+     "name_key": "WAYPOINT_MAP_19_02",
+     "price": 2900,
+     "pos_x": -44.87,
+     "pos_z": -98.29,
+     "map_px": 230.4,
+     "map_py": 345.28
+    },
+    {
+     "waypoint_index": 1903,
+     "name_en": "Grand Corridor Entrance",
+     "name_key": "WAYPOINT_MAP_19_03",
+     "price": 2900,
+     "pos_x": 23.36,
+     "pos_z": 2.63,
+     "map_px": 299.22,
+     "map_py": 242.65
+    }
+   ]
+  },
+  "WORLD_PORTOBELLOBATTLE_01": {
+   "world_key": "WORLD_PORTOBELLOBATTLE_01",
+   "map_index": 20,
+   "title_key": "MAP_NAME_20",
+   "exits": [
+    {
+     "portal_index": 44,
+     "to_map_index": 25,
+     "to_world_key": "WORLD_PORTOBELLOFIELD_01",
+     "to_title_key": "MAP_NAME_25",
+     "to_name_en": "Porto Bello",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -245.16,
+     "pos_z": 38.96,
+     "map_px": 167.44,
+     "map_py": 36.03
+    },
+    {
+     "portal_index": 51,
+     "to_map_index": 29,
+     "to_world_key": "WORLD_AUCHFIELD_01",
+     "to_title_key": "MAP_NAME_29",
+     "to_name_en": "Thueringen Lakeside",
+     "quest_required": true,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 30101013950,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 27.94,
+     "pos_z": -1362.11,
+     "map_px": 252.52,
+     "map_py": 484.75
+    },
+    {
+     "portal_index": 62,
+     "to_map_index": 31,
+     "to_world_key": "WORLD_PORTOBELLOBATTLE2_01",
+     "to_title_key": "MAP_NAME_31",
+     "to_name_en": "Desolate Cliff of Porto Bello",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -72.37,
+     "pos_z": 90.72,
+     "map_px": 221.27,
+     "map_py": 19.45
+    },
+    {
+     "portal_index": 81,
+     "to_map_index": 42,
+     "to_world_key": "WORLD_LOSTOLDOSCITY_01",
+     "to_title_key": "MAP_NAME_42",
+     "to_name_en": "Los Toldos",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -79.58,
+     "pos_z": -82.98,
+     "map_px": 219.02,
+     "map_py": 75.08
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 2001,
+     "name_en": "Deserted Quay Center",
+     "name_key": "WAYPOINT_MAP_20_01",
+     "price": 3800,
+     "pos_x": 72.8,
+     "pos_z": -546.9,
+     "map_px": 266.49,
+     "map_py": 223.66
+    },
+    {
+     "waypoint_index": 2002,
+     "name_en": "Deserted Quay Shore",
+     "name_key": "WAYPOINT_MAP_20_02",
+     "price": 3800,
+     "pos_x": 341.23,
+     "pos_z": -987.86,
+     "map_px": 350.12,
+     "map_py": 364.89
+    }
+   ]
+  },
+  "WORLD_PORTOBELLODUNGEON_01": {
+   "world_key": "WORLD_PORTOBELLODUNGEON_01",
+   "map_index": 22,
+   "title_key": "MAP_NAME_22",
+   "exits": [
+    {
+     "portal_index": 46,
+     "to_map_index": 25,
+     "to_world_key": "WORLD_PORTOBELLOFIELD_01",
+     "to_title_key": "MAP_NAME_25",
+     "to_name_en": "Porto Bello",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -397.853,
+     "pos_z": -19.953,
+     "map_px": 10.58,
+     "map_py": 263.51
+    },
+    {
+     "portal_index": 47,
+     "to_map_index": 23,
+     "to_world_key": "WORLD_PORTOBELLODUNGEON2_01",
+     "to_title_key": "MAP_NAME_23",
+     "to_name_en": "Porto Bello Cabin",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 437.733,
+     "pos_z": 9.833,
+     "map_px": 499.9,
+     "map_py": 246.56
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 2201,
+     "name_en": "Deck Zone 1",
+     "name_key": "WAYPOINT_MAP_22_01",
+     "price": 3400,
+     "pos_x": -204.08,
+     "pos_z": -19.9,
+     "map_px": 124.06,
+     "map_py": 263.48
+    },
+    {
+     "waypoint_index": 2202,
+     "name_en": "Deck Zone 2",
+     "name_key": "WAYPOINT_MAP_22_02",
+     "price": 3400,
+     "pos_x": 64.544,
+     "pos_z": 9.91,
+     "map_px": 281.36,
+     "map_py": 246.52
+    },
+    {
+     "waypoint_index": 2203,
+     "name_en": "Deck Zone 3",
+     "name_key": "WAYPOINT_MAP_22_03",
+     "price": 3400,
+     "pos_x": 303.726,
+     "pos_z": 9.91,
+     "map_px": 421.43,
+     "map_py": 246.52
+    }
+   ]
+  },
+  "WORLD_PORTOBELLODUNGEON2_01": {
+   "world_key": "WORLD_PORTOBELLODUNGEON2_01",
+   "map_index": 23,
+   "title_key": "MAP_NAME_23",
+   "exits": [
+    {
+     "portal_index": 48,
+     "to_map_index": 22,
+     "to_world_key": "WORLD_PORTOBELLODUNGEON_01",
+     "to_title_key": "MAP_NAME_22",
+     "to_name_en": "Porto Bello Deck",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -297.927,
+     "pos_z": -89.945,
+     "map_px": 14.76,
+     "map_py": 304.47
+    },
+    {
+     "portal_index": 49,
+     "to_map_index": 24,
+     "to_world_key": "WORLD_PORTOBELLODUNGEON3_01",
+     "to_title_key": "MAP_NAME_24",
+     "to_name_en": "Porto Bello Hold",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -19.21,
+     "pos_z": 90.11,
+     "map_px": 244.21,
+     "map_py": 155.82
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 2301,
+     "name_en": "Cabin Zone 1",
+     "name_key": "WAYPOINT_MAP_23_01",
+     "price": 3500,
+     "pos_x": -155.125,
+     "pos_z": -89.09,
+     "map_px": 132.32,
+     "map_py": 303.76
+    },
+    {
+     "waypoint_index": 2302,
+     "name_en": "Cabin Zone 2",
+     "name_key": "WAYPOINT_MAP_23_02",
+     "price": 3500,
+     "pos_x": 114.19,
+     "pos_z": -118.749,
+     "map_px": 354.02,
+     "map_py": 328.25
+    },
+    {
+     "waypoint_index": 2303,
+     "name_en": "Cabin Zone 3",
+     "name_key": "WAYPOINT_MAP_23_03",
+     "price": 3500,
+     "pos_x": 253.89,
+     "pos_z": 91.37,
+     "map_px": 469.03,
+     "map_py": 154.78
+    }
+   ]
+  },
+  "WORLD_PORTOBELLODUNGEON3_01": {
+   "world_key": "WORLD_PORTOBELLODUNGEON3_01",
+   "map_index": 24,
+   "title_key": "MAP_NAME_24",
+   "exits": [
+    {
+     "portal_index": 50,
+     "to_map_index": 23,
+     "to_world_key": "WORLD_PORTOBELLODUNGEON2_01",
+     "to_title_key": "MAP_NAME_23",
+     "to_name_en": "Porto Bello Cabin",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -257.97,
+     "pos_z": 36.0,
+     "map_px": 4.9,
+     "map_py": 225.29
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 2401,
+     "name_en": "Hold Zone 1",
+     "name_key": "WAYPOINT_MAP_24_01",
+     "price": 3600,
+     "pos_x": -143.73,
+     "pos_z": 28.17,
+     "map_px": 115.7,
+     "map_py": 232.76
+    },
+    {
+     "waypoint_index": 2402,
+     "name_en": "Hold Zone 2",
+     "name_key": "WAYPOINT_MAP_24_02",
+     "price": 3600,
+     "pos_x": 34.85,
+     "pos_z": -103.16,
+     "map_px": 288.9,
+     "map_py": 358.12
+    },
+    {
+     "waypoint_index": 2403,
+     "name_en": "Hold Zone 3",
+     "name_key": "WAYPOINT_MAP_24_03",
+     "price": 3600,
+     "pos_x": 214.95,
+     "pos_z": 105.99,
+     "map_px": 463.57,
+     "map_py": 158.48
+    }
+   ]
+  },
+  "WORLD_PORTOBELLOFIELD_01": {
+   "world_key": "WORLD_PORTOBELLOFIELD_01",
+   "map_index": 25,
+   "title_key": "MAP_NAME_25",
+   "exits": [
+    {
+     "portal_index": 42,
+     "to_map_index": 30,
+     "to_world_key": "WORLD_COIMBRABATTLE_01",
+     "to_title_key": "MAP_NAME_30",
+     "to_name_en": "Jezebel Glen",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -69.76,
+     "pos_z": -109.2,
+     "map_px": 198.11,
+     "map_py": 491.71
+    },
+    {
+     "portal_index": 43,
+     "to_map_index": 20,
+     "to_world_key": "WORLD_PORTOBELLOBATTLE_01",
+     "to_title_key": "MAP_NAME_20",
+     "to_name_en": "Porto Bello, Deserted Quay",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -86.51,
+     "pos_z": -19.34,
+     "map_px": 156.09,
+     "map_py": 274.25
+    },
+    {
+     "portal_index": 45,
+     "to_map_index": 22,
+     "to_world_key": "WORLD_PORTOBELLODUNGEON_01",
+     "to_title_key": "MAP_NAME_22",
+     "to_name_en": "Porto Bello Deck",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -129.65,
+     "pos_z": 57.88,
+     "map_px": 47.86,
+     "map_py": 87.37
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 2501,
+     "name_en": "Graveyard of Ships",
+     "name_key": "WAYPOINT_MAP_25_01",
+     "price": 3300,
+     "pos_x": -40.73,
+     "pos_z": -56.72,
+     "map_px": 270.94,
+     "map_py": 364.71
+    },
+    {
+     "waypoint_index": 2502,
+     "name_en": "Porto Bello Cave",
+     "name_key": "WAYPOINT_MAP_25_02",
+     "price": 3300,
+     "pos_x": -42.35,
+     "pos_z": 20.37,
+     "map_px": 266.88,
+     "map_py": 178.15
+    },
+    {
+     "waypoint_index": 2503,
+     "name_en": "Deck Entrance",
+     "name_key": "WAYPOINT_MAP_25_03",
+     "price": 3300,
+     "pos_x": -114.57,
+     "pos_z": 83.38,
+     "map_px": 85.69,
+     "map_py": 25.66
+    }
+   ]
+  },
+  "WORLD_AUCHCITY_01": {
+   "world_key": "WORLD_AUCHCITY_01",
+   "map_index": 28,
+   "title_key": "MAP_NAME_28",
+   "exits": [
+    {
+     "portal_index": 54,
+     "to_map_index": 29,
+     "to_world_key": "WORLD_AUCHFIELD_01",
+     "to_title_key": "MAP_NAME_29",
+     "to_name_en": "Thueringen Lakeside",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 28.3,
+     "pos_z": -135.6,
+     "map_px": 288.03,
+     "map_py": 437.26
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 2801,
+     "name_en": "City of Auch Square",
+     "name_key": "WAYPOINT_MAP_28_01",
+     "price": 0,
+     "pos_x": -16.75,
+     "pos_z": 28.07,
+     "map_px": 213.13,
+     "map_py": 168.32
+    }
+   ]
+  },
+  "WORLD_AUCHFIELD_01": {
+   "world_key": "WORLD_AUCHFIELD_01",
+   "map_index": 29,
+   "title_key": "MAP_NAME_29",
+   "exits": [
+    {
+     "portal_index": 52,
+     "to_map_index": 20,
+     "to_world_key": "WORLD_PORTOBELLOBATTLE_01",
+     "to_title_key": "MAP_NAME_20",
+     "to_name_en": "Porto Bello, Deserted Quay",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 198.63,
+     "pos_z": -160.01,
+     "map_px": 492.96,
+     "map_py": 390.86
+    },
+    {
+     "portal_index": 53,
+     "to_map_index": 28,
+     "to_world_key": "WORLD_AUCHCITY_01",
+     "to_title_key": "MAP_NAME_28",
+     "to_name_en": "City of Auch",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 19.46,
+     "pos_z": 19.59,
+     "map_px": 251.57,
+     "map_py": 149.68
+    },
+    {
+     "portal_index": 63,
+     "to_map_index": 34,
+     "to_world_key": "WORLD_AUCHBATTLE2_01",
+     "to_title_key": "MAP_NAME_34",
+     "to_name_en": "El Lago de Tres Hermanas",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -28.925,
+     "pos_z": -176.734,
+     "map_px": 186.38,
+     "map_py": 413.31
+    },
+    {
+     "portal_index": 65,
+     "to_map_index": 33,
+     "to_world_key": "WORLD_AUCHBATTLE_01",
+     "to_title_key": "MAP_NAME_33",
+     "to_name_en": "Thueringenwald",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -159.755,
+     "pos_z": -24.559,
+     "map_px": 10.12,
+     "map_py": 208.97
+    },
+    {
+     "portal_index": 67,
+     "to_map_index": 35,
+     "to_world_key": "WORLD_AUCHBATTLE3_01",
+     "to_title_key": "MAP_NAME_35",
+     "to_name_en": "El Tejado Verde",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 68.13,
+     "pos_z": -181.32,
+     "map_px": 317.14,
+     "map_py": 419.47
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 2901,
+     "name_en": "Porto Bello Ruins",
+     "name_key": "WAYPOINT_MAP_29_01",
+     "price": 3900,
+     "pos_x": 185.71,
+     "pos_z": -25.76,
+     "map_px": 475.55,
+     "map_py": 210.58
+    },
+    {
+     "waypoint_index": 2902,
+     "name_en": "El Lago de Tres Hermanas Bridge",
+     "name_key": "WAYPOINT_MAP_29_02",
+     "price": 3900,
+     "pos_x": 58.47,
+     "pos_z": -36.97,
+     "map_px": 304.13,
+     "map_py": 225.63
+    },
+    {
+     "waypoint_index": 2903,
+     "name_en": "City of Auch Entrance",
+     "name_key": "WAYPOINT_MAP_29_03",
+     "price": 3900,
+     "pos_x": -26.69,
+     "pos_z": 1.36,
+     "map_px": 189.4,
+     "map_py": 174.16
+    }
+   ]
+  },
+  "WORLD_COIMBRABATTLE_01": {
+   "world_key": "WORLD_COIMBRABATTLE_01",
+   "map_index": 30,
+   "title_key": "MAP_NAME_30",
+   "exits": [
+    {
+     "portal_index": 40,
+     "to_map_index": 12,
+     "to_world_key": "WORLD_COIMBRAFIELD_01",
+     "to_title_key": "MAP_NAME_12",
+     "to_name_en": "Port of Coimbra Nimrod Bridge",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -3.266,
+     "pos_z": -202.709,
+     "map_px": 264.7,
+     "map_py": 483.93
+    },
+    {
+     "portal_index": 41,
+     "to_map_index": 25,
+     "to_world_key": "WORLD_PORTOBELLOFIELD_01",
+     "to_title_key": "MAP_NAME_25",
+     "to_name_en": "Porto Bello",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -23.35,
+     "pos_z": 181.77,
+     "map_px": 240.44,
+     "map_py": 20.59
+    },
+    {
+     "portal_index": 57,
+     "to_map_index": 32,
+     "to_world_key": "WORLD_COIMBRABATTLE2_01",
+     "to_title_key": "MAP_NAME_32",
+     "to_name_en": "Old Port of Coimbra",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -116.652,
+     "pos_z": -127.861,
+     "map_px": 127.72,
+     "map_py": 393.73
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 3001,
+     "name_en": "Valley Swinging Bridge",
+     "name_key": "WAYPOINT_MAP_30_01",
+     "price": 4000,
+     "pos_x": 83.74,
+     "pos_z": -102.82,
+     "map_px": 369.82,
+     "map_py": 363.55
+    },
+    {
+     "waypoint_index": 3002,
+     "name_en": "Valley Upward Bridge",
+     "name_key": "WAYPOINT_MAP_30_02",
+     "price": 4000,
+     "pos_x": -22.57,
+     "pos_z": 35.56,
+     "map_px": 241.38,
+     "map_py": 196.79
+    },
+    {
+     "waypoint_index": 3003,
+     "name_en": "Valley Cliff Road",
+     "name_key": "WAYPOINT_MAP_30_03",
+     "price": 4000,
+     "pos_x": -27.97,
+     "pos_z": -104.66,
+     "map_px": 234.86,
+     "map_py": 365.77
+    }
+   ]
+  },
+  "WORLD_PORTOBELLOBATTLE2_01": {
+   "world_key": "WORLD_PORTOBELLOBATTLE2_01",
+   "map_index": 31,
+   "title_key": "MAP_NAME_31",
+   "exits": [
+    {
+     "portal_index": 60,
+     "to_map_index": 32,
+     "to_world_key": "WORLD_COIMBRABATTLE2_01",
+     "to_title_key": "MAP_NAME_32",
+     "to_name_en": "Old Port of Coimbra",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 82.13,
+     "pos_z": -150.69,
+     "map_px": 325.68,
+     "map_py": 383.52
+    },
+    {
+     "portal_index": 61,
+     "to_map_index": 20,
+     "to_world_key": "WORLD_PORTOBELLOBATTLE_01",
+     "to_title_key": "MAP_NAME_20",
+     "to_name_en": "Porto Bello, Deserted Quay",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -63.65,
+     "pos_z": -273.96,
+     "map_px": 198.6,
+     "map_py": 487.76
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 3101,
+     "name_en": "Haunted House Above the Cliff",
+     "name_key": "WAYPOINT_MAP_31_01",
+     "price": 4100,
+     "pos_x": -111.92,
+     "pos_z": 59.64,
+     "map_px": 156.52,
+     "map_py": 205.66
+    },
+    {
+     "waypoint_index": 3102,
+     "name_en": "North Cliff",
+     "name_key": "WAYPOINT_MAP_31_02",
+     "price": 4100,
+     "pos_x": 143.37,
+     "pos_z": 252.88,
+     "map_px": 379.07,
+     "map_py": 42.25
+    },
+    {
+     "waypoint_index": 3103,
+     "name_en": "Cracked Hill",
+     "name_key": "WAYPOINT_MAP_31_03",
+     "price": 4100,
+     "pos_x": 127.71,
+     "pos_z": 55.1,
+     "map_px": 365.42,
+     "map_py": 209.5
+    }
+   ]
+  },
+  "WORLD_COIMBRABATTLE2_01": {
+   "world_key": "WORLD_COIMBRABATTLE2_01",
+   "map_index": 32,
+   "title_key": "MAP_NAME_32",
+   "exits": [
+    {
+     "portal_index": 58,
+     "to_map_index": 30,
+     "to_world_key": "WORLD_COIMBRABATTLE_01",
+     "to_title_key": "MAP_NAME_30",
+     "to_name_en": "Jezebel Glen",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 143.033,
+     "pos_z": -253.601,
+     "map_px": 490.51,
+     "map_py": 409.14
+    },
+    {
+     "portal_index": 59,
+     "to_map_index": 31,
+     "to_world_key": "WORLD_PORTOBELLOBATTLE2_01",
+     "to_title_key": "MAP_NAME_31",
+     "to_name_en": "Desolate Cliff of Porto Bello",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -260.63,
+     "pos_z": 146.92,
+     "map_px": 103.57,
+     "map_py": 30.36
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 3201,
+     "name_en": "Hill Ruins",
+     "name_key": "WAYPOINT_MAP_32_01",
+     "price": 4200,
+     "pos_x": -178.0,
+     "pos_z": 4.77,
+     "map_px": 182.78,
+     "map_py": 164.79
+    },
+    {
+     "waypoint_index": 3202,
+     "name_en": "Cave Ruins Entrance",
+     "name_key": "WAYPOINT_MAP_32_02",
+     "price": 4200,
+     "pos_x": -288.98,
+     "pos_z": -125.93,
+     "map_px": 76.4,
+     "map_py": 288.4
+    },
+    {
+     "waypoint_index": 3203,
+     "name_en": "Lower Pier",
+     "name_key": "WAYPOINT_MAP_32_03",
+     "price": 4200,
+     "pos_x": -70.17,
+     "pos_z": -143.15,
+     "map_px": 286.14,
+     "map_py": 304.69
+    },
+    {
+     "waypoint_index": 3204,
+     "name_en": "Lighthouse Station",
+     "name_key": "WAYPOINT_MAP_32_04",
+     "price": 4200,
+     "pos_x": -22.85,
+     "pos_z": -243.2,
+     "map_px": 331.5,
+     "map_py": 399.31
+    }
+   ]
+  },
+  "WORLD_AUCHBATTLE_01": {
+   "world_key": "WORLD_AUCHBATTLE_01",
+   "map_index": 33,
+   "title_key": "MAP_NAME_33",
+   "exits": [
+    {
+     "portal_index": 66,
+     "to_map_index": 29,
+     "to_world_key": "WORLD_AUCHFIELD_01",
+     "to_title_key": "MAP_NAME_29",
+     "to_name_en": "Thueringen Lakeside",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 76.28,
+     "pos_z": 291.29,
+     "map_px": 300.18,
+     "map_py": 17.76
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 3301,
+     "name_en": "Thueringen Lakeside Entrance",
+     "name_key": "WAYPOINT_MAP_33_01",
+     "price": 4300,
+     "pos_x": 92.36,
+     "pos_z": 239.82,
+     "map_px": 313.25,
+     "map_py": 59.44
+    },
+    {
+     "waypoint_index": 3302,
+     "name_en": "Thueringenwald Center",
+     "name_key": "WAYPOINT_MAP_33_02",
+     "price": 4300,
+     "pos_x": -25.548,
+     "pos_z": -15.557,
+     "map_px": 217.39,
+     "map_py": 266.23
+    },
+    {
+     "waypoint_index": 3303,
+     "name_en": "Steep Road",
+     "name_key": "WAYPOINT_MAP_33_03",
+     "price": 4300,
+     "pos_x": 1.48,
+     "pos_z": -230.59,
+     "map_px": 239.36,
+     "map_py": 440.36
+    }
+   ]
+  },
+  "WORLD_AUCHBATTLE2_01": {
+   "world_key": "WORLD_AUCHBATTLE2_01",
+   "map_index": 34,
+   "title_key": "MAP_NAME_34",
+   "exits": [
+    {
+     "portal_index": 64,
+     "to_map_index": 29,
+     "to_world_key": "WORLD_AUCHFIELD_01",
+     "to_title_key": "MAP_NAME_29",
+     "to_name_en": "Thueringen Lakeside",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 32.57,
+     "pos_z": 96.49,
+     "map_px": 384.5,
+     "map_py": 15.43
+    },
+    {
+     "portal_index": 69,
+     "to_map_index": 36,
+     "to_world_key": "WORLD_TORSCHEFIELD_01",
+     "to_title_key": "MAP_NAME_36",
+     "to_name_en": "Dr. Torsche's Mansion, Savage Garden",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -347.72,
+     "pos_z": -336.94,
+     "map_px": 56.84,
+     "map_py": 397.7
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 3401,
+     "name_en": "Remote Road",
+     "name_key": "WAYPOINT_MAP_34_01",
+     "price": 4500,
+     "pos_x": -79.83,
+     "pos_z": -97.62,
+     "map_px": 287.66,
+     "map_py": 186.63
+    },
+    {
+     "waypoint_index": 3402,
+     "name_en": "Outer Trail",
+     "name_key": "WAYPOINT_MAP_34_02",
+     "price": 4500,
+     "pos_x": -11.67,
+     "pos_z": -351.96,
+     "map_px": 346.38,
+     "map_py": 410.94
+    },
+    {
+     "waypoint_index": 3403,
+     "name_en": "Lake Trail",
+     "name_key": "WAYPOINT_MAP_34_03",
+     "price": 4500,
+     "pos_x": -244.63,
+     "pos_z": -181.654,
+     "map_px": 145.66,
+     "map_py": 260.74
+    }
+   ]
+  },
+  "WORLD_AUCHBATTLE3_01": {
+   "world_key": "WORLD_AUCHBATTLE3_01",
+   "map_index": 35,
+   "title_key": "MAP_NAME_35",
+   "exits": [
+    {
+     "portal_index": 68,
+     "to_map_index": 29,
+     "to_world_key": "WORLD_AUCHFIELD_01",
+     "to_title_key": "MAP_NAME_29",
+     "to_name_en": "Thueringen Lakeside",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -141.76,
+     "pos_z": -142.94,
+     "map_px": 110.58,
+     "map_py": 497.65
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 3501,
+     "name_en": "South Plains",
+     "name_key": "WAYPOINT_MAP_35_01",
+     "price": 4700,
+     "pos_x": -103.14,
+     "pos_z": -138.34,
+     "map_px": 161.98,
+     "map_py": 491.51
+    },
+    {
+     "waypoint_index": 3502,
+     "name_en": "North Forest Road",
+     "name_key": "WAYPOINT_MAP_35_02",
+     "price": 4700,
+     "pos_x": -74.76,
+     "pos_z": 87.0,
+     "map_px": 199.74,
+     "map_py": 190.79
+    },
+    {
+     "waypoint_index": 3503,
+     "name_en": "Remote Side Road",
+     "name_key": "WAYPOINT_MAP_35_03",
+     "price": 4700,
+     "pos_x": 116.56,
+     "pos_z": 36.33,
+     "map_px": 454.33,
+     "map_py": 258.41
+    }
+   ]
+  },
+  "WORLD_TORSCHEFIELD_01": {
+   "world_key": "WORLD_TORSCHEFIELD_01",
+   "map_index": 36,
+   "title_key": "MAP_NAME_36",
+   "exits": [
+    {
+     "portal_index": 70,
+     "to_map_index": 34,
+     "to_world_key": "WORLD_AUCHBATTLE2_01",
+     "to_title_key": "MAP_NAME_34",
+     "to_name_en": "El Lago de Tres Hermanas",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 51.51,
+     "pos_z": -516.5,
+     "map_px": 284.02,
+     "map_py": 414.25
+    },
+    {
+     "portal_index": 71,
+     "to_map_index": 37,
+     "to_world_key": "WORLD_TORSCHEDUNGEON_01",
+     "to_title_key": "MAP_NAME_37",
+     "to_name_en": "Dr. Torsche's Mansion, Reception Hall",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 52.3,
+     "pos_z": -270.53,
+     "map_px": 284.75,
+     "map_py": 190.28
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 3601,
+     "name_en": "Mansion Entrance",
+     "name_key": "WAYPOINT_MAP_36_01",
+     "price": 5000,
+     "pos_x": 48.13,
+     "pos_z": -385.18,
+     "map_px": 280.92,
+     "map_py": 294.68
+    },
+    {
+     "waypoint_index": 3602,
+     "name_en": "Savage Garden",
+     "name_key": "WAYPOINT_MAP_36_02",
+     "price": 5000,
+     "pos_x": -159.33,
+     "pos_z": -84.17,
+     "map_px": 90.54,
+     "map_py": 20.58
+    }
+   ]
+  },
+  "WORLD_TORSCHEDUNGEON_01": {
+   "world_key": "WORLD_TORSCHEDUNGEON_01",
+   "map_index": 37,
+   "title_key": "MAP_NAME_37",
+   "exits": [
+    {
+     "portal_index": 72,
+     "to_map_index": 36,
+     "to_world_key": "WORLD_TORSCHEFIELD_01",
+     "to_title_key": "MAP_NAME_36",
+     "to_name_en": "Dr. Torsche's Mansion, Savage Garden",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -229.98,
+     "pos_z": -0.008,
+     "map_px": 18.66,
+     "map_py": 255.01
+    },
+    {
+     "portal_index": 73,
+     "to_map_index": 39,
+     "to_world_key": "WORLD_TORSCHEDUNGEON4_01",
+     "to_title_key": "MAP_NAME_39",
+     "to_name_en": "Dr. Torsche's Mansion, Annex",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 209.995,
+     "pos_z": -35.874,
+     "map_px": 492.66,
+     "map_py": 293.79
+    },
+    {
+     "portal_index": 75,
+     "to_map_index": 38,
+     "to_world_key": "WORLD_TORSCHEDUNGEON2_01",
+     "to_title_key": "MAP_NAME_38",
+     "to_name_en": "Dr. Torsche's Mansion, Grand Library",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 147.34,
+     "pos_z": -20.007,
+     "map_px": 425.16,
+     "map_py": 276.63
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 3701,
+     "name_en": "Reception Hall Entrance",
+     "name_key": "WAYPOINT_MAP_37_01",
+     "price": 5300,
+     "pos_x": -176.74,
+     "pos_z": 0.0,
+     "map_px": 76.01,
+     "map_py": 255.0
+    },
+    {
+     "waypoint_index": 3702,
+     "name_en": "North Hallway",
+     "name_key": "WAYPOINT_MAP_37_02",
+     "price": 5300,
+     "pos_x": -95.8,
+     "pos_z": 197.72,
+     "map_px": 163.21,
+     "map_py": 41.22
+    },
+    {
+     "waypoint_index": 3703,
+     "name_en": "South Hallway",
+     "name_key": "WAYPOINT_MAP_37_03",
+     "price": 5300,
+     "pos_x": -7.52,
+     "pos_z": -197.63,
+     "map_px": 258.32,
+     "map_py": 468.68
+    },
+    {
+     "waypoint_index": 3704,
+     "name_en": "Guest Room",
+     "name_key": "WAYPOINT_MAP_37_04",
+     "price": 5300,
+     "pos_x": 95.46,
+     "pos_z": 27.06,
+     "map_px": 369.27,
+     "map_py": 225.74
+    }
+   ]
+  },
+  "WORLD_TORSCHEDUNGEON2_01": {
+   "world_key": "WORLD_TORSCHEDUNGEON2_01",
+   "map_index": 38,
+   "title_key": "MAP_NAME_38",
+   "exits": [
+    {
+     "portal_index": 76,
+     "to_map_index": 37,
+     "to_world_key": "WORLD_TORSCHEDUNGEON_01",
+     "to_title_key": "MAP_NAME_37",
+     "to_name_en": "Dr. Torsche's Mansion, Reception Hall",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -302.309,
+     "pos_z": 49.006,
+     "map_px": 59.53,
+     "map_py": 246.71
+    },
+    {
+     "portal_index": 83,
+     "to_map_index": 41,
+     "to_world_key": "WORLD_TORSCHELAB_01",
+     "to_title_key": "MAP_NAME_41",
+     "to_name_en": "Dr. Torsche's Lab",
+     "quest_required": true,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 30101015130,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -19.92,
+     "pos_z": 254.48,
+     "map_px": 251.4,
+     "map_py": 106.86
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 3801,
+     "name_en": "Grand Library Entrance",
+     "name_key": "WAYPOINT_MAP_38_01",
+     "price": 5600,
+     "pos_x": -269.81,
+     "pos_z": 56.35,
+     "map_px": 81.61,
+     "map_py": 241.71
+    },
+    {
+     "waypoint_index": 3802,
+     "name_en": "Grand Library Center",
+     "name_key": "WAYPOINT_MAP_38_02",
+     "price": 5600,
+     "pos_x": -16.05,
+     "pos_z": 48.89,
+     "map_px": 254.03,
+     "map_py": 246.79
+    }
+   ]
+  },
+  "WORLD_TORSCHEDUNGEON4_01": {
+   "world_key": "WORLD_TORSCHEDUNGEON4_01",
+   "map_index": 39,
+   "title_key": "MAP_NAME_39",
+   "exits": [
+    {
+     "portal_index": 74,
+     "to_map_index": 37,
+     "to_world_key": "WORLD_TORSCHEDUNGEON_01",
+     "to_title_key": "MAP_NAME_37",
+     "to_name_en": "Dr. Torsche's Mansion, Reception Hall",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -286.22,
+     "pos_z": 71.99,
+     "map_px": 9.74,
+     "map_py": 262.73
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 3901,
+     "name_en": "Annex Entrance",
+     "name_key": "WAYPOINT_MAP_39_01",
+     "price": 6000,
+     "pos_x": -254.16,
+     "pos_z": 79.435,
+     "map_px": 34.17,
+     "map_py": 257.11
+    },
+    {
+     "waypoint_index": 3902,
+     "name_en": "Annex Center",
+     "name_key": "WAYPOINT_MAP_39_02",
+     "price": 6000,
+     "pos_x": 81.937,
+     "pos_z": 71.788,
+     "map_px": 290.29,
+     "map_py": 262.88
+    },
+    {
+     "waypoint_index": 3903,
+     "name_en": "East Passageway",
+     "name_key": "WAYPOINT_MAP_39_03",
+     "price": 6000,
+     "pos_x": 198.8,
+     "pos_z": 30.47,
+     "map_px": 379.35,
+     "map_py": 294.09
+    }
+   ]
+  },
+  "WORLD_TORSCHELAB_01": {
+   "world_key": "WORLD_TORSCHELAB_01",
+   "map_index": 41,
+   "title_key": "MAP_NAME_41",
+   "exits": [
+    {
+     "portal_index": 84,
+     "to_map_index": 38,
+     "to_world_key": "WORLD_TORSCHEDUNGEON2_01",
+     "to_title_key": "MAP_NAME_38",
+     "to_name_en": "Dr. Torsche's Mansion, Grand Library",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -24.77,
+     "pos_z": 0.0,
+     "map_px": 55.28,
+     "map_py": 254.96
+    }
+   ],
+   "waypoints": []
+  },
+  "WORLD_LOSTOLDOSCITY_01": {
+   "world_key": "WORLD_LOSTOLDOSCITY_01",
+   "map_index": 42,
+   "title_key": "MAP_NAME_42",
+   "exits": [
+    {
+     "portal_index": 82,
+     "to_map_index": 20,
+     "to_world_key": "WORLD_PORTOBELLOBATTLE_01",
+     "to_title_key": "MAP_NAME_20",
+     "to_name_en": "Porto Bello, Deserted Quay",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 68.74,
+     "pos_z": -4.48,
+     "map_px": 455.25,
+     "map_py": 267.5
+    },
+    {
+     "portal_index": 91,
+     "to_map_index": 46,
+     "to_world_key": "WORLD_LOSTOLDOSBATTLE_01",
+     "to_title_key": "MAP_NAME_46",
+     "to_name_en": "Land of the Dead",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 50.64,
+     "pos_z": -9.898,
+     "map_px": 379.4,
+     "map_py": 290.13
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 4201,
+     "name_en": "Broken Ship",
+     "name_key": "WAYPOINT_MAP_40_01",
+     "price": 0,
+     "pos_x": 67.8,
+     "pos_z": -8.51,
+     "map_px": 451.31,
+     "map_py": 284.33
+    },
+    {
+     "waypoint_index": 4202,
+     "name_en": "Los Toldos",
+     "name_key": "WAYPOINT_MAP_42_01",
+     "price": 0,
+     "pos_x": 58.23,
+     "pos_z": -11.74,
+     "map_px": 411.2,
+     "map_py": 297.82
+    }
+   ]
+  },
+  "WORLD_REBOLDOEUXBATTLE2_01": {
+   "world_key": "WORLD_REBOLDOEUXBATTLE2_01",
+   "map_index": 43,
+   "title_key": "MAP_NAME_43",
+   "exits": [
+    {
+     "portal_index": 90,
+     "to_map_index": 44,
+     "to_world_key": "WORLD_REBOLDOEUXBATTLE3_01",
+     "to_title_key": "MAP_NAME_44",
+     "to_name_en": "Rion Plains",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -128.464,
+     "pos_z": -254.628,
+     "map_px": 181.03,
+     "map_py": 498.1
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 4301,
+     "name_en": "River Trail",
+     "name_key": "WAYPOINT_MAP_43_01",
+     "price": 6500,
+     "pos_x": -142.44,
+     "pos_z": -63.68,
+     "map_px": 169.62,
+     "map_py": 338.29
+    },
+    {
+     "waypoint_index": 4302,
+     "name_en": "Split Road",
+     "name_key": "WAYPOINT_MAP_43_02",
+     "price": 6500,
+     "pos_x": 23.87,
+     "pos_z": 84.09,
+     "map_px": 305.39,
+     "map_py": 214.62
+    }
+   ]
+  },
+  "WORLD_REBOLDOEUXBATTLE3_01": {
+   "world_key": "WORLD_REBOLDOEUXBATTLE3_01",
+   "map_index": 44,
+   "title_key": "MAP_NAME_44",
+   "exits": [
+    {
+     "portal_index": 86,
+     "to_map_index": 2,
+     "to_world_key": "WORLD_REBOLDOEUXFIELD_01",
+     "to_title_key": "MAP_NAME_2",
+     "to_name_en": "Cite de Reboldoeux Queen's Gate",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 182.535,
+     "pos_z": -148.751,
+     "map_px": 364.59,
+     "map_py": 467.58
+    },
+    {
+     "portal_index": 87,
+     "to_map_index": 45,
+     "to_world_key": "WORLD_REBOLDOEUXBATTLE6_01",
+     "to_title_key": "MAP_NAME_45",
+     "to_name_en": "Vegas Javier",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 233.786,
+     "pos_z": 64.64,
+     "map_px": 430.0,
+     "map_py": 197.2
+    },
+    {
+     "portal_index": 89,
+     "to_map_index": 43,
+     "to_world_key": "WORLD_REBOLDOEUXBATTLE2_01",
+     "to_title_key": "MAP_NAME_43",
+     "to_name_en": "Bonavista River",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -79.37,
+     "pos_z": 155.558,
+     "map_px": 30.34,
+     "map_py": 82.0
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 4401,
+     "name_en": "Slight Uphill Road",
+     "name_key": "WAYPOINT_MAP_44_01",
+     "price": 6500,
+     "pos_x": 122.574,
+     "pos_z": 10.76,
+     "map_px": 288.07,
+     "map_py": 265.47
+    },
+    {
+     "waypoint_index": 4402,
+     "name_en": "Remote Field",
+     "name_key": "WAYPOINT_MAP_44_02",
+     "price": 6800,
+     "pos_x": 271.03,
+     "pos_z": 162.43,
+     "map_px": 477.53,
+     "map_py": 73.29
+    },
+    {
+     "waypoint_index": 4403,
+     "name_en": "Plain Outskirts",
+     "name_key": "WAYPOINT_MAP_44_03",
+     "price": 6800,
+     "pos_x": -74.76,
+     "pos_z": 78.28,
+     "map_px": 36.22,
+     "map_py": 179.92
+    }
+   ]
+  },
+  "WORLD_REBOLDOEUXBATTLE6_01": {
+   "world_key": "WORLD_REBOLDOEUXBATTLE6_01",
+   "map_index": 45,
+   "title_key": "MAP_NAME_45",
+   "exits": [
+    {
+     "portal_index": 88,
+     "to_map_index": 44,
+     "to_world_key": "WORLD_REBOLDOEUXBATTLE3_01",
+     "to_title_key": "MAP_NAME_44",
+     "to_name_en": "Rion Plains",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": -101.55,
+     "pos_z": -148.02,
+     "map_px": 407.74,
+     "map_py": 172.74
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 4501,
+     "name_en": "Vegas Center",
+     "name_key": "WAYPOINT_MAP_45_01",
+     "price": 7200,
+     "pos_x": -165.37,
+     "pos_z": -162.69,
+     "map_px": 351.18,
+     "map_py": 185.95
+    },
+    {
+     "waypoint_index": 4502,
+     "name_en": "North Field",
+     "name_key": "WAYPOINT_MAP_45_02",
+     "price": 7200,
+     "pos_x": -406.43,
+     "pos_z": -19.48,
+     "map_px": 137.54,
+     "map_py": 56.96
+    },
+    {
+     "waypoint_index": 4503,
+     "name_en": "South Zone",
+     "name_key": "WAYPOINT_MAP_45_03",
+     "price": 7200,
+     "pos_x": -187.18,
+     "pos_z": -316.59,
+     "map_px": 331.85,
+     "map_py": 324.58
+    }
+   ]
+  },
+  "WORLD_LOSTOLDOSBATTLE_01": {
+   "world_key": "WORLD_LOSTOLDOSBATTLE_01",
+   "map_index": 46,
+   "title_key": "MAP_NAME_46",
+   "exits": [
+    {
+     "portal_index": 92,
+     "to_map_index": 42,
+     "to_world_key": "WORLD_LOSTOLDOSCITY_01",
+     "to_title_key": "MAP_NAME_42",
+     "to_name_en": "Los Toldos",
+     "quest_required": false,
+     "req_family_level": 0,
+     "req_battle_power": 0,
+     "req_quest_index": 0,
+     "cost_money": 0,
+     "cost_item_index": 0,
+     "cost_item_count": 0,
+     "pos_x": 365.26,
+     "pos_z": -107.54,
+     "map_px": 485.09,
+     "map_py": 313.79
+    }
+   ],
+   "waypoints": [
+    {
+     "waypoint_index": 4601,
+     "name_en": "Land of the Dead",
+     "name_key": "WAYPOINT_MAP_46_01",
+     "price": 0,
+     "pos_x": 349.479,
+     "pos_z": -106.58,
+     "map_px": 473.44,
+     "map_py": 313.08
+    },
+    {
+     "waypoint_index": 4602,
+     "name_en": "Los Toldos Entrance",
+     "name_key": "WAYPOINT_MAP_46_02",
+     "price": 7300,
+     "pos_x": 270.41,
+     "pos_z": -222.96,
+     "map_px": 415.05,
+     "map_py": 398.31
+    },
+    {
+     "waypoint_index": 4603,
+     "name_en": "Land of the Dead Center",
+     "name_key": "WAYPOINT_MAP_46_03",
+     "price": 7300,
+     "pos_x": 52.82,
+     "pos_z": -32.291,
+     "map_px": 254.36,
+     "map_py": 258.68
+    },
+    {
+     "waypoint_index": 4604,
+     "name_en": "Land of the Dead Outskirts",
+     "name_key": "WAYPOINT_MAP_46_04",
+     "price": 7300,
+     "pos_x": -250.19,
+     "pos_z": -1.33,
+     "map_px": 30.59,
+     "map_py": 236.01
+    }
+   ]
+  },
+  "WORLD_DEMONICDUNGEON_01": {
+   "world_key": "WORLD_DEMONICDUNGEON_01",
+   "map_index": 5001,
+   "title_key": "MAP_NAME_DEMONIC_01",
+   "exits": [],
+   "waypoints": [
+    {
+     "waypoint_index": 100139,
+     "name_en": "East",
+     "name_key": "WAYPOINT_MAP_5000_02",
+     "price": 1000,
+     "pos_x": 376.28,
+     "pos_z": 78.72,
+     "map_px": 500.27,
+     "map_py": 318.8
+    },
+    {
+     "waypoint_index": 100140,
+     "name_en": "West",
+     "name_key": "WAYPOINT_MAP_5000_03",
+     "price": 1000,
+     "pos_x": -36.34,
+     "pos_z": 118.63,
+     "map_px": 32.58,
+     "map_py": 273.52
+    },
+    {
+     "waypoint_index": 100141,
+     "name_en": "South",
+     "name_key": "WAYPOINT_MAP_5000_04",
+     "price": 1000,
+     "pos_x": 163.99,
+     "pos_z": 50.82,
+     "map_px": 259.65,
+     "map_py": 350.45
+    },
+    {
+     "waypoint_index": 100142,
+     "name_en": "North",
+     "name_key": "WAYPOINT_MAP_5000_05",
+     "price": 1000,
+     "pos_x": 216.32,
+     "pos_z": 271.53,
+     "map_px": 318.96,
+     "map_py": 100.06
+    }
+   ]
+  },
+  "WORLD_DEMONICDUNGEON_02": {
+   "world_key": "WORLD_DEMONICDUNGEON_02",
+   "map_index": 5002,
+   "title_key": "MAP_NAME_DEMONIC_02",
+   "exits": [],
+   "waypoints": [
+    {
+     "waypoint_index": 100143,
+     "name_en": "Center",
+     "name_key": "WAYPOINT_MAP_5000_01",
+     "price": 1000,
+     "pos_x": 0.0,
+     "pos_z": -77.8,
+     "map_px": 254.96,
+     "map_py": 190.42
+    },
+    {
+     "waypoint_index": 100144,
+     "name_en": "South",
+     "name_key": "WAYPOINT_MAP_5000_04",
+     "price": 1000,
+     "pos_x": -3.17,
+     "pos_z": -247.61,
+     "map_px": 249.37,
+     "map_py": 489.37
+    },
+    {
+     "waypoint_index": 100145,
+     "name_en": "North",
+     "name_key": "WAYPOINT_MAP_5000_05",
+     "price": 1000,
+     "pos_x": 2.87,
+     "pos_z": 2.38,
+     "map_px": 260.01,
+     "map_py": 49.27
+    }
+   ]
+  },
+  "WORLD_DEMONICDUNGEON_03": {
+   "world_key": "WORLD_DEMONICDUNGEON_03",
+   "map_index": 5003,
+   "title_key": "MAP_NAME_DEMONIC_03",
+   "exits": [],
+   "waypoints": [
+    {
+     "waypoint_index": 100146,
+     "name_en": "East",
+     "name_key": "WAYPOINT_MAP_5000_02",
+     "price": 1000,
+     "pos_x": 377.05,
+     "pos_z": 278.01,
+     "map_px": 496.24,
+     "map_py": 174.19
+    },
+    {
+     "waypoint_index": 100147,
+     "name_en": "West",
+     "name_key": "WAYPOINT_MAP_5000_03",
+     "price": 1000,
+     "pos_x": -32.56,
+     "pos_z": 210.0,
+     "map_px": 75.67,
+     "map_py": 243.88
+    },
+    {
+     "waypoint_index": 100148,
+     "name_en": "South",
+     "name_key": "WAYPOINT_MAP_5000_04",
+     "price": 1000,
+     "pos_x": 196.8,
+     "pos_z": 108.2,
+     "map_px": 311.17,
+     "map_py": 348.19
+    },
+    {
+     "waypoint_index": 100149,
+     "name_en": "North",
+     "name_key": "WAYPOINT_MAP_5000_05",
+     "price": 1000,
+     "pos_x": 184.15,
+     "pos_z": 342.14,
+     "map_px": 298.18,
+     "map_py": 108.47
+    }
+   ]
+  },
+  "WORLD_DEMONICDUNGEON_04": {
+   "world_key": "WORLD_DEMONICDUNGEON_04",
+   "map_index": 5004,
+   "title_key": "MAP_NAME_DEMONIC_04",
+   "exits": [],
+   "waypoints": [
+    {
+     "waypoint_index": 100150,
+     "name_en": "East",
+     "name_key": "WAYPOINT_MAP_5000_02",
+     "price": 1000,
+     "pos_x": 376.28,
+     "pos_z": 78.72,
+     "map_px": 500.27,
+     "map_py": 318.8
+    },
+    {
+     "waypoint_index": 100151,
+     "name_en": "West",
+     "name_key": "WAYPOINT_MAP_5000_03",
+     "price": 1000,
+     "pos_x": -36.34,
+     "pos_z": 118.63,
+     "map_px": 32.58,
+     "map_py": 273.52
+    },
+    {
+     "waypoint_index": 100152,
+     "name_en": "South",
+     "name_key": "WAYPOINT_MAP_5000_04",
+     "price": 1000,
+     "pos_x": 163.99,
+     "pos_z": 50.82,
+     "map_px": 259.65,
+     "map_py": 350.45
+    },
+    {
+     "waypoint_index": 100153,
+     "name_en": "North",
+     "name_key": "WAYPOINT_MAP_5000_05",
+     "price": 1000,
+     "pos_x": 216.32,
+     "pos_z": 271.53,
+     "map_px": 318.96,
+     "map_py": 100.06
+    }
+   ]
+  },
+  "WORLD_RIONDUNGEON_01": {
+   "world_key": "WORLD_RIONDUNGEON_01",
+   "map_index": 5005,
+   "title_key": "MAP_NAME_DEMONIC_05",
+   "exits": [],
+   "waypoints": [
+    {
+     "waypoint_index": 100179,
+     "name_en": "Center",
+     "name_key": "WAYPOINT_MAP_5000_01",
+     "price": 1000,
+     "pos_x": 32.97,
+     "pos_z": -17.96,
+     "map_px": 252.8,
+     "map_py": 268.44
+    },
+    {
+     "waypoint_index": 100180,
+     "name_en": "East",
+     "name_key": "WAYPOINT_MAP_5000_02",
+     "price": 1000,
+     "pos_x": 290.03,
+     "pos_z": -17.78,
+     "map_px": 447.99,
+     "map_py": 268.3
+    },
+    {
+     "waypoint_index": 100181,
+     "name_en": "West",
+     "name_key": "WAYPOINT_MAP_5000_03",
+     "price": 1000,
+     "pos_x": -242.762,
+     "pos_z": 20.0,
+     "map_px": 43.44,
+     "map_py": 240.04
+    }
+   ]
+  },
+  "WORLD_RIONDUNGEON_02": {
+   "world_key": "WORLD_RIONDUNGEON_02",
+   "map_index": 5006,
+   "title_key": "MAP_NAME_DEMONIC_06",
+   "exits": [],
+   "waypoints": [
+    {
+     "waypoint_index": 100182,
+     "name_en": "Center",
+     "name_key": "WAYPOINT_MAP_5000_01",
+     "price": 1000,
+     "pos_x": 32.97,
+     "pos_z": -17.96,
+     "map_px": 252.8,
+     "map_py": 268.44
+    },
+    {
+     "waypoint_index": 100183,
+     "name_en": "East",
+     "name_key": "WAYPOINT_MAP_5000_02",
+     "price": 1000,
+     "pos_x": 290.03,
+     "pos_z": -17.78,
+     "map_px": 447.99,
+     "map_py": 268.3
+    },
+    {
+     "waypoint_index": 100184,
+     "name_en": "West",
+     "name_key": "WAYPOINT_MAP_5000_03",
+     "price": 1000,
+     "pos_x": -242.762,
+     "pos_z": 20.0,
+     "map_px": 43.44,
+     "map_py": 240.04
+    }
+   ]
+  },
+  "WORLD_RIONDUNGEON_03": {
+   "world_key": "WORLD_RIONDUNGEON_03",
+   "map_index": 5007,
+   "title_key": "MAP_NAME_DEMONIC_07",
+   "exits": [],
+   "waypoints": [
+    {
+     "waypoint_index": 100185,
+     "name_en": "Center",
+     "name_key": "WAYPOINT_MAP_5000_01",
+     "price": 1000,
+     "pos_x": 20.01,
+     "pos_z": -52.55,
+     "map_px": 297.64,
+     "map_py": 257.7
+    },
+    {
+     "waypoint_index": 100186,
+     "name_en": "East",
+     "name_key": "WAYPOINT_MAP_5000_02",
+     "price": 1000,
+     "pos_x": 180.0,
+     "pos_z": -152.61,
+     "map_px": 468.14,
+     "map_py": 363.55
+    },
+    {
+     "waypoint_index": 100187,
+     "name_en": "West",
+     "name_key": "WAYPOINT_MAP_5000_03",
+     "price": 1000,
+     "pos_x": -185.0,
+     "pos_z": 37.38,
+     "map_px": 79.16,
+     "map_py": 162.56
+    }
+   ]
+  }
+ }
+}

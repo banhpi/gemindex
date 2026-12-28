@@ -38,6 +38,7 @@ ITEM_FILES = (
     "data/research/k83_monster_profiles_pipeline/outputs/k83_item_audit.json",
     "data/research/k85_enhancement_pipeline/outputs/k85_enhancement.json",
     "data/research/k89_crafted_items_pipeline/outputs/k89_crafted_items.json",
+    "data/collection_data.json",
 )
 MONSTER_FILES = (
     "data/research/k83_monster_profiles_pipeline/outputs/k83_monster_profiles.json",
@@ -47,6 +48,10 @@ MAP_FILES = (
     "data/map_spawn_regions.json",
     "data/research/k87_farm_finder_pipeline/outputs/k87_farm_finder.json",
     "data/research/k88_field_bosses_pipeline/outputs/k88_field_bosses.json",
+    "data/map_locations.json",
+    "data/weekly_dungeons.json",
+    "data/rion_dungeon_audit.json",
+    "data/map_pvp_tags.json",
 )
 
 
@@ -446,6 +451,29 @@ def analyze_items(root: Path, stage: Path) -> dict[str, Any]:
         counts["New crafted-item entries"] = cmp["added_count"]
         counts["Changed crafted-item entries"] = cmp["changed_count"]
 
+    # Native Collection Book (hero, item, pet and monster collection groups)
+    old, new, same = _pair(root, stage, ITEM_FILES[6])
+    if new is not None and not same:
+        specs = (
+            ("heroes", "heroes", "groups", ("collection_index",), "New hero collection groups"),
+            ("items", "items", "groups", ("collection_index",), "New item collection groups"),
+            ("pets", "pets", "pets", ("pet_index",), "New pets"),
+            ("monsters", "monsters", "groups", ("collection_index",), "New monster collection regions"),
+        )
+        for name, section, list_key, keys, added_label in specs:
+            old_list = ((old or {}).get(section) or {}).get(list_key) or []
+            new_list = (new.get(section) or {}).get(list_key) or []
+            cmp = _compare_lists(old_list, new_list, keys)
+            details[f"collections_{name}"] = cmp
+            summary.update({
+                f"collections_{name}_added": cmp["added_count"],
+                f"collections_{name}_removed": cmp["removed_count"],
+                f"collections_{name}_changed": cmp["changed_count"],
+            })
+            counts[added_label] = cmp["added_count"]
+            if cmp["changed_count"]:
+                counts[f"Changed {name} collection entries"] = cmp["changed_count"]
+
     if not details and not summary:
         return {"summary": {}, "details": {}}
     summary["new_item_ids"] = sorted(all_new_ids, key=_key_sort)
@@ -454,6 +482,8 @@ def analyze_items(root: Path, stage: Path) -> dict[str, Any]:
         summary.get("equipment_rows_changed") or summary.get("crafting_items_changed")
         or summary.get("sets_changed") or summary.get("enhancement_ladders_changed")
         or summary.get("crafted_items_changed") or summary.get("item_records_changed")
+        or summary.get("collections_heroes_changed") or summary.get("collections_items_changed")
+        or summary.get("collections_pets_changed") or summary.get("collections_monsters_changed")
     )
     return {"summary": summary, "headline": _headline(list(counts.items())), "details": details}
 
@@ -692,6 +722,56 @@ def analyze_maps_spawns(root: Path, stage: Path) -> dict[str, Any]:
         counts["New field bosses"] = cmp["added_count"]
         counts["Field bosses changed"] = cmp["changed_count"]
 
+    # Map exits and zone points (frontend export)
+    old, new, same = _pair(root, stage, MAP_FILES[4])
+    if new is not None and not same:
+        cmp = _compare_keyed(_index_dict((old or {}).get("maps")), _index_dict(new.get("maps")))
+        details["map_locations"] = cmp
+        summary.update(
+            map_locations_added=cmp["added_count"],
+            map_locations_removed=cmp["removed_count"],
+            map_locations_changed=cmp["changed_count"],
+        )
+        counts["New maps with exits or zone points"] = cmp["added_count"]
+        counts["Maps with changed exits or zone points"] = cmp["changed_count"]
+
+    # Hero Trials weekly dungeon schedule and allowed heroes (frontend export)
+    old, new, same = _pair(root, stage, MAP_FILES[5])
+    if new is not None and not same:
+        cmp = _compare_lists((old or {}).get("days"), new.get("days"), ("day_key",))
+        details["weekly_dungeons"] = cmp
+        summary.update(
+            weekly_dungeons_added=cmp["added_count"],
+            weekly_dungeons_removed=cmp["removed_count"],
+            weekly_dungeons_changed=cmp["changed_count"],
+        )
+        counts["New weekly dungeon days"] = cmp["added_count"]
+        counts["Weekly dungeon days changed"] = cmp["changed_count"]
+
+    # Rion Dungeon label + drop audit overlay (frontend export)
+    old, new, same = _pair(root, stage, MAP_FILES[6])
+    if new is not None and not same:
+        cmp = _compare_keyed(_index_dict((old or {}).get("maps")), _index_dict(new.get("maps")))
+        details["rion_dungeon_audit"] = cmp
+        summary.update(
+            rion_audit_maps_added=cmp["added_count"],
+            rion_audit_maps_removed=cmp["removed_count"],
+            rion_audit_maps_changed=cmp["changed_count"],
+        )
+        counts["Rion audit maps changed"] = cmp["changed_count"]
+
+    # Map Peace / PvP tags from cMapBasicTable PK_TYPE (frontend export)
+    old, new, same = _pair(root, stage, MAP_FILES[7])
+    if new is not None and not same:
+        cmp = _compare_keyed(_index_dict((old or {}).get("maps")), _index_dict(new.get("maps")))
+        details["map_pvp_tags"] = cmp
+        summary.update(
+            map_pvp_tags_added=cmp["added_count"],
+            map_pvp_tags_removed=cmp["removed_count"],
+            map_pvp_tags_changed=cmp["changed_count"],
+        )
+        counts["Map Peace/PvP tags changed"] = cmp["changed_count"]
+
     if not details and not summary:
         return {"summary": {}, "details": {}}
     return {"summary": summary, "headline": _headline(list(counts.items())), "details": details}
@@ -719,6 +799,7 @@ def analyze(root: Path, stage: Path, changed_paths: list[str]) -> dict[str, dict
         "data/research/k83_monster_profiles_pipeline/outputs/k83_equipment_audit.json",
         "data/research/k85_enhancement_pipeline/",
         "data/research/k89_crafted_items_pipeline/",
+        "data/collection_data.json",
     )):
         result["items"] = analyze_items(root, stage)
     if touches(("data/research/k83_monster_profiles_pipeline/",)):
@@ -727,6 +808,10 @@ def analyze(root: Path, stage: Path, changed_paths: list[str]) -> dict[str, dict
         "data/research/k77_monster_map_pipeline/",
         "data/map_spawn_regions.json",
         "data/map_monster_spawn_audit.json",
+        "data/map_locations.json",
+        "data/weekly_dungeons.json",
+        "data/rion_dungeon_audit.json",
+        "data/map_pvp_tags.json",
         "data/research/k87_farm_finder_pipeline/",
         "data/research/k88_field_bosses_pipeline/",
     )):

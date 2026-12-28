@@ -159,7 +159,7 @@ class K84HeroDetailsWebTests(unittest.TestCase):
         self.assertNotIn("k84CompareBarHtml", self.js)
         self.assertIn('id="hero-compare-bar"', self.index)
         self.assertIn('data-act="hero-compare-toggle"', self.index)
-        self.assertIn("styles.css?v=18", self.index)
+        self.assertIn("styles.css?v=27", self.index)
         self.assertNotIn("styles.css?v=17", self.index)
         self.assertNotIn("styles.css?v=15", self.index)
         self.assertNotIn("styles.css?v=14", self.index)

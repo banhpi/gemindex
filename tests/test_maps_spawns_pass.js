@@ -19,6 +19,7 @@ const k68 = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "monster_map_spaw
 const nativeRegions = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "map_spawn_regions.json"), "utf8"));
 const nativeAudit = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "map_monster_spawn_audit.json"), "utf8"));
 const zoneArt = JSON.parse(fs.readFileSync(path.join(ROOT, "static", "images", "maps", "zone_maps.json"), "utf8"));
+const weekly = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "weekly_dungeons.json"), "utf8"));
 
 function fakeEl() {
   const classes = new Set();
@@ -85,6 +86,7 @@ const sandbox = {
   __nativeRegions: nativeRegions,
   __nativeAudit: nativeAudit,
   __zoneArt: zoneArt,
+  __weekly: weekly,
 };
 vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(APP_JS, "utf8"), sandbox, { filename: "static/js/app.js" });
@@ -140,6 +142,9 @@ run(`
   });
   Object.assign(ZONE_ART, __zoneArt || {});
   Object.entries(__nativeRegions.maps || {}).forEach(([wk, m]) => { NATIVE_MAP_SPAWNS[wk] = m; });
+  Object.assign(WEEKLY_DUNGEONS, __weekly);
+  applyWeeklyDungeonDrops();
+  monsterView = dedupeMonsters();
   Object.values(__k68.maps || {}).forEach((m) => {
     if (!m.world_key || m.world_key === "UNKNOWN") return;
     const existing = K68_BY_WORLD_KEY[m.world_key];
@@ -173,6 +178,10 @@ const regionHtml = run("mapRegionCard(groupMapsByArea(DB.maps.filter((m) => !(MA
 check(regionHtml.includes('data-act="region"'), "region card routes to region action");
 check(regionHtml.includes("region-card-stats") && regionHtml.includes("region-progress-fill"), "region card shows map/monster/drop counts and progress");
 check(regionHtml.includes("region-artimg"), "region card shows a region preview image");
+const heroTrialsGroup = groups.find((g) => g.area === "Hero Trials");
+check(Boolean(heroTrialsGroup) && heroTrialsGroup.maps.length === 7 && heroTrialsGroup.maps.every((m) => /WORLD_WEEKLYDUNGEON/.test(m.world_key)), "the seven weekly halls group under the Hero Trials category");
+const dungeonGroup = groups.find((g) => g.area === "Dungeon");
+check(!dungeonGroup || dungeonGroup.maps.every((m) => !/WORLD_WEEKLYDUNGEON/.test(m.world_key)), "the Dungeon region no longer lists weekly hall maps");
 
 // ---- 2. Region modal lists map cards ----
 const area = run("mapAreaName(DB.maps.find((m) => !(MAP_META[m.world_key] && MAP_META[m.world_key].hidden_test)))");
@@ -257,13 +266,54 @@ check(panel.innerHTML.includes("map-spawn-overlay") && panel.innerHTML.includes(
 check(panel.innerHTML.includes("map-region-layer") && panel.innerHTML.includes("mask-image:url("), "spawn regions are clipped with a zone-art alpha mask");
 check(panel.innerHTML.includes("Native spawn regions from PatchTable K77"), "map preview labels native spawn regions and source");
 check(!panel.innerHTML.includes("spawn-marker") && !panel.innerHTML.includes("Schematic spawn areas"), "fake schematic dotted marker grid is removed");
-check(panel.innerHTML.includes("data-act=\"highlight-map-monster\""), "monster roster includes highlight spawn regions button");
+check(panel.innerHTML.includes("data-act=\"highlight-map-monster\""), "monster roster includes a highlight-on-map button");
+check(panel.innerHTML.includes('<nav class="map-jump-bar" aria-label="Map sections">') && panel.innerHTML.includes('data-target="map-monsters-section"') && panel.innerHTML.includes('data-target="map-items-section"') && panel.innerHTML.includes('data-target="map-data-notes"'), "map detail has jump controls for monsters, items and data notes");
+check(panel.innerHTML.includes(">◎ Highlight on map (") && /title="Highlight \d+ map regions? drawn from \d+ native points?"/.test(panel.innerHTML), "monster highlight buttons label map regions separately from native spawn points");
 check(panel.innerHTML.includes("map-roster-card g-elite") && panel.innerHTML.includes("grade-tag g-elite"), "map roster cards show grade color classes");
 check(panel.innerHTML.includes("native-spawn-table") && panel.innerHTML.includes("Native spawn audit (10 monsters)"), "native per-monster spawn audit table is in map detail");
-check(!panel.innerHTML.includes("insertAdjacentHTML('afterend','<span class=\"map-art-placeholder\">"), "map preview fallback has no raw quotes inside onerror attribute");
-check(panel.innerHTML.includes("class=&quot;map-art-placeholder&quot;"), "map preview fallback uses escaped attribute quotes");
-check(panel.innerHTML.indexOf("native-spawn-section") < panel.innerHTML.indexOf("Monsters here ("), "native spawn audit appears above the monster roster");
-check(panel.innerHTML.indexOf("native-spawn-section") < panel.innerHTML.indexOf("Obtainable items ("), "native spawn audit appears above Obtainable items");
+check(panel.innerHTML.includes('onerror="mapArtError(this)"'), "map preview uses the shared map art error handler");
+check(appSrc.includes("function mapArtError(img)") && appSrc.includes('<span class="map-art-placeholder">Map preview unavailable</span>') && appSrc.includes("box.querySelector(\".map-marker-layer\")"), "map art error handler shows the placeholder and hides the marker layer");
+const dataNotesPos = panel.innerHTML.indexOf('id="map-data-notes"');
+check(dataNotesPos > panel.innerHTML.indexOf("Monsters here (") && dataNotesPos > panel.innerHTML.indexOf("Obtainable items ("), "data notes sit below the monster and item lists");
+check(panel.innerHTML.includes('<details class="k50-collapsible-section map-data-notes" id="map-data-notes">'), "data notes are closed by default");
+const dataNotesHtml = panel.innerHTML.slice(dataNotesPos);
+check(dataNotesHtml.includes("Native spawn audit (10 monsters)") && dataNotesHtml.includes("k68-spawn-table") && dataNotesHtml.includes('aria-label="Data coverage"') && dataNotesHtml.includes("Native spawn regions from PatchTable K77"), "data notes hold coverage, spawn source note, native spawn audit and legacy K68 table");
+check(panel.innerHTML.includes('data-act="show-all-map-monsters"') && panel.innerHTML.includes("Show all 10 monsters"), "monster list has a Show all 10 monsters control");
+check(panel.innerHTML.includes('data-act="show-all-map-items"') && panel.innerHTML.includes("Show all 129 items"), "item list has a Show all 129 items control");
+const extraMonsters = (panel.innerHTML.match(/class="k50-monster-card map-roster-card[^"]*map-list-extra"[^>]* hidden>/g) || []).length;
+check(extraMonsters === 5, "Al Quelt shows 5 monster cards by default and hides the other 5");
+const extraItems = (panel.innerHTML.match(/class="k50-item-tile map-list-extra"[^>]* hidden>/g) || []).length;
+check(extraItems === 124, "Al Quelt shows 5 item tiles by default and hides the other 124");
+const visiblePreviewMonsters = (panel.innerHTML.match(/class="k50-monster-card map-roster-card[^"]*"[^>]*>/g) || []).filter((tag) => !tag.includes(" hidden")).length;
+check(visiblePreviewMonsters === 5, "only the first five monster cards are visible in the default state");
+check(panel.innerHTML.includes('id="map-item-search"') && panel.innerHTML.includes('data-act="map-item-type"'), "large item lists have a search field and type chips");
+const chipOrder = [">All (129)<", ">Materials and pieces (17)<", ">Consumables (10)<", ">Equipment (102)<"].map((s) => panel.innerHTML.indexOf(s));
+check(chipOrder.every((i) => i > 0) && chipOrder.every((i, k) => k === 0 || i > chipOrder[k - 1]), "item type chips list practical types first with player-facing labels and local counts");
+const rosterMetas = [...panel.innerHTML.matchAll(/<div class="k50-monster-meta">([\s\S]*?)<\/div>/g)].map((m) => m[1]);
+const itemMetas = [...panel.innerHTML.matchAll(/<div class="k50-item-meta">([\s\S]*?)<\/div>/g)].map((m) => m[1]);
+check(rosterMetas.length === 10 && rosterMetas.every((b) => !b.includes("ID ")) && itemMetas.length === 129 && itemMetas.every((b) => !b.includes("ID ")), "default monster and item rows hide IDs");
+check(itemMetas.slice(0, 5).every((b) => b === "Material") && itemMetas.every((b) => !b.includes("Etc")) && itemMetas.includes("Monster Piece"), "default item rows show player-facing categories instead of the raw Etc type");
+check(panel.innerHTML.includes('<div class="k50-detail-id">Monster ID 210015</div>') && /class="k50-detail-id">Item ID \d+</.test(panel.innerHTML), "IDs stay in the expanded monster and item detail panels");
+const koreanMap = run(`DB.maps.find((m) => m.name_ko && !(MAP_META[m.world_key] && MAP_META[m.world_key].hidden_test))`);
+check(Boolean(koreanMap && koreanMap.name_ko), "found a map with a Korean source name");
+const koreanCard = run(`mapCard(${JSON.stringify(koreanMap)})`);
+check(!koreanCard.includes("ko-name"), "map cards hide the Korean source name by default");
+run(`openMap(${JSON.stringify(koreanMap.id)})`);
+const koreanTitle = panel.innerHTML.split('class="m-title"')[1]?.split("</div>")[0] || "";
+check(!koreanTitle.includes("ko-name"), "map detail title hides the Korean source name");
+const koreanNotes = panel.innerHTML.slice(panel.innerHTML.indexOf('id="map-data-notes"'));
+check(koreanNotes.includes('lang="ko"') && koreanNotes.includes("Source map name"), "Korean source name is kept inside Data notes");
+run(`openMap(DB.maps.find((m) => m.world_key === ${JSON.stringify(nativeWk)}).id)`);
+check(!appSrc.includes("${mapCount} zones") && appSrc.includes("${mapCount} maps") && !appSrc.includes("patch-inferred · zones"), "Home map card says maps, not zones");
+const zeroItemsMap = run(`visibleMaps().find((m) => { const wk = mapStats(m).worldKey; return buildMapMonsterRoster(wk).length > 0 && buildMapItemGrid(wk).length === 0; })`);
+check(Boolean(zeroItemsMap), "found a map with monsters but no recorded items");
+if (zeroItemsMap) {
+  run(`openMap(${JSON.stringify(zeroItemsMap.id)})`);
+  const zeroSection = panel.innerHTML.split('id="map-items-section"')[1]?.split("</details>")[0] || "";
+  check(zeroSection.includes("Obtainable items (0)") && zeroSection.includes("No obtainable items recorded for the monsters on this map.") && !zeroSection.includes('id="map-item-empty" hidden'), "zero-item maps show an items empty message instead of a blank box");
+  check(!zeroSection.includes("map-item-search") && !zeroSection.includes("show-all-map-items"), "zero-item maps have no item search or Show all controls");
+  run(`openMap(DB.maps.find((m) => m.world_key === ${JSON.stringify(nativeWk)}).id)`);
+}
 check(panel.innerHTML.includes("k68-spawn-table") && panel.innerHTML.includes("legacy subset"), "legacy K68 table remains collapsed and marked legacy");
 check(CSS.includes(".map-artbox--detail") && /object-fit:\s*contain/.test(CSS), "detail preview uses object-fit contain");
 check(/\.map-artbox--card \.map-artimg\s*\{[^}]*position:\s*absolute[^}]*height:\s*100%/.test(CSS), "map card art is pinned inside its art box");
@@ -293,17 +343,27 @@ regions = [fakeToken({ "data-monster-ids": "101,102" }), fakeToken({ "data-monst
 cards = [fakeToken({ "data-monster-id": "101" }), fakeToken({ "data-monster-id": "102" })];
 status.textContent = "";
 clearBtn.hidden = true;
-run(`highlightMapMonsterIds("102", "Test Monster")`);
+run(`byId.monster.set(101, { id: 101, name: "Alpha Wolf", level: 5 }); byId.monster.set(102, { id: 102, name: "Beta Wolf", level: 5 });`);
+run(`highlightMapMonsterIds("102", "Beta Wolf · Lv 5")`);
 check(regions[0].classList.contains("is-highlighted") && !regions[0].classList.contains("is-dimmed"), "matching spawn region is highlighted");
 check(regions[1].classList.contains("is-dimmed"), "non-matching spawn region is dimmed");
 check(cards[1].classList.contains("is-map-highlighted") && !cards[0].classList.contains("is-map-highlighted"), "matching roster card is highlighted");
-check(status.textContent === "Highlighted: Test Monster", "highlight status updates");
+check(status.textContent === "Highlighted: Beta Wolf · Lv 5 · shared with Alpha Wolf", "highlight status names monsters that share the region");
 check(clearBtn.hidden === false, "clear highlight button becomes visible");
 run("clearMapHighlight()");
 check(!regions[0].classList.contains("is-highlighted") && !regions[1].classList.contains("is-dimmed"), "clear removes region highlight states");
 check(!cards[0].classList.contains("is-map-highlighted") && !cards[1].classList.contains("is-map-highlighted"), "clear removes roster highlight state");
 check(clearBtn.hidden === true, "clear hides the clear-highlight button");
 check(status.textContent === "All monsters", "clear resets status text");
+run(`byId.monster.delete(101); byId.monster.delete(102);`);
+// Shared names stop at three and add a count.
+regions = [fakeToken({ "data-monster-ids": "101,102,103,104,105" })];
+cards = [fakeToken({ "data-monster-id": "101" })];
+run(`byId.monster.set(101, { id: 101, name: "Alpha", level: 5 }); [102,103,104,105].forEach((id, i) => byId.monster.set(id, { id, name: "Share " + (i + 1), level: 5 }));`);
+run(`highlightMapMonsterIds("101", "Alpha")`);
+check(status.textContent === "Highlighted: Alpha · shared with Share 1, Share 2, Share 3 +1 more", "shared monster names stop at three and add a count");
+run(`[101,102,103,104,105].forEach((id) => byId.monster.delete(id));`);
+run("clearMapHighlight()");
 
 // ---- 5. Custom spawn link picker is removed ----
 check(!INDEX_HTML.includes("spawn-btn") && !INDEX_HTML.includes("Add spawn link"), "toolbar has no add spawn link button");
@@ -339,9 +399,21 @@ run(`openMap(DB.maps.find((m) => m.world_key === "WORLD_ALQUELTMOREZAFIELD_01").
 const infernoEntry = run(`buildMapMonsterRoster("WORLD_ALQUELTMOREZAFIELD_01").find((e) => Number(e.monster.id) === 210015)`);
 check(Boolean(infernoEntry && infernoEntry.native), "Inferno Hound is in the native Al Quelt roster with native audit data");
 check(infernoEntry.native.flags.includes("quest_target") && infernoEntry.native.flags.includes("single_point_special") && !infernoEntry.native.flags.includes("field_check_conflict"), "Inferno Hound has quest-target and single-point special flags, without a field-check conflict");
-const infernoCard = panel.innerHTML.split('data-monster-id="210015"')[1]?.split('data-monster-id="')[0] || "";
+const cardSlice = (html, id) => {
+  const rest = html.split(`data-monster-id="${id}"`)[1] || "";
+  return rest.split('<div class="map-list-more"')[0].split('data-monster-id="')[0].split('<details class="k50-collapsible-section map-items-section"')[0];
+};
+const infernoCard = cardSlice(panel.innerHTML, "210015");
 check(infernoCard.includes("Quest target") && infernoCard.includes("grade-tag g-elite") && !infernoCard.includes("Native rank: Elite") && infernoCard.includes("Drop_Index 0") && !infernoCard.includes("Field-check conflict") && !infernoCard.includes("Single-point rare"), "Inferno Hound card shows quest target and Drop_Index 0 evidence with Elite grade color, without a stale native-rank difference badge, conflict or single-point badges");
-check(infernoCard.includes("Scout quest Way to Purification") && infernoCard.includes("waypoint 501") && infernoCard.includes("Al Quelt Moreza Crossroads") && infernoCard.includes("cQuestAutomoveTable") && infernoCard.includes("spawn point 47"), "Inferno Hound audit note records the quest link, waypoint, auto-move match and spawn point");
+check(infernoCard.includes("Highlight on map (1 region)") && infernoCard.includes('title="Highlight 1 map region drawn from 1 native point"'), "Inferno Hound button states its one map region and one native point");
+const infernoHeader = infernoCard.split('class="k50-monster-detail-panel"')[0] || "";
+check(infernoHeader.includes("k50-monster-meta") && !infernoHeader.includes("ID 210015"), "Inferno Hound default row hides the monster ID");
+check(infernoCard.includes("The open-field check saw no Inferno Hound") && infernoCard.includes("Way to Purification") && infernoCard.includes("targets it here, which fits a quest-only target"), "Inferno Hound card shows a short quest-target note");
+check(!infernoCard.includes("cMonsterSpawnListTable") && !infernoCard.includes("cQuestPlayHuntTable") && !infernoCard.includes("cQuestAutomoveTable") && !infernoCard.includes("Division 17 contains only this spawn"), "Inferno Hound card does not show the long technical spawn note");
+const infernoDataNotes = panel.innerHTML.slice(panel.innerHTML.indexOf('id="map-data-notes"'));
+check(infernoDataNotes.includes("Scout quest Way to Purification") && infernoDataNotes.includes("waypoint 501") && infernoDataNotes.includes("Al Quelt Moreza Crossroads") && infernoDataNotes.includes("cQuestAutomoveTable") && infernoDataNotes.includes("spawn point 47"), "Inferno Hound technical spawn evidence stays in Data notes");
+const shortNoteEntries = Object.values(nativeRegions.maps).flatMap((m) => (m.monsters || []).filter((nm) => nm.short_note).map((nm) => ({ id: nm.monster_id, flags: nm.flags || [], short: nm.short_note })));
+check(shortNoteEntries.length === 1 && shortNoteEntries[0].id === 210015 && shortNoteEntries[0].flags.includes("quest_target") && shortNoteEntries[0].short.length < 200, "only the Inferno Hound has a player-facing short note");
 check(infernoEntry.native.on_land_points === 1 && infernoEntry.native.spawn_points[0].px === 214.96 && infernoEntry.native.spawn_points[0].py === 302.53, "Inferno Hound single point projects onto visible land") ;
 
 // ---- 6d. Weekly maps have real zone art and all points on visible land ----
@@ -349,7 +421,12 @@ check(Boolean(zoneArt.WORLD_WEEKLYDUNGEONFRI_01 && zoneArt.WORLD_WEEKLYDUNGEONFR
 check(Boolean(zoneArt.WORLD_WEEKLYDUNGEONSAT_01 && zoneArt.WORLD_WEEKLYDUNGEONSAT_01.file.includes("jaquindungeon6")), "Saturday weekly map uses the extracted JaquinDungeon6 zone tile");
 run(`openMap(DB.maps.find((m) => m.world_key === "WORLD_WEEKLYDUNGEONFRI_01").id)`);
 check(panel.innerHTML.includes("Gentle Hall of Hearts") && panel.innerHTML.includes("spawn-region") && panel.innerHTML.includes("All 101 native spawn-point rows project onto visible map art"), "Friday weekly map shows real spawn regions with all 101 points on visible art");
-check(panel.innerHTML.includes("120 raw rows under m280105") && panel.innerHTML.includes("Monster Piece rows"), "weekly zero-drop note reports raw Monster Piece rows filtered out, not zero CSV rows");
+const friItemsSection = panel.innerHTML.split('id="map-items-section"')[1]?.split("</details>")[0] || "";
+check(friItemsSection.includes("Obtainable items (3)") && friItemsSection.includes("Hero Piece RandomBox of Hearts") && !friItemsSection.includes("Magic Mineral Ore") && !friItemsSection.includes("Bloody Mary Staff"), "Friday weekly map shows the 3 native cDropTable items and no old equipment rows");
+const phobitanCard = cardSlice(panel.innerHTML, "280105");
+check(!phobitanCard.includes("no recorded drops") && phobitanCard.includes("3 drops") && !phobitanCard.includes("map-monster-audit-note"), "weekly Phobitan card shows its native drops instead of the old zero-drop gap");
+const weeklyDataNotes = panel.innerHTML.slice(panel.innerHTML.indexOf('id="map-data-notes"'));
+check(weeklyDataNotes.includes("Weekly dungeon drop check") && weeklyDataNotes.includes("Drop_Index 6501") && weeklyDataNotes.includes("No Monster Piece (codex) items") && !weeklyDataNotes.includes("filter_nonmatching_codex_drops"), "weekly drop check in Data notes names the native table and Friday's no-codex result");
 check(!panel.innerHTML.includes("spawn data not yet verified") && !panel.innerHTML.includes("Spawn data pending"), "weekly dungeon is not shown as spawn-data pending");
 
 // ---- 6e. Colony War is honest about missing zone art ----

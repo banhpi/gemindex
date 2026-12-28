@@ -247,6 +247,10 @@ class NativeMapSpawnRegionTests(unittest.TestCase):
         self.assertIn("quest_target", inf["decision"])
         self.assertIn("Quest target", " ".join(hm["notes"]))
         self.assertIn("waypoint 501", " ".join(hm["notes"]))
+        self.assertEqual(hm.get("short_note"), "The open-field check saw no Inferno Hound. Scout quest Way to Purification targets it here, which fits a quest-only target.")
+        self.assertLess(len(hm["short_note"]), 200)
+        audit_hm = [m for m in self.audit["maps"]["WORLD_ALQUELTMOREZAFIELD_01"]["monsters"] if m["monster_id"] == 210015][0]
+        self.assertEqual(audit_hm.get("short_note"), hm["short_note"])
         self.assertEqual(hm["spawn_point_count"], 1)
         self.assertEqual(hm["divisions"], [17])
         self.assertEqual(hm["drop_status"], "no_recorded_drops_native_drop_index_0")

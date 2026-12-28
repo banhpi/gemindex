@@ -117,6 +117,7 @@ assert(modal.includes('class="k84-tab active" role="tab" data-act="hero-tab" dat
 assert(modal.includes('data-panel="overview" role="tabpanel" hidden'), "overview panel is hidden by default when stats is active");
 assert(!modal.includes('data-panel="stats" role="tabpanel" hidden'), "stats panel is visible by default when stats is active");
 assert(modal.includes('data-panel="stances" role="tabpanel" hidden'), "stances panel is hidden by default when stats is active");
+assert(modal.includes('class="k78-hero-head"') && modal.includes('class="k78-hero-id"') && modal.includes('class="char-portrait k78-hero-portrait"'), "hero modal wraps portrait and identity in a compact header");
 
 // Base stats + growth for tier 1 and tier 2.
 assert(text.includes("Tier 1") && text.includes("Tier 2"), "Retiff shows both hero tiers");
@@ -679,7 +680,12 @@ DB.heroDetails = __k84Payload;`);
   assert(app.includes("function k84UnresolvedHtml(tokens, scope)"), "unresolved placeholder helper is wired");
   assert(app.includes("function k84HeroMaxStats(heroDetail)"), "hero max-level calculation helper is wired");
   assert(html.includes('id="hero-compare-bar"') && html.includes('data-act="hero-compare-toggle"') && html.includes("Compare heroes"), "Heroes page has a Compare heroes button in the compare toolbar");
-  assert(html.includes('id="hero-compare-hint"') && html.includes("styles.css?v=18"), "compare toolbar has a hint area and cache version 18");
+  assert(html.includes('id="hero-compare-hint"') && html.includes("styles.css?v=27"), "compare toolbar has a hint area and cache version 27");
+  assert(css.includes(".k78-hero-side .char-portrait, .char-portrait.k78-hero-portrait { width: 100%; max-width: 220px; aspect-ratio: 1 / 1;"), "hero detail portrait uses a square frame that matches the 512x512 texture");
+  assert(css.includes(".k78-hero-side .char-portrait.k78-hero-portrait .portrait { object-fit: cover; object-position: center bottom; }"), "hero detail portrait fills its frame");
+  assert(css.includes(".k78-hero-head { display: flex; flex-direction: column; align-items: center; gap: 9px;") && css.includes(".k78-hero-head { flex-direction: row; align-items: center; gap: 14px; }") && css.includes("padding-right: 38px;"), "narrow hero modal puts the portrait beside the name and keeps text clear of the close button");
+  assert(css.includes(".modal-panel.modal-panel--hero { padding-top: clamp(12px, 2vw, 16px); }"), "narrow hero modal drops the tall empty top strip");
+  assert(css.includes("@media (min-width: 600px) and (max-width: 900px)"), "tablet hero modal lays out the facts in two columns");
   assert(app.includes("function k84CompareHintHtml()") && app.includes("function toggleHeroCompareMode()") && app.includes("function pickHeroForCompare(id)") && app.includes("function k84CompareComboHtml(slot, selectedId)"), "compare mode and combobox helpers are wired");
   assert(app.includes('kind === "hero-compare-toggle"') && app.includes('kind === "hero-compare-select"') && app.includes('kind === "hero-compare-option"') && app.includes('kind === "hero-compare-open-list"') && app.includes('kind === "hero-compare-mode"') && app.includes('kind === "hero-compare-swap"'), "comparison click actions are wired");
   assert(app.includes('data-act="hero-compare-search"') && app.includes('kind === "hero-compare-search"') && app.includes('document.addEventListener("focusin"'), "combobox typing, focus and search wiring exists");

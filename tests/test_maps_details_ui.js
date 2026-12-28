@@ -190,14 +190,43 @@ assert(alqHtml.includes("map-summary") && alqHtml.includes("aria-label=\"Map sum
 assert(alqHtml.includes("Recommended Level") && alqHtml.includes(`map-rec-level">${alqRec.text}<`), "summary shows the Recommended Level range with the agreed label");
 assert(alqHtml.includes("Recommended Level is based on local monster levels on this map."), "summary explains where Recommended Level comes from");
 assert(alqHtml.includes("Map type") && alqHtml.includes("Field / combat zone"), "summary shows the local map type");
-assert(alqHtml.includes(`<b>${alqInfo.roster}</b><span>Monsters</span>`) && alqHtml.includes(`<b>${alqInfo.items}</b><span>Items</span>`), "summary counts monsters and obtainable items");
+assert(alqHtml.includes(`<b>${alqInfo.roster}</b><span>Monsters</span>`) && alqHtml.includes(`<b>${alqInfo.items}</b><span>Obtainable items</span>`) && alqHtml.includes(`title="Unique items from recorded drops of this map's monsters"`), "summary counts obtainable items and explains the count");
 assert(alqHtml.includes(`<b>${alqInfo.bosses}</b><span>Field bosses</span>`) && alqHtml.includes(`<b>${alqInfo.spawns}</b><span>Spawn points</span>`), "summary counts field bosses and spawn points");
 assert(alqHtml.includes(`data-act="farm-here" data-id="${alqInfo.id}"`) && alqHtml.includes(">Farm here<"), "summary has a Farm here button with the map ID");
 assert(alqHtml.includes("aria-label=\"Data coverage\"") && !alqHtml.includes(">level range<") && !alqHtml.includes("level range</div>"), "legacy level range coverage tile is removed so Recommended Level has one label");
 assert(alqHtml.includes("map-farm-note") && alqHtml.includes("7 ranked Normal monsters in Farm Finder."), "map summary shows the Farm Finder row count for this map");
 assert(alqHtml.includes("btn sm primary map-farm-btn"), "Farm here is primary when the map has ranked Farm Finder rows");
 assert(alqHtml.includes("Monsters here (") && alqHtml.includes("Obtainable items ("), "existing monster and item sections remain in map detail");
+assert(alqHtml.includes('class="k50-collapsible-section map-monsters-section" id="map-monsters-section"') && alqHtml.includes('class="k50-collapsible-section map-items-section" id="map-items-section"'), "monster and item sections have jump targets");
+assert(alqHtml.includes('<nav class="map-jump-bar" aria-label="Map sections">') && alqHtml.includes('data-act="map-jump" data-target="map-monsters-section"') && alqHtml.includes('data-act="map-jump" data-target="map-items-section"') && alqHtml.includes('data-act="map-jump" data-target="map-data-notes"'), "map detail has jump controls for monsters, items and data notes");
+const jumpPos = alqHtml.indexOf('class="map-jump-bar"');
+assert(jumpPos > alqHtml.indexOf('class="m-head"') && jumpPos < alqHtml.indexOf('class="map-detail-layout"'), "jump controls sit after the map header and before the layout");
+assert(alqHtml.includes(`>Monsters (${alqInfo.roster})</button>`) && alqHtml.includes(`>Items (${alqInfo.items})</button>`) && alqHtml.includes(">Data notes</button>"), "jump controls show section counts and the notes label");
+assert(alqHtml.includes('data-act="show-all-map-monsters"') && alqHtml.includes('data-act="show-all-map-items"'), "map detail has Show all controls for monsters and items");
+assert(alqHtml.includes('id="map-item-search"') && alqHtml.includes('data-act="map-item-type"'), "map detail has item search and type chips");
+assert(alqHtml.includes('aria-controls="map-monster-grid"') && alqHtml.includes('aria-controls="map-item-grid"'), "Show all buttons, search and chips link to the grids they control");
+assert(alqHtml.includes('aria-live="polite" aria-atomic="true"'), "item result count is an atomic live region");
+assert(/class="k50-collapsible-section map-data-notes" id="map-data-notes">/.test(alqHtml) && alqHtml.indexOf('id="map-data-notes"') > alqHtml.indexOf("Obtainable items ("), "data notes are closed by default and sit after the monster and item lists");
+assert(alqHtml.indexOf('class="map-detail-top"') > 0 && alqHtml.indexOf('class="map-detail-top"') < alqHtml.indexOf('class="map-preview-panel"') && alqHtml.indexOf('class="map-preview-panel"') < alqHtml.indexOf('class="map-detail-main"'), "summary block comes before the map and detail lists in the map layout");
 assert(!alqHtml.includes("Connected maps") && !alqHtml.includes("Exits (") && !alqHtml.includes("Quests (") && !alqHtml.includes("NPCs ("), "exits, connected maps, quests and NPCs are skipped when no local link data exists");
+
+const alqOrder = run(`buildMapItemGrid("WORLD_ALQUELTMOREZAFIELD_01").map((e) => e.item.type + "/" + e.item.category)`);
+const firstConsumable = alqOrder.findIndex((x) => x.startsWith("Consumable/"));
+const firstPiece = alqOrder.indexOf("Etc/Monster Piece");
+const firstEquip = alqOrder.findIndex((x) => x.startsWith("Equipment/"));
+assert(alqOrder.slice(0, 5).every((x) => x === "Etc/Material"), "Al Quelt item preview starts with crafting materials instead of equipment");
+assert(firstConsumable > 4 && firstPiece > firstConsumable && firstEquip > firstPiece && alqOrder.slice(firstEquip).every((x) => x.startsWith("Equipment/")), "materials, consumables and monster pieces sort before equipment");
+const chipAll = alqHtml.indexOf(">All (129)<");
+const chipEtc = alqHtml.indexOf(">Materials and pieces (17)<");
+const chipConsumable = alqHtml.indexOf(">Consumables (10)<");
+const chipEquipment = alqHtml.indexOf(">Equipment (102)<");
+assert(chipAll > 0 && chipAll < chipEtc && chipEtc < chipConsumable && chipConsumable < chipEquipment, "item chips list practical types before equipment with player-facing labels");
+const rowMetaBlocks = Array.from(alqHtml.matchAll(/<div class="k50-(?:monster|item)-meta">([\s\S]*?)<\/div>/g)).map((m) => m[1]);
+assert(rowMetaBlocks.length >= 10 && rowMetaBlocks.every((b) => !b.includes("ID ")), "default monster and item rows hide IDs");
+const itemMetaTexts = Array.from(alqHtml.matchAll(/<div class="k50-item-meta">([\s\S]*?)<\/div>/g)).map((m) => m[1]);
+assert(itemMetaTexts.length === alqInfo.items && itemMetaTexts.every((t) => !t.includes("Etc")) && itemMetaTexts.slice(0, 5).every((t) => t === "Material") && itemMetaTexts.includes("Monster Piece"), "default item rows show player-facing categories, not the raw Etc type");
+assert(alqHtml.includes('<div class="k50-detail-id">Monster ID 210015</div>') && /class="k50-detail-id">Item ID \d+</.test(alqHtml), "IDs move into the expanded monster and item detail panels");
+assert(alqHtml.includes(">◎ Highlight on map (") && /title="Highlight \d+ map regions? drawn from \d+ native points?"/.test(alqHtml), "monster highlight buttons name map regions and keep native point counts separate");
 
 const bossMapInfo = run(`(() => {
   const m = visibleMaps().find((x) => mapTypeInfo(x).key === "field" && mapFieldBossEntries(x).length > 0);
@@ -220,10 +249,178 @@ const townDetail = openMapDetail(townInfo.wk);
 assert(townDetail.html.includes("Town / safe zone") && townDetail.html.includes(`map-rec-level">Not available<`), "town map shows Town / safe zone and Not available for Recommended Level");
 assert(townDetail.html.includes("No local monster levels are linked to this map.") && townDetail.html.includes(`data-act="farm-here" data-id="${townInfo.id}"`), "town map keeps an honest Recommended Level note and Farm here button");
 assert(townDetail.html.includes("No ranked Normal monsters in Farm Finder for this map.") && townDetail.html.includes("btn sm ghost map-farm-btn"), "town map shows no ranked farm rows honestly and styles Farm here as secondary");
+assert(!townDetail.html.includes("map-jump-bar"), "town map with fewer than two content sections has no jump bar");
 const weeklyInfo = run(`(() => { const m = visibleMaps().find((x) => mapTypeInfo(x).key === "weekly"); return { wk: m.world_key }; })()`);
 assert(openMapDetail(weeklyInfo.wk).html.includes("Weekly dungeon"), "weekly map shows Weekly dungeon");
 const unconfirmedInfo = run(`(() => { const m = visibleMaps().find((x) => mapTypeInfo(x).key === "unconfirmed"); return { wk: m.world_key }; })()`);
 assert(openMapDetail(unconfirmedInfo.wk).html.includes("Unconfirmed"), "unconfirmed map shows Unconfirmed");
+
+// ---- 2b. Compact map lists, item search and type chips ----
+{
+  const monsterGrid = makeEl("map-monster-grid");
+  const extraMonsters = [makeEl("extra-1"), makeEl("extra-2")];
+  extraMonsters.forEach((el) => { el.hidden = true; });
+  monsterGrid.querySelectorAll = (sel) => (sel === ".map-list-extra" ? extraMonsters : []);
+  monsterGrid.setAttribute("data-show-all", "false");
+
+  const itemGrid = makeEl("map-item-grid");
+  itemGrid.setAttribute("data-show-all", "false");
+  const specs = [
+    ["0", "Equipment", "iron sword weapon", false],
+    ["1", "Equipment", "iron armor armor", false],
+    ["2", "Equipment", "iron ring ring", false],
+    ["3", "Equipment", "iron shield shield", false],
+    ["4", "Equipment", "iron belt belt", false],
+    ["5", "Equipment", "steel sword weapon", true],
+    ["6", "Consumable", "healing potion potion", true],
+    ["7", "Etc", "hornet piece monster piece", true],
+  ];
+  const itemTiles = specs.map(([idx, type, search, hidden]) => {
+    const tile = makeEl("item-" + idx);
+    tile.setAttribute("data-item-index", idx);
+    tile.setAttribute("data-item-type", type);
+    tile.setAttribute("data-item-search", search);
+    tile.hidden = hidden;
+    return tile;
+  });
+  itemGrid.querySelectorAll = (sel) => (sel === ".k50-item-tile" ? itemTiles : []);
+  const searchInput = makeEl("map-item-search");
+  const chipsGroup = makeEl("map-item-chips");
+  const allChip = makeEl("chip-all");
+  allChip.setAttribute("data-type", "all");
+  allChip.setAttribute("aria-pressed", "true");
+  allChip.classList.add("is-active");
+  const equipChip = makeEl("chip-equipment");
+  equipChip.setAttribute("data-type", "Equipment");
+  equipChip.setAttribute("aria-pressed", "false");
+  const chips = [allChip, equipChip];
+  chipsGroup.querySelectorAll = (sel) => (sel === ".map-chip" ? chips : []);
+  const emptyEl = makeEl("map-item-empty"); emptyEl.hidden = true;
+  const resultEl = makeEl("map-item-result");
+  const moreEl = makeEl("map-item-more");
+  const monsterMore = makeEl("show-monsters");
+  monsterMore.setAttribute("data-total", "7");
+  monsterMore.setAttribute("data-preview", "5");
+  const itemMore = makeEl("show-items");
+  itemMore.setAttribute("data-total", "8");
+  itemMore.setAttribute("data-preview", "5");
+  Object.assign(elements, {
+    "map-monster-grid": monsterGrid, "map-item-grid": itemGrid, "map-item-search": searchInput,
+    "map-item-chips": chipsGroup, "map-item-empty": emptyEl, "map-item-result": resultEl, "map-item-more": moreEl,
+  });
+  const originalQuerySelector = sandbox.document.querySelector;
+  sandbox.document.querySelector = (sel) => {
+    if (sel === '[data-act="show-all-map-monsters"]') return monsterMore;
+    if (sel === '[data-act="show-all-map-items"]') return itemMore;
+    if (sel === "#map-item-chips .map-chip.is-active") return chips.find((c) => c.classList.contains("is-active")) || null;
+    return originalQuerySelector(sel);
+  };
+
+  run(`toggleMapShowAll("monsters");`);
+  assert(extraMonsters.every((el) => el.hidden === false) && monsterGrid.getAttribute("data-show-all") === "true", "Show all monsters reveals hidden preview cards");
+  assertEqual(monsterMore.textContent, "Show top 5 monsters", "Show all monsters label switches to Show top 5 monsters");
+  run(`toggleMapShowAll("monsters");`);
+  assert(extraMonsters.every((el) => el.hidden === true) && monsterGrid.getAttribute("data-show-all") === "false", "Show top 5 hides extra monster cards again");
+
+  run(`toggleMapShowAll("items");`);
+  assert(itemTiles.every((el) => el.hidden === false), "Show all items reveals every item row");
+  assertEqual(itemMore.textContent, "Show top 5 items", "Show all items label switches to Show top 5 items");
+  run(`toggleMapShowAll("items");`);
+  assert(itemTiles.slice(0, 5).every((el) => !el.hidden) && itemTiles.slice(5).every((el) => el.hidden), "items return to the five-row preview");
+
+  searchInput.value = "sword";
+  run(`applyMapItemFilter();`);
+  assertEqual(itemTiles.filter((el) => !el.hidden).map((el) => el.getAttribute("data-item-index")).join(","), "0,5", "item search shows every match, including rows past the preview");
+  assertEqual(resultEl.textContent, "2 of 8 items match", "item search reports the match count");
+  assertEqual(moreEl.hidden, true, "Show all button hides while an item search is active");
+
+  searchInput.value = "zzzz";
+  run(`applyMapItemFilter();`);
+  assert(emptyEl.hidden === false && resultEl.textContent === "0 of 8 items match", "empty item search shows the no-match message");
+
+  searchInput.value = "";
+  run(`applyMapItemFilter();`);
+  assert(emptyEl.hidden === true && moreEl.hidden === false && itemTiles.slice(5).every((el) => el.hidden), "clearing item search returns to the preview");
+
+  run(`setMapItemType("Equipment");`);
+  assert(equipChip.classList.contains("is-active") && !allChip.classList.contains("is-active") && equipChip.getAttribute("aria-pressed") === "true", "item type chip becomes active and updates aria-pressed");
+  assertEqual(itemTiles.filter((el) => !el.hidden).map((el) => el.getAttribute("data-item-index")).join(","), "0,1,2,3,4,5", "Equipment chip shows all six equipment items");
+  assertEqual(resultEl.textContent, "6 of 8 items match", "item type filter reports the match count");
+
+  sandbox.__clickTarget = { closest: (sel) => (sel === "[data-act]" ? { getAttribute: (k) => (k === "data-act" ? "map-item-type" : (k === "data-type" ? "all" : null)) } : null) };
+  run(`onClickDelegate({ target: __clickTarget });`);
+  assert(allChip.classList.contains("is-active") && !equipChip.classList.contains("is-active"), "map item chip click restores the All filter");
+  assert(itemTiles.slice(5).every((el) => el.hidden), "All filter returns to the five-row preview");
+
+  searchInput.value = "sword";
+  run(`onInputDelegate({ target: { getAttribute: (k) => (k === "data-act" ? "map-item-search" : null) } });`);
+  assertEqual(resultEl.textContent, "2 of 8 items match", "map item search input event triggers the filter");
+
+  // Highlighting a monster past the five-row preview must reveal the monster list.
+  const hiddenCard = makeEl("hidden-card");
+  hiddenCard.setAttribute("data-monster-id", "210015");
+  hiddenCard.hidden = true;
+  const originalQuerySelectorAll = sandbox.document.querySelectorAll;
+  sandbox.document.querySelectorAll = (sel) => (sel.includes("k50-monster-card") ? [hiddenCard] : originalQuerySelectorAll(sel));
+  run(`highlightMapMonsterIds("210015", "Hidden Monster")`);
+  assert(extraMonsters.every((el) => el.hidden === false) && monsterGrid.getAttribute("data-show-all") === "true", "highlighting a monster past the preview reveals the hidden monster cards");
+  assert(hiddenCard.classList.contains("is-map-highlighted"), "highlighting a hidden monster marks its card");
+  assertEqual(monsterMore.textContent, "Show top 5 monsters", "hidden monster highlight updates the Show all button label");
+  sandbox.document.querySelectorAll = originalQuerySelectorAll;
+
+  sandbox.document.querySelector = originalQuerySelector;
+  ["map-monster-grid", "map-item-grid", "map-item-search", "map-item-chips", "map-item-empty", "map-item-result", "map-item-more"].forEach((id) => { delete elements[id]; });
+  delete sandbox.__clickTarget;
+}
+
+// ---- 2c. Jump links and highlight map reveal helpers ----
+{
+  const panelEl = makeEl("modal-panel");
+  const targetEl = makeEl("map-items-section");
+  const previewEl = makeEl("map-preview");
+  const barEl = { offsetHeight: 44 };
+  panelEl.scrollTop = 2400;
+  panelEl.getBoundingClientRect = () => ({ top: 100, bottom: 800 });
+  panelEl.querySelector = (sel) => {
+    if (sel === ".map-jump-bar") return barEl;
+    if (sel === ".map-preview-panel") return previewEl;
+    return null;
+  };
+  const scrollCalls = [];
+  panelEl.scrollTo = (arg) => { scrollCalls.push(arg); };
+  targetEl.getBoundingClientRect = () => ({ top: 900, bottom: 1200 });
+  previewEl.getBoundingClientRect = () => ({ top: -500, bottom: -100 });
+  Object.assign(elements, { "modal-panel": panelEl, "map-items-section": targetEl });
+  run(`jumpToMapSection("map-items-section");`);
+  assert(scrollCalls.length === 1 && scrollCalls[0].top === 3148 && scrollCalls[0].behavior === "smooth", "jump link scrolls the modal so the section clears the sticky jump bar");
+  const notesEl = makeEl("map-data-notes");
+  notesEl.tagName = "DETAILS";
+  notesEl.open = false;
+  notesEl.getBoundingClientRect = () => ({ top: 1500, bottom: 1800 });
+  elements["map-data-notes"] = notesEl;
+  run(`jumpToMapSection("map-data-notes");`);
+  assert(notesEl.open === true && scrollCalls[1].top === 1500 - 100 + 2400 - 52, "jump to Data notes opens the disclosure and scrolls to it");
+  sandbox.window.getComputedStyle = () => ({ position: "sticky" });
+  run(`revealMapPreview();`);
+  assert(scrollCalls.length === 2, "sticky desktop preview is not scrolled on highlight");
+  sandbox.window.getComputedStyle = () => ({ position: "static" });
+  run(`revealMapPreview();`);
+  assert(scrollCalls.length === 3 && scrollCalls[2].top === -500 - 100 + 2400 - 52, "hidden mobile preview scrolls into view after Highlight on map");
+  barEl.getBoundingClientRect = () => ({ top: 100, bottom: 144 });
+  previewEl.getBoundingClientRect = () => ({ top: 120, bottom: 520 });
+  run(`revealMapPreview();`);
+  assert(scrollCalls.length === 4 && scrollCalls[3].top === 120 - 100 + 2400 - 52, "preview partly behind the sticky jump bar scrolls into view");
+  previewEl.getBoundingClientRect = () => ({ top: 150, bottom: 560 });
+  run(`revealMapPreview();`);
+  assert(scrollCalls.length === 4, "preview fully visible below the sticky bar is not scrolled again");
+  previewEl.getBoundingClientRect = () => ({ top: 300, bottom: 900 });
+  run(`revealMapPreview();`);
+  assert(scrollCalls.length === 5 && scrollCalls[4].top === 300 - 100 + 2400 - 52, "preview cut off at the panel bottom scrolls into view");
+  delete sandbox.window.getComputedStyle;
+  delete elements["modal-panel"];
+  delete elements["map-items-section"];
+  delete elements["map-data-notes"];
+}
 
 // ---- 3. Maps Stage 2 filters use only local data ----
 run(`currentSection = "maps"; resetFilters(); _clearFilterCache();`);
@@ -388,7 +585,17 @@ assertEqual(run(`__farmClick`), "map::WORLD_STARTONIABATTLE_01", "the Farm here 
 // ---- 6. Markup and style wiring ----
 assert(INDEX_HTML.includes('id="f2"') && INDEX_HTML.includes('id="map-level-min"') && INDEX_HTML.includes('id="map-level-max"') && INDEX_HTML.includes('id="map-boss-toggle"'), "index has map type, Recommended Level and Has field boss controls");
 assert(INDEX_HTML.includes("Recommended Level") && INDEX_HTML.includes("Has field boss"), "index labels the new map filters");
-assert(INDEX_HTML.includes("styles.css?v=18") && !INDEX_HTML.includes("styles.css?v=17"), "index bumps the stylesheet cache version to 18");
+assert(INDEX_HTML.includes("styles.css?v=27") && !INDEX_HTML.includes("styles.css?v=26"), "index bumps the stylesheet cache version to 27");
+assert(CSS.includes('grid-template-areas: "preview top" "preview main"'), "desktop map layout keeps the map left and the summary top-right");
+assert(CSS.includes('grid-template-areas: "top" "preview" "main"'), "mobile map layout puts the summary before the map and detail lists");
+assert(CSS.includes(".map-detail-layout [hidden]") && CSS.includes(".map-show-all") && CSS.includes(".map-item-tools") && CSS.includes(".map-data-notes-body"), "compact map list, hidden rows, item search and data notes styles exist");
+assert(CSS.includes(".map-jump-bar") && /\.map-jump-bar\s*\{[^}]*position:\s*sticky/.test(CSS) && CSS.includes(".map-jump-btn") && CSS.includes(".k50-detail-id"), "map jump bar, jump buttons and detail ID styles exist");
+assert(CSS.includes("--modal-pad-top: calc(clamp(16px, 2vw, 32px) + 32px)") && CSS.includes("top: calc(-1 * var(--modal-pad-top) - 1px)") && CSS.includes("top: calc(52px - var(--modal-pad-top) - 1px)"), "sticky jump bar and preview positions derive from the modal top padding");
+assert(!/\.map-jump-btn:hover[^{]*\{[^}]*outline:\s*none/.test(CSS), "jump buttons keep the global keyboard focus outline");
+assert(CSS.includes(".map-item-search, .map-chip, .map-show-all, .map-jump-btn { min-height: 44px; }"), "map jump buttons keep 44px touch targets on mobile");
+assert(CSS.includes("@media (max-width: 374px)") && CSS.includes(".map-jump-btn { padding: 5px 8px; font-size: 11px; }") && CSS.includes("@media (max-width: 340px)") && CSS.includes(".map-jump-btn { padding: 4px 5px; font-size: 10px; }"), "very narrow phones compact the jump buttons");
+assert(CSS.includes(".map-item-result:empty { height: 0;") && !CSS.includes(".map-item-result:empty { display: none"), "empty item result stays rendered for screen readers");
+assert(CSS.includes(".modal-panel--map { --modal-pad-top: 24px; padding-top: var(--modal-pad-top); }") && CSS.includes(".modal-panel--map .map-farm-btn { min-height: 36px; }"), "short landscape map modal compacts its header and primary action");
 assert(CSS.includes(".map-summary") && CSS.includes(".map-boss-row") && CSS.includes(".map-level-filter") && CSS.includes(".k87-map-filter") && CSS.includes(".map-farm-note"), "new map summary, boss row, map filter and farm filter styles exist");
 
 console.log("\nMaps details UI tests: " + passed + " passed, " + failed + " failed");

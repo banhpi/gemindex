@@ -106,8 +106,9 @@ DOMAINS = (
     Domain(
         "maps_spawns",
         "Maps & spawns",
-        "Native maps, spawn points, spawn lists, projected regions and "
-        "map-derived views (K77, map_spawn_regions, K87, K88).",
+        "Native maps, spawn points, spawn lists, projected regions, map exits "
+        "and zone points, and map-derived views (K77, map_spawn_regions, "
+        "map_locations, K87, K88).",
     ),
 )
 
@@ -351,6 +352,58 @@ STEPS = (
         ),
     ),
     Step(
+        id="map_locations",
+        domain="maps_spawns",
+        script="tools/build_map_locations.py",
+        args=(
+            "--input", "{stage}/PatchTable_latest.bin",
+            "--out", "{stage}/data/map_locations.json",
+        ),
+        outputs=("data/map_locations.json",),
+    ),
+    Step(
+        id="weekly_dungeons",
+        domain="maps_spawns",
+        script="tools/build_weekly_dungeons.py",
+        args=(
+            "--input", "{stage}/PatchTable_latest.bin",
+            "--heroes", f"{{stage}}/{K78_HERO_OUT}/k78_heroes.json",
+            "--out", "{stage}/data/weekly_dungeons.json",
+        ),
+        outputs=("data/weekly_dungeons.json",),
+    ),
+    Step(
+        id="rion_dungeon_audit",
+        domain="maps_spawns",
+        script="tools/build_rion_dungeon_audit.py",
+        args=(
+            "--roster", f"{{stage}}/{K77_DIR}/monster_map_roster_k77.json",
+            "--roster-label", f"{K77_DIR}/monster_map_roster_k77.json",
+            "--native", "{root}/data/research/native_drop_pipeline/native_drop_records.json",
+            "--strings", "{root}/data/probes/patchtable_full_keys.json",
+            "--app-data", "{root}/data/gem_loot_finder.json",
+            "--complete", "{root}/data/monster_map_complete.json",
+            "--patchtable", "{stage}/PatchTable_latest.bin",
+            "--out", "{stage}/data/rion_dungeon_audit.json",
+            "--allow-content-drift",
+        ),
+        outputs=("data/rion_dungeon_audit.json",),
+    ),
+    Step(
+        id="map_pvp_tags",
+        domain="maps_spawns",
+        script="tools/build_map_pvp_tags.py",
+        args=(
+            "--input", "{stage}/PatchTable_latest.bin",
+            "--strings", "{root}/data/probes/patchtable_full_keys.json",
+            "--gem", "{root}/data/gem_loot_finder.json",
+            "--regions", "{stage}/data/map_spawn_regions.json",
+            "--rion-audit", "{stage}/data/rion_dungeon_audit.json",
+            "--out", "{stage}/data/map_pvp_tags.json",
+        ),
+        outputs=("data/map_pvp_tags.json",),
+    ),
+    Step(
         id="k87_farm_finder",
         domain="maps_spawns",
         script="data/research/k87_farm_finder_pipeline/build_k87_farm_finder.py",
@@ -448,6 +501,23 @@ STEPS = (
             "--out", f"{{stage}}/{K89_WEB}",
         ),
         outputs=(K89_WEB,),
+    ),
+    Step(
+        id="collection_data",
+        domain="items",
+        script="tools/build_collection_data.py",
+        args=(
+            "--input", "{stage}/PatchTable_latest.bin",
+            "--out", "{stage}/data/collection_data.json",
+            "--icons", "{root}/static/images/pets",
+            "--gem", "{root}/data/gem_loot_finder.json",
+            "--k78-heroes-out", f"{{stage}}/{K78_HERO_OUT}/k78_heroes.json",
+            "--k78-heroes-web", f"{{stage}}/{K78_HERO_WEB}",
+            "--k78-crafting", f"{{stage}}/{K79_WEB}",
+            "--k82", f"{{stage}}/{K82_WEB}",
+            "--k89", f"{{stage}}/{K89_WEB}",
+        ),
+        outputs=("data/collection_data.json",),
     ),
 )
 

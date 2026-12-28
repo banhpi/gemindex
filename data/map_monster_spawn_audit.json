@@ -19853,6 +19853,7 @@
       "quest_target",
       "native_grade_differs"
      ],
+     "short_note": "The open-field check saw no Inferno Hound. Scout quest Way to Purification targets it here, which fits a quest-only target.",
      "notes": [
       "Inferno Hound: native cMonsterSpawnListTable row 36 (division 17) maps to spawn point 47 at (-11.99, -101.06); it projects onto visible map art at pixel (215, 303), alpha 255. Native cMonsterBasicTable record has grade Elite and Drop_Index 0 (no direct drop table link); no drop rows exist for this monster ID in the full CSV. Quest target: Scout quest Way to Purification (quest 30301016340, SCOUT, REMOTE start) has one cQuestPlayHuntTable record targeting monster 210015: defeat it once at waypoint 501 (Al Quelt Moreza Crossroads, 4.008 map units away); cQuestAutomoveTable record 30301016340 gives map 5 at (-11.99, -101.06), the same X/Z as this spawn point. Division 17 contains only this spawn. The normal field check saw no hound, which fits a quest-only target; local client data has no server spawn-condition flag, so the row is flagged quest_target, not deleted."
      ],

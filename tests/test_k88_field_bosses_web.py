@@ -113,7 +113,7 @@ class K88FieldBossesWebTests(unittest.TestCase):
 
     def test_index_subnav_and_css(self):
         self.assertIn('data-sub="bosses"', self.index)
-        self.assertIn("styles.css?v=18", self.index)
+        self.assertIn("styles.css?v=27", self.index)
         self.assertIn(".monster-stat-tile .v--long", self.css)
         for cls in (".k88-boss-card", ".k88-immunity", ".k88-immunity--profile", ".k88-mask", ".k88-stat-row", ".k88-boss-actions", ".k88-boss-note", ".k88-immunity-note"):
             self.assertIn(cls, self.css)
