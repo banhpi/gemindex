@@ -90,7 +90,7 @@ def load_stance_icons(icon_dir: Path | str | None) -> dict[str, str]:
         )
         return icons
     prefix = "SPR_Icon_Stance_"
-    for path in sorted(icon_dir.glob(prefix + "*.png")):
+    for path in sorted(icon_dir.glob(prefix + "*.webp")):
         icons[path.stem[len(prefix):].lower()] = path.name
     return icons
 
@@ -356,7 +356,7 @@ def render_hero_sheet(hero: dict, prev_hero: dict | None, next_hero: dict | None
                 lines.append(f"- **Local icon:** present (`{icon_file}`).")
             else:
                 lines.append(
-                    "- **Local icon:** **missing** — no local `SPR_Icon_Stance_<code>.png` file matches this stance."
+                    "- **Local icon:** **missing** — no local `SPR_Icon_Stance_<code>.webp` file matches this stance."
                 )
             resource_icon = stance.get("icon_assetkey") or ""
             if status["has_resource"]:
@@ -559,7 +559,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT, help="Path to k78_heroes.json")
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT, help="Directory for generated sheets")
-    parser.add_argument("--icon-dir", type=Path, default=DEFAULT_ICON_DIR, help="Directory with local SPR_Icon_Stance_*.png files")
+    parser.add_argument("--icon-dir", type=Path, default=DEFAULT_ICON_DIR, help="Directory with local SPR_Icon_Stance_*.webp files")
     args = parser.parse_args()
     summary = build(args.input, args.out_dir, args.icon_dir)
     print(f"hero reference sheets: {summary}")

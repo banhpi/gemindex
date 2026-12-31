@@ -195,7 +195,7 @@ def test_no_merge_no_promotion_and_canonical_integrity():
     assert len(g["items"]) == 1105
     assert len(g["maps"]) == 63
     ev = load_json(ROOT / "data/evidence_registry/evidence_registry.json")
-    assert len(ev["evidence_records"]) == 10969
+    assert len(ev["evidence_records"]) == 19177
     d = load_json(DECODER)
     assert d["summary"]["wiki_maps_with_data"] == 43
     assert len(d["internal_name_to_candidate_ids"]) == 228

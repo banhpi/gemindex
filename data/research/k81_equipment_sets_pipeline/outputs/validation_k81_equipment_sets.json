@@ -56,6 +56,15 @@
       "5": 1,
       "8": 7
     },
+    "set_rarity_histogram": {
+      "Elder": 1,
+      "Epic": 9,
+      "Legendary": 1,
+      "Magic": 3,
+      "Mythic": 3,
+      "Normal": 1,
+      "Rare": 10
+    },
     "set_effect_rows": 98,
     "active_set_effect_rows": 59,
     "unattached_set_effect_ids": 16,
@@ -121,6 +130,8 @@
     "set_effect_desc_template_localized": true,
     "set_count_template_localized": true,
     "all_active_sets_have_effect_rows": true,
+    "all_set_members_have_grade": true,
+    "all_set_pieces_have_rarity": true,
     "dead_set_40025_matches_sample": true,
     "all_set_labels_derived": true
   },
@@ -135,6 +146,16 @@
       "5": 1,
       "8": 7
     },
+    "set_rarity_histogram": {
+      "Elder": 1,
+      "Epic": 9,
+      "Legendary": 1,
+      "Magic": 3,
+      "Mythic": 3,
+      "Normal": 1,
+      "Rare": 10
+    },
+    "sets_with_mixed_member_grades": [],
     "bonus_key_histogram_all_set_effect_rows": {
       "2": 33,
       "3": 12,
@@ -576,6 +597,8 @@
     "set_index": 40025,
     "label": "Dead Set",
     "label_source": "derived_common_words_from_member_names",
+    "rarity": "Epic",
+    "grade_value": 4,
     "piece_count": 8,
     "equip_row_count": 16,
     "piece_names": [

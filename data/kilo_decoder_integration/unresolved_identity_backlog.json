@@ -1,0 +1,1241 @@
+{
+  "task": "K66",
+  "description": "Priority-ordered backlog covering all 101 CSV monster IDs absent from gem_entities.json, with recovery status. Every entry is explicitly labeled; no entry is promoted or merged without evidence.",
+  "canonical_data_modified": false,
+  "built_at": "2026-12-22T07:23:16.182632+00:00",
+  "summary": {
+    "total_ids": 101,
+    "recovered": 1,
+    "not_recovered": 100,
+    "priority_counts": {
+      "1": 1,
+      "2": 3,
+      "3": 0,
+      "4": 0,
+      "5": 97
+    }
+  },
+  "priority_rules": [
+    "1 - Monster 220015 (PatchTable-confirmed candidate)",
+    "2 - Known variant mismatches (220016, 290012, 290013)",
+    "3 - Other IDs with existing PatchTable references",
+    "4 - Other IDs with multiple independent evidence records",
+    "5 - Remaining unresolved candidates"
+  ],
+  "backlog": [
+    {
+      "monster_id": 220015,
+      "classification": "Native identity confirmed by patchtable record",
+      "priority": 1,
+      "recovery_status": "Recovered (catalog gap)",
+      "independent_source_count": 2,
+      "independent_evidence_sources": [
+        "patchtable_records_full",
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": null,
+      "next_action": "Preserve CSV ID; catalog gap; no merge"
+    },
+    {
+      "monster_id": 220016,
+      "classification": "Variant mismatch: same String_Key, different Monster_ID",
+      "priority": 2,
+      "recovery_status": "Not recovered - variant mismatch",
+      "independent_source_count": 3,
+      "independent_evidence_sources": [
+        "unknown_patch_map_candidates",
+        "patchtable_parsed localization",
+        "gem_entities String_Key"
+      ],
+      "next_evidence_needed": null,
+      "next_action": "Do not merge; keep distinct until a dedicated identity decision."
+    },
+    {
+      "monster_id": 290012,
+      "classification": "Variant mismatch: same String_Key, different Monster_ID",
+      "priority": 2,
+      "recovery_status": "Not recovered - variant mismatch",
+      "independent_source_count": 2,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization",
+        "gem_entities String_Key"
+      ],
+      "next_evidence_needed": null,
+      "next_action": "Do not merge; keep distinct until a dedicated identity decision."
+    },
+    {
+      "monster_id": 290013,
+      "classification": "Variant mismatch: same String_Key, different Monster_ID",
+      "priority": 2,
+      "recovery_status": "Not recovered - variant mismatch",
+      "independent_source_count": 2,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization",
+        "gem_entities String_Key"
+      ],
+      "next_evidence_needed": null,
+      "next_action": "Do not merge; keep distinct until a dedicated identity decision."
+    },
+    {
+      "monster_id": 10426,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10427,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10428,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10429,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10430,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10433,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10435,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10436,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10437,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10438,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10439,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10441,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10442,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10443,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10444,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10445,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10446,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10447,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10449,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10450,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10451,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10452,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10453,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10454,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10455,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10456,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10457,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10458,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10459,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10460,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10461,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10462,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10463,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10464,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10465,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10467,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10469,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10473,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10474,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10475,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10477,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10478,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10479,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10480,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10481,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10482,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10483,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10484,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10485,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10486,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10487,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10488,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10490,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10491,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10492,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10493,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10494,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10495,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10498,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10499,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10502,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10503,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10505,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10506,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10507,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10509,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10511,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10517,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10519,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10520,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10521,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10522,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10524,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10528,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10529,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10530,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 220014,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 220023,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 220025,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 220026,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 220027,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 220028,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 220029,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 260087,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 260090,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 260123,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 260124,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 260129,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 260130,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 270003,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 280063,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 280066,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 290025,
+      "classification": "Valid candidate, insufficient evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "independent_source_count": 1,
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required.",
+      "next_action": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 290026,
+      "classification": "Unresolved: no localization/name/ID evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - unresolved",
+      "independent_source_count": 0,
+      "independent_evidence_sources": [],
+      "next_evidence_needed": "No local evidence found; requires native table/map/spawn evidence or an explicit data-source clarification.",
+      "next_action": "No local evidence found; requires native table/map/spawn evidence or an explicit data-source clarification."
+    },
+    {
+      "monster_id": 290027,
+      "classification": "Unresolved: no localization/name/ID evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - unresolved",
+      "independent_source_count": 0,
+      "independent_evidence_sources": [],
+      "next_evidence_needed": "No local evidence found; requires native table/map/spawn evidence or an explicit data-source clarification.",
+      "next_action": "No local evidence found; requires native table/map/spawn evidence or an explicit data-source clarification."
+    },
+    {
+      "monster_id": 290029,
+      "classification": "Unresolved: no localization/name/ID evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - unresolved",
+      "independent_source_count": 0,
+      "independent_evidence_sources": [],
+      "next_evidence_needed": "No local evidence found; requires native table/map/spawn evidence or an explicit data-source clarification.",
+      "next_action": "No local evidence found; requires native table/map/spawn evidence or an explicit data-source clarification."
+    },
+    {
+      "monster_id": 290030,
+      "classification": "Unresolved: no localization/name/ID evidence",
+      "priority": 5,
+      "recovery_status": "Not recovered - unresolved",
+      "independent_source_count": 0,
+      "independent_evidence_sources": [],
+      "next_evidence_needed": "No local evidence found; requires native table/map/spawn evidence or an explicit data-source clarification.",
+      "next_action": "No local evidence found; requires native table/map/spawn evidence or an explicit data-source clarification."
+    }
+  ],
+  "notes": [
+    "No wiki->native verification promotions.",
+    "No automatic merges based on name/String_Key alone.",
+    "All 101 CSV IDs remain distinct and explicitly classified."
+  ]
+}

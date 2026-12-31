@@ -2,7 +2,7 @@
   "schema": "k84.skill_readability.v1",
   "source": {
     "heroes": "data/research/k78_hero_pipeline/outputs/k78_heroes.json",
-    "heroes_sha256": "8903c9b9d735bcb30e878d49b81c99b5fedc13c33e54d8c816b1544a651de594",
+    "heroes_sha256": "4f2ef6e343ebbb1bdf193b905f708cdc7c8f636069ddc030313348db4ef9326d",
     "progression": "data/research/k78_hero_pipeline/outputs/k78_progression.json",
     "progression_sha256": "46cfa757bd6f4f2bb964060e16a1ea2807acb58b48fcf522e5c5adbf7aeb1ab0",
     "patch_table_sha256": "d37ebf8a3c9af1bc25e901eea70602a86b3f521faea891382b236ebed37a3959"

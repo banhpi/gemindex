@@ -8,6 +8,7 @@ const vm = require("vm");
 
 const ROOT = path.join(__dirname, "..");
 const APP_JS = path.join(ROOT, "static", "js", "app.js");
+const SEARCH_JS = path.join(ROOT, "static", "js", "search.js");
 const CSS = fs.readFileSync(path.join(ROOT, "static", "css", "styles.css"), "utf8");
 const gem = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "gem_loot_finder.json"), "utf8"));
 const mm = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "monster_map_complete.json"), "utf8"));
@@ -77,6 +78,7 @@ const sandbox = {
 };
 vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(APP_JS, "utf8"), sandbox, { filename: "static/js/app.js" });
+vm.runInContext(fs.readFileSync(SEARCH_JS, "utf8"), sandbox, { filename: "static/js/search.js" });
 
 function run(code) { return vm.runInContext(code, sandbox); }
 function plain(html) {
@@ -212,7 +214,7 @@ const heroHub = regionCardHtml("Hero Trials");
 assert(heroHub.includes('class="region-pvp-summary"') && heroHub.includes('data-region-pvp="peace"'), "Hero Trials hub card has a Peace summary");
 assert(heroHub.includes(">Peace</span>") && !heroHub.includes("map-pvp-count"), "Hero Trials hub card shows one uniform Peace tag");
 assert(heroHub.includes('title="All 7 maps tagged Peace"'), "Hero Trials hub card explains all 7 maps are Peace");
-const katovicHub = regionCardHtml("카토빅 설원");
+const katovicHub = regionCardHtml("Katovic Snowfield");
 assert(katovicHub.includes('data-region-pvp="pvp"') && katovicHub.includes(">PvP</span>"), "Katovic hub card shows a uniform PvP tag");
 assert(katovicHub.includes('title="1 map tagged PvP"'), "single-map hub card uses singular wording");
 for (const [area, peace, pvp] of [

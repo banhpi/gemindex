@@ -1,0 +1,177 @@
+{
+  "task": "K39: Table Wire Format Validation",
+  "generated": "2026-12-20T00:00:00Z",
+  "mode": "read-only validation",
+  "summary": {
+    "total_tables": 10,
+    "valid": 4,
+    "review": 0,
+    "unsupported_layout": 2,
+    "branched_control_flow": 4,
+    "not_in_fields_map": 0
+  },
+  "tables": [
+    {
+      "table": "cCharacterBasicTable",
+      "status": "BRANCHED_CONTROL_FLOW",
+      "scalar_only": true,
+      "wire_format_constructible": false,
+      "round_trip_ok": false,
+      "field_count": 34,
+      "wire_format_field_count": 0,
+      "complex_fields": [],
+      "reason": "scalar-only layout; supported by verified wire format",
+      "evidence": "DISASSEMBLY_VERIFIED",
+      "error": "31 reads != 34 fields (branched control flow; needs control-flow analysis)"
+    },
+    {
+      "table": "cDropTable",
+      "status": "VALID",
+      "scalar_only": true,
+      "wire_format_constructible": true,
+      "round_trip_ok": true,
+      "field_count": 21,
+      "wire_format_field_count": 21,
+      "complex_fields": [],
+      "reason": "scalar-only layout; supported by verified wire format",
+      "evidence": "DISASSEMBLY_VERIFIED",
+      "error": null
+    },
+    {
+      "table": "cEventItemTable",
+      "status": "VALID",
+      "scalar_only": true,
+      "wire_format_constructible": true,
+      "round_trip_ok": true,
+      "field_count": 3,
+      "wire_format_field_count": 3,
+      "complex_fields": [],
+      "reason": "scalar-only layout; supported by verified wire format",
+      "evidence": "DISASSEMBLY_VERIFIED",
+      "error": null
+    },
+    {
+      "table": "cLevelDropTable",
+      "status": "VALID",
+      "scalar_only": true,
+      "wire_format_constructible": true,
+      "round_trip_ok": true,
+      "field_count": 3,
+      "wire_format_field_count": 3,
+      "complex_fields": [],
+      "reason": "scalar-only layout; supported by verified wire format",
+      "evidence": "DISASSEMBLY_VERIFIED",
+      "error": null
+    },
+    {
+      "table": "cMapBasicTable",
+      "status": "BRANCHED_CONTROL_FLOW",
+      "scalar_only": true,
+      "wire_format_constructible": false,
+      "round_trip_ok": false,
+      "field_count": 55,
+      "wire_format_field_count": 0,
+      "complex_fields": [],
+      "reason": "scalar-only layout; supported by verified wire format",
+      "evidence": "DISASSEMBLY_VERIFIED",
+      "error": "52 reads != 55 fields (branched control flow; needs control-flow analysis)"
+    },
+    {
+      "table": "cMonsterBasicTable",
+      "status": "UNSUPPORTED_LAYOUT",
+      "scalar_only": false,
+      "wire_format_constructible": false,
+      "round_trip_ok": false,
+      "field_count": 74,
+      "wire_format_field_count": 0,
+      "complex_fields": [
+        {
+          "name": "JOB_DAMAGE_RATE",
+          "type": "float[]",
+          "offset": "0x190"
+        }
+      ],
+      "reason": "array/struct field(s) not supported by verified wire format: JOB_DAMAGE_RATE:float[]. Native DeserializeRecord/SerializeRecord do not serialize these layouts (disassembly evidence: reader stops before array/struct fields; writer treats array reference as single int64, not element data).",
+      "evidence": "DISASSEMBLY_VERIFIED_UNSUPPORTED",
+      "error": "array/struct field(s) -> JOB_DAMAGE_RATE:float[]"
+    },
+    {
+      "table": "cMonsterSpawnTable",
+      "status": "BRANCHED_CONTROL_FLOW",
+      "scalar_only": true,
+      "wire_format_constructible": false,
+      "round_trip_ok": false,
+      "field_count": 10,
+      "wire_format_field_count": 0,
+      "complex_fields": [],
+      "reason": "scalar-only layout; supported by verified wire format",
+      "evidence": "DISASSEMBLY_VERIFIED",
+      "error": "9 reads != 10 fields (branched control flow; needs control-flow analysis)"
+    },
+    {
+      "table": "cSkillBasicTable",
+      "status": "UNSUPPORTED_LAYOUT",
+      "scalar_only": false,
+      "wire_format_constructible": false,
+      "round_trip_ok": false,
+      "field_count": 32,
+      "wire_format_field_count": 0,
+      "complex_fields": [
+        {
+          "name": "targetOrderCondition",
+          "type": "cSkillBasicTable.sTargetOrderCondition",
+          "offset": "0xA0"
+        },
+        {
+          "name": "COMBO_COUNT_LIST_ARRAY",
+          "type": "int[]",
+          "offset": "0xA8"
+        },
+        {
+          "name": "CAST_FIRE_TIME_ARRAY",
+          "type": "int[]",
+          "offset": "0xB0"
+        },
+        {
+          "name": "COMBO_HIT_TYPE_ARRAY",
+          "type": "int[]",
+          "offset": "0xB8"
+        },
+        {
+          "name": "COMBO_FX_TYPE_ARRAY",
+          "type": "int[]",
+          "offset": "0xC0"
+        }
+      ],
+      "reason": "array/struct field(s) not supported by verified wire format: targetOrderCondition:cSkillBasicTable.sTargetOrderCondition, COMBO_COUNT_LIST_ARRAY:int[], CAST_FIRE_TIME_ARRAY:int[], COMBO_HIT_TYPE_ARRAY:int[], COMBO_FX_TYPE_ARRAY:int[]. Native DeserializeRecord/SerializeRecord do not serialize these layouts (disassembly evidence: reader stops before array/struct fields; writer treats array reference as single int64, not element data).",
+      "evidence": "DISASSEMBLY_VERIFIED_UNSUPPORTED",
+      "error": "array/struct field(s) -> targetOrderCondition:cSkillBasicTable.sTargetOrderCondition, COMBO_COUNT_LIST_ARRAY:int[], CAST_FIRE_TIME_ARRAY:int[], COMBO_HIT_TYPE_ARRAY:int[], COMBO_FX_TYPE_ARRAY:int[]"
+    },
+    {
+      "table": "cStanceBasicTable",
+      "status": "BRANCHED_CONTROL_FLOW",
+      "scalar_only": true,
+      "wire_format_constructible": false,
+      "round_trip_ok": false,
+      "field_count": 34,
+      "wire_format_field_count": 0,
+      "complex_fields": [],
+      "reason": "scalar-only layout; supported by verified wire format",
+      "evidence": "DISASSEMBLY_VERIFIED",
+      "error": "32 reads != 34 fields (branched control flow; needs control-flow analysis)"
+    },
+    {
+      "table": "cStringTable",
+      "status": "VALID",
+      "scalar_only": true,
+      "wire_format_constructible": true,
+      "round_trip_ok": true,
+      "field_count": 10,
+      "wire_format_field_count": 10,
+      "complex_fields": [],
+      "reason": "scalar-only layout; supported by verified wire format",
+      "evidence": "DISASSEMBLY_VERIFIED",
+      "error": null
+    }
+  ]
+}

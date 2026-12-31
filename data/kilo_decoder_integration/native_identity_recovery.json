@@ -1,0 +1,2800 @@
+{
+  "task": "K66",
+  "description": "Native identity recovery for CSV monster IDs absent from gem_entities.json. Every recovered identity requires an exact numeric ID, source file, source record/offset, identity fields, confidence, and a reproducible method. IDs are never merged solely because names or String_Keys match.",
+  "canonical_data_modified": false,
+  "built_at": "2026-12-22T07:23:16.182632+00:00",
+  "summary": {
+    "csv_missing_ids_total": 101,
+    "recovered": 1,
+    "variant_mismatches": 3,
+    "insufficient_evidence": 93,
+    "unresolved": 4,
+    "ids_with_multiple_independent_sources": 4,
+    "recovery_policy": "No merge; no wiki->native promotion; no fabricated IDs."
+  },
+  "recovered": [
+    {
+      "monster_id": 220015,
+      "csv_names": [
+        "Hollow Footman Captain"
+      ],
+      "csv_levels": [
+        82
+      ],
+      "csv_grades": [
+        "Field Boss"
+      ],
+      "csv_rows": 16,
+      "classification": "Native identity confirmed by patchtable record",
+      "independent_evidence_sources": [
+        "patchtable_records_full",
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 2,
+      "recovery_status": "Recovered (catalog gap)",
+      "source_file": "data/patchtable_records_full.json",
+      "source_record": {
+        "offset": 43971242,
+        "map_index": 37,
+        "spawn_list_index": 38,
+        "division_index": 14,
+        "party_index": 0,
+        "monster_index": 220015
+      },
+      "localization_record": "MONSTER_NAME_243",
+      "identity_fields": {
+        "monster_id": 220015,
+        "name_en": "Hollow Footman Captain",
+        "level": 82,
+        "grade": "Field Boss"
+      },
+      "confidence": "High - direct native patchtable record (monster_index == Monster_ID)",
+      "reproducible_method": "Filter data/patchtable_records_full.json records where monster_index == 220015; join the CSV row for Monster ID 220015. Do not merge into gem_entities.json (catalog gap).",
+      "merge_policy": "Preserve CSV ID; no merge or rewrite."
+    }
+  ],
+  "variant_mismatches": [
+    {
+      "monster_id": 220016,
+      "csv_names": [
+        "Mighty Victor"
+      ],
+      "csv_levels": [
+        84
+      ],
+      "csv_grades": [
+        "Field Boss"
+      ],
+      "csv_rows": 18,
+      "classification": "Variant mismatch: same String_Key, different Monster_ID",
+      "independent_evidence_sources": [
+        "unknown_patch_map_candidates",
+        "patchtable_parsed localization",
+        "gem_entities String_Key"
+      ],
+      "independent_source_count": 3,
+      "recovery_status": "Not recovered - variant mismatch",
+      "string_key": "MONSTER_NAME_244",
+      "gem_entities_ids": [
+        250519
+      ],
+      "csv_id": 220016,
+      "difference": "CSV ID 220016 differs from gem_entities ID(s) [250519] for the same String_Key; no merge performed.",
+      "k60_reference": "Mighty Victor 220016 vs 250519 remains a K60 unresolved discrepancy.",
+      "decision": "Do not merge; keep distinct until a dedicated identity decision."
+    },
+    {
+      "monster_id": 290012,
+      "csv_names": [
+        "Captain Scharffenberger"
+      ],
+      "csv_levels": [
+        69
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 9,
+      "classification": "Variant mismatch: same String_Key, different Monster_ID",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization",
+        "gem_entities String_Key"
+      ],
+      "independent_source_count": 2,
+      "recovery_status": "Not recovered - variant mismatch",
+      "string_key": "MONSTER_NAME_247",
+      "gem_entities_ids": [
+        220019
+      ],
+      "csv_id": 290012,
+      "difference": "CSV ID 290012 differs from gem_entities ID(s) [220019] for the same String_Key; no merge performed.",
+      "k60_reference": "Mighty Victor 220016 vs 250519 remains a K60 unresolved discrepancy.",
+      "decision": "Do not merge; keep distinct until a dedicated identity decision."
+    },
+    {
+      "monster_id": 290013,
+      "csv_names": [
+        "Mighty Victor"
+      ],
+      "csv_levels": [
+        84
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "classification": "Variant mismatch: same String_Key, different Monster_ID",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization",
+        "gem_entities String_Key"
+      ],
+      "independent_source_count": 2,
+      "recovery_status": "Not recovered - variant mismatch",
+      "string_key": "MONSTER_NAME_244",
+      "gem_entities_ids": [
+        250519
+      ],
+      "csv_id": 290013,
+      "difference": "CSV ID 290013 differs from gem_entities ID(s) [250519] for the same String_Key; no merge performed.",
+      "k60_reference": "Mighty Victor 220016 vs 250519 remains a K60 unresolved discrepancy.",
+      "decision": "Do not merge; keep distinct until a dedicated identity decision."
+    }
+  ],
+  "insufficient_evidence": [
+    {
+      "monster_id": 10426,
+      "csv_names": [
+        "Jacquin Grizzly"
+      ],
+      "csv_levels": [
+        89,
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 10,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10427,
+      "csv_names": [
+        "Jacquin Wild Dog"
+      ],
+      "csv_levels": [
+        88,
+        93
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 11,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10428,
+      "csv_names": [
+        "Elite Jacquin Bear"
+      ],
+      "csv_levels": [
+        89
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10429,
+      "csv_names": [
+        "Elite Jacquin Grizzly"
+      ],
+      "csv_levels": [
+        89
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10430,
+      "csv_names": [
+        "Elite Jacquin Wild Dog"
+      ],
+      "csv_levels": [
+        90
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 7,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10433,
+      "csv_names": [
+        "Puppy Panzer"
+      ],
+      "csv_levels": [
+        88
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 9,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10435,
+      "csv_names": [
+        "Puppy Bomber"
+      ],
+      "csv_levels": [
+        88
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10436,
+      "csv_names": [
+        "Sehcos"
+      ],
+      "csv_levels": [
+        89,
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 74,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10437,
+      "csv_names": [
+        "Crazy Hound Eater"
+      ],
+      "csv_levels": [
+        89
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10438,
+      "csv_names": [
+        "Mehcos"
+      ],
+      "csv_levels": [
+        90
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10439,
+      "csv_names": [
+        "Dark Buffalo"
+      ],
+      "csv_levels": [
+        89
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 5,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10441,
+      "csv_names": [
+        "Ghostbaron"
+      ],
+      "csv_levels": [
+        90
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10442,
+      "csv_names": [
+        "Harrower"
+      ],
+      "csv_levels": [
+        91,
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 77,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10443,
+      "csv_names": [
+        "Vanzesti"
+      ],
+      "csv_levels": [
+        91
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10444,
+      "csv_names": [
+        "Dufsteen"
+      ],
+      "csv_levels": [
+        90
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10445,
+      "csv_names": [
+        "Groandorick"
+      ],
+      "csv_levels": [
+        91,
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 74,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10446,
+      "csv_names": [
+        "Archbold"
+      ],
+      "csv_levels": [
+        91
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10447,
+      "csv_names": [
+        "Elite Ghostbaron"
+      ],
+      "csv_levels": [
+        91
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10449,
+      "csv_names": [
+        "Jacquin Howling Dog"
+      ],
+      "csv_levels": [
+        92
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 5,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10450,
+      "csv_names": [
+        "Ghostbaronia"
+      ],
+      "csv_levels": [
+        91
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 8,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10451,
+      "csv_names": [
+        "Vicious Markov"
+      ],
+      "csv_levels": [
+        91,
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 9,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10452,
+      "csv_names": [
+        "Cold-blooded Komodo"
+      ],
+      "csv_levels": [
+        90
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10453,
+      "csv_names": [
+        "Vicious Zarkov"
+      ],
+      "csv_levels": [
+        91
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10454,
+      "csv_names": [
+        "Vicious Serikov"
+      ],
+      "csv_levels": [
+        91
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10455,
+      "csv_names": [
+        "Elite Ghostbaronia"
+      ],
+      "csv_levels": [
+        91
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10456,
+      "csv_names": [
+        "Zehcosyte"
+      ],
+      "csv_levels": [
+        91,
+        99
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 12,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10457,
+      "csv_names": [
+        "Arcane Valds"
+      ],
+      "csv_levels": [
+        92
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10458,
+      "csv_names": [
+        "Markov"
+      ],
+      "csv_levels": [
+        90
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10459,
+      "csv_names": [
+        "Unruly Komodo"
+      ],
+      "csv_levels": [
+        91
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10460,
+      "csv_names": [
+        "Zarkov"
+      ],
+      "csv_levels": [
+        91
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10461,
+      "csv_names": [
+        "Jacquin Noisy Dog"
+      ],
+      "csv_levels": [
+        90
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10462,
+      "csv_names": [
+        "Furious Komodo"
+      ],
+      "csv_levels": [
+        91
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10463,
+      "csv_names": [
+        "Elite Jacquin Noisy Dog"
+      ],
+      "csv_levels": [
+        92
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10464,
+      "csv_names": [
+        "Crimson Hound Eater"
+      ],
+      "csv_levels": [
+        91
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 8,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10465,
+      "csv_names": [
+        "Musescargo Luigi"
+      ],
+      "csv_levels": [
+        92
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10467,
+      "csv_names": [
+        "Twin Head"
+      ],
+      "csv_levels": [
+        92
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10469,
+      "csv_names": [
+        "Iron Maiden"
+      ],
+      "csv_levels": [
+        93,
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 68,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10473,
+      "csv_names": [
+        "Elite Twin Head"
+      ],
+      "csv_levels": [
+        94
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 7,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10474,
+      "csv_names": [
+        "Elite Musescargo Rouge"
+      ],
+      "csv_levels": [
+        94
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 7,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10475,
+      "csv_names": [
+        "Elite Metal Maiden"
+      ],
+      "csv_levels": [
+        94
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10477,
+      "csv_names": [
+        "Sehcosyde"
+      ],
+      "csv_levels": [
+        94
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10478,
+      "csv_names": [
+        "Rusty Jabberwalker"
+      ],
+      "csv_levels": [
+        95,
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 8,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10479,
+      "csv_names": [
+        "Metal Maiden"
+      ],
+      "csv_levels": [
+        94
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10480,
+      "csv_names": [
+        "Ghostly Finder"
+      ],
+      "csv_levels": [
+        95
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10481,
+      "csv_names": [
+        "Jabberwalker"
+      ],
+      "csv_levels": [
+        96
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10482,
+      "csv_names": [
+        "Elite Iron Maiden"
+      ],
+      "csv_levels": [
+        96
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 8,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10483,
+      "csv_names": [
+        "Twins Head"
+      ],
+      "csv_levels": [
+        95
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10484,
+      "csv_names": [
+        "Musescargo de Noir"
+      ],
+      "csv_levels": [
+        96
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10485,
+      "csv_names": [
+        "Rusty Musescargo Ethan"
+      ],
+      "csv_levels": [
+        96,
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 9,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10486,
+      "csv_names": [
+        "Carriotier"
+      ],
+      "csv_levels": [
+        97,
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 15,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10487,
+      "csv_names": [
+        "Dusty Musescargo Noir"
+      ],
+      "csv_levels": [
+        98
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10488,
+      "csv_names": [
+        "Jabberwocky"
+      ],
+      "csv_levels": [
+        96
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10490,
+      "csv_names": [
+        "Ghosty Father"
+      ],
+      "csv_levels": [
+        97
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10491,
+      "csv_names": [
+        "Elite Musescargo Ethan"
+      ],
+      "csv_levels": [
+        98
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 9,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10492,
+      "csv_names": [
+        "Elite Carriotier"
+      ],
+      "csv_levels": [
+        98
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 7,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10493,
+      "csv_names": [
+        "Arcane Vald"
+      ],
+      "csv_levels": [
+        97
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 5,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10494,
+      "csv_names": [
+        "Eygle Chevalier Trickster"
+      ],
+      "csv_levels": [
+        98
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10495,
+      "csv_names": [
+        "Rusty Musescargo Noir"
+      ],
+      "csv_levels": [
+        98
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 8,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10498,
+      "csv_names": [
+        "Musescargo Noir"
+      ],
+      "csv_levels": [
+        98,
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 21,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10499,
+      "csv_names": [
+        "Rusty Eygle Chevalier Defender"
+      ],
+      "csv_levels": [
+        99,
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 10,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10502,
+      "csv_names": [
+        "Elite Musescargo Noir"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 8,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10503,
+      "csv_names": [
+        "Elite Capella"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10505,
+      "csv_names": [
+        "Sehcosyte"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 5,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10506,
+      "csv_names": [
+        "Dusty Eygle Chevalier Attacker"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10507,
+      "csv_names": [
+        "Dusty Eygle Chevalier Defender"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 9,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10509,
+      "csv_names": [
+        "Dusty Eygle Chevalier Gunner"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10511,
+      "csv_names": [
+        "Ghostly Flammer"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 14,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10517,
+      "csv_names": [
+        "Rusty Eygle Chevalier Gunner"
+      ],
+      "csv_levels": [
+        95,
+        99
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 14,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10519,
+      "csv_names": [
+        "Capella"
+      ],
+      "csv_levels": [
+        95,
+        99
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 12,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10520,
+      "csv_names": [
+        "Forgotten Eygle Chevalier Attacker"
+      ],
+      "csv_levels": [
+        95
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10521,
+      "csv_names": [
+        "Eygle Chevalier Gunner"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10522,
+      "csv_names": [
+        "Forgotten Jabberwock"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10524,
+      "csv_names": [
+        "Forgotten Twin Head"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10528,
+      "csv_names": [
+        "Honeybee"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 10,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10529,
+      "csv_names": [
+        "Dingo"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 11,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 10530,
+      "csv_names": [
+        "Arov"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 29,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 220014,
+      "csv_names": [
+        "Gevars"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Field Boss"
+      ],
+      "csv_rows": 43,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 220023,
+      "csv_names": [
+        "Vistia Chief"
+      ],
+      "csv_levels": [
+        80
+      ],
+      "csv_grades": [
+        "Field Boss"
+      ],
+      "csv_rows": 22,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 220025,
+      "csv_names": [
+        "Violent Jacquin Bear"
+      ],
+      "csv_levels": [
+        93
+      ],
+      "csv_grades": [
+        "Field Boss"
+      ],
+      "csv_rows": 20,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 220026,
+      "csv_names": [
+        "Violent Gehcos"
+      ],
+      "csv_levels": [
+        93
+      ],
+      "csv_grades": [
+        "Field Boss"
+      ],
+      "csv_rows": 19,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 220027,
+      "csv_names": [
+        "Violent Ghostbaron"
+      ],
+      "csv_levels": [
+        99
+      ],
+      "csv_grades": [
+        "Field Boss"
+      ],
+      "csv_rows": 19,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 220028,
+      "csv_names": [
+        "Dragon Head"
+      ],
+      "csv_levels": [
+        97
+      ],
+      "csv_grades": [
+        "Field Boss"
+      ],
+      "csv_rows": 19,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 220029,
+      "csv_names": [
+        "Jabberwock Captain"
+      ],
+      "csv_levels": [
+        99
+      ],
+      "csv_grades": [
+        "Field Boss"
+      ],
+      "csv_rows": 19,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 260087,
+      "csv_names": [
+        "Rion Brown Buffalo"
+      ],
+      "csv_levels": [
+        80
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 3,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 260090,
+      "csv_names": [
+        "Rion Hound Eater"
+      ],
+      "csv_levels": [
+        80
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 3,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 260123,
+      "csv_names": [
+        "Erifmav"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 24,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 260124,
+      "csv_names": [
+        "Gimlet"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 24,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 260129,
+      "csv_names": [
+        "Dinodon"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 3,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 260130,
+      "csv_names": [
+        "Gavirus"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 3,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 270003,
+      "csv_names": [
+        "Navas"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Field Boss"
+      ],
+      "csv_rows": 42,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 280063,
+      "csv_names": [
+        "Pirate Sepuilveda"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 76,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 280066,
+      "csv_names": [
+        "Fajiyar"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 76,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    },
+    {
+      "monster_id": 290025,
+      "csv_names": [
+        "Grassland Velociraptor"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 2,
+      "classification": "Valid candidate, insufficient evidence",
+      "independent_evidence_sources": [
+        "patchtable_parsed localization"
+      ],
+      "independent_source_count": 1,
+      "recovery_status": "Not recovered - insufficient evidence",
+      "next_evidence_needed": "A native table record or map/spawn reference containing the exact numeric Monster_ID (e.g. patchtable monster_index or an unknown-patch candidate) is still required."
+    }
+  ],
+  "unresolved": [
+    {
+      "monster_id": 290026,
+      "csv_names": [
+        "Swamp Poison Frog"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 2,
+      "classification": "Unresolved: no localization/name/ID evidence",
+      "independent_evidence_sources": [],
+      "independent_source_count": 0,
+      "recovery_status": "Not recovered - unresolved",
+      "next_evidence_needed": "No local evidence found; requires native table/map/spawn evidence or an explicit data-source clarification."
+    },
+    {
+      "monster_id": 290027,
+      "csv_names": [
+        "Bigfoot"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 2,
+      "classification": "Unresolved: no localization/name/ID evidence",
+      "independent_evidence_sources": [],
+      "independent_source_count": 0,
+      "recovery_status": "Not recovered - unresolved",
+      "next_evidence_needed": "No local evidence found; requires native table/map/spawn evidence or an explicit data-source clarification."
+    },
+    {
+      "monster_id": 290029,
+      "csv_names": [
+        "Temple Defender"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 2,
+      "classification": "Unresolved: no localization/name/ID evidence",
+      "independent_evidence_sources": [],
+      "independent_source_count": 0,
+      "recovery_status": "Not recovered - unresolved",
+      "next_evidence_needed": "No local evidence found; requires native table/map/spawn evidence or an explicit data-source clarification."
+    },
+    {
+      "monster_id": 290030,
+      "csv_names": [
+        "Temple Paladin"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 2,
+      "classification": "Unresolved: no localization/name/ID evidence",
+      "independent_evidence_sources": [],
+      "independent_source_count": 0,
+      "recovery_status": "Not recovered - unresolved",
+      "next_evidence_needed": "No local evidence found; requires native table/map/spawn evidence or an explicit data-source clarification."
+    }
+  ],
+  "independent_evidence_index": [
+    {
+      "monster_id": 10426,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10427,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10428,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10429,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10430,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10433,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10435,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10436,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10437,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10438,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10439,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10441,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10442,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10443,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10444,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10445,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10446,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10447,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10449,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10450,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10451,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10452,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10453,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10454,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10455,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10456,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10457,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10458,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10459,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10460,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10461,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10462,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10463,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10464,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10465,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10467,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10469,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10473,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10474,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10475,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10477,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10478,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10479,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10480,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10481,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10482,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10483,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10484,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10485,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10486,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10487,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10488,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10490,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10491,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10492,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10493,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10494,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10495,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10498,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10499,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10502,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10503,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10505,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10506,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10507,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10509,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10511,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10517,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10519,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10520,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10521,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10522,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10524,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10528,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10529,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 10530,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 220014,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 220015,
+      "independent_sources": [
+        "patchtable_records_full",
+        "patchtable_parsed localization"
+      ],
+      "count": 2
+    },
+    {
+      "monster_id": 220016,
+      "independent_sources": [
+        "unknown_patch_map_candidates",
+        "patchtable_parsed localization",
+        "gem_entities String_Key"
+      ],
+      "count": 3
+    },
+    {
+      "monster_id": 220023,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 220025,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 220026,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 220027,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 220028,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 220029,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 260087,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 260090,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 260123,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 260124,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 260129,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 260130,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 270003,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 280063,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 280066,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 290012,
+      "independent_sources": [
+        "patchtable_parsed localization",
+        "gem_entities String_Key"
+      ],
+      "count": 2
+    },
+    {
+      "monster_id": 290013,
+      "independent_sources": [
+        "patchtable_parsed localization",
+        "gem_entities String_Key"
+      ],
+      "count": 2
+    },
+    {
+      "monster_id": 290025,
+      "independent_sources": [
+        "patchtable_parsed localization"
+      ],
+      "count": 1
+    },
+    {
+      "monster_id": 290026,
+      "independent_sources": [],
+      "count": 0
+    },
+    {
+      "monster_id": 290027,
+      "independent_sources": [],
+      "count": 0
+    },
+    {
+      "monster_id": 290029,
+      "independent_sources": [],
+      "count": 0
+    },
+    {
+      "monster_id": 290030,
+      "independent_sources": [],
+      "count": 0
+    }
+  ]
+}

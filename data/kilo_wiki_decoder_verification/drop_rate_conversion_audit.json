@@ -1,0 +1,50 @@
+{
+  "csv_drop_rows_with_rate": 9878,
+  "csv_rate_min_fraction": 1e-05,
+  "csv_rate_max_fraction": 100.0,
+  "glf_rate_storage": "fraction (e.g. 4e-05)",
+  "csv_rate_storage": "fraction (e.g. 0.00004 = 4e-05)",
+  "wiki_rate_storage": "percent (e.g. 0.0004% = 4e-06)",
+  "fraction_to_percent_factor": 100,
+  "charlottes_ambush": {
+    "item_id": 4010150004,
+    "item_name": "Charlotte's Ambush",
+    "csv_rows": [
+      {
+        "monster_id": 10433,
+        "monster_name": "Puppy Panzer",
+        "level": "88",
+        "grade": "Normal",
+        "rate_raw": "0.00004",
+        "rate_fraction": 4e-05
+      },
+      {
+        "monster_id": 10483,
+        "monster_name": "Twins Head",
+        "level": "95",
+        "grade": "Normal",
+        "rate_raw": "0.00004",
+        "rate_fraction": 4e-05
+      }
+    ],
+    "glf_rows": [
+      {
+        "monster_id": 10433,
+        "monster_name": "Puppy Panzer",
+        "level": 88,
+        "rate": 4e-05,
+        "source_verified": true,
+        "total_sources": 2
+      },
+      {
+        "monster_id": 10483,
+        "monster_name": "Twins Head",
+        "level": 95,
+        "rate": 4e-05,
+        "source_verified": true,
+        "total_sources": 2
+      }
+    ],
+    "note": "Task-reported wiki rate 0.0004% per monster implies a 10x difference vs the CSV/glf rate (0.00004 = 4e-05 vs 0.0004% = 4e-06). Wiki-side monster IDs are unknown and wiki rates are not present in the cached wiki pages (the relevant map has no cached data), so the 10x difference is UNRESOLVED and is NOT assumed to be regional. No wiki->native promotion performed."
+  }
+}

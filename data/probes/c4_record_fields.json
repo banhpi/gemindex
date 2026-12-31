@@ -1,0 +1,1446 @@
+[
+  {
+    "table": "cDropTable",
+    "line": 117592,
+    "fields": [
+      {
+        "off": "0x10",
+        "name": "DROP_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x18",
+        "name": "SUB_KEY",
+        "type": "long"
+      },
+      {
+        "off": "0x20",
+        "name": "DROP_TYPE",
+        "type": "eDropType"
+      },
+      {
+        "off": "0x28",
+        "name": "DATE_START",
+        "type": "string"
+      },
+      {
+        "off": "0x30",
+        "name": "DATE_END",
+        "type": "string"
+      },
+      {
+        "off": "0x38",
+        "name": "CONTRIBUTION_MIN_RANKING",
+        "type": "float"
+      },
+      {
+        "off": "0x3C",
+        "name": "CONTRIBUTION_MAX_RANKING",
+        "type": "float"
+      },
+      {
+        "off": "0x40",
+        "name": "DROP_RATE",
+        "type": "long"
+      },
+      {
+        "off": "0x48",
+        "name": "DROP_MIN_STACK_COUNT",
+        "type": "int"
+      },
+      {
+        "off": "0x4C",
+        "name": "DROP_MAX_STACK_COUNT",
+        "type": "int"
+      },
+      {
+        "off": "0x50",
+        "name": "SHOW_ITEM_COUNT",
+        "type": "int"
+      },
+      {
+        "off": "0x58",
+        "name": "DROP_ITEM_INDEX_01",
+        "type": "long"
+      },
+      {
+        "off": "0x60",
+        "name": "DROP_ITEM_INDEX_02",
+        "type": "long"
+      },
+      {
+        "off": "0x68",
+        "name": "DROP_ITEM_INDEX_03",
+        "type": "long"
+      },
+      {
+        "off": "0x70",
+        "name": "DROP_ITEM_INDEX_04",
+        "type": "long"
+      },
+      {
+        "off": "0x78",
+        "name": "DROP_ITEM_INDEX_05",
+        "type": "long"
+      },
+      {
+        "off": "0x80",
+        "name": "DROP_ITEM_INDEX_06",
+        "type": "long"
+      },
+      {
+        "off": "0x88",
+        "name": "DROP_ITEM_INDEX_07",
+        "type": "long"
+      },
+      {
+        "off": "0x90",
+        "name": "DROP_ITEM_INDEX_08",
+        "type": "long"
+      },
+      {
+        "off": "0x98",
+        "name": "DROP_ITEM_INDEX_09",
+        "type": "long"
+      },
+      {
+        "off": "0xA0",
+        "name": "DROP_ITEM_INDEX_10",
+        "type": "long"
+      }
+    ]
+  },
+  {
+    "table": "cCharacterBasicTable",
+    "line": 115127,
+    "fields": [
+      {
+        "off": "0x10",
+        "name": "CHARACTER_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x18",
+        "name": "CHARACTER_VIEW_TYPE",
+        "type": "eCharacterViewType"
+      },
+      {
+        "off": "0x20",
+        "name": "CLO_COSTUME_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x28",
+        "name": "WPN_COSTUME_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x30",
+        "name": "VC_NAME",
+        "type": "string"
+      },
+      {
+        "off": "0x38",
+        "name": "CHARACTER_CODE",
+        "type": "string"
+      },
+      {
+        "off": "0x40",
+        "name": "CHARACTER_NAME_STRKEY",
+        "type": "string"
+      },
+      {
+        "off": "0x48",
+        "name": "JOB_TYPE",
+        "type": "eJobType"
+      },
+      {
+        "off": "0x4C",
+        "name": "ATTACK_TYPE",
+        "type": "eAttackType"
+      },
+      {
+        "off": "0x50",
+        "name": "GENDER_TYPE",
+        "type": "eGenderType"
+      },
+      {
+        "off": "0x54",
+        "name": "CHARACTER_TYPE",
+        "type": "eNetCharacterType"
+      },
+      {
+        "off": "0x58",
+        "name": "CREATE_LV",
+        "type": "int"
+      },
+      {
+        "off": "0x60",
+        "name": "ACQUIRED_FAMILY_EXP",
+        "type": "long"
+      },
+      {
+        "off": "0x68",
+        "name": "STANCE_INDEX01",
+        "type": "long"
+      },
+      {
+        "off": "0x70",
+        "name": "STANCE_INDEX02",
+        "type": "long"
+      },
+      {
+        "off": "0x78",
+        "name": "COLLISION_HIGH",
+        "type": "float"
+      },
+      {
+        "off": "0x7C",
+        "name": "COLLISION_CIRCLE",
+        "type": "float"
+      },
+      {
+        "off": "0x80",
+        "name": "CHARACTER_DESC_STRKEY",
+        "type": "string"
+      },
+      {
+        "off": "0x88",
+        "name": "SIGHT_RANGE",
+        "type": "float"
+      },
+      {
+        "off": "0x8C",
+        "name": "ADD_SIGHT_RANGE",
+        "type": "float"
+      },
+      {
+        "off": "0x90",
+        "name": "KEY_WORD_01",
+        "type": "eNetKeyWord1"
+      },
+      {
+        "off": "0x91",
+        "name": "KEY_WORD_02",
+        "type": "eNetKeyWord2"
+      },
+      {
+        "off": "0x92",
+        "name": "KEY_WORD_03",
+        "type": "eNetKeyWord3"
+      },
+      {
+        "off": "0x93",
+        "name": "KEY_WORD_04",
+        "type": "eNetKeyWord4"
+      },
+      {
+        "off": "0x98",
+        "name": "REGION_KEYWORD",
+        "type": "string"
+      },
+      {
+        "off": "0xA0",
+        "name": "SPECIALTY_KEYWORD",
+        "type": "string"
+      },
+      {
+        "off": "0xA8",
+        "name": "JOB_KEYWORD",
+        "type": "string"
+      },
+      {
+        "off": "0xB0",
+        "name": "CITY_TYPE",
+        "type": "int"
+      },
+      {
+        "off": "0xB8",
+        "name": "REQUIRE_CHARACTER_CARD_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0xC0",
+        "name": "REQUIRE_CHARACTER_CARD_INDEX_01",
+        "type": "long"
+      },
+      {
+        "off": "0xC8",
+        "name": "REQUIRE_CHARACTER_PIECE_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0xD0",
+        "name": "REQUIRE_CHARACTER_PIECE_INDEX_01",
+        "type": "long"
+      },
+      {
+        "off": "0xD8",
+        "name": "REQUIRE_MASTER_CHARACTER_PIECE_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0xE0",
+        "name": "AWAKENING_CHARACTER_PIECE_CHANGE_COUNT",
+        "type": "long"
+      }
+    ]
+  },
+  {
+    "table": "cStringTable",
+    "line": 132668,
+    "fields": [
+      {
+        "off": "0x10",
+        "name": "STRKEY",
+        "type": "string"
+      },
+      {
+        "off": "0x18",
+        "name": "KO_KR",
+        "type": "string"
+      },
+      {
+        "off": "0x20",
+        "name": "EN_US",
+        "type": "string"
+      },
+      {
+        "off": "0x28",
+        "name": "ID_ID",
+        "type": "string"
+      },
+      {
+        "off": "0x30",
+        "name": "JA_JP",
+        "type": "string"
+      },
+      {
+        "off": "0x38",
+        "name": "ZH_TW",
+        "type": "string"
+      },
+      {
+        "off": "0x40",
+        "name": "TH_TH",
+        "type": "string"
+      },
+      {
+        "off": "0x48",
+        "name": "EN_GL",
+        "type": "string"
+      },
+      {
+        "off": "0x50",
+        "name": "ES_GL",
+        "type": "string"
+      },
+      {
+        "off": "0x58",
+        "name": "PT_GL",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "table": "cMapBasicTable",
+    "line": 125120,
+    "fields": [
+      {
+        "off": "0x10",
+        "name": "MAP_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x18",
+        "name": "MAIN_MAP_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x20",
+        "name": "MAP_TITLE_STRKEY",
+        "type": "string"
+      },
+      {
+        "off": "0x28",
+        "name": "CITY_TYPE",
+        "type": "eCityType"
+      },
+      {
+        "off": "0x30",
+        "name": "WORLDMAP_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x38",
+        "name": "AREA_NAME",
+        "type": "string"
+      },
+      {
+        "off": "0x40",
+        "name": "MAP_DESC_STRKEY",
+        "type": "string"
+      },
+      {
+        "off": "0x48",
+        "name": "CITY_IMAGE_ASSETKEY",
+        "type": "string"
+      },
+      {
+        "off": "0x50",
+        "name": "TAP_IMAGE_ASSETKEY",
+        "type": "string"
+      },
+      {
+        "off": "0x58",
+        "name": "MAP_SOUND_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x60",
+        "name": "WORLD_ASSETKEY",
+        "type": "string"
+      },
+      {
+        "off": "0x68",
+        "name": "MAP_ASSETKEY",
+        "type": "string"
+      },
+      {
+        "off": "0x70",
+        "name": "SECTOR_SIZE",
+        "type": "int"
+      },
+      {
+        "off": "0x74",
+        "name": "CHECK_SEARCH",
+        "type": "bool"
+      },
+      {
+        "off": "0x75",
+        "name": "CHECK_COLLISION",
+        "type": "bool"
+      },
+      {
+        "off": "0x76",
+        "name": "DIE_PENALTY",
+        "type": "bool"
+      },
+      {
+        "off": "0x77",
+        "name": "PK_TYPE",
+        "type": "eNetAreaPkType"
+      },
+      {
+        "off": "0x78",
+        "name": "AREA_TYPE",
+        "type": "eNetAreaType"
+      },
+      {
+        "off": "0x7C",
+        "name": "PARTY_TYPE",
+        "type": "ePartyType"
+      },
+      {
+        "off": "0x80",
+        "name": "EMERGENCE_TYPE",
+        "type": "eEMERGENCEType"
+      },
+      {
+        "off": "0x84",
+        "name": "DISPLAY_EXCEPTION",
+        "type": "int"
+      },
+      {
+        "off": "0x88",
+        "name": "SAVE_POSITION",
+        "type": "bool"
+      },
+      {
+        "off": "0x90",
+        "name": "SAVE_POSITION_WAYPOINT_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x98",
+        "name": "AFTER_ANNIHILATION_REVIVAL",
+        "type": "bool"
+      },
+      {
+        "off": "0xA0",
+        "name": "ORIGINAL_MAP_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0xA8",
+        "name": "FULL_SIZE_W",
+        "type": "float"
+      },
+      {
+        "off": "0xAC",
+        "name": "FULL_SIZE_H",
+        "type": "float"
+      },
+      {
+        "off": "0xB0",
+        "name": "OFFSET_SIZE_X",
+        "type": "float"
+      },
+      {
+        "off": "0xB4",
+        "name": "OFFSET_SIZE_Z",
+        "type": "float"
+      },
+      {
+        "off": "0xB8",
+        "name": "MAP_TOP_LEFT_X",
+        "type": "float"
+      },
+      {
+        "off": "0xBC",
+        "name": "MAP_TOP_LEFT_Y",
+        "type": "float"
+      },
+      {
+        "off": "0xC0",
+        "name": "MAP_BOTTOM_RIGHT_X",
+        "type": "float"
+      },
+      {
+        "off": "0xC4",
+        "name": "MAP_BOTTOM_RIGHT_Y",
+        "type": "float"
+      },
+      {
+        "off": "0xC8",
+        "name": "MAP_ZONE_CENTER_X",
+        "type": "float"
+      },
+      {
+        "off": "0xCC",
+        "name": "MAP_ZONE_CENTER_Y",
+        "type": "float"
+      },
+      {
+        "off": "0xD0",
+        "name": "MAP_ZONE_FULL_SIZE_X",
+        "type": "float"
+      },
+      {
+        "off": "0xD4",
+        "name": "MAP_ZONE_FULL_SIZE_Y",
+        "type": "float"
+      },
+      {
+        "off": "0xD8",
+        "name": "MAP_ZONE_IMAGE_ASSETKEY",
+        "type": "string"
+      },
+      {
+        "off": "0xE0",
+        "name": "RESURRECT_MAP_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0xE8",
+        "name": "RESURRECT_X",
+        "type": "float"
+      },
+      {
+        "off": "0xEC",
+        "name": "RESURRECT_Y",
+        "type": "float"
+      },
+      {
+        "off": "0xF0",
+        "name": "RESURRECT_Z",
+        "type": "float"
+      },
+      {
+        "off": "0xF4",
+        "name": "RANDOM_RANGE",
+        "type": "float"
+      },
+      {
+        "off": "0xF8",
+        "name": "MONSTER_SPAWN_FILENAME",
+        "type": "string"
+      },
+      {
+        "off": "0x100",
+        "name": "MONSTER_SPAWN_LIST_FILENAME",
+        "type": "string"
+      },
+      {
+        "off": "0x108",
+        "name": "GADGET_SPAWN_FILENAME",
+        "type": "string"
+      },
+      {
+        "off": "0x110",
+        "name": "DEADMAN_ITEM_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x118",
+        "name": "NOTI_ITEM_VALUE",
+        "type": "int"
+      },
+      {
+        "off": "0x11C",
+        "name": "CHECK_MAP_TELEPORT",
+        "type": "bool"
+      },
+      {
+        "off": "0x11D",
+        "name": "CHECK_ABLE_PREVIOUS_AREA",
+        "type": "bool"
+      },
+      {
+        "off": "0x11E",
+        "name": "CHECK_AUTO_MAIN_QUEST",
+        "type": "bool"
+      },
+      {
+        "off": "0x120",
+        "name": "MAP_DEBUFF_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x128",
+        "name": "mapLimitIndex",
+        "type": "long"
+      },
+      {
+        "off": "0x130",
+        "name": "monsterLowLevel",
+        "type": "int"
+      },
+      {
+        "off": "0x134",
+        "name": "monsterMaxLevel",
+        "type": "int"
+      }
+    ]
+  },
+  {
+    "table": "cMonsterBasicTable",
+    "line": 126069,
+    "fields": [
+      {
+        "off": "0x10",
+        "name": "MONSTER_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x18",
+        "name": "MONSTER_LV",
+        "type": "int"
+      },
+      {
+        "off": "0x20",
+        "name": "MONSTER_CODE",
+        "type": "string"
+      },
+      {
+        "off": "0x28",
+        "name": "MONSTER_NAME_STRKEY",
+        "type": "string"
+      },
+      {
+        "off": "0x30",
+        "name": "MONSTER_DESC_STRKEY",
+        "type": "string"
+      },
+      {
+        "off": "0x38",
+        "name": "MONSTER_TYPE",
+        "type": "eMonsterType"
+      },
+      {
+        "off": "0x3C",
+        "name": "MOVEMENT_LOCK",
+        "type": "bool"
+      },
+      {
+        "off": "0x40",
+        "name": "INFLUENCE_TYPE",
+        "type": "eNetInfluenceType"
+      },
+      {
+        "off": "0x44",
+        "name": "UNIT_TYPE",
+        "type": "eNetMonsterUnitType"
+      },
+      {
+        "off": "0x48",
+        "name": "RACE_TYPE",
+        "type": "eNetRaceType",
+        "wire": false,
+        "note": "server-only -- never serialized; deserializer jumps 0x44 UNIT_TYPE -> 0x4C GRADE_TYPE (see C13)"
+      },
+      {
+        "off": "0x4C",
+        "name": "GRADE_TYPE",
+        "type": "eNetMonsterGradeType"
+      },
+      {
+        "off": "0x50",
+        "name": "ATTACK_TYPE",
+        "type": "eAttackType"
+      },
+      {
+        "off": "0x54",
+        "name": "IS_SUICIDE_BOMBING",
+        "type": "bool"
+      },
+      {
+        "off": "0x55",
+        "name": "HP_HOLD",
+        "type": "bool"
+      },
+      {
+        "off": "0x56",
+        "name": "APPLY_BENEFICIAL_EFFECTS",
+        "type": "bool"
+      },
+      {
+        "off": "0x57",
+        "name": "MOVE_DAMAGE",
+        "type": "bool"
+      },
+      {
+        "off": "0x58",
+        "name": "IS_TAMING_ABLE",
+        "type": "bool"
+      },
+      {
+        "off": "0x5C",
+        "name": "COLLISION_HIGH",
+        "type": "float"
+      },
+      {
+        "off": "0x60",
+        "name": "COLLISION_CIRCLE",
+        "type": "float"
+      },
+      {
+        "off": "0x64",
+        "name": "KNOCKBACK_GETUP_TIME",
+        "type": "int"
+      },
+      {
+        "off": "0x68",
+        "name": "BATTLE_START_RANGE",
+        "type": "float"
+      },
+      {
+        "off": "0x6C",
+        "name": "SIGHT_RANGE",
+        "type": "float"
+      },
+      {
+        "off": "0x70",
+        "name": "IS_SUICIDE_ON_BATTLEOVER",
+        "type": "bool"
+      },
+      {
+        "off": "0x74",
+        "name": "MON_STEP",
+        "type": "int"
+      },
+      {
+        "off": "0x78",
+        "name": "MEZ_IMMUNITY",
+        "type": "int"
+      },
+      {
+        "off": "0x7C",
+        "name": "ATK",
+        "type": "int"
+      },
+      {
+        "off": "0x80",
+        "name": "MELEE_ATK",
+        "type": "int"
+      },
+      {
+        "off": "0x84",
+        "name": "RANGE_ATK",
+        "type": "int"
+      },
+      {
+        "off": "0x88",
+        "name": "MAGIC_ATK",
+        "type": "int"
+      },
+      {
+        "off": "0x8C",
+        "name": "DEF",
+        "type": "int"
+      },
+      {
+        "off": "0x90",
+        "name": "MELEE_DEF",
+        "type": "int"
+      },
+      {
+        "off": "0x94",
+        "name": "RANGE_DEF",
+        "type": "int"
+      },
+      {
+        "off": "0x98",
+        "name": "MAGIC_DEF",
+        "type": "int"
+      },
+      {
+        "off": "0x9C",
+        "name": "IDEF",
+        "type": "int"
+      },
+      {
+        "off": "0xA0",
+        "name": "IDEF_DEF",
+        "type": "int"
+      },
+      {
+        "off": "0xA4",
+        "name": "CRI",
+        "type": "int"
+      },
+      {
+        "off": "0xA8",
+        "name": "CRI_RES",
+        "type": "int"
+      },
+      {
+        "off": "0xAC",
+        "name": "CRI_ATK",
+        "type": "int"
+      },
+      {
+        "off": "0xB0",
+        "name": "CRI_ATK_RES",
+        "type": "int"
+      },
+      {
+        "off": "0xB4",
+        "name": "IBLK_RATE",
+        "type": "int"
+      },
+      {
+        "off": "0xB8",
+        "name": "HIT",
+        "type": "int"
+      },
+      {
+        "off": "0xBC",
+        "name": "EVA",
+        "type": "int"
+      },
+      {
+        "off": "0xC0",
+        "name": "MHP",
+        "type": "long"
+      },
+      {
+        "off": "0xC8",
+        "name": "FIRE_DEF_RES",
+        "type": "int"
+      },
+      {
+        "off": "0xCC",
+        "name": "ICE_DEF_RES",
+        "type": "int"
+      },
+      {
+        "off": "0xD0",
+        "name": "LIGHT_DEF_RES",
+        "type": "int"
+      },
+      {
+        "off": "0xD4",
+        "name": "PSY_DEF_RES",
+        "type": "int"
+      },
+      {
+        "off": "0xD8",
+        "name": "MSP",
+        "type": "int"
+      },
+      {
+        "off": "0xDC",
+        "name": "HP_REGEN",
+        "type": "int"
+      },
+      {
+        "off": "0xE0",
+        "name": "WALK_SPEED",
+        "type": "float"
+      },
+      {
+        "off": "0xE4",
+        "name": "RUN_SPEED",
+        "type": "float"
+      },
+      {
+        "off": "0xE8",
+        "name": "ASPD",
+        "type": "float"
+      },
+      {
+        "off": "0xEC",
+        "name": "SAFE_ZONE_ATK_TYPE",
+        "type": "bool"
+      },
+      {
+        "off": "0xF0",
+        "name": "SKILL_INDEX_01",
+        "type": "long"
+      },
+      {
+        "off": "0xF8",
+        "name": "SKILL_INDEX_02",
+        "type": "long"
+      },
+      {
+        "off": "0x100",
+        "name": "SKILL_INDEX_03",
+        "type": "long"
+      },
+      {
+        "off": "0x108",
+        "name": "PASSIVE_SKILL_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x110",
+        "name": "AI_COMMON_INDEX",
+        "type": "int"
+      },
+      {
+        "off": "0x118",
+        "name": "AI_BEHAVIOR_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x120",
+        "name": "EXP",
+        "type": "int"
+      },
+      {
+        "off": "0x128",
+        "name": "DROP_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x130",
+        "name": "CUSTOM_GROUP_DROP",
+        "type": "long"
+      },
+      {
+        "off": "0x138",
+        "name": "IS_MONSTER_GRADE_DROP",
+        "type": "bool"
+      },
+      {
+        "off": "0x140",
+        "name": "STANCE_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x148",
+        "name": "WPN_COSTUME_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x150",
+        "name": "TALK_IMAGE_ASSETKEY",
+        "type": "string"
+      },
+      {
+        "off": "0x158",
+        "name": "TALK_GROUP_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x160",
+        "name": "FUNCTION_TYPE_01",
+        "type": "eNpcFunctionType"
+      },
+      {
+        "off": "0x168",
+        "name": "FUNCTION_VALUE_01",
+        "type": "long"
+      },
+      {
+        "off": "0x170",
+        "name": "FUNCTION_TYPE_02",
+        "type": "eNpcFunctionType"
+      },
+      {
+        "off": "0x178",
+        "name": "FUNCTION_VALUE_02",
+        "type": "long"
+      },
+      {
+        "off": "0x180",
+        "name": "FUNCTION_TYPE_03",
+        "type": "eNpcFunctionType"
+      },
+      {
+        "off": "0x188",
+        "name": "FUNCTION_VALUE_03",
+        "type": "long"
+      },
+      {
+        "off": "0x190",
+        "name": "JOB_DAMAGE_RATE",
+        "type": "float[]",
+        "wire": "int32_count + n×float32",
+        "note": "trailing array field; count via vtable 0x228, elements via 0x268 (helper 0x1807e7ed0) (see C13)"
+      }
+    ]
+  },
+  {
+    "table": "cStanceBasicTable",
+    "line": 132504,
+    "fields": [
+      {
+        "off": "0x10",
+        "name": "STANCE_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x18",
+        "name": "STANCE_CODE",
+        "type": "string"
+      },
+      {
+        "off": "0x20",
+        "name": "STANCE_NAME_STRKEY",
+        "type": "string"
+      },
+      {
+        "off": "0x28",
+        "name": "HUD_INFO_Y",
+        "type": "float"
+      },
+      {
+        "off": "0x30",
+        "name": "STANCE_USE_TYPE",
+        "type": "string"
+      },
+      {
+        "off": "0x38",
+        "name": "KNOCKBACK_GETUP_TIME",
+        "type": "int"
+      },
+      {
+        "off": "0x3C",
+        "name": "NORMAL_FIRE_TIME_01",
+        "type": "int"
+      },
+      {
+        "off": "0x40",
+        "name": "NORMAL_FIRE_TIME_02",
+        "type": "int"
+      },
+      {
+        "off": "0x44",
+        "name": "NORMAL_FIRE_TIME_03",
+        "type": "int"
+      },
+      {
+        "off": "0x48",
+        "name": "GET_GRADE_TYPE",
+        "type": "eNetGradeType"
+      },
+      {
+        "off": "0x49",
+        "name": "GET_TIER_TYPE",
+        "type": "eNetCharTierType"
+      },
+      {
+        "off": "0x4C",
+        "name": "GET_TIER_LEVEL",
+        "type": "int"
+      },
+      {
+        "off": "0x50",
+        "name": "GET_ITEM_INDEX_01",
+        "type": "long"
+      },
+      {
+        "off": "0x58",
+        "name": "GET_ITEM_INDEX_02",
+        "type": "long"
+      },
+      {
+        "off": "0x60",
+        "name": "COOL_TIME",
+        "type": "int"
+      },
+      {
+        "off": "0x64",
+        "name": "COMBO_COUNT_01",
+        "type": "int"
+      },
+      {
+        "off": "0x68",
+        "name": "COMBO_COUNT_02",
+        "type": "int"
+      },
+      {
+        "off": "0x6C",
+        "name": "COMBO_COUNT_03",
+        "type": "int"
+      },
+      {
+        "off": "0x70",
+        "name": "SKILL_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x78",
+        "name": "ATTACK_RANGE",
+        "type": "float"
+      },
+      {
+        "off": "0x7C",
+        "name": "ASPD",
+        "type": "float"
+      },
+      {
+        "off": "0x80",
+        "name": "MSPD",
+        "type": "float"
+      },
+      {
+        "off": "0x88",
+        "name": "PASSIVE_SKILL_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x90",
+        "name": "SKILL_INDEX_01",
+        "type": "long"
+      },
+      {
+        "off": "0x98",
+        "name": "SKILL_INIT_LEVEL_01",
+        "type": "int"
+      },
+      {
+        "off": "0xA0",
+        "name": "SKILL_INDEX_02",
+        "type": "long"
+      },
+      {
+        "off": "0xA8",
+        "name": "SKILL_INIT_LEVEL_02",
+        "type": "int"
+      },
+      {
+        "off": "0xB0",
+        "name": "SKILL_INDEX_03",
+        "type": "long"
+      },
+      {
+        "off": "0xB8",
+        "name": "SKILL_INIT_LEVEL_03",
+        "type": "int"
+      },
+      {
+        "off": "0xC0",
+        "name": "SKILL_INDEX_04",
+        "type": "long"
+      },
+      {
+        "off": "0xC8",
+        "name": "SKILL_INIT_LEVEL_04",
+        "type": "int"
+      },
+      {
+        "off": "0xD0",
+        "name": "SKILL_INDEX_05",
+        "type": "long"
+      },
+      {
+        "off": "0xD8",
+        "name": "SKILL_INIT_LEVEL_05",
+        "type": "int"
+      },
+      {
+        "off": "0xE0",
+        "name": "STANCE_DESC_STRKEY",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "table": "cSkillBasicTable",
+    "line": 131974,
+    "fields": [
+      {
+        "off": "0x10",
+        "name": "SKILL_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x18",
+        "name": "SKILL_CODE",
+        "type": "string"
+      },
+      {
+        "off": "0x20",
+        "name": "CHARACTER_CODE",
+        "type": "string"
+      },
+      {
+        "off": "0x28",
+        "name": "SKILL_NAME_STRKEY",
+        "type": "string"
+      },
+      {
+        "off": "0x30",
+        "name": "SKILL_ATTACK_TYPE",
+        "type": "eNetSkillAttackType"
+      },
+      {
+        "off": "0x31",
+        "name": "SKILL_USE_TYPE",
+        "type": "eNetSkillUseType"
+      },
+      {
+        "off": "0x32",
+        "name": "TARGET_OBJECT_TYPE",
+        "type": "eNetSkillTargetObjectType"
+      },
+      {
+        "off": "0x33",
+        "name": "SKILL_USE_TARGET_TYPE",
+        "type": "eNetSkillUseTargetType"
+      },
+      {
+        "off": "0x34",
+        "name": "SKILL_DASH_TYPE",
+        "type": "eNetSkillDashType"
+      },
+      {
+        "off": "0x38",
+        "name": "CONDITION_OPERATOR",
+        "type": "eOperator"
+      },
+      {
+        "off": "0x3C",
+        "name": "TARGET_ORDER_CONDITION_01",
+        "type": "eSkillTargetOrderConditionType"
+      },
+      {
+        "off": "0x40",
+        "name": "TARGET_ORDER_VALUE_01",
+        "type": "int"
+      },
+      {
+        "off": "0x44",
+        "name": "TARGET_ORDER_CONDITION_02",
+        "type": "eSkillTargetOrderConditionType"
+      },
+      {
+        "off": "0x48",
+        "name": "TARGET_ORDER_VALUE_02",
+        "type": "int"
+      },
+      {
+        "off": "0x50",
+        "name": "COMBO_COUNT_LIST",
+        "type": "string"
+      },
+      {
+        "off": "0x58",
+        "name": "COMBO_MAX_COUNT_DESC",
+        "type": "int"
+      },
+      {
+        "off": "0x60",
+        "name": "COMBO_HIT_TYPE",
+        "type": "string"
+      },
+      {
+        "off": "0x68",
+        "name": "COMBO_FX_TYPE",
+        "type": "string"
+      },
+      {
+        "off": "0x70",
+        "name": "CASTING_CANCEL_TYPE",
+        "type": "eSkillCastingCancelType"
+      },
+      {
+        "off": "0x74",
+        "name": "CASTING_TYPE",
+        "type": "eSkillCastingType"
+      },
+      {
+        "off": "0x78",
+        "name": "COOL_TIME",
+        "type": "int"
+      },
+      {
+        "off": "0x80",
+        "name": "CAST_FIRE_TIME",
+        "type": "string"
+      },
+      {
+        "off": "0x88",
+        "name": "ANI_TOTAL_TIME",
+        "type": "int"
+      },
+      {
+        "off": "0x8C",
+        "name": "SKILL_HIT_TYPE",
+        "type": "eSkillHitType"
+      },
+      {
+        "off": "0x90",
+        "name": "SKILL_DESC_STRKEY",
+        "type": "string"
+      },
+      {
+        "off": "0x98",
+        "name": "SKILL_USE_UI",
+        "type": "eSkillUseUIType"
+      },
+      {
+        "off": "0xA0",
+        "name": "targetOrderCondition",
+        "type": "cSkillBasicTable.sTargetOrderCondition"
+      },
+      {
+        "off": "0xA8",
+        "name": "COMBO_COUNT_LIST_ARRAY",
+        "type": "int[]"
+      },
+      {
+        "off": "0xB0",
+        "name": "CAST_FIRE_TIME_ARRAY",
+        "type": "int[]"
+      },
+      {
+        "off": "0xB8",
+        "name": "COMBO_HIT_TYPE_ARRAY",
+        "type": "int[]"
+      },
+      {
+        "off": "0xC0",
+        "name": "COMBO_FX_TYPE_ARRAY",
+        "type": "int[]"
+      },
+      {
+        "off": "0xC8",
+        "name": "COMBO_COUNT_LIST_MAX",
+        "type": "int"
+      }
+    ]
+  },
+  {
+    "table": "cEventItemTable",
+    "line": 118590,
+    "fields": [
+      {
+        "off": "0x10",
+        "name": "EVENT_ITEM_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x18",
+        "name": "ITEM_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x20",
+        "name": "CONDITION_TYPE",
+        "type": "eTSEventItemConditionType"
+      }
+    ]
+  },
+  {
+    "table": "cMonsterSpawnTable",
+    "line": 126834,
+    "fields": [
+      {
+        "off": "0x10",
+        "name": "MAP_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x18",
+        "name": "SPAWN_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x20",
+        "name": "SPAWN_GROUP_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x28",
+        "name": "MONSTER_GRADE",
+        "type": "eNetMonsterGradeType"
+      },
+      {
+        "off": "0x29",
+        "name": "DIFFICULTY_TYPE",
+        "type": "eNetMapDifficulty"
+      },
+      {
+        "off": "0x2C",
+        "name": "POS_X",
+        "type": "float"
+      },
+      {
+        "off": "0x30",
+        "name": "POS_Y",
+        "type": "float"
+      },
+      {
+        "off": "0x34",
+        "name": "POS_Z",
+        "type": "float"
+      },
+      {
+        "off": "0x38",
+        "name": "ROT_Y",
+        "type": "float"
+      },
+      {
+        "off": "0x40",
+        "name": "DIVISION_INDEX",
+        "type": "long"
+      }
+    ]
+  },
+  {
+    "table": "cLevelDropTable",
+    "line": 124843,
+    "fields": [
+      {
+        "off": "0x10",
+        "name": "LEVEL_INDEX",
+        "type": "long"
+      },
+      {
+        "off": "0x18",
+        "name": "MONSTER_GRADE_TYPE",
+        "type": "eNetMonsterGradeType"
+      },
+      {
+        "off": "0x20",
+        "name": "DROP_INDEX",
+        "type": "long"
+      }
+    ]
+  }
+]

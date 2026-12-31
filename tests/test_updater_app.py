@@ -27,11 +27,14 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from updater.__main__ import _print_check  # noqa: E402
-from updater.diffs import analyze, normalize_json, semantic_view, _compare_keyed  # noqa: E402
-from updater.engine import Updater, UpdaterError, _valid_tlv_payload  # noqa: E402
-from updater.manifest import Domain, Manifest, Step, production_manifest  # noqa: E402
-from updater.server import create_app  # noqa: E402
+try:
+    from updater.__main__ import _print_check  # noqa: E402
+    from updater.diffs import analyze, normalize_json, semantic_view, _compare_keyed  # noqa: E402
+    from updater.engine import Updater, UpdaterError, _is_drift_tolerated_check, _valid_tlv_payload  # noqa: E402
+    from updater.manifest import Domain, Manifest, Step, production_manifest  # noqa: E402
+    from updater.server import create_app  # noqa: E402
+except ModuleNotFoundError as exc:  # standalone content updater is not in release checkouts
+    raise unittest.SkipTest("standalone PatchTable content updater is not part of this release") from exc
 
 HERO_REL = "data/research/k78_hero_pipeline/outputs/k78_heroes.json"
 EQUIP_REL = "data/research/k82_equipment_base_stats_pipeline/outputs/k82_equipment_base_stats.json"
@@ -589,6 +592,57 @@ class UpdaterFixture(unittest.TestCase):
         self.assertTrue(applied["applied"])
         self.assertTrue(self.updater.restore(applied["rollback_id"])["restored"])
 
+        # An explicit marker overrides the legacy name heuristics in both directions.
+        spec["hero_validation"] = {
+            "all_checks_pass": False,
+            "checks": [{"name": "field_bosses_18", "pass": False, "drift_tolerated": False}],
+        }
+        self._write_source(spec)
+        explicit_block = self.updater.check(patchtable=self.source)
+        self.assertEqual(explicit_block["status"], "blocked", explicit_block.get("errors"))
+        self.assertEqual(
+            explicit_block["validation_blockers"][0]["failed_checks"], ["field_bosses_18"]
+        )
+        spec["hero_validation"] = {
+            "all_checks_pass": False,
+            "checks": [
+                {"name": "all costume WebP images exist", "pass": False, "drift_tolerated": True}
+            ],
+        }
+        self._write_source(spec)
+        explicit_warn = self.updater.check(patchtable=self.source)
+        self.assertEqual(explicit_warn["status"], "update_available", explicit_warn.get("errors"))
+        self.assertEqual(explicit_warn["validation_blockers"], [])
+        self.assertEqual(
+            explicit_warn["validation_warnings"][0]["failed_checks"],
+            ["all costume WebP images exist"],
+        )
+
+    def test_validation_findings_deduplicate_embedded_and_standalone_checks(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            stage = Path(tmp)
+            validation = {
+                "all_checks_pass": False,
+                "checks": [{
+                    "name": "all costume WebP images exist",
+                    "pass": False,
+                    "drift_tolerated": True,
+                }],
+            }
+            _write_json(stage / "data" / "k91_validation.json", validation)
+            _write_json(stage / "data" / "k91_hero_costumes.json", {"validation": validation})
+            warnings, blockers = self.updater._validation_findings(
+                stage,
+                [
+                    {"path": "data/k91_hero_costumes.json"},
+                    {"path": "data/k91_validation.json"},
+                ],
+            )
+        self.assertEqual(blockers, [])
+        self.assertEqual(len(warnings), 1)
+        self.assertEqual(warnings[0]["file"], "data/k91_validation.json")
+        self.assertEqual(warnings[0]["failed_checks"], ["all costume WebP images exist"])
+
     def test_pipeline_failure_blocks_update_and_leaves_live_files_alone(self) -> None:
         self._write_source({"fail": True})
         before = self._live_bytes()
@@ -700,9 +754,9 @@ class UpdaterFixture(unittest.TestCase):
         missing = client.post("/api/rollback", json={"run_id": "does-not-exist"})
         self.assertEqual(missing.status_code, 400)
 
-    def test_semantic_comparator_ignores_generated_at(self) -> None:
-        old = {"generated_at": "2026-01-01T00:00:00Z", "rows": [{"id": 1}]}
-        new = {"generated_at": "2026-12-25T12:00:00Z", "rows": [{"id": 1}]}
+    def test_semantic_comparator_ignores_volatile_dates(self) -> None:
+        old = {"generated_at": "2026-01-01T00:00:00Z", "as_of": "2026-12-28", "active_as_of": "2026-12-28", "rows": [{"id": 1}]}
+        new = {"generated_at": "2026-12-25T12:00:00Z", "as_of": "2026-12-29", "active_as_of": "2026-12-29", "rows": [{"id": 1}]}
         self.assertEqual(normalize_json(old), normalize_json(new))
 
 
@@ -714,7 +768,9 @@ class ProductionManifestTests(unittest.TestCase):
             {"heroes", "items", "monsters", "maps_spawns"},
         )
         outputs = manifest.outputs()
-        self.assertGreater(len(outputs), 60)
+        self.assertEqual(len(manifest.steps), 32)
+        self.assertEqual(len(outputs), 81)
+        self.assertEqual(manifest.version, "1.2.0")
         step_ids = [s.id for s in manifest.steps]
         self.assertEqual(len(step_ids), len(set(step_ids)))
         for step in manifest.steps:
@@ -731,23 +787,225 @@ class ProductionManifestTests(unittest.TestCase):
         self.assertLess(index["k77_maps_spawns"], index["map_spawn_regions"])
         self.assertLess(index["map_spawn_regions"], index["k87_farm_finder"])
         self.assertLess(index["map_spawn_regions"], index["k88_field_bosses"])
+        self.assertLess(index["k78_heroes"], index["k91_hero_costumes"])
+        self.assertLess(index["k91_hero_costumes"], index["k91_hero_costumes_web"])
+        self.assertLess(index["k78_heroes"], index["k90_reference"])
+        self.assertLess(index["k90_reference"], index["k90_reference_web"])
+        for step_id in (
+            "map_locations", "weekly_dungeons", "rion_dungeon_audit",
+            "map_pvp_tags", "k78_exp_table_web", "collection_data",
+        ):
+            self.assertIn(step_id, index)
+        for step_id in ("k78_hero_web", "k78_exp_table_web", "collection_data"):
+            step = next(s for s in manifest.steps if s.id == step_id)
+            self.assertIn("--allow-content-drift", step.args, step_id)
 
-        patchtable = (ROOT / manifest.patchtable_path).read_bytes()
         # The applied root patchfile can move ahead of the recorded reference
         # build, so validate its TLV payload independently of the reference SHA.
         self.assertRegex(manifest.reference_sha256, r"^[0-9a-f]{64}$")
         self.assertGreater(manifest.reference_bytes, 1_000_000)
         self.assertIsNone(manifest.expected_magic_hex)
-        self.assertTrue(_valid_tlv_payload(patchtable, manifest.tlv_first_key))
-        first_key = manifest.tlv_first_key.encode("ascii")
-        self.assertGreaterEqual(int.from_bytes(patchtable[:4], "little"), 1)
-        self.assertEqual(patchtable[4], len(first_key))
-        self.assertEqual(patchtable[5:5 + len(first_key)], first_key)
         self.assertTrue((ROOT / manifest.extract_script).is_file())
+        patchtable_path = ROOT / manifest.patchtable_path
+        if patchtable_path.is_file():
+            patchtable = patchtable_path.read_bytes()
+            self.assertTrue(_valid_tlv_payload(patchtable, manifest.tlv_first_key))
+            first_key = manifest.tlv_first_key.encode("ascii")
+            self.assertGreaterEqual(int.from_bytes(patchtable[:4], "little"), 1)
+            self.assertEqual(patchtable[4], len(first_key))
+            self.assertEqual(patchtable[5:5 + len(first_key)], first_key)
 
     def test_production_analyzer_is_quiet_when_live_equals_live(self) -> None:
         # No changed paths means no semantic work and no false differences.
         self.assertEqual(analyze(ROOT, ROOT, []), {})
+
+    def test_k90_reference_diff_reports_removals_and_immunity_changes(self) -> None:
+        rel = "data/research/k90_status_reference_pipeline/outputs/k90_reference.json"
+        old_doc = {
+            "status_effects": [
+                {"hud_key": "A", "template": "X +{0}"},
+                {"hud_key": "B", "template": "Y +{0}"},
+            ],
+            "family_traits": [{"index": 101, "name": "A"}, {"index": 102, "name": "B"}],
+            "damage_types": [{"key": "fire", "attack_flat": "Fire +{0}"}],
+            "cc_immunity": [{"enum": "STUN", "bit": 4}],
+        }
+        new_doc = {
+            "status_effects": [{"hud_key": "A", "template": "X +{0}"}],
+            "family_traits": [{"index": 101, "name": "A"}],
+            "damage_types": [{"key": "fire", "attack_flat": "Fire +2{0}"}],
+            "cc_immunity": [{"enum": "STUN", "bit": 8}],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "root"
+            stage = Path(tmp) / "stage"
+            for base, doc in ((root, old_doc), (stage, new_doc)):
+                target = base / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                _write_json(target, doc)
+            result = analyze(root, stage, [rel])
+        self.assertIn("heroes", result)
+        summary = result["heroes"]["summary"]
+        self.assertEqual(summary["reference_status_removed"], 1)
+        self.assertEqual(summary["reference_traits_removed"], 1)
+        self.assertEqual(summary["reference_damage_changed"], 1)
+        self.assertEqual(summary["reference_cc_changed"], 1)
+        self.assertTrue(summary["values_changed"])
+        details = result["heroes"]["details"]["k90_reference"]
+        self.assertEqual(details["status_effects"]["removed"], ["B"])
+        self.assertEqual(details["family_traits"]["removed"], ["102"])
+        self.assertEqual(details["damage_types"]["changed"][0]["id"], "fire")
+        self.assertEqual(details["cc_immunity"]["changed"][0]["id"], "STUN")
+        headline = result["heroes"]["headline"]
+        self.assertIn("Reference status effects removed: 1", headline)
+        self.assertIn("Reference traits removed: 1", headline)
+        self.assertIn("Reference damage types changed: 1", headline)
+        self.assertIn("Reference immunity bits changed: 1", headline)
+
+    def test_legacy_drift_check_name_heuristics(self) -> None:
+        for name in (
+            "source_sha256_matches_reference",
+            "field_bosses_18",
+            "exclusive_select_rows_41",
+        ):
+            self.assertTrue(_is_drift_tolerated_check(name), name)
+        self.assertFalse(_is_drift_tolerated_check("hero_rows_unique"))
+        self.assertFalse(_is_drift_tolerated_check("all purchaseable costumes have a shop cost"))
+        self.assertFalse(_is_drift_tolerated_check("all costume WebP images exist"))
+
+    def test_k91_costume_diff_reports_hero_changes_and_currencies(self) -> None:
+        rel = "data/research/k91_hero_costumes_pipeline/web/k91_hero_costumes_web.json"
+        old_doc = {
+            "currencies": {
+                "4022310001": {"item_id": 4022310001, "name": "Normal Costume Ticket"},
+            },
+            "heroes": {
+                "CLAIR2": {
+                    "costumes": [
+                        # Older K91 rows have no `kind`; they must compare equal to outfit rows.
+                        {"index": 1001000, "name": "Basic", "default": True, "cost": None},
+                    ]
+                }
+            },
+        }
+        new_doc = {
+            "currencies": {
+                "4022310001": {"item_id": 4022310001, "name": "Normal Ticket"},
+            },
+            "heroes": {
+                "CLAIR2": {
+                    "costumes": [
+                        {"index": 1001000, "name": "Basic", "kind": "outfit", "default": True, "cost": None},
+                        {
+                            "index": 1069001, "name": "Sunset Rouge", "kind": "weapon", "default": False,
+                            "cost": {"amount": 9, "currency_item_id": 4022310001},
+                        },
+                    ]
+                }
+            },
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "root"
+            stage = Path(tmp) / "stage"
+            for base, doc in ((root, old_doc), (stage, new_doc)):
+                _write_json(base / rel, doc)
+            result = analyze(root, stage, [rel])
+        self.assertIn("heroes", result)
+        self.assertNotIn("maps_spawns", result)
+        heroes = result["heroes"]
+        self.assertEqual(heroes["summary"]["hero_costumes_added"], 1)
+        self.assertEqual(heroes["summary"]["hero_costumes_changed"], 0)
+        self.assertEqual(heroes["summary"]["hero_costume_currencies_changed"], 1)
+        self.assertTrue(heroes["summary"]["values_changed"])
+        self.assertEqual(heroes["details"]["k91_hero_costumes"]["added"], ["CLAIR2:1069001"])
+        self.assertEqual(heroes["details"]["k91_hero_costume_currencies"]["changed_count"], 1)
+        self.assertIn("Hero costumes added: 1", heroes["headline"])
+        self.assertIn("Hero costume currencies changed: 1", heroes["headline"])
+
+    def test_k85_exclusive_and_price_diffs(self) -> None:
+        rel = "data/research/k85_enhancement_pipeline/outputs/k85_enhancement.json"
+        old_doc = {
+            "ladders": {}, "upgrades": [], "rules": {"success": "A"},
+            "price_tables": {"1001": {"price_index": 1001, "exclusive_reoption_price": 1000000}},
+            "pro_rates": {"111001": {"pro_index": 111001, "steps": [{"step": 1, "success_units": 500000}]}},
+            "exclusive_options": [{"option_index": 101, "label": "A"}],
+            "exclusive_selects": {"1": {"select_index": 1, "groups": []}},
+            "exclusive_gear": {"401": {"item_id": 401, "price_index": 1001}},
+        }
+        new_doc = {
+            "ladders": {}, "upgrades": [], "rules": {"success": "B"},
+            "price_tables": {"1001": {"price_index": 1001, "exclusive_reoption_price": 2000000}},
+            "pro_rates": {"111001": {"pro_index": 111001, "steps": [{"step": 1, "success_units": 1000000}]}},
+            "exclusive_options": [
+                {"option_index": 101, "label": "A"},
+                {"option_index": 102, "label": "B"},
+            ],
+            "exclusive_selects": {"1": {"select_index": 1, "groups": [{"group": 1}]}},
+            "exclusive_gear": {"401": {"item_id": 401, "price_index": 1002}},
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "root"
+            stage = Path(tmp) / "stage"
+            for base, doc in ((root, old_doc), (stage, new_doc)):
+                _write_json(base / rel, doc)
+            result = analyze(root, stage, [rel])
+        self.assertIn("items", result)
+        items = result["items"]
+        summary = items["summary"]
+        self.assertEqual(summary["enhancement_price_tables_changed"], 1)
+        self.assertEqual(summary["enhancement_pro_rates_changed"], 1)
+        self.assertEqual(summary["exclusive_options_added"], 1)
+        self.assertEqual(summary["exclusive_selects_changed"], 1)
+        self.assertEqual(summary["exclusive_gear_changed"], 1)
+        self.assertTrue(summary["enhancement_rules_changed"])
+        details = items["details"]
+        self.assertEqual(details["k85_exclusive_options"]["added"], ["102"])
+        self.assertIn("success", details["k85_rules"]["changed_keys"])
+        self.assertIn("New exclusive options: 1", items["headline"])
+
+    def test_weekly_drop_and_spawn_audit_diffs(self) -> None:
+        weekly_rel = "data/weekly_dungeons.json"
+        audit_rel = "data/map_monster_spawn_audit.json"
+        old_weekly = {
+            "days": [],
+            "summary": {"drop_unique_items_total": 368},
+            "drop_items": {
+                "101": {"name_en": "Vis"},
+                "4070710001": {"name_en": "Cockatrice", "category": "Monster Piece"},
+            },
+        }
+        new_weekly = {
+            "days": [],
+            "summary": {"drop_unique_items_total": 9},
+            "drop_items": {"101": {"name_en": "Vis"}},
+        }
+        old_audit = {
+            "summary": {"spawn_point_references": 100},
+            "maps": {"WORLD_A": {"monster_count": 1}},
+        }
+        new_audit = {
+            "summary": {"spawn_point_references": 120},
+            "maps": {"WORLD_A": {"monster_count": 2}},
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "root"
+            stage = Path(tmp) / "stage"
+            for base, docs in (
+                (root, {weekly_rel: old_weekly, audit_rel: old_audit}),
+                (stage, {weekly_rel: new_weekly, audit_rel: new_audit}),
+            ):
+                for rel, doc in docs.items():
+                    _write_json(base / rel, doc)
+            result = analyze(root, stage, [weekly_rel, audit_rel])
+        self.assertIn("maps_spawns", result)
+        maps = result["maps_spawns"]
+        self.assertEqual(maps["details"]["weekly_dungeon_drop_items"]["removed"], ["4070710001"])
+        self.assertEqual(maps["summary"]["weekly_drop_items_removed"], 1)
+        self.assertEqual(maps["details"]["map_spawn_audit"]["maps"]["changed_count"], 1)
+        self.assertEqual(maps["details"]["map_spawn_audit"]["summary_old"]["spawn_point_references"], 100)
+        self.assertEqual(maps["details"]["map_spawn_audit"]["summary_new"]["spawn_point_references"], 120)
+        self.assertIn("Weekly dungeon drop items removed: 1", maps["headline"])
+        self.assertIn("Spawn audit maps changed: 1", maps["headline"])
 
     def test_semantic_comparison_ignores_positional_metadata(self) -> None:
         old = {

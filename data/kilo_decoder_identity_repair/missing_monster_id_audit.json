@@ -1,0 +1,3600 @@
+{
+  "task": "K65",
+  "description": "Audit of the 101 CSV monster IDs absent from gem_entities.json. Every CSV ID is classified using local evidence only: patchtable_records_full.json (monster_index == Monster_ID), unknown_patch_map_candidates.json, patchtable_parsed.json MONSTER_NAME_<suffix> localization records, gem_entities.json String_Key/name joins, and monster_map_exact/complete indexes. No ID is fabricated, inferred, or merged.",
+  "canonical_data_modified": false,
+  "built_at": "2026-12-22T01:25:58.449236+00:00",
+  "source": {
+    "csv": "GEM_monster_drops(Monster drops).csv (CP949)",
+    "gem_entities": "gem_entities.json",
+    "patchtable_records": "data/patchtable_records_full.json",
+    "unknown_patch_candidates": "data/unknown_patch_map_candidates.json",
+    "localization": "patchtable_parsed.json (MONSTER_NAME_<suffix>)",
+    "map_indexes": [
+      "data/monster_map_exact.json",
+      "data/monster_map_complete.json"
+    ],
+    "evidence_registry": "data/evidence_registry/evidence_registry.json (CSV-derived, weak)"
+  },
+  "summary": {
+    "csv_monster_ids": 410,
+    "missing_from_gem_entities": 101,
+    "classification_counts": {
+      "Valid candidate, insufficient evidence": 93,
+      "Native identity confirmed by patchtable record": 1,
+      "Variant mismatch: same String_Key, different Monster_ID": 3,
+      "Unresolved: no localization/name/ID evidence": 4
+    },
+    "total": 101,
+    "no_localization_match": 4,
+    "patchtable_confirmed": 1,
+    "variant_mismatch": 3,
+    "valid_candidate_insufficient_evidence": 93,
+    "unresolved": 4,
+    "note": "All 101 IDs appear in the evidence registry, but that registry is CSV-derived and is not independent evidence. Map indexes contain none of the 101 IDs. One ID (220015) has a direct patchtable monster_index record. Three IDs (220016, 290012, 290013) share a String_Key with a different gem_entities Monster_ID and are variant mismatches, not merges."
+  },
+  "classification_definitions": {
+    "Native identity confirmed by patchtable record": "The CSV Monster_ID appears as monster_index in patchtable_records_full.json, direct native patchtable evidence. Name/level/grade come from the CSV. The ID is absent from gem_entities.json (catalog gap), not an identity conflict.",
+    "Variant mismatch: same String_Key, different Monster_ID": "The CSV name resolves to a MONSTER_NAME_<suffix> whose String_Key exists in gem_entities.json under a different Monster_ID (same/different level or grade). The IDs are variants/aliases for one String_Key and must not be merged without a dedicated identity decision. K60 covers Mighty Victor (220016 vs 250519).",
+    "Valid candidate, insufficient evidence": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+    "Unresolved: no localization/name/ID evidence": "No localization name match, no gem_entities name/String_Key match, and no patchtable/unknown-patch/map-index hit. Classification remains unresolved."
+  },
+  "monsters": [
+    {
+      "monster_id": 10426,
+      "csv_names": [
+        "Jacquin Grizzly"
+      ],
+      "csv_levels": [
+        89,
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 10,
+      "localization_suffixes": [
+        345
+      ],
+      "string_key_matches": {
+        "345": {
+          "string_key": "MONSTER_NAME_345",
+          "localization_record": "MONSTER_NAME_345",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10427,
+      "csv_names": [
+        "Jacquin Wild Dog"
+      ],
+      "csv_levels": [
+        88,
+        93
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 11,
+      "localization_suffixes": [
+        346,
+        399
+      ],
+      "string_key_matches": {
+        "346": {
+          "string_key": "MONSTER_NAME_346",
+          "localization_record": "MONSTER_NAME_346",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        },
+        "399": {
+          "string_key": "MONSTER_NAME_399",
+          "localization_record": "MONSTER_NAME_399",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10428,
+      "csv_names": [
+        "Elite Jacquin Bear"
+      ],
+      "csv_levels": [
+        89
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        347
+      ],
+      "string_key_matches": {
+        "347": {
+          "string_key": "MONSTER_NAME_347",
+          "localization_record": "MONSTER_NAME_347",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10429,
+      "csv_names": [
+        "Elite Jacquin Grizzly"
+      ],
+      "csv_levels": [
+        89
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        348
+      ],
+      "string_key_matches": {
+        "348": {
+          "string_key": "MONSTER_NAME_348",
+          "localization_record": "MONSTER_NAME_348",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10430,
+      "csv_names": [
+        "Elite Jacquin Wild Dog"
+      ],
+      "csv_levels": [
+        90
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 7,
+      "localization_suffixes": [
+        349
+      ],
+      "string_key_matches": {
+        "349": {
+          "string_key": "MONSTER_NAME_349",
+          "localization_record": "MONSTER_NAME_349",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10433,
+      "csv_names": [
+        "Puppy Panzer"
+      ],
+      "csv_levels": [
+        88
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 9,
+      "localization_suffixes": [
+        353
+      ],
+      "string_key_matches": {
+        "353": {
+          "string_key": "MONSTER_NAME_353",
+          "localization_record": "MONSTER_NAME_353",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10435,
+      "csv_names": [
+        "Puppy Bomber"
+      ],
+      "csv_levels": [
+        88
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        355
+      ],
+      "string_key_matches": {
+        "355": {
+          "string_key": "MONSTER_NAME_355",
+          "localization_record": "MONSTER_NAME_355",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10436,
+      "csv_names": [
+        "Sehcos"
+      ],
+      "csv_levels": [
+        89,
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 74,
+      "localization_suffixes": [
+        356
+      ],
+      "string_key_matches": {
+        "356": {
+          "string_key": "MONSTER_NAME_356",
+          "localization_record": "MONSTER_NAME_356",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10437,
+      "csv_names": [
+        "Crazy Hound Eater"
+      ],
+      "csv_levels": [
+        89
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "localization_suffixes": [
+        357
+      ],
+      "string_key_matches": {
+        "357": {
+          "string_key": "MONSTER_NAME_357",
+          "localization_record": "MONSTER_NAME_357",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10438,
+      "csv_names": [
+        "Mehcos"
+      ],
+      "csv_levels": [
+        90
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        358
+      ],
+      "string_key_matches": {
+        "358": {
+          "string_key": "MONSTER_NAME_358",
+          "localization_record": "MONSTER_NAME_358",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10439,
+      "csv_names": [
+        "Dark Buffalo"
+      ],
+      "csv_levels": [
+        89
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 5,
+      "localization_suffixes": [
+        360
+      ],
+      "string_key_matches": {
+        "360": {
+          "string_key": "MONSTER_NAME_360",
+          "localization_record": "MONSTER_NAME_360",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10441,
+      "csv_names": [
+        "Ghostbaron"
+      ],
+      "csv_levels": [
+        90
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        362
+      ],
+      "string_key_matches": {
+        "362": {
+          "string_key": "MONSTER_NAME_362",
+          "localization_record": "MONSTER_NAME_362",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10442,
+      "csv_names": [
+        "Harrower"
+      ],
+      "csv_levels": [
+        91,
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 77,
+      "localization_suffixes": [
+        363
+      ],
+      "string_key_matches": {
+        "363": {
+          "string_key": "MONSTER_NAME_363",
+          "localization_record": "MONSTER_NAME_363",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10443,
+      "csv_names": [
+        "Vanzesti"
+      ],
+      "csv_levels": [
+        91
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "localization_suffixes": [
+        364
+      ],
+      "string_key_matches": {
+        "364": {
+          "string_key": "MONSTER_NAME_364",
+          "localization_record": "MONSTER_NAME_364",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10444,
+      "csv_names": [
+        "Dufsteen"
+      ],
+      "csv_levels": [
+        90
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "localization_suffixes": [
+        365
+      ],
+      "string_key_matches": {
+        "365": {
+          "string_key": "MONSTER_NAME_365",
+          "localization_record": "MONSTER_NAME_365",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10445,
+      "csv_names": [
+        "Groandorick"
+      ],
+      "csv_levels": [
+        91,
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 74,
+      "localization_suffixes": [
+        366
+      ],
+      "string_key_matches": {
+        "366": {
+          "string_key": "MONSTER_NAME_366",
+          "localization_record": "MONSTER_NAME_366",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10446,
+      "csv_names": [
+        "Archbold"
+      ],
+      "csv_levels": [
+        91
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        367
+      ],
+      "string_key_matches": {
+        "367": {
+          "string_key": "MONSTER_NAME_367",
+          "localization_record": "MONSTER_NAME_367",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10447,
+      "csv_names": [
+        "Elite Ghostbaron"
+      ],
+      "csv_levels": [
+        91
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        368
+      ],
+      "string_key_matches": {
+        "368": {
+          "string_key": "MONSTER_NAME_368",
+          "localization_record": "MONSTER_NAME_368",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10449,
+      "csv_names": [
+        "Jacquin Howling Dog"
+      ],
+      "csv_levels": [
+        92
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 5,
+      "localization_suffixes": [
+        370
+      ],
+      "string_key_matches": {
+        "370": {
+          "string_key": "MONSTER_NAME_370",
+          "localization_record": "MONSTER_NAME_370",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10450,
+      "csv_names": [
+        "Ghostbaronia"
+      ],
+      "csv_levels": [
+        91
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 8,
+      "localization_suffixes": [
+        371
+      ],
+      "string_key_matches": {
+        "371": {
+          "string_key": "MONSTER_NAME_371",
+          "localization_record": "MONSTER_NAME_371",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10451,
+      "csv_names": [
+        "Vicious Markov"
+      ],
+      "csv_levels": [
+        91,
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 9,
+      "localization_suffixes": [
+        372
+      ],
+      "string_key_matches": {
+        "372": {
+          "string_key": "MONSTER_NAME_372",
+          "localization_record": "MONSTER_NAME_372",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10452,
+      "csv_names": [
+        "Cold-blooded Komodo"
+      ],
+      "csv_levels": [
+        90
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        373
+      ],
+      "string_key_matches": {
+        "373": {
+          "string_key": "MONSTER_NAME_373",
+          "localization_record": "MONSTER_NAME_373",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10453,
+      "csv_names": [
+        "Vicious Zarkov"
+      ],
+      "csv_levels": [
+        91
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        374
+      ],
+      "string_key_matches": {
+        "374": {
+          "string_key": "MONSTER_NAME_374",
+          "localization_record": "MONSTER_NAME_374",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10454,
+      "csv_names": [
+        "Vicious Serikov"
+      ],
+      "csv_levels": [
+        91
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        375
+      ],
+      "string_key_matches": {
+        "375": {
+          "string_key": "MONSTER_NAME_375",
+          "localization_record": "MONSTER_NAME_375",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10455,
+      "csv_names": [
+        "Elite Ghostbaronia"
+      ],
+      "csv_levels": [
+        91
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        376
+      ],
+      "string_key_matches": {
+        "376": {
+          "string_key": "MONSTER_NAME_376",
+          "localization_record": "MONSTER_NAME_376",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10456,
+      "csv_names": [
+        "Zehcosyte"
+      ],
+      "csv_levels": [
+        91,
+        99
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 12,
+      "localization_suffixes": [
+        378,
+        430
+      ],
+      "string_key_matches": {
+        "378": {
+          "string_key": "MONSTER_NAME_378",
+          "localization_record": "MONSTER_NAME_378",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        },
+        "430": {
+          "string_key": "MONSTER_NAME_430",
+          "localization_record": "MONSTER_NAME_430",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10457,
+      "csv_names": [
+        "Arcane Valds"
+      ],
+      "csv_levels": [
+        92
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "localization_suffixes": [
+        379
+      ],
+      "string_key_matches": {
+        "379": {
+          "string_key": "MONSTER_NAME_379",
+          "localization_record": "MONSTER_NAME_379",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10458,
+      "csv_names": [
+        "Markov"
+      ],
+      "csv_levels": [
+        90
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "localization_suffixes": [
+        380
+      ],
+      "string_key_matches": {
+        "380": {
+          "string_key": "MONSTER_NAME_380",
+          "localization_record": "MONSTER_NAME_380",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10459,
+      "csv_names": [
+        "Unruly Komodo"
+      ],
+      "csv_levels": [
+        91
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        381
+      ],
+      "string_key_matches": {
+        "381": {
+          "string_key": "MONSTER_NAME_381",
+          "localization_record": "MONSTER_NAME_381",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10460,
+      "csv_names": [
+        "Zarkov"
+      ],
+      "csv_levels": [
+        91
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "localization_suffixes": [
+        382
+      ],
+      "string_key_matches": {
+        "382": {
+          "string_key": "MONSTER_NAME_382",
+          "localization_record": "MONSTER_NAME_382",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10461,
+      "csv_names": [
+        "Jacquin Noisy Dog"
+      ],
+      "csv_levels": [
+        90
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "localization_suffixes": [
+        383
+      ],
+      "string_key_matches": {
+        "383": {
+          "string_key": "MONSTER_NAME_383",
+          "localization_record": "MONSTER_NAME_383",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10462,
+      "csv_names": [
+        "Furious Komodo"
+      ],
+      "csv_levels": [
+        91
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        384
+      ],
+      "string_key_matches": {
+        "384": {
+          "string_key": "MONSTER_NAME_384",
+          "localization_record": "MONSTER_NAME_384",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10463,
+      "csv_names": [
+        "Elite Jacquin Noisy Dog"
+      ],
+      "csv_levels": [
+        92
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        385
+      ],
+      "string_key_matches": {
+        "385": {
+          "string_key": "MONSTER_NAME_385",
+          "localization_record": "MONSTER_NAME_385",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10464,
+      "csv_names": [
+        "Crimson Hound Eater"
+      ],
+      "csv_levels": [
+        91
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 8,
+      "localization_suffixes": [
+        386
+      ],
+      "string_key_matches": {
+        "386": {
+          "string_key": "MONSTER_NAME_386",
+          "localization_record": "MONSTER_NAME_386",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10465,
+      "csv_names": [
+        "Musescargo Luigi"
+      ],
+      "csv_levels": [
+        92
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        387
+      ],
+      "string_key_matches": {
+        "387": {
+          "string_key": "MONSTER_NAME_387",
+          "localization_record": "MONSTER_NAME_387",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10467,
+      "csv_names": [
+        "Twin Head"
+      ],
+      "csv_levels": [
+        92
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        389
+      ],
+      "string_key_matches": {
+        "389": {
+          "string_key": "MONSTER_NAME_389",
+          "localization_record": "MONSTER_NAME_389",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10469,
+      "csv_names": [
+        "Iron Maiden"
+      ],
+      "csv_levels": [
+        93,
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 68,
+      "localization_suffixes": [
+        391
+      ],
+      "string_key_matches": {
+        "391": {
+          "string_key": "MONSTER_NAME_391",
+          "localization_record": "MONSTER_NAME_391",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10473,
+      "csv_names": [
+        "Elite Twin Head"
+      ],
+      "csv_levels": [
+        94
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 7,
+      "localization_suffixes": [
+        395
+      ],
+      "string_key_matches": {
+        "395": {
+          "string_key": "MONSTER_NAME_395",
+          "localization_record": "MONSTER_NAME_395",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10474,
+      "csv_names": [
+        "Elite Musescargo Rouge"
+      ],
+      "csv_levels": [
+        94
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 7,
+      "localization_suffixes": [
+        396
+      ],
+      "string_key_matches": {
+        "396": {
+          "string_key": "MONSTER_NAME_396",
+          "localization_record": "MONSTER_NAME_396",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10475,
+      "csv_names": [
+        "Elite Metal Maiden"
+      ],
+      "csv_levels": [
+        94
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        397
+      ],
+      "string_key_matches": {
+        "397": {
+          "string_key": "MONSTER_NAME_397",
+          "localization_record": "MONSTER_NAME_397",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10477,
+      "csv_names": [
+        "Sehcosyde"
+      ],
+      "csv_levels": [
+        94
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        400
+      ],
+      "string_key_matches": {
+        "400": {
+          "string_key": "MONSTER_NAME_400",
+          "localization_record": "MONSTER_NAME_400",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10478,
+      "csv_names": [
+        "Rusty Jabberwalker"
+      ],
+      "csv_levels": [
+        95,
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 8,
+      "localization_suffixes": [
+        401
+      ],
+      "string_key_matches": {
+        "401": {
+          "string_key": "MONSTER_NAME_401",
+          "localization_record": "MONSTER_NAME_401",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10479,
+      "csv_names": [
+        "Metal Maiden"
+      ],
+      "csv_levels": [
+        94
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "localization_suffixes": [
+        402
+      ],
+      "string_key_matches": {
+        "402": {
+          "string_key": "MONSTER_NAME_402",
+          "localization_record": "MONSTER_NAME_402",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10480,
+      "csv_names": [
+        "Ghostly Finder"
+      ],
+      "csv_levels": [
+        95
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "localization_suffixes": [
+        403
+      ],
+      "string_key_matches": {
+        "403": {
+          "string_key": "MONSTER_NAME_403",
+          "localization_record": "MONSTER_NAME_403",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10481,
+      "csv_names": [
+        "Jabberwalker"
+      ],
+      "csv_levels": [
+        96
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "localization_suffixes": [
+        404
+      ],
+      "string_key_matches": {
+        "404": {
+          "string_key": "MONSTER_NAME_404",
+          "localization_record": "MONSTER_NAME_404",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10482,
+      "csv_names": [
+        "Elite Iron Maiden"
+      ],
+      "csv_levels": [
+        96
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 8,
+      "localization_suffixes": [
+        405
+      ],
+      "string_key_matches": {
+        "405": {
+          "string_key": "MONSTER_NAME_405",
+          "localization_record": "MONSTER_NAME_405",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10483,
+      "csv_names": [
+        "Twins Head"
+      ],
+      "csv_levels": [
+        95
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "localization_suffixes": [
+        407
+      ],
+      "string_key_matches": {
+        "407": {
+          "string_key": "MONSTER_NAME_407",
+          "localization_record": "MONSTER_NAME_407",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10484,
+      "csv_names": [
+        "Musescargo de Noir"
+      ],
+      "csv_levels": [
+        96
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        408
+      ],
+      "string_key_matches": {
+        "408": {
+          "string_key": "MONSTER_NAME_408",
+          "localization_record": "MONSTER_NAME_408",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10485,
+      "csv_names": [
+        "Rusty Musescargo Ethan"
+      ],
+      "csv_levels": [
+        96,
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 9,
+      "localization_suffixes": [
+        409
+      ],
+      "string_key_matches": {
+        "409": {
+          "string_key": "MONSTER_NAME_409",
+          "localization_record": "MONSTER_NAME_409",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10486,
+      "csv_names": [
+        "Carriotier"
+      ],
+      "csv_levels": [
+        97,
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 15,
+      "localization_suffixes": [
+        410
+      ],
+      "string_key_matches": {
+        "410": {
+          "string_key": "MONSTER_NAME_410",
+          "localization_record": "MONSTER_NAME_410",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10487,
+      "csv_names": [
+        "Dusty Musescargo Noir"
+      ],
+      "csv_levels": [
+        98
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "localization_suffixes": [
+        411
+      ],
+      "string_key_matches": {
+        "411": {
+          "string_key": "MONSTER_NAME_411",
+          "localization_record": "MONSTER_NAME_411",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10488,
+      "csv_names": [
+        "Jabberwocky"
+      ],
+      "csv_levels": [
+        96
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "localization_suffixes": [
+        412
+      ],
+      "string_key_matches": {
+        "412": {
+          "string_key": "MONSTER_NAME_412",
+          "localization_record": "MONSTER_NAME_412",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10490,
+      "csv_names": [
+        "Ghosty Father"
+      ],
+      "csv_levels": [
+        97
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "localization_suffixes": [
+        414
+      ],
+      "string_key_matches": {
+        "414": {
+          "string_key": "MONSTER_NAME_414",
+          "localization_record": "MONSTER_NAME_414",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10491,
+      "csv_names": [
+        "Elite Musescargo Ethan"
+      ],
+      "csv_levels": [
+        98
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 9,
+      "localization_suffixes": [
+        415
+      ],
+      "string_key_matches": {
+        "415": {
+          "string_key": "MONSTER_NAME_415",
+          "localization_record": "MONSTER_NAME_415",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10492,
+      "csv_names": [
+        "Elite Carriotier"
+      ],
+      "csv_levels": [
+        98
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 7,
+      "localization_suffixes": [
+        416
+      ],
+      "string_key_matches": {
+        "416": {
+          "string_key": "MONSTER_NAME_416",
+          "localization_record": "MONSTER_NAME_416",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10493,
+      "csv_names": [
+        "Arcane Vald"
+      ],
+      "csv_levels": [
+        97
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 5,
+      "localization_suffixes": [
+        418
+      ],
+      "string_key_matches": {
+        "418": {
+          "string_key": "MONSTER_NAME_418",
+          "localization_record": "MONSTER_NAME_418",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10494,
+      "csv_names": [
+        "Eygle Chevalier Trickster"
+      ],
+      "csv_levels": [
+        98
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        419
+      ],
+      "string_key_matches": {
+        "419": {
+          "string_key": "MONSTER_NAME_419",
+          "localization_record": "MONSTER_NAME_419",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10495,
+      "csv_names": [
+        "Rusty Musescargo Noir"
+      ],
+      "csv_levels": [
+        98
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 8,
+      "localization_suffixes": [
+        420
+      ],
+      "string_key_matches": {
+        "420": {
+          "string_key": "MONSTER_NAME_420",
+          "localization_record": "MONSTER_NAME_420",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10498,
+      "csv_names": [
+        "Musescargo Noir"
+      ],
+      "csv_levels": [
+        98,
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 21,
+      "localization_suffixes": [
+        423
+      ],
+      "string_key_matches": {
+        "423": {
+          "string_key": "MONSTER_NAME_423",
+          "localization_record": "MONSTER_NAME_423",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10499,
+      "csv_names": [
+        "Rusty Eygle Chevalier Defender"
+      ],
+      "csv_levels": [
+        99,
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 10,
+      "localization_suffixes": [
+        424
+      ],
+      "string_key_matches": {
+        "424": {
+          "string_key": "MONSTER_NAME_424",
+          "localization_record": "MONSTER_NAME_424",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10502,
+      "csv_names": [
+        "Elite Musescargo Noir"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 8,
+      "localization_suffixes": [
+        427
+      ],
+      "string_key_matches": {
+        "427": {
+          "string_key": "MONSTER_NAME_427",
+          "localization_record": "MONSTER_NAME_427",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10503,
+      "csv_names": [
+        "Elite Capella"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Elite"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        428
+      ],
+      "string_key_matches": {
+        "428": {
+          "string_key": "MONSTER_NAME_428",
+          "localization_record": "MONSTER_NAME_428",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10505,
+      "csv_names": [
+        "Sehcosyte"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 5,
+      "localization_suffixes": [
+        431
+      ],
+      "string_key_matches": {
+        "431": {
+          "string_key": "MONSTER_NAME_431",
+          "localization_record": "MONSTER_NAME_431",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10506,
+      "csv_names": [
+        "Dusty Eygle Chevalier Attacker"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "localization_suffixes": [
+        432
+      ],
+      "string_key_matches": {
+        "432": {
+          "string_key": "MONSTER_NAME_432",
+          "localization_record": "MONSTER_NAME_432",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10507,
+      "csv_names": [
+        "Dusty Eygle Chevalier Defender"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 9,
+      "localization_suffixes": [
+        433
+      ],
+      "string_key_matches": {
+        "433": {
+          "string_key": "MONSTER_NAME_433",
+          "localization_record": "MONSTER_NAME_433",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10509,
+      "csv_names": [
+        "Dusty Eygle Chevalier Gunner"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 7,
+      "localization_suffixes": [
+        435
+      ],
+      "string_key_matches": {
+        "435": {
+          "string_key": "MONSTER_NAME_435",
+          "localization_record": "MONSTER_NAME_435",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10511,
+      "csv_names": [
+        "Ghostly Flammer"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 14,
+      "localization_suffixes": [
+        437
+      ],
+      "string_key_matches": {
+        "437": {
+          "string_key": "MONSTER_NAME_437",
+          "localization_record": "MONSTER_NAME_437",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10517,
+      "csv_names": [
+        "Rusty Eygle Chevalier Gunner"
+      ],
+      "csv_levels": [
+        95,
+        99
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 14,
+      "localization_suffixes": [
+        426
+      ],
+      "string_key_matches": {
+        "426": {
+          "string_key": "MONSTER_NAME_426",
+          "localization_record": "MONSTER_NAME_426",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10519,
+      "csv_names": [
+        "Capella"
+      ],
+      "csv_levels": [
+        95,
+        99
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 12,
+      "localization_suffixes": [
+        422
+      ],
+      "string_key_matches": {
+        "422": {
+          "string_key": "MONSTER_NAME_422",
+          "localization_record": "MONSTER_NAME_422",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10520,
+      "csv_names": [
+        "Forgotten Eygle Chevalier Attacker"
+      ],
+      "csv_levels": [
+        95
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        451
+      ],
+      "string_key_matches": {
+        "451": {
+          "string_key": "MONSTER_NAME_451",
+          "localization_record": "MONSTER_NAME_451",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10521,
+      "csv_names": [
+        "Eygle Chevalier Gunner"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        440
+      ],
+      "string_key_matches": {
+        "440": {
+          "string_key": "MONSTER_NAME_440",
+          "localization_record": "MONSTER_NAME_440",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10522,
+      "csv_names": [
+        "Forgotten Jabberwock"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        452
+      ],
+      "string_key_matches": {
+        "452": {
+          "string_key": "MONSTER_NAME_452",
+          "localization_record": "MONSTER_NAME_452",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10524,
+      "csv_names": [
+        "Forgotten Twin Head"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        453
+      ],
+      "string_key_matches": {
+        "453": {
+          "string_key": "MONSTER_NAME_453",
+          "localization_record": "MONSTER_NAME_453",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10528,
+      "csv_names": [
+        "Honeybee"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 10,
+      "localization_suffixes": [
+        458
+      ],
+      "string_key_matches": {
+        "458": {
+          "string_key": "MONSTER_NAME_458",
+          "localization_record": "MONSTER_NAME_458",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10529,
+      "csv_names": [
+        "Dingo"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 11,
+      "localization_suffixes": [
+        459
+      ],
+      "string_key_matches": {
+        "459": {
+          "string_key": "MONSTER_NAME_459",
+          "localization_record": "MONSTER_NAME_459",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 10530,
+      "csv_names": [
+        "Arov"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 29,
+      "localization_suffixes": [
+        460
+      ],
+      "string_key_matches": {
+        "460": {
+          "string_key": "MONSTER_NAME_460",
+          "localization_record": "MONSTER_NAME_460",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 220014,
+      "csv_names": [
+        "Gevars"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Field Boss"
+      ],
+      "csv_rows": 43,
+      "localization_suffixes": [
+        242
+      ],
+      "string_key_matches": {
+        "242": {
+          "string_key": "MONSTER_NAME_242",
+          "localization_record": "MONSTER_NAME_242",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 220015,
+      "csv_names": [
+        "Hollow Footman Captain"
+      ],
+      "csv_levels": [
+        82
+      ],
+      "csv_grades": [
+        "Field Boss"
+      ],
+      "csv_rows": 16,
+      "localization_suffixes": [
+        243
+      ],
+      "string_key_matches": {
+        "243": {
+          "string_key": "MONSTER_NAME_243",
+          "localization_record": "MONSTER_NAME_243",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": true,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Native identity confirmed by patchtable record",
+      "classification_definition": "The CSV Monster_ID appears as monster_index in patchtable_records_full.json, direct native patchtable evidence. Name/level/grade come from the CSV. The ID is absent from gem_entities.json (catalog gap), not an identity conflict.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": [
+        "patchtable_records_full.json monster_index match: {\"offset\": 43971242, \"key1\": 0, \"key2\": 0, \"map_index\": 37, \"spawn_list_index\": 38, \"division_index\": 14, \"party_index\": 0, \"monster_index\": 220015}"
+      ]
+    },
+    {
+      "monster_id": 220016,
+      "csv_names": [
+        "Mighty Victor"
+      ],
+      "csv_levels": [
+        84
+      ],
+      "csv_grades": [
+        "Field Boss"
+      ],
+      "csv_rows": 18,
+      "localization_suffixes": [
+        244
+      ],
+      "string_key_matches": {
+        "244": {
+          "string_key": "MONSTER_NAME_244",
+          "localization_record": "MONSTER_NAME_244",
+          "gem_entities_ids": [
+            250519
+          ],
+          "gem_entities_names": [
+            "Mighty Victor"
+          ]
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": true,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Variant mismatch: same String_Key, different Monster_ID",
+      "classification_definition": "The CSV name resolves to a MONSTER_NAME_<suffix> whose String_Key exists in gem_entities.json under a different Monster_ID (same/different level or grade). The IDs are variants/aliases for one String_Key and must not be merged without a dedicated identity decision. K60 covers Mighty Victor (220016 vs 250519).",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": [
+        "unknown_patch_map_candidates.json candidate: {\"map_index\": 39, \"world_key\": \"WORLD_TORSCHEDUNGEON4_01\", \"map_name_en\": \"Dr. Torsche's Mansion, Annex\", \"classification\": \"VERIFIED\", \"confidence\": \"High\", \"spawn_record_count\": 47}",
+        "String_Key MONSTER_NAME_244 resolves in gem_entities to [250519] (['Mighty Victor']); CSV ID 220016 is a different Monster_ID and is not merged."
+      ]
+    },
+    {
+      "monster_id": 220023,
+      "csv_names": [
+        "Vistia Chief"
+      ],
+      "csv_levels": [
+        80
+      ],
+      "csv_grades": [
+        "Field Boss"
+      ],
+      "csv_rows": 22,
+      "localization_suffixes": [
+        322
+      ],
+      "string_key_matches": {
+        "322": {
+          "string_key": "MONSTER_NAME_322",
+          "localization_record": "MONSTER_NAME_322",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 220025,
+      "csv_names": [
+        "Violent Jacquin Bear"
+      ],
+      "csv_levels": [
+        93
+      ],
+      "csv_grades": [
+        "Field Boss"
+      ],
+      "csv_rows": 20,
+      "localization_suffixes": [
+        350
+      ],
+      "string_key_matches": {
+        "350": {
+          "string_key": "MONSTER_NAME_350",
+          "localization_record": "MONSTER_NAME_350",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 220026,
+      "csv_names": [
+        "Violent Gehcos"
+      ],
+      "csv_levels": [
+        93
+      ],
+      "csv_grades": [
+        "Field Boss"
+      ],
+      "csv_rows": 19,
+      "localization_suffixes": [
+        359
+      ],
+      "string_key_matches": {
+        "359": {
+          "string_key": "MONSTER_NAME_359",
+          "localization_record": "MONSTER_NAME_359",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 220027,
+      "csv_names": [
+        "Violent Ghostbaron"
+      ],
+      "csv_levels": [
+        99
+      ],
+      "csv_grades": [
+        "Field Boss"
+      ],
+      "csv_rows": 19,
+      "localization_suffixes": [
+        377
+      ],
+      "string_key_matches": {
+        "377": {
+          "string_key": "MONSTER_NAME_377",
+          "localization_record": "MONSTER_NAME_377",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 220028,
+      "csv_names": [
+        "Dragon Head"
+      ],
+      "csv_levels": [
+        97
+      ],
+      "csv_grades": [
+        "Field Boss"
+      ],
+      "csv_rows": 19,
+      "localization_suffixes": [
+        398
+      ],
+      "string_key_matches": {
+        "398": {
+          "string_key": "MONSTER_NAME_398",
+          "localization_record": "MONSTER_NAME_398",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 220029,
+      "csv_names": [
+        "Jabberwock Captain"
+      ],
+      "csv_levels": [
+        99
+      ],
+      "csv_grades": [
+        "Field Boss"
+      ],
+      "csv_rows": 19,
+      "localization_suffixes": [
+        406
+      ],
+      "string_key_matches": {
+        "406": {
+          "string_key": "MONSTER_NAME_406",
+          "localization_record": "MONSTER_NAME_406",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 260087,
+      "csv_names": [
+        "Rion Brown Buffalo"
+      ],
+      "csv_levels": [
+        80
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 3,
+      "localization_suffixes": [
+        300
+      ],
+      "string_key_matches": {
+        "300": {
+          "string_key": "MONSTER_NAME_300",
+          "localization_record": "MONSTER_NAME_300",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 260090,
+      "csv_names": [
+        "Rion Hound Eater"
+      ],
+      "csv_levels": [
+        80
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 3,
+      "localization_suffixes": [
+        301
+      ],
+      "string_key_matches": {
+        "301": {
+          "string_key": "MONSTER_NAME_301",
+          "localization_record": "MONSTER_NAME_301",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 260123,
+      "csv_names": [
+        "Erifmav"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 24,
+      "localization_suffixes": [
+        468
+      ],
+      "string_key_matches": {
+        "468": {
+          "string_key": "MONSTER_NAME_468",
+          "localization_record": "MONSTER_NAME_468",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 260124,
+      "csv_names": [
+        "Gimlet"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 24,
+      "localization_suffixes": [
+        461
+      ],
+      "string_key_matches": {
+        "461": {
+          "string_key": "MONSTER_NAME_461",
+          "localization_record": "MONSTER_NAME_461",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 260129,
+      "csv_names": [
+        "Dinodon"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 3,
+      "localization_suffixes": [
+        477
+      ],
+      "string_key_matches": {
+        "477": {
+          "string_key": "MONSTER_NAME_477",
+          "localization_record": "MONSTER_NAME_477",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 260130,
+      "csv_names": [
+        "Gavirus"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 3,
+      "localization_suffixes": [
+        478
+      ],
+      "string_key_matches": {
+        "478": {
+          "string_key": "MONSTER_NAME_478",
+          "localization_record": "MONSTER_NAME_478",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 270003,
+      "csv_names": [
+        "Navas"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Field Boss"
+      ],
+      "csv_rows": 42,
+      "localization_suffixes": [
+        449
+      ],
+      "string_key_matches": {
+        "449": {
+          "string_key": "MONSTER_NAME_449",
+          "localization_record": "MONSTER_NAME_449",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 280063,
+      "csv_names": [
+        "Pirate Sepuilveda"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 76,
+      "localization_suffixes": [
+        135
+      ],
+      "string_key_matches": {
+        "135": {
+          "string_key": "MONSTER_NAME_135",
+          "localization_record": "MONSTER_NAME_135",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 280066,
+      "csv_names": [
+        "Fajiyar"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 76,
+      "localization_suffixes": [
+        126
+      ],
+      "string_key_matches": {
+        "126": {
+          "string_key": "MONSTER_NAME_126",
+          "localization_record": "MONSTER_NAME_126",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 290012,
+      "csv_names": [
+        "Captain Scharffenberger"
+      ],
+      "csv_levels": [
+        69
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 9,
+      "localization_suffixes": [
+        247
+      ],
+      "string_key_matches": {
+        "247": {
+          "string_key": "MONSTER_NAME_247",
+          "localization_record": "MONSTER_NAME_247",
+          "gem_entities_ids": [
+            220019
+          ],
+          "gem_entities_names": [
+            "Captain Scharffenberger"
+          ]
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Variant mismatch: same String_Key, different Monster_ID",
+      "classification_definition": "The CSV name resolves to a MONSTER_NAME_<suffix> whose String_Key exists in gem_entities.json under a different Monster_ID (same/different level or grade). The IDs are variants/aliases for one String_Key and must not be merged without a dedicated identity decision. K60 covers Mighty Victor (220016 vs 250519).",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": [
+        "String_Key MONSTER_NAME_247 resolves in gem_entities to [220019] (['Captain Scharffenberger']); CSV ID 290012 is a different Monster_ID and is not merged."
+      ]
+    },
+    {
+      "monster_id": 290013,
+      "csv_names": [
+        "Mighty Victor"
+      ],
+      "csv_levels": [
+        84
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 6,
+      "localization_suffixes": [
+        244
+      ],
+      "string_key_matches": {
+        "244": {
+          "string_key": "MONSTER_NAME_244",
+          "localization_record": "MONSTER_NAME_244",
+          "gem_entities_ids": [
+            250519
+          ],
+          "gem_entities_names": [
+            "Mighty Victor"
+          ]
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Variant mismatch: same String_Key, different Monster_ID",
+      "classification_definition": "The CSV name resolves to a MONSTER_NAME_<suffix> whose String_Key exists in gem_entities.json under a different Monster_ID (same/different level or grade). The IDs are variants/aliases for one String_Key and must not be merged without a dedicated identity decision. K60 covers Mighty Victor (220016 vs 250519).",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": [
+        "String_Key MONSTER_NAME_244 resolves in gem_entities to [250519] (['Mighty Victor']); CSV ID 290013 is a different Monster_ID and is not merged."
+      ]
+    },
+    {
+      "monster_id": 290025,
+      "csv_names": [
+        "Grassland Velociraptor"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 2,
+      "localization_suffixes": [
+        475
+      ],
+      "string_key_matches": {
+        "475": {
+          "string_key": "MONSTER_NAME_475",
+          "localization_record": "MONSTER_NAME_475",
+          "gem_entities_ids": [],
+          "gem_entities_names": []
+        }
+      },
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Valid candidate, insufficient evidence",
+      "classification_definition": "The CSV name exists in the native localization table (MONSTER_NAME_<suffix>), but the String_Key is absent from gem_entities.json and no patchtable, unknown-patch, or map-index record confirms a Monster_ID. The monster is valid; its numeric ID is not recoverable from available local evidence.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": []
+    },
+    {
+      "monster_id": 290026,
+      "csv_names": [
+        "Swamp Poison Frog"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 2,
+      "localization_suffixes": [],
+      "string_key_matches": {},
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Unresolved: no localization/name/ID evidence",
+      "classification_definition": "No localization name match, no gem_entities name/String_Key match, and no patchtable/unknown-patch/map-index hit. Classification remains unresolved.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": [
+        "No MONSTER_NAME_<suffix> localization match and no gem_entities name/String_Key match; no patchtable/unknown-patch/map-index evidence."
+      ]
+    },
+    {
+      "monster_id": 290027,
+      "csv_names": [
+        "Bigfoot"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 2,
+      "localization_suffixes": [],
+      "string_key_matches": {},
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Unresolved: no localization/name/ID evidence",
+      "classification_definition": "No localization name match, no gem_entities name/String_Key match, and no patchtable/unknown-patch/map-index hit. Classification remains unresolved.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": [
+        "No MONSTER_NAME_<suffix> localization match and no gem_entities name/String_Key match; no patchtable/unknown-patch/map-index evidence."
+      ]
+    },
+    {
+      "monster_id": 290029,
+      "csv_names": [
+        "Temple Defender"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 2,
+      "localization_suffixes": [],
+      "string_key_matches": {},
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Unresolved: no localization/name/ID evidence",
+      "classification_definition": "No localization name match, no gem_entities name/String_Key match, and no patchtable/unknown-patch/map-index hit. Classification remains unresolved.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": [
+        "No MONSTER_NAME_<suffix> localization match and no gem_entities name/String_Key match; no patchtable/unknown-patch/map-index evidence."
+      ]
+    },
+    {
+      "monster_id": 290030,
+      "csv_names": [
+        "Temple Paladin"
+      ],
+      "csv_levels": [
+        100
+      ],
+      "csv_grades": [
+        "Normal"
+      ],
+      "csv_rows": 2,
+      "localization_suffixes": [],
+      "string_key_matches": {},
+      "evidence_hits": {
+        "patchtable_monster_index": false,
+        "unknown_patch_candidates": false,
+        "evidence_registry_derived": true,
+        "monster_map_exact": false,
+        "monster_map_complete": false
+      },
+      "classification": "Unresolved: no localization/name/ID evidence",
+      "classification_definition": "No localization name match, no gem_entities name/String_Key match, and no patchtable/unknown-patch/map-index hit. Classification remains unresolved.",
+      "identity_action": "Preserve CSV ID as-is; do not merge or rewrite.",
+      "notes": [
+        "No MONSTER_NAME_<suffix> localization match and no gem_entities name/String_Key match; no patchtable/unknown-patch/map-index evidence."
+      ]
+    }
+  ]
+}

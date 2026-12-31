@@ -35,6 +35,8 @@ class K84HeroDetailsWebTests(unittest.TestCase):
         self.assertEqual(counts["heroes_with_stats"], 75)
         self.assertEqual(counts["heroes_missing_stats"], 74)
         self.assertEqual(counts["hero_tier_rows"], 150)
+        self.assertEqual(counts["skill_upgrade_cost_levels"], 15)
+        self.assertEqual(counts["hero_pieces_to_max_active_skill"], 23)
         self.assertEqual(counts["skills_total"], 1294)
         self.assertEqual(counts["skills_with_readable_desc"], 1036)
         self.assertEqual(counts["skills_missing_desc_template"], 258)
@@ -50,6 +52,11 @@ class K84HeroDetailsWebTests(unittest.TestCase):
         self.assertEqual(counts["skills_with_unresolved_level_tokens"], 7)
         self.assertEqual(len(self.payload["heroes"]), 75)
         self.assertEqual(len(self.payload["skills"]), 1294)
+        costs = self.payload["skill_upgrade_costs"]
+        self.assertEqual([c["level"] for c in costs], list(range(1, 16)))
+        self.assertEqual(costs[5]["hero_pieces"], 1)
+        self.assertEqual(costs[5]["require_character_levels"], [25, 35, 45, 55])
+        self.assertEqual(sum(c["hero_pieces"] for c in costs if c["level"] >= 2), 23)
         self.assertNotIn("GARCIA", self.payload["heroes"])
         self.assertNotIn("GRANDIES2", self.payload["heroes"])
         hellgate = self.payload["heroes"]["HELLGATEHUNTER"]
@@ -122,6 +129,11 @@ class K84HeroDetailsWebTests(unittest.TestCase):
             "function k84ValueChipsHtml(detail, opts)",
             "function k84UnresolvedHtml(tokens, scope)",
             "function k84LevelByNumber(detail, level)",
+            "function k84SkillUpgradeCostMap()",
+            "function k84SkillPiecesAtLevel(level, costMap)",
+            "function k84SkillPiecesToMax(detail, costMap)",
+            "function k84SkillPiecesBreakdown(summary)",
+            "function k84HeroSkillPiecesSummary(stances)",
             "function k84LevelSliderHtml(detail, skillIndex)",
             "function updateK84Slider(input)",
             "function k84DefaultTab(heroDetail)",
@@ -159,7 +171,7 @@ class K84HeroDetailsWebTests(unittest.TestCase):
         self.assertNotIn("k84CompareBarHtml", self.js)
         self.assertIn('id="hero-compare-bar"', self.index)
         self.assertIn('data-act="hero-compare-toggle"', self.index)
-        self.assertIn("styles.css?v=27", self.index)
+        self.assertIn("styles.css?v=51", self.index)
         self.assertNotIn("styles.css?v=17", self.index)
         self.assertNotIn("styles.css?v=15", self.index)
         self.assertNotIn("styles.css?v=14", self.index)

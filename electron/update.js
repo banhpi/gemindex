@@ -9,6 +9,7 @@ const { pipeline } = require('stream/promises');
 const core = require('../static/js/update-core.js');
 
 const USER_AGENT = 'GEM-Index-Windows';
+const DEFAULT_DOWNLOAD_TIMEOUT_MS = 15 * 60 * 1000;
 
 async function checkForUpdates(options = {}) {
   const currentVersion = options.currentVersion || '0.0.0';
@@ -55,69 +56,95 @@ async function downloadUpdate(asset, options = {}) {
   const dest = path.join(destDir, fileName);
   const part = dest + '.part';
 
-  let response;
-  try {
-    response = await fetchImpl(asset.downloadUrl, {
-      method: 'GET',
-      redirect: 'follow',
-      headers: { 'User-Agent': USER_AGENT },
-    });
-  } catch (_error) {
-    throw new Error('Could not reach GitHub to download the update.');
-  }
-  if (!response.ok) {
-    throw new Error('Update download failed (HTTP ' + response.status + ').');
-  }
-  if (!response.body) {
-    throw new Error('Update download failed: GitHub returned an empty file.');
-  }
+  const timeoutMs = Number(options.timeoutMs) > 0
+    ? Number(options.timeoutMs)
+    : DEFAULT_DOWNLOAD_TIMEOUT_MS;
+  const controller = new AbortController();
+  let timedOut = false;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
 
-  const expectedSize = Number(asset.size) || 0;
-  const contentLength = Number(response.headers.get('content-length')) || 0;
-  if (expectedSize > 0 && contentLength > 0 && contentLength !== expectedSize) {
-    throw new Error('Update file size does not match the release asset.');
-  }
-  const expectedSha256 = normalizeSha256(asset.digest);
-  const hash = expectedSha256 ? crypto.createHash('sha256') : null;
-  const total = expectedSize || contentLength || 0;
-  let received = 0;
-  let lastReport = 0;
-  const counter = new Transform({
-    transform(chunk, _encoding, callback) {
-      received += chunk.length;
-      if (hash) hash.update(chunk);
-      const now = Date.now();
-      if (typeof options.onProgress === 'function' && (now - lastReport >= 250 || (total > 0 && received >= total))) {
-        lastReport = now;
-        options.onProgress({ received, total });
+  try {
+    let response;
+    try {
+      response = await fetchImpl(asset.downloadUrl, {
+        method: 'GET',
+        redirect: 'follow',
+        headers: { 'User-Agent': USER_AGENT },
+        signal: controller.signal,
+      });
+    } catch (error) {
+      if (timedOut || (error && error.name === 'AbortError')) {
+        throw new Error('Update download timed out. Check your internet connection.');
       }
-      callback(null, chunk);
-    },
-  });
+      throw new Error('Could not reach GitHub to download the update.');
+    }
+    if (!response.ok) {
+      throw new Error('Update download failed (HTTP ' + response.status + ').');
+    }
+    if (!response.body) {
+      throw new Error('Update download failed: GitHub returned an empty file.');
+    }
 
-  try {
-    await pipeline(Readable.fromWeb(response.body), counter, fs.createWriteStream(part));
-    if (expectedSize > 0 && received !== expectedSize) {
+    const expectedSize = Number(asset.size) || 0;
+    const contentLength = Number(response.headers.get('content-length')) || 0;
+    if (expectedSize > 0 && contentLength > 0 && contentLength !== expectedSize) {
       throw new Error('Update file size does not match the release asset.');
     }
-    if (contentLength > 0 && received !== contentLength) {
-      throw new Error('Update download was incomplete.');
-    }
-    if (hash) {
-      const actual = hash.digest('hex');
-      if (actual !== expectedSha256) {
-        throw new Error('Update file failed verification. Try again.');
+    const expectedSha256 = normalizeSha256(asset.digest);
+    const hash = expectedSha256 ? crypto.createHash('sha256') : null;
+    const total = expectedSize || contentLength || 0;
+    let received = 0;
+    let lastReport = 0;
+    const counter = new Transform({
+      transform(chunk, _encoding, callback) {
+        received += chunk.length;
+        if (hash) hash.update(chunk);
+        const now = Date.now();
+        if (typeof options.onProgress === 'function' && (now - lastReport >= 250 || (total > 0 && received >= total))) {
+          lastReport = now;
+          options.onProgress({ received, total });
+        }
+        callback(null, chunk);
+      },
+    });
+
+    try {
+      await pipeline(
+        Readable.fromWeb(response.body),
+        counter,
+        fs.createWriteStream(part),
+        { signal: controller.signal }
+      );
+      if (expectedSize > 0 && received !== expectedSize) {
+        throw new Error('Update file size does not match the release asset.');
       }
+      if (contentLength > 0 && received !== contentLength) {
+        throw new Error('Update download was incomplete.');
+      }
+      if (hash) {
+        const actual = hash.digest('hex');
+        if (actual !== expectedSha256) {
+          throw new Error('Update file failed verification. Try again.');
+        }
+      }
+      await fsp.rm(dest, { force: true });
+      await fsp.rename(part, dest);
+    } catch (error) {
+      try { await fsp.rm(part, { force: true }); } catch (_cleanupError) { /* ignore */ }
+      if (timedOut || (error && error.name === 'AbortError')) {
+        throw new Error('Update download timed out. Check your internet connection.');
+      }
+      const message = error && error.message ? error.message : 'unknown error';
+      if (/verification|size does not match|incomplete/i.test(message)) throw new Error(message);
+      throw new Error('Could not save the update file: ' + message);
     }
-    await fsp.rm(dest, { force: true });
-    await fsp.rename(part, dest);
-  } catch (error) {
-    try { await fsp.rm(part, { force: true }); } catch (_cleanupError) { /* ignore */ }
-    const message = error && error.message ? error.message : 'unknown error';
-    if (/verification|size does not match|incomplete/i.test(message)) throw new Error(message);
-    throw new Error('Could not save the update file: ' + message);
+    return { path: dest, fileName, size: received, total };
+  } finally {
+    clearTimeout(timer);
   }
-  return { path: dest, fileName, size: received, total };
 }
 
 module.exports = {

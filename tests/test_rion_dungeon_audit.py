@@ -175,6 +175,10 @@ class RionDungeonAuditDataTests(unittest.TestCase):
         self.assertIn(4070110703, app_monster["drops"], "legacy CSV still has the old row; UI overlay replaces it")
         self.assertTrue({4070110703}.isdisjoint(patched))
 
+    @unittest.skipUnless(
+        (ROOT / "data" / "probes" / "patchtable_full_keys.json").is_file(),
+        "needs local data/probes/patchtable_full_keys.json",
+    )
     def test_builder_drift_mode_uses_staged_drop_rows(self):
         # A future PatchTable can change the Rion cDropTable rows. The updater
         # step passes --allow-content-drift so the audit still builds from the
@@ -222,12 +226,13 @@ class RionDungeonAuditDataTests(unittest.TestCase):
         self.assertIn('native_rion_cDropTable', app_src)
         self.assertIn('NATIVE_EXTRA_MAPS', app_src)
         self.assertRegex(app_src, r'fetch\("/data/rion_dungeon_audit\.json"\)')
-        manifest_src = (ROOT / "updater" / "manifest.py").read_text(encoding="utf-8")
-        self.assertIn('id="rion_dungeon_audit"', manifest_src)
-        self.assertIn("--allow-content-drift", manifest_src)
-        self.assertIn("--roster-label", manifest_src)
-        diffs_src = (ROOT / "updater" / "diffs.py").read_text(encoding="utf-8")
-        self.assertIn('details["rion_dungeon_audit"]', diffs_src)
+        if (ROOT / "updater" / "manifest.py").is_file():
+            manifest_src = (ROOT / "updater" / "manifest.py").read_text(encoding="utf-8")
+            self.assertIn('id="rion_dungeon_audit"', manifest_src)
+            self.assertIn("--allow-content-drift", manifest_src)
+            self.assertIn("--roster-label", manifest_src)
+            diffs_src = (ROOT / "updater" / "diffs.py").read_text(encoding="utf-8")
+            self.assertIn('details["rion_dungeon_audit"]', diffs_src)
         package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
         self.assertIn("data/rion_dungeon_audit.json", package["build"]["files"])
         apk_src = (ROOT / "android" / "build_apk.py").read_text(encoding="utf-8")

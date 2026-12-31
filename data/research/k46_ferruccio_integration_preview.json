@@ -1,0 +1,177 @@
+{
+  "k46_task": "Ferruccio Junction Evidence Correction and Integration Preview",
+  "status": "complete",
+  "generated": "2026-12-20",
+  "mode": "READ-ONLY AUDIT + ISOLATED OUTPUT",
+  "canonical_modifications": false,
+
+  "map_canonical_entry": {
+    "source": "gem_entities.json maps section",
+    "map_name_en": "Ferruccio Junction",
+    "area_name_en": "Cite de Reboldoeux",
+    "world_key": "WORLD_REBOLDOEUXBATTLE4_01",
+    "spawn_list_table": "MonsterSpawnListTable_3",
+    "map_string_key": "MAP_NAME_4"
+  },
+
+  "zone_spawn_table_join": {
+    "zone": "MAP_ZONE_REBOLDOEUXBATTLE4_01",
+    "world_key": "WORLD_REBOLDOEUXBATTLE4_01",
+    "in_entities": true,
+    "spawn_table_assignments": [
+      {"table_ids": [4], "size": 126},
+      {"table_ids": [2020], "size": 114},
+      {"table_ids": [2021], "size": 114},
+      {"table_ids": [2022], "size": 114}
+    ],
+    "map_name_en": "Ferruccio Junction"
+  },
+
+  "spawn_records_patchtable_map_index_4": {
+    "source": "data/patchtable_records_full.json",
+    "total_records": 147,
+    "unique_monsters": 23,
+    "spawn_list_index_range": [1, 147],
+    "division_index_range": [1, 94],
+    "all_monster_ids": [10003, 10007, 10011, 10012, 10014, 10017, 10018, 10020, 10021, 10022, 10024, 10026, 10027, 10033, 10034, 10091, 10092, 10287, 10288, 10289, 210002, 210014, 220001]
+  },
+
+  "identifier_mismatch_analysis": {
+    "spawn_list_table_suffix_from_entities": 3,
+    "table_id_from_zone_spawn_table_join": 4,
+    "map_index_from_patchtable_records": 4,
+    "zone_graph_table_size_for_id_4": 126,
+    "actual_patchtable_records_for_map_index_4": 147,
+    "size_mismatch": "table_id 4 declares size 126; patchtable map_index 4 has 147 records",
+    "naming_systems_are_distinct": "Spawn_List_Table suffix '3' != zone graph table_id '4' != map_index '4'. These identifiers must not be assumed interchangeable."
+  },
+
+  "internal_vs_spawn_reconciliation": {
+    "internal_source": "data/monster_map_exact.json (ferruccio-junction-38-45 + ferruccio-junction-34-45)",
+    "internal_monster_count": 18,
+    "spawn_record_monster_count": 23,
+    "present_in_both": [10003, 10007, 10011, 10012, 10014, 10017, 10018, 10020, 10021, 10022, 10024, 10026, 10027, 10033, 10034, 10091, 10092],
+    "present_in_spawn_not_internal": [10287, 10288, 10289, 210002, 210014, 220001],
+    "present_in_internal_not_spawn": [250065, 250068, 250183],
+    "missing_from_internal_count": 6,
+    "missing_from_spawn_count": 3
+  },
+
+  "hill_giant_identity_preservation": {
+    "hill_giant_id_220001": {
+      "monster_id": 220001,
+      "name_en": "Hill Giant",
+      "level": 13,
+      "drop_group_id": 4343808,
+      "in_spawn_records": true,
+      "in_internal_data": false,
+      "csv_drops": 19,
+      "gem_loot_finder_drops": 18,
+      "identity": "Field boss Hill Giant LV 13 matching external wiki"
+    },
+    "hill_giant_id_250183": {
+      "monster_id": 250183,
+      "name_en": "Hill Giant",
+      "level": 10,
+      "drop_group_id": 4376576,
+      "in_spawn_records": false,
+      "in_internal_data": true,
+      "csv_drops": 0,
+      "gem_loot_finder_drops": 0,
+      "identity": "Variant Hill Giant LV 10 in internal data only, NOT in spawn table"
+    },
+    "preservation_rule": "IDs 220001 and 250183 are SEPARATE identities. Same name, different levels, different drop groups. Must not be merged by name."
+  },
+
+  "drop_relationship_classification": {
+    "classification_scheme": {
+      "CSV_RECORDED": "Drop relationship sourced from gem_loot_finder.json (CSV-derived from GEM_monster_drops.csv)",
+      "NATIVE_TABLE_VERIFIED": "Drop relationship verified against independent native table evidence (patchtable drop tables)",
+      "GAMEPLAY_OBSERVED": "Drop relationship observed in gameplay footage/screenshots",
+      "UNRESOLVED": "No drop data available from any source",
+      "CONFLICT": "Conflicting drop data between sources"
+    },
+    "source_correction": "gem_loot_finder.json is CSV-derived. K45 incorrectly classified these as NATIVE_TABLE_VERIFIED. All Ferruccio Junction drop relationships are reclassified as CSV_RECORDED.",
+    "native_table_evidence_available": false,
+    "native_table_evidence_source": "None found locally. patchtable_parsed.json contains game settings only, no drop tables. patchtable_records_full.json contains spawn records only, no loot data.",
+    "total_monsters": 23,
+    "classification_summary": {
+      "CSV_RECORDED": 23,
+      "NATIVE_TABLE_VERIFIED": 0,
+      "GAMEPLAY_OBSERVED": 0,
+      "UNRESOLVED": 0,
+      "CONFLICT": 0
+    },
+    "monster_classifications": {
+      "10003": {"name": "Tiger Hornet", "level": 10, "drop_group_id": 4235264, "classification": "CSV_RECORDED", "csv_drop_count": 37, "gem_loot_finder_drop_count": 31, "zero_loot": false, "note": "CSV has duplicate rows for same item; gem_loot_finder deduplicates"},
+      "10007": {"name": "Striped Sabre Boar", "level": 9, "drop_group_id": 4235264, "classification": "CSV_RECORDED", "csv_drop_count": 5, "gem_loot_finder_drop_count": 5, "zero_loot": false},
+      "10011": {"name": "Mandrelira", "level": 9, "drop_group_id": 4259840, "classification": "CSV_RECORDED", "csv_drop_count": 5, "gem_loot_finder_drop_count": 5, "zero_loot": false},
+      "10012": {"name": "Elite Mandrelira", "level": 10, "drop_group_id": 4259840, "classification": "CSV_RECORDED", "csv_drop_count": 7, "gem_loot_finder_drop_count": 7, "zero_loot": false},
+      "10014": {"name": "Elite Tiger Hornet", "level": 11, "drop_group_id": 4259840, "classification": "CSV_RECORDED", "csv_drop_count": 13, "gem_loot_finder_drop_count": 14, "zero_loot": false, "note": "CSV has duplicate rows; gem_loot_finder deduplicates"},
+      "10017": {"name": "Elite Grassland Crocodile", "level": 10, "drop_group_id": 4259840, "classification": "CSV_RECORDED", "csv_drop_count": 4, "gem_loot_finder_drop_count": 4, "zero_loot": false},
+      "10018": {"name": "Leaping Croc", "level": 9, "drop_group_id": 4259840, "classification": "CSV_RECORDED", "csv_drop_count": 0, "gem_loot_finder_drop_count": 0, "zero_loot": true},
+      "10020": {"name": "Elite Striped Sabre Boar", "level": 10, "drop_group_id": 4259840, "classification": "CSV_RECORDED", "csv_drop_count": 0, "gem_loot_finder_drop_count": 0, "zero_loot": true},
+      "10021": {"name": "Striped Sabre Boar Leader", "level": 9, "drop_group_id": 4259840, "classification": "CSV_RECORDED", "csv_drop_count": 5, "gem_loot_finder_drop_count": 5, "zero_loot": false},
+      "10022": {"name": "Scythe Dragonfly", "level": 7, "drop_group_id": 4259840, "classification": "CSV_RECORDED", "csv_drop_count": 0, "gem_loot_finder_drop_count": 0, "zero_loot": true},
+      "10024": {"name": "Green Dragonfly", "level": 8, "drop_group_id": 4259840, "classification": "CSV_RECORDED", "csv_drop_count": 0, "gem_loot_finder_drop_count": 0, "zero_loot": true},
+      "10026": {"name": "Gray Fur Wolf", "level": 8, "drop_group_id": 4259840, "classification": "CSV_RECORDED", "csv_drop_count": 0, "gem_loot_finder_drop_count": 0, "zero_loot": true},
+      "10027": {"name": "Elite Gray Fur Wolf", "level": 9, "drop_group_id": 4259840, "classification": "CSV_RECORDED", "csv_drop_count": 4, "gem_loot_finder_drop_count": 4, "zero_loot": false},
+      "10033": {"name": "Republican", "level": 9, "drop_group_id": 4259840, "classification": "CSV_RECORDED", "csv_drop_count": 117, "gem_loot_finder_drop_count": 33, "zero_loot": false, "note": "CSV has many duplicate monster-piece rows at 0.5548%; gem_loot_finder deduplicates to unique items"},
+      "10034": {"name": "Dynamiter", "level": 8, "drop_group_id": 4259840, "classification": "CSV_RECORDED", "csv_drop_count": 29, "gem_loot_finder_drop_count": 37, "zero_loot": false, "note": "CSV has duplicate rows for same item; gem_loot_finder deduplicates"},
+      "10091": {"name": "Grassland Crocodile", "level": 7, "drop_group_id": 4259840, "classification": "CSV_RECORDED", "csv_drop_count": 0, "gem_loot_finder_drop_count": 0, "zero_loot": true},
+      "10092": {"name": "Wild Boar", "level": 7, "drop_group_id": 4259840, "classification": "CSV_RECORDED", "csv_drop_count": 0, "gem_loot_finder_drop_count": 0, "zero_loot": true},
+      "10287": {"name": "Cockatrice", "level": 7, "drop_group_id": 4235264, "classification": "CSV_RECORDED", "csv_drop_count": 0, "gem_loot_finder_drop_count": 0, "zero_loot": true},
+      "10288": {"name": "Hornet", "level": 9, "drop_group_id": 4235264, "classification": "CSV_RECORDED", "csv_drop_count": 0, "gem_loot_finder_drop_count": 0, "zero_loot": true},
+      "10289": {"name": "Zebra Eater", "level": 9, "drop_group_id": 4259840, "classification": "CSV_RECORDED", "csv_drop_count": 103, "gem_loot_finder_drop_count": 27, "zero_loot": false, "note": "CSV has many duplicate monster-piece rows at 0.5548%; gem_loot_finder deduplicates to unique items"},
+      "210002": {"name": "Ferocious Honey Spider", "level": 7, "drop_group_id": 4259840, "classification": "CSV_RECORDED", "csv_drop_count": 0, "gem_loot_finder_drop_count": 0, "zero_loot": true},
+      "210014": {"name": "Anger Wolf", "level": 13, "drop_group_id": 4259840, "classification": "CSV_RECORDED", "csv_drop_count": 0, "gem_loot_finder_drop_count": 0, "zero_loot": true},
+      "220001": {"name": "Hill Giant", "level": 13, "drop_group_id": 4343808, "classification": "CSV_RECORDED", "csv_drop_count": 19, "gem_loot_finder_drop_count": 18, "zero_loot": false, "note": "CSV has duplicate 4070710034 Dynamiter row; gem_loot_finder deduplicates"}
+    }
+  },
+
+  "candidate_corrections": {
+    "correction_1_drop_classification": {
+      "description": "Reclassify all 23 Ferruccio Junction drop relationships from NATIVE_TABLE_VERIFIED (K45 error) to CSV_RECORDED",
+      "affected_monsters": [10003, 10007, 10011, 10012, 10014, 10017, 10018, 10020, 10021, 10022, 10024, 10026, 10027, 10033, 10034, 10091, 10092, 10287, 10288, 10289, 210002, 210014, 220001],
+      "reason": "gem_loot_finder.json is CSV-derived from GEM_monster_drops.csv. No independent native table evidence exists locally for drop relationships.",
+      "canonical_modification": false
+    },
+    "correction_2_hill_giant_preservation": {
+      "description": "Preserve Hill Giant IDs 220001 and 250183 as separate identities",
+      "details": {
+        "220001": "LV 13, DG 4343808, in spawn records, CSV_RECORDED drops",
+        "250183": "LV 10, DG 4376576, NOT in spawn records, internal data only"
+      },
+      "reason": "Same name, different levels, different drop groups. Name-based merging is prohibited.",
+      "canonical_modification": false
+    },
+    "correction_3_spawn_table_naming": {
+      "description": "Document spawn table naming mismatch without declaring one correct",
+      "details": {
+        "entities_spawn_list_table": "MonsterSpawnListTable_3",
+        "zone_graph_table_id": 4,
+        "patchtable_map_index": 4,
+        "zone_graph_size_for_table_4": 126,
+        "actual_records": 147
+      },
+      "reason": "Three distinct identifier systems. No evidence to declare any one as authoritative.",
+      "canonical_modification": false
+    },
+    "correction_4_internal_data_gaps": {
+      "description": "Document 6 monsters missing from internal map coverage and 3 internal variants missing from spawn table",
+      "missing_from_internal": [10287, 10288, 10289, 210002, 210014, 220001],
+      "missing_from_spawn": [250065, 250068, 250183],
+      "reason": "Internal monster_map_exact.json uses variant IDs (250xxx) that are not in the spawn table. Spawn table uses base IDs (100xxx) not in internal data.",
+      "canonical_modification": false
+    }
+  },
+
+  "source_provenance": {
+    "patchtable_records_full": "Original 1,875 spawn records extracted from PatchTable_latest.bin",
+    "gem_loot_finder": "CSV-derived drop relationships from GEM_monster_drops(Monster drops).csv",
+    "gem_entities": "Canonical game entity data with Monster_ID, Level, Drop_Group_ID",
+    "monster_map_exact": "In-game Monster Collection screenshots (schema v1)",
+    "zone_spawn_table_join": "MAP_ZONE to table_id assignments from PatchTable_latest.bin",
+    "csv_primary": "GEM_monster_drops(Monster drops).csv is the authoritative drop source per source_priority"
+  }
+}

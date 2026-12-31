@@ -4,7 +4,7 @@
 The 44 pet rows in PatchTable cPetResourceTable point at UI_ICON_* asset keys.
 The catalog maps these to SPR_Icon_PET_* sprite names. All 44 sprites live in
 the ATLAS_Icon_Pet SpriteAtlas bundle (124x124 each). This script crops each
-sprite into static/images/pets/<pet_index>.png.
+sprite into static/images/pets/<pet_index>.webp.
 
 Usage:
     python tools/extract_pet_icons.py
@@ -88,7 +88,7 @@ def load_pet_atlas(bundle: Path):
     raise ValueError("ATLAS_Icon_Pet sprite atlas not found in bundle")
 
 
-def crop_to_png(page: Image.Image, rect, out_path: Path) -> tuple[int, int]:
+def crop_to_webp(page: Image.Image, rect, out_path: Path) -> tuple[int, int]:
     x = float(rect.x)
     y = float(rect.y)
     w = float(rect.width)
@@ -101,7 +101,7 @@ def crop_to_png(page: Image.Image, rect, out_path: Path) -> tuple[int, int]:
         raise ValueError(f"invalid sprite rectangle {rect} for page {page.size}")
     icon = page.crop((left, top, right, bottom)).convert("RGBA")
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    icon.save(out_path, "PNG")
+    icon.save(out_path, "WEBP", quality=85, method=4, alpha_quality=100)
     return icon.size
 
 
@@ -126,7 +126,7 @@ def main(argv: list[str] | None = None) -> int:
     written = skipped = 0
     missing: list[dict] = []
     for pet_index, icon_key, image_key in resources:
-        out_path = args.out / f"{pet_index}.png"
+        out_path = args.out / f"{pet_index}.webp"
         if out_path.exists() and not args.force:
             skipped += 1
             continue
@@ -139,7 +139,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             if page_id not in pages:
                 pages[page_id] = render.texture.read().image.convert("RGBA")
-            crop_to_png(pages[page_id], render.textureRect, out_path)
+            crop_to_webp(pages[page_id], render.textureRect, out_path)
             written += 1
         except Exception as exc:
             missing.append({"pet_index": pet_index, "icon_key": icon_key, "error": str(exc)})

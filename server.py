@@ -13,6 +13,7 @@
 # ============================================================================
 import io
 import json
+import mimetypes
 import os
 import re
 import tempfile
@@ -27,6 +28,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 ROOT = Path(__file__).resolve().parent
 # The build script (build_loot_finder_data.py) writes the dataset to
@@ -38,7 +40,18 @@ if not DATA_FILE.exists() and (ROOT / "gem_loot_finder.json").exists():
 EXACT_MONSTER_MAPS_FILE = ROOT / "data" / "monster_map_exact.json"
 MONSTER_MAP_COMPLETE_FILE = ROOT / "data" / "monster_map_complete.json"
 STATIC_DIR = ROOT / "static"
-STATE_FILE = ROOT / "user_state.json"
+# Windows registries often miss WebP; serve K91 costume images with the right MIME type.
+mimetypes.add_type("image/webp", ".webp")
+def resolve_state_file(root: Optional[Path] = None, env: Optional[dict] = None) -> Path:
+    """Return the user state path, honoring the desktop app's env override."""
+    environ = os.environ if env is None else env
+    override = str(environ.get("GEM_INDEX_STATE_FILE") or "").strip()
+    if override:
+        return Path(override).expanduser()
+    return (root or ROOT) / "user_state.json"
+
+
+STATE_FILE = resolve_state_file()
 
 
 _STATE_LOCK = threading.Lock()
@@ -49,8 +62,14 @@ MAX_SET_ITEMS = 1000
 MAX_OWNED = 10000
 MAX_COLLECTION_OWNED = 12000
 MAX_COLLECTION_BOOKMARKS = 2000
+MAX_COLLECTION_HERO_GROW = 500
+MAX_COLLECTION_HERO_GROW_VALUE = 99999
 COLLECTION_OWNED_RE = re.compile(r"^(?:h:\d+:\d+|i:\d+:\d+|p:\d+|m:\d+:\d+:\d+)$")
 COLLECTION_BOOKMARK_RE = re.compile(r"^(?:hero-group:\d+|item-group:\d+|pet:\d+|monster-group:\d+|monster:\d+:\d+)$")
+# Group key: connect_index:grow_type (old combined total).
+# Hero key: h:hero_index:grow_type (per-hero Level, Skill level, Costumes).
+COLLECTION_HERO_GROW_RE = re.compile(r"^((?:\d+)|(?:h:\d+)):([012]):(\d+)$")
+COLLECTION_HERO_GROW_KEY_RE = re.compile(r"^(?:\d+|h:\d+):[012]$")
 
 
 def _now_ms() -> int:
@@ -86,7 +105,10 @@ def _backup_corrupt_file(path: Path) -> Path | None:
 
 
 def _default_state() -> dict:
-    return {"sets": [], "owned": [], "collection_owned": [], "collection_bookmarks": []}
+    return {
+        "sets": [], "owned": [], "collection_owned": [],
+        "collection_bookmarks": [], "collection_hero_grow": [],
+    }
 
 
 def _collection_key_list(value, pattern, label: str, limit: int) -> list:
@@ -103,6 +125,26 @@ def _collection_key_list(value, pattern, label: str, limit: int) -> list:
         if key not in keys:
             keys.append(key)
     return keys
+
+
+def _hero_grow_list(value) -> list[str]:
+    entries = _collection_key_list(
+        value, COLLECTION_HERO_GROW_RE, "collection_hero_grow", MAX_COLLECTION_HERO_GROW
+    )
+    out: list[str] = []
+    seen: set[str] = set()
+    for entry in entries:
+        match = COLLECTION_HERO_GROW_RE.fullmatch(entry)
+        grow_value = int(match.group(3))
+        if grow_value > MAX_COLLECTION_HERO_GROW_VALUE:
+            raise ValueError("user_state.json collection_hero_grow has a value that is too large")
+        key = f"{match.group(1)}:{match.group(2)}"
+        if key in seen:
+            raise ValueError("user_state.json collection_hero_grow has duplicate group and type keys")
+        seen.add(key)
+        if grow_value > 0:
+            out.append(f"{key}:{grow_value}")
+    return out
 
 
 def load_state() -> dict:
@@ -128,6 +170,7 @@ def load_state() -> dict:
             data["collection_bookmarks"] = _collection_key_list(
                 data.get("collection_bookmarks", []), COLLECTION_BOOKMARK_RE, "collection_bookmarks", MAX_COLLECTION_BOOKMARKS
             )
+            data["collection_hero_grow"] = _hero_grow_list(data.get("collection_hero_grow", []))
         except ValueError as exc:
             raise ValueError(str(exc)) from exc
         return data
@@ -184,6 +227,11 @@ class SetModel(BaseModel):
 class CollectionToggleModel(BaseModel):
     list: str
     key: str
+
+
+class CollectionHeroGrowModel(BaseModel):
+    key: str
+    value: int
 
 
 def _set_id(s: dict) -> str:
@@ -295,6 +343,24 @@ def get_k78_heroes():
             "data/research/k78_hero_pipeline/build_k78_hero_web.py",
         )
     return FileResponse(K78_HERO_WEB_FILE, media_type="application/json")
+
+
+# K78 global character EXP table: compact projection of cCharacterExpTable rows
+# for the hero EXP calculator. The full raw table stays in outputs/k78_progression.json.
+K78_EXP_TABLE_WEB_FILE = (
+    ROOT / "data" / "research" / "k78_hero_pipeline" / "web" / "k78_exp_table_web.json"
+)
+
+
+@app.get("/data/k78_exp_table.json")
+def get_k78_exp_table():
+    if not K78_EXP_TABLE_WEB_FILE.exists():
+        raise HTTPException(
+            404,
+            "k78_exp_table_web.json not found - run "
+            "data/research/k78_hero_pipeline/build_k78_exp_table_web.py",
+        )
+    return FileResponse(K78_EXP_TABLE_WEB_FILE, media_type="application/json")
 
 
 # K79 crafting web export: recipes, materials, outcomes and item names decoded
@@ -471,6 +537,42 @@ def get_k89_crafted_items():
     return FileResponse(K89_CRAFTED_ITEMS_WEB_FILE, media_type="application/json")
 
 
+# K90 status-effect, Family Attribute trait and damage-type reference.
+K90_REFERENCE_WEB_FILE = (
+    ROOT / "data" / "research" / "k90_status_reference_pipeline" / "web" / "k90_reference_web.json"
+)
+
+
+@app.get("/data/k90_reference.json")
+def get_k90_reference():
+    if not K90_REFERENCE_WEB_FILE.exists():
+        raise HTTPException(
+            404,
+            "k90_reference_web.json not found - run "
+            "data/research/k90_status_reference_pipeline/build_k90_reference.py "
+            "and build_k90_web.py",
+        )
+    return FileResponse(K90_REFERENCE_WEB_FILE, media_type="application/json")
+
+
+# K91 hero costumes: clothing outfits, local images and costume-ticket costs.
+K91_HERO_COSTUMES_WEB_FILE = (
+    ROOT / "data" / "research" / "k91_hero_costumes_pipeline" / "web" / "k91_hero_costumes_web.json"
+)
+
+
+@app.get("/data/k91_hero_costumes.json")
+def get_k91_hero_costumes():
+    if not K91_HERO_COSTUMES_WEB_FILE.exists():
+        raise HTTPException(
+            404,
+            "k91_hero_costumes_web.json not found - run "
+            "data/research/k91_hero_costumes_pipeline/build_k91_hero_costumes.py "
+            "and build_k91_web.py",
+        )
+    return FileResponse(K91_HERO_COSTUMES_WEB_FILE, media_type="application/json")
+
+
 COLLECTION_DATA_FILE = ROOT / "data" / "collection_data.json"
 
 
@@ -609,6 +711,41 @@ def toggle_collection(payload: CollectionToggleModel):
             if len(values) >= limit:
                 raise HTTPException(400, f"{label} can hold at most {limit} entries")
             state[field] = values + [key]
+        save_state(state)
+        return state
+
+
+@app.post("/api/state/collection/hero-grow")
+def set_collection_hero_grow(payload: CollectionHeroGrowModel):
+    key = (payload.key or "").strip()
+    if not key or len(key) > 80 or not COLLECTION_HERO_GROW_KEY_RE.fullmatch(key):
+        raise HTTPException(400, "Invalid hero growth key")
+    if payload.value < 0 or payload.value > MAX_COLLECTION_HERO_GROW_VALUE:
+        raise HTTPException(
+            400, f"Hero growth total must be from 0 to {MAX_COLLECTION_HERO_GROW_VALUE}"
+        )
+    with _STATE_LOCK:
+        state = load_state()
+        values = state.get("collection_hero_grow", [])
+        prefix = key + ":"
+        next_values = [x for x in values if not x.startswith(prefix)]
+        if payload.value > 0:
+            if len(next_values) >= MAX_COLLECTION_HERO_GROW:
+                raise HTTPException(
+                    400, f"Hero growth totals can hold at most {MAX_COLLECTION_HERO_GROW} entries"
+                )
+            next_values.append(f"{key}:{payload.value}")
+        state["collection_hero_grow"] = next_values
+        save_state(state)
+        return state
+
+
+@app.post("/api/state/collection/reset")
+def reset_collection_progress():
+    with _STATE_LOCK:
+        state = load_state()
+        state["collection_owned"] = []
+        state["collection_hero_grow"] = []
         save_state(state)
         return state
 
@@ -793,11 +930,13 @@ def _normalize_import_state(found: dict) -> dict:
     collection_bookmarks = _collection_key_list(
         found.get("collection_bookmarks", []), COLLECTION_BOOKMARK_RE, "collection_bookmarks", MAX_COLLECTION_BOOKMARKS
     )
+    collection_hero_grow = _hero_grow_list(found.get("collection_hero_grow", []))
     return {
         "sets": sets,
         "owned": owned,
         "collection_owned": collection_owned,
         "collection_bookmarks": collection_bookmarks,
+        "collection_hero_grow": collection_hero_grow,
     }
 
 
@@ -879,6 +1018,7 @@ async def import_pack(file: UploadFile = File(...)):
         "owned": len(normalized["owned"]),
         "collection_owned": len(normalized["collection_owned"]),
         "collection_bookmarks": len(normalized["collection_bookmarks"]),
+        "collection_hero_grow": len(normalized["collection_hero_grow"]),
         "verified_spawn_snapshot": spawn_snapshot_result,
     }
 
@@ -886,9 +1026,64 @@ async def import_pack(file: UploadFile = File(...)):
 # ---------------------------------------------------------------------------
 # Static assets (mounted last so the dynamic routes above win)
 # ---------------------------------------------------------------------------
+def _load_image_aliases() -> dict[str, str]:
+    """Load the packaged duplicate-image alias map when present."""
+    path = ROOT / "image_aliases.json"
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    return {
+        key: value
+        for key, value in data.items()
+        if isinstance(key, str) and isinstance(value, str)
+    }
+
+
+IMAGE_ALIASES = _load_image_aliases()
+
+
+class _ImageStaticFiles(StaticFiles):
+    """Serve WebP for legacy .png URLs and resolve packaged duplicate-image aliases."""
+
+    def __init__(self, *args, mount_prefix: str = "", **kwargs):
+        super().__init__(*args, **kwargs)
+        self._mount_prefix = mount_prefix
+
+    async def get_response(self, path: str, scope):
+        try:
+            return await super().get_response(path, scope)
+        except StarletteHTTPException as exc:
+            if exc.status_code != 404:
+                raise
+            lookup_path = path
+            if path.lower().endswith(".png"):
+                alt = path[:-4] + ".webp"
+                try:
+                    return await super().get_response(alt, scope)
+                except StarletteHTTPException as inner:
+                    if inner.status_code != 404:
+                        raise
+                lookup_path = alt
+            pointer = f"{self._mount_prefix}/{lookup_path}" if self._mount_prefix else lookup_path
+            canonical = IMAGE_ALIASES.get(pointer)
+            prefix = f"{self._mount_prefix}/" if self._mount_prefix else ""
+            if canonical and canonical.startswith(prefix):
+                try:
+                    return await super().get_response(canonical[len(prefix):], scope)
+                except StarletteHTTPException as inner:
+                    if inner.status_code != 404:
+                        raise
+            raise exc
+
+
 for sub in ("boss_icons", "loot_icons"):
     d = ROOT / sub
     if d.exists():
-        app.mount(f"/{sub}", StaticFiles(directory=d), name=sub)
+        app.mount(f"/{sub}", _ImageStaticFiles(directory=d, mount_prefix=sub), name=sub)
 if STATIC_DIR.exists():
-    app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+    app.mount("/static", _ImageStaticFiles(directory=STATIC_DIR, mount_prefix="static"), name="static")

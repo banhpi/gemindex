@@ -3,7 +3,7 @@
   "source": {
     "file": "PatchTable_latest.bin",
     "sha256": "d37ebf8a3c9af1bc25e901eea70602a86b3f521faea891382b236ebed37a3959",
-    "source_output_sha256": "7e1e31611bafdb2106cd2da5d3c550a0cc8a252bd952b39041453edfc43a081b"
+    "source_output_sha256": "07e43bb55b6b048654510787fcd21a0d10523a6ace6dcdfbf955e1a9af461d4b"
   },
   "labels": {
     "set_title": "Set information",
@@ -246,6 +246,15 @@
       "5": 1,
       "8": 7
     },
+    "set_rarity_histogram": {
+      "Elder": 1,
+      "Epic": 9,
+      "Legendary": 1,
+      "Magic": 3,
+      "Mythic": 3,
+      "Normal": 1,
+      "Rare": 10
+    },
     "set_effect_rows": 98,
     "active_set_effect_rows": 59,
     "unattached_set_effect_ids": 16,
@@ -295,6 +304,8 @@
       "label_basis": "Light Sword",
       "label_coverage": 1,
       "official_name": null,
+      "rarity": "Mythic",
+      "grade_value": 6,
       "piece_count": 1,
       "equip_row_count": 1,
       "bonus_keys": [
@@ -522,6 +533,8 @@
             4010160006
           ],
           "category": "Weapon",
+          "rarity": "Mythic",
+          "grade_value": 6,
           "row_count": 1
         }
       ]
@@ -533,6 +546,8 @@
       "label_basis": "Mass-produced",
       "label_coverage": 4,
       "official_name": null,
+      "rarity": "Normal",
+      "grade_value": 1,
       "piece_count": 4,
       "equip_row_count": 8,
       "bonus_keys": [
@@ -588,6 +603,8 @@
             4010215012
           ],
           "category": "Armor",
+          "rarity": "Normal",
+          "grade_value": 1,
           "row_count": 2
         },
         {
@@ -599,6 +616,8 @@
             4010315012
           ],
           "category": "Belt",
+          "rarity": "Normal",
+          "grade_value": 1,
           "row_count": 2
         },
         {
@@ -610,6 +629,8 @@
             4010415012
           ],
           "category": "Glove",
+          "rarity": "Normal",
+          "grade_value": 1,
           "row_count": 2
         },
         {
@@ -621,6 +642,8 @@
             4010515012
           ],
           "category": "Shoes",
+          "rarity": "Normal",
+          "grade_value": 1,
           "row_count": 2
         }
       ]
@@ -632,6 +655,8 @@
       "label_basis": "Consolidar",
       "label_coverage": 2,
       "official_name": null,
+      "rarity": "Magic",
+      "grade_value": 2,
       "piece_count": 2,
       "equip_row_count": 4,
       "bonus_keys": [
@@ -668,6 +693,8 @@
             4010225006
           ],
           "category": "Armor",
+          "rarity": "Magic",
+          "grade_value": 2,
           "row_count": 2
         },
         {
@@ -679,6 +706,8 @@
             4010425006
           ],
           "category": "Glove",
+          "rarity": "Magic",
+          "grade_value": 2,
           "row_count": 2
         }
       ]
@@ -690,6 +719,8 @@
       "label_basis": "Magician",
       "label_coverage": 2,
       "official_name": null,
+      "rarity": "Magic",
+      "grade_value": 2,
       "piece_count": 2,
       "equip_row_count": 4,
       "bonus_keys": [
@@ -726,6 +757,8 @@
             4010425010
           ],
           "category": "Glove",
+          "rarity": "Magic",
+          "grade_value": 2,
           "row_count": 2
         },
         {
@@ -737,6 +770,8 @@
             4010525009
           ],
           "category": "Shoes",
+          "rarity": "Magic",
+          "grade_value": 2,
           "row_count": 2
         }
       ]
@@ -748,6 +783,8 @@
       "label_basis": "Wallon",
       "label_coverage": 3,
       "official_name": null,
+      "rarity": "Magic",
+      "grade_value": 2,
       "piece_count": 5,
       "equip_row_count": 10,
       "bonus_keys": [
@@ -803,6 +840,8 @@
             4010125011
           ],
           "category": "Weapon",
+          "rarity": "Magic",
+          "grade_value": 2,
           "row_count": 2
         },
         {
@@ -814,6 +853,8 @@
             4010225012
           ],
           "category": "Armor",
+          "rarity": "Magic",
+          "grade_value": 2,
           "row_count": 2
         },
         {
@@ -825,6 +866,8 @@
             4010625011
           ],
           "category": "Earring",
+          "rarity": "Magic",
+          "grade_value": 2,
           "row_count": 2
         },
         {
@@ -836,6 +879,8 @@
             4010725011
           ],
           "category": "Necklace",
+          "rarity": "Magic",
+          "grade_value": 2,
           "row_count": 2
         },
         {
@@ -847,6 +892,8 @@
             4010825011
           ],
           "category": "Ring",
+          "rarity": "Magic",
+          "grade_value": 2,
           "row_count": 2
         }
       ]
@@ -858,6 +905,8 @@
       "label_basis": "Clarcana",
       "label_coverage": 4,
       "official_name": null,
+      "rarity": "Rare",
+      "grade_value": 3,
       "piece_count": 4,
       "equip_row_count": 8,
       "bonus_keys": [
@@ -913,6 +962,8 @@
             4010235006
           ],
           "category": "Armor",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         },
         {
@@ -924,6 +975,8 @@
             4010335006
           ],
           "category": "Belt",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         },
         {
@@ -935,6 +988,8 @@
             4010435006
           ],
           "category": "Glove",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         },
         {
@@ -946,6 +1001,8 @@
             4010535006
           ],
           "category": "Shoes",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         }
       ]
@@ -957,6 +1014,8 @@
       "label_basis": "Evil",
       "label_coverage": 3,
       "official_name": null,
+      "rarity": "Rare",
+      "grade_value": 3,
       "piece_count": 3,
       "equip_row_count": 6,
       "bonus_keys": [
@@ -993,6 +1052,8 @@
             4010435009
           ],
           "category": "Glove",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         },
         {
@@ -1004,6 +1065,8 @@
             4010535009
           ],
           "category": "Shoes",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         },
         {
@@ -1015,6 +1078,8 @@
             4010635008
           ],
           "category": "Earring",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         }
       ]
@@ -1026,6 +1091,8 @@
       "label_basis": "Amoladera",
       "label_coverage": 3,
       "official_name": null,
+      "rarity": "Rare",
+      "grade_value": 3,
       "piece_count": 3,
       "equip_row_count": 6,
       "bonus_keys": [
@@ -1062,6 +1129,8 @@
             4010235013
           ],
           "category": "Armor",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         },
         {
@@ -1073,6 +1142,8 @@
             4010335013
           ],
           "category": "Belt",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         },
         {
@@ -1084,6 +1155,8 @@
             4010735012
           ],
           "category": "Necklace",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         }
       ]
@@ -1095,6 +1168,8 @@
       "label_basis": "Gracie",
       "label_coverage": 3,
       "official_name": null,
+      "rarity": "Rare",
+      "grade_value": 3,
       "piece_count": 4,
       "equip_row_count": 8,
       "bonus_keys": [
@@ -1150,6 +1225,8 @@
             4010235016
           ],
           "category": "Armor",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         },
         {
@@ -1161,6 +1238,8 @@
             4010335015
           ],
           "category": "Belt",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         },
         {
@@ -1172,6 +1251,8 @@
             4010435016
           ],
           "category": "Glove",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         },
         {
@@ -1183,6 +1264,8 @@
             4010535016
           ],
           "category": "Shoes",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         }
       ]
@@ -1194,6 +1277,8 @@
       "label_basis": "Ancient Ruler",
       "label_coverage": 3,
       "official_name": null,
+      "rarity": "Rare",
+      "grade_value": 3,
       "piece_count": 3,
       "equip_row_count": 6,
       "bonus_keys": [
@@ -1230,6 +1315,8 @@
             4010235017
           ],
           "category": "Armor",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         },
         {
@@ -1241,6 +1328,8 @@
             4010435017
           ],
           "category": "Glove",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         },
         {
@@ -1252,6 +1341,8 @@
             4010635014
           ],
           "category": "Earring",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         }
       ]
@@ -1263,6 +1354,8 @@
       "label_basis": "Amplified Contract",
       "label_coverage": 3,
       "official_name": null,
+      "rarity": "Rare",
+      "grade_value": 3,
       "piece_count": 3,
       "equip_row_count": 6,
       "bonus_keys": [
@@ -1299,6 +1392,8 @@
             4010335017
           ],
           "category": "Belt",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         },
         {
@@ -1310,6 +1405,8 @@
             4010535017
           ],
           "category": "Shoes",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         },
         {
@@ -1321,6 +1418,8 @@
             4010735015
           ],
           "category": "Necklace",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         }
       ]
@@ -1332,6 +1431,8 @@
       "label_basis": "Bahamar",
       "label_coverage": 3,
       "official_name": null,
+      "rarity": "Rare",
+      "grade_value": 3,
       "piece_count": 3,
       "equip_row_count": 6,
       "bonus_keys": [
@@ -1368,6 +1469,8 @@
             4010435018
           ],
           "category": "Glove",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         },
         {
@@ -1379,6 +1482,8 @@
             4010535018
           ],
           "category": "Shoes",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         },
         {
@@ -1390,6 +1495,8 @@
             4010835014
           ],
           "category": "Ring",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         }
       ]
@@ -1401,6 +1508,8 @@
       "label_basis": "Basket Hilt",
       "label_coverage": 2,
       "official_name": null,
+      "rarity": "Rare",
+      "grade_value": 3,
       "piece_count": 3,
       "equip_row_count": 6,
       "bonus_keys": [
@@ -1437,6 +1546,8 @@
             4010135013
           ],
           "category": "Weapon",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         },
         {
@@ -1448,6 +1559,8 @@
             4010235018
           ],
           "category": "Armor",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         },
         {
@@ -1459,6 +1572,8 @@
             4010335018
           ],
           "category": "Belt",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         }
       ]
@@ -1470,6 +1585,8 @@
       "label_basis": "Observer",
       "label_coverage": 3,
       "official_name": null,
+      "rarity": "Rare",
+      "grade_value": 3,
       "piece_count": 3,
       "equip_row_count": 6,
       "bonus_keys": [
@@ -1506,6 +1623,8 @@
             4010635016
           ],
           "category": "Earring",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         },
         {
@@ -1517,6 +1636,8 @@
             4010735016
           ],
           "category": "Necklace",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         },
         {
@@ -1528,6 +1649,8 @@
             4010835015
           ],
           "category": "Ring",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         }
       ]
@@ -1539,6 +1662,8 @@
       "label_basis": "Prophet's Bracelet",
       "label_coverage": 1,
       "official_name": null,
+      "rarity": "Rare",
+      "grade_value": 3,
       "piece_count": 1,
       "equip_row_count": 2,
       "bonus_keys": [
@@ -1577,6 +1702,8 @@
             4010135015
           ],
           "category": "Weapon",
+          "rarity": "Rare",
+          "grade_value": 3,
           "row_count": 2
         }
       ]
@@ -1588,6 +1715,8 @@
       "label_basis": "Blue Serpent",
       "label_coverage": 2,
       "official_name": null,
+      "rarity": "Epic",
+      "grade_value": 4,
       "piece_count": 2,
       "equip_row_count": 4,
       "bonus_keys": [
@@ -1624,6 +1753,8 @@
             4010445008
           ],
           "category": "Glove",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -1635,6 +1766,8 @@
             4010745008
           ],
           "category": "Necklace",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         }
       ]
@@ -1646,6 +1779,8 @@
       "label_basis": "Ignis Chaos",
       "label_coverage": 3,
       "official_name": null,
+      "rarity": "Epic",
+      "grade_value": 4,
       "piece_count": 3,
       "equip_row_count": 6,
       "bonus_keys": [
@@ -1682,6 +1817,8 @@
             4010445009
           ],
           "category": "Glove",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -1693,6 +1830,8 @@
             4010545009
           ],
           "category": "Shoes",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -1704,6 +1843,8 @@
             4010645008
           ],
           "category": "Earring",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         }
       ]
@@ -1715,6 +1856,8 @@
       "label_basis": "Bellatoris",
       "label_coverage": 2,
       "official_name": null,
+      "rarity": "Epic",
+      "grade_value": 4,
       "piece_count": 3,
       "equip_row_count": 6,
       "bonus_keys": [
@@ -1751,6 +1894,8 @@
             4010345009
           ],
           "category": "Belt",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -1762,6 +1907,8 @@
             4010745009
           ],
           "category": "Necklace",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -1773,6 +1920,8 @@
             4010845009
           ],
           "category": "Ring",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         }
       ]
@@ -1784,6 +1933,8 @@
       "label_basis": "Archbishop",
       "label_coverage": 8,
       "official_name": null,
+      "rarity": "Epic",
+      "grade_value": 4,
       "piece_count": 8,
       "equip_row_count": 16,
       "bonus_keys": [
@@ -1858,6 +2009,8 @@
             4010175001
           ],
           "category": "Weapon",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -1869,6 +2022,8 @@
             4010275001
           ],
           "category": "Armor",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -1880,6 +2035,8 @@
             4010375001
           ],
           "category": "Belt",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -1891,6 +2048,8 @@
             4010475001
           ],
           "category": "Glove",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -1902,6 +2061,8 @@
             4010575001
           ],
           "category": "Shoes",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -1913,6 +2074,8 @@
             4010675001
           ],
           "category": "Earring",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -1924,6 +2087,8 @@
             4010775001
           ],
           "category": "Necklace",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -1935,6 +2100,8 @@
             4010875001
           ],
           "category": "Ring",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         }
       ]
@@ -1946,6 +2113,8 @@
       "label_basis": "Andre",
       "label_coverage": 3,
       "official_name": null,
+      "rarity": "Epic",
+      "grade_value": 4,
       "piece_count": 3,
       "equip_row_count": 6,
       "bonus_keys": [
@@ -2023,6 +2192,8 @@
             4010375002
           ],
           "category": "Belt",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2034,6 +2205,8 @@
             4010575002
           ],
           "category": "Shoes",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2045,6 +2218,8 @@
             4010875002
           ],
           "category": "Ring",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         }
       ]
@@ -2056,6 +2231,8 @@
       "label_basis": "Desire",
       "label_coverage": 8,
       "official_name": null,
+      "rarity": "Epic",
+      "grade_value": 4,
       "piece_count": 8,
       "equip_row_count": 16,
       "bonus_keys": [
@@ -2130,6 +2307,8 @@
             4010175003
           ],
           "category": "Weapon",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2141,6 +2320,8 @@
             4010275003
           ],
           "category": "Armor",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2152,6 +2333,8 @@
             4010375003
           ],
           "category": "Belt",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2163,6 +2346,8 @@
             4010475003
           ],
           "category": "Glove",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2174,6 +2359,8 @@
             4010575003
           ],
           "category": "Shoes",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2185,6 +2372,8 @@
             4010675003
           ],
           "category": "Earring",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2196,6 +2385,8 @@
             4010775003
           ],
           "category": "Necklace",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2207,6 +2398,8 @@
             4010875003
           ],
           "category": "Ring",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         }
       ]
@@ -2218,6 +2411,8 @@
       "label_basis": "Chimera",
       "label_coverage": 8,
       "official_name": null,
+      "rarity": "Epic",
+      "grade_value": 4,
       "piece_count": 8,
       "equip_row_count": 16,
       "bonus_keys": [
@@ -2292,6 +2487,8 @@
             4010175004
           ],
           "category": "Weapon",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2303,6 +2500,8 @@
             4010275004
           ],
           "category": "Armor",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2314,6 +2513,8 @@
             4010375004
           ],
           "category": "Belt",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2325,6 +2526,8 @@
             4010475004
           ],
           "category": "Glove",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2336,6 +2539,8 @@
             4010575004
           ],
           "category": "Shoes",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2347,6 +2552,8 @@
             4010675004
           ],
           "category": "Earring",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2358,6 +2565,8 @@
             4010775004
           ],
           "category": "Necklace",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2369,6 +2578,8 @@
             4010875004
           ],
           "category": "Ring",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         }
       ]
@@ -2380,6 +2591,8 @@
       "label_basis": "Illusion",
       "label_coverage": 7,
       "official_name": null,
+      "rarity": "Epic",
+      "grade_value": 4,
       "piece_count": 8,
       "equip_row_count": 16,
       "bonus_keys": [
@@ -2454,6 +2667,8 @@
             4010175005
           ],
           "category": "Weapon",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2465,6 +2680,8 @@
             4010275005
           ],
           "category": "Armor",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2476,6 +2693,8 @@
             4010375005
           ],
           "category": "Belt",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2487,6 +2706,8 @@
             4010475005
           ],
           "category": "Glove",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2498,6 +2719,8 @@
             4010575005
           ],
           "category": "Shoes",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2509,6 +2732,8 @@
             4010675005
           ],
           "category": "Earring",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2520,6 +2745,8 @@
             4010775005
           ],
           "category": "Necklace",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2531,6 +2758,8 @@
             4010875005
           ],
           "category": "Ring",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         }
       ]
@@ -2542,6 +2771,8 @@
       "label_basis": "Dead",
       "label_coverage": 8,
       "official_name": null,
+      "rarity": "Epic",
+      "grade_value": 4,
       "piece_count": 8,
       "equip_row_count": 16,
       "bonus_keys": [
@@ -2616,6 +2847,8 @@
             4010175006
           ],
           "category": "Weapon",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2627,6 +2860,8 @@
             4010275006
           ],
           "category": "Armor",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2638,6 +2873,8 @@
             4010375006
           ],
           "category": "Belt",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2649,6 +2886,8 @@
             4010475006
           ],
           "category": "Glove",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2660,6 +2899,8 @@
             4010575006
           ],
           "category": "Shoes",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2671,6 +2912,8 @@
             4010675006
           ],
           "category": "Earring",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2682,6 +2925,8 @@
             4010775006
           ],
           "category": "Necklace",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         },
         {
@@ -2693,6 +2938,8 @@
             4010875006
           ],
           "category": "Ring",
+          "rarity": "Epic",
+          "grade_value": 4,
           "row_count": 2
         }
       ]
@@ -2704,6 +2951,8 @@
       "label_basis": "Immortal",
       "label_coverage": 8,
       "official_name": null,
+      "rarity": "Legendary",
+      "grade_value": 5,
       "piece_count": 8,
       "equip_row_count": 16,
       "bonus_keys": [
@@ -2778,6 +3027,8 @@
             4010175007
           ],
           "category": "Weapon",
+          "rarity": "Legendary",
+          "grade_value": 5,
           "row_count": 2
         },
         {
@@ -2789,6 +3040,8 @@
             4010275007
           ],
           "category": "Armor",
+          "rarity": "Legendary",
+          "grade_value": 5,
           "row_count": 2
         },
         {
@@ -2800,6 +3053,8 @@
             4010375007
           ],
           "category": "Belt",
+          "rarity": "Legendary",
+          "grade_value": 5,
           "row_count": 2
         },
         {
@@ -2811,6 +3066,8 @@
             4010475007
           ],
           "category": "Glove",
+          "rarity": "Legendary",
+          "grade_value": 5,
           "row_count": 2
         },
         {
@@ -2822,6 +3079,8 @@
             4010575007
           ],
           "category": "Shoes",
+          "rarity": "Legendary",
+          "grade_value": 5,
           "row_count": 2
         },
         {
@@ -2833,6 +3092,8 @@
             4010675007
           ],
           "category": "Earring",
+          "rarity": "Legendary",
+          "grade_value": 5,
           "row_count": 2
         },
         {
@@ -2844,6 +3105,8 @@
             4010775007
           ],
           "category": "Necklace",
+          "rarity": "Legendary",
+          "grade_value": 5,
           "row_count": 2
         },
         {
@@ -2855,6 +3118,8 @@
             4010875007
           ],
           "category": "Ring",
+          "rarity": "Legendary",
+          "grade_value": 5,
           "row_count": 2
         }
       ]
@@ -2866,6 +3131,8 @@
       "label_basis": "Paladino Spellbook",
       "label_coverage": 1,
       "official_name": null,
+      "rarity": "Mythic",
+      "grade_value": 6,
       "piece_count": 1,
       "equip_row_count": 2,
       "bonus_keys": [
@@ -2964,6 +3231,8 @@
             4010165011
           ],
           "category": "Weapon",
+          "rarity": "Mythic",
+          "grade_value": 6,
           "row_count": 2
         }
       ]
@@ -2975,6 +3244,8 @@
       "label_basis": "Chronoveil Sword",
       "label_coverage": 1,
       "official_name": null,
+      "rarity": "Elder",
+      "grade_value": 7,
       "piece_count": 1,
       "equip_row_count": 2,
       "bonus_keys": [
@@ -3053,6 +3324,8 @@
             4010185002
           ],
           "category": "Weapon",
+          "rarity": "Elder",
+          "grade_value": 7,
           "row_count": 2
         }
       ]
@@ -3064,6 +3337,8 @@
       "label_basis": "Overlord",
       "label_coverage": 8,
       "official_name": null,
+      "rarity": "Mythic",
+      "grade_value": 6,
       "piece_count": 8,
       "equip_row_count": 16,
       "bonus_keys": [
@@ -3158,6 +3433,8 @@
             4010175013
           ],
           "category": "Weapon",
+          "rarity": "Mythic",
+          "grade_value": 6,
           "row_count": 2
         },
         {
@@ -3169,6 +3446,8 @@
             4010275013
           ],
           "category": "Armor",
+          "rarity": "Mythic",
+          "grade_value": 6,
           "row_count": 2
         },
         {
@@ -3180,6 +3459,8 @@
             4010375013
           ],
           "category": "Belt",
+          "rarity": "Mythic",
+          "grade_value": 6,
           "row_count": 2
         },
         {
@@ -3191,6 +3472,8 @@
             4010475013
           ],
           "category": "Glove",
+          "rarity": "Mythic",
+          "grade_value": 6,
           "row_count": 2
         },
         {
@@ -3202,6 +3485,8 @@
             4010575013
           ],
           "category": "Shoes",
+          "rarity": "Mythic",
+          "grade_value": 6,
           "row_count": 2
         },
         {
@@ -3213,6 +3498,8 @@
             4010675013
           ],
           "category": "Earring",
+          "rarity": "Mythic",
+          "grade_value": 6,
           "row_count": 2
         },
         {
@@ -3224,6 +3511,8 @@
             4010775013
           ],
           "category": "Necklace",
+          "rarity": "Mythic",
+          "grade_value": 6,
           "row_count": 2
         },
         {
@@ -3235,6 +3524,8 @@
             4010875013
           ],
           "category": "Ring",
+          "rarity": "Mythic",
+          "grade_value": 6,
           "row_count": 2
         }
       ]

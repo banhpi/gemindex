@@ -5,8 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GEM Index by BanhPi</title>
   <meta name="color-scheme" content="dark" />
+  <meta name="app-version" content="1.1.0" />
   <link rel="icon" type="image/x-icon" href="static/favicon.ico" />
-  <link rel="stylesheet" href="static/css/styles.css?v=27" />
+  <link rel="stylesheet" href="static/css/reference.css?v=36" />
+  <link rel="stylesheet" href="static/css/styles.css?v=51" />
+  <link rel="stylesheet" href="static/css/touch.css?v=40" />
+  <style>
+    .hub-update { margin: 0 24px 22px; padding: 16px 18px; border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 12px; background: var(--panel); }
+    .hub-update-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; margin-bottom: 8px; }
+    .hub-update-head h3 { margin: 0; font-size: 16px; font-family: var(--serif); color: #f3e7a8; letter-spacing: .2px; }
+    .hub-update-tag { font-size: 11px; font-weight: 700; color: var(--gold-2); letter-spacing: .3px; text-transform: uppercase; }
+    .hub-update-list { margin: 0; padding-left: 18px; display: grid; gap: 6px; color: var(--text); font-size: 12.5px; line-height: 1.5; }
+    .hub-update-list strong { color: #fff; }
+    .hub-update-list code { color: var(--gold-2); }
+    .hub-update-note { margin: 10px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.45; }
+    @media (max-width: 414px) { .hub-update { margin: 0 12px 16px; padding: 12px 14px; } }
+    @media (min-width: 901px) and (max-height: 820px) { .hub-update { margin: 0 24px 14px; padding: 12px 16px; } }
+  </style>
 </head>
 <body>
   <a href="#grid" class="skip-link">Skip to collection</a>
@@ -17,7 +32,7 @@
         <button class="icon-btn home-btn" id="home-btn" data-act="home" title="Home" aria-label="Home">←</button>
         <div class="top-brand">
           <div class="top-brand-title">GEM <span class="brand-long">Index</span></div>
-          <div class="top-brand-sub">by BanhPi</div>
+          <div class="top-brand-sub">by BanhPi · <span data-app-version>1.1.0</span></div>
         </div>
       </div>
       <nav class="top-nav" aria-label="Primary navigation">
@@ -33,6 +48,7 @@
       </div>
       <div class="top-end">
         <button class="update-chip" id="update-btn" type="button" data-act="check-update" title="Check for updates" aria-label="Check for updates" hidden>↻ <span class="update-label">Update</span></button>
+        <button class="update-chip tools-chip" id="tools-btn" type="button" data-act="open-tools" title="Open tools" aria-label="Open tools" aria-haspopup="dialog">⚒ <span class="update-label">Tools</span></button>
         <button class="owned-chip" id="top-owned" type="button" title="Favorites (wishlist)" aria-label="Open favorites" aria-expanded="false" aria-controls="favorites-panel">★ <span id="top-owned-count">0</span></button>
         <div id="favorites-panel" class="fav-panel" hidden aria-label="Favorites"></div>
       </div>
@@ -44,9 +60,22 @@
       <section id="home-hub" class="home-hub" hidden>
         <div class="hub-head">
           <h2>Collection Home</h2>
-          <p class="muted">Granado Espada M · open a pillar to browse</p>
+          <p class="muted">Granado Espada M · open a pillar or a tool</p>
         </div>
         <div class="hub-grid" id="hub-grid"></div>
+        <section class="hub-update" id="hub-update" aria-labelledby="hub-update-title">
+          <div class="hub-update-head">
+            <h3 id="hub-update-title">Latest PatchTable Update</h3>
+            <span class="hub-update-tag">31 Dec 2026 check</span>
+          </div>
+          <ul class="hub-update-list">
+            <li><strong>7 new items:</strong> New Year Limited Package, New Year Pioneer Support Step-Up Package 1, New Year Promotion Growth Support Package, New Year Enhancement Support Selection Chest, New Year Hero Persuasion Support Package, choice box <code>5020910006</code> (no English name yet), and Red Sheep Ticket.</li>
+            <li><strong>Rion Dungeon (maps 151&ndash;153):</strong> Red Sheep Ticket added at 6% Participation; Pioneer Support Ticket removed.</li>
+            <li><strong>Hero costumes and shops:</strong> shop table grew from 341 to 379 rows; catalog pairs grew from 9,290 to 9,293. Costume rows (592) and currency values did not change.</li>
+            <li><strong>No changes found:</strong> hero or monster stats, equipment sets, enhancement, or collection values.</li>
+          </ul>
+          <p class="hub-update-note">From the latest PatchTable check. Collection datasets are not updated yet. The standalone PatchTable content updater is not included in this release.</p>
+        </section>
       </section>
 
       <!-- Section view: characters / items / monsters / maps -->
@@ -58,19 +87,17 @@
           </div>
           <div class="sub-nav" id="character-sub-nav" hidden>
             <button class="sub-btn" data-act="subview" data-sub="characters">Heroes</button>
-            <button class="sub-btn" data-act="subview" data-sub="collection">Collection Book</button>
+            <button class="sub-btn" data-act="subview" data-sub="collection">Collections</button>
           </div>
           <div class="sub-nav" id="sub-nav" hidden>
             <button class="sub-btn" data-act="subview" data-sub="items">Items</button>
-            <button class="sub-btn" data-act="subview" data-sub="collection">Collection Book</button>
-            <button class="sub-btn" data-act="subview" data-sub="enhance">Enhancement</button>
+            <button class="sub-btn" data-act="subview" data-sub="collection">Collections</button>
             <button class="sub-btn" data-act="subview" data-sub="crafting">Crafting</button>
             <button class="sub-btn" data-act="subview" data-sub="sets">Equipment Sets</button>
           </div>
           <div class="sub-nav" id="monster-sub-nav" hidden>
             <button class="sub-btn" data-act="subview" data-sub="monsters">Monsters</button>
-            <button class="sub-btn" data-act="subview" data-sub="collection">Collection Book</button>
-            <button class="sub-btn" data-act="subview" data-sub="farm">Farm finder</button>
+            <button class="sub-btn" data-act="subview" data-sub="collection">Collections</button>
             <button class="sub-btn" data-act="subview" data-sub="bosses">Field Bosses</button>
           </div>
         </div>
@@ -80,7 +107,7 @@
           <div id="toolbar-filters" class="toolbar-filters">
             <select id="f1" class="select" hidden></select>
             <select id="f2" class="select" hidden></select>
-            <select id="f3" class="select" hidden></select>
+            <select id="f3" class="select" aria-label="Filter by rarity or grade" hidden></select>
             <label id="zero-loot-wrap" class="zero-loot-toggle" hidden>
               <input type="checkbox" id="zero-loot-toggle" /> Show 0-drop mobs
             </label>
@@ -89,6 +116,15 @@
             </label>
             <label id="droppable-wrap" class="zero-loot-toggle" hidden title="Show only items with at least one recorded drop source">
               <input type="checkbox" id="droppable-toggle" /> Droppable only
+            </label>
+            <label id="set-filter-wrap" class="zero-loot-toggle" hidden title="Show only items that belong to an equipment set in local data">
+              <input type="checkbox" id="set-filter-toggle" /> In an equipment set
+            </label>
+            <label id="craftable-filter-wrap" class="zero-loot-toggle" hidden title="Show only items that are an output of a local crafting recipe">
+              <input type="checkbox" id="craftable-filter-toggle" /> Craftable only
+            </label>
+            <label id="enhance-filter-wrap" class="zero-loot-toggle" hidden title="Show only items linked to a local enhancement ladder or artifact upgrade">
+              <input type="checkbox" id="enhance-filter-toggle" /> Enhanceable only
             </label>
             <label id="verified-spawns-wrap" class="zero-loot-toggle" hidden title="Show only entries with verified spawn evidence in local data">
               <input type="checkbox" id="verified-spawns-toggle" /> Verified Spawns Only
@@ -119,7 +155,7 @@
         <span class="footer-credit">
           GEM Index · built from <b>Granado Espada M</b> PatchTable data · loot-companion features ported from the <b>gem_companion</b> blueprint
         </span>
-        <span class="footer-muted">Local dataset · no accounts · data refreshes on rebuild</span>
+        <span class="footer-muted">GEM Index <span data-app-version>1.1.0</span> · Local dataset · no accounts · data refreshes on rebuild</span>
       </footer>
     </main>
 
@@ -131,8 +167,10 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 
-    <script src="static/js/update-core.js"></script>
-    <script src="static/js/app.js"></script>
+    <script src="static/js/reference.js?v=35"></script>
+    <script src="static/js/update-core.js?v=35"></script>
+    <script src="static/js/app.js?v=58"></script>
+    <script src="static/js/search.js?v=36"></script>
   </div>
 </body>
 </html>

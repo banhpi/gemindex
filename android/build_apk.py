@@ -5,12 +5,11 @@ from __future__ import annotations
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import zipfile
 from pathlib import Path
-
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 ANDROID_DIR = ROOT / "android"
@@ -38,6 +37,7 @@ DATA_SOURCES = {
     "data/collection_data.json": "data/collection_data.json",
     "data/k68_spawn_drop_verified.json": "data/monster_map_spawn_drop_verified.json",
     "data/k78_heroes.json": "data/research/k78_hero_pipeline/web/k78_heroes_web.json",
+    "data/k78_exp_table.json": "data/research/k78_hero_pipeline/web/k78_exp_table_web.json",
     "data/k78_crafting.json": "data/research/k78_crafting_pipeline/web/k78_crafting_web.json",
     "data/k81_equipment_sets.json": "data/research/k81_equipment_sets_pipeline/web/k81_equipment_sets_web.json",
     "data/k82_equipment_base_stats.json": "data/research/k82_equipment_base_stats_pipeline/web/k82_equipment_base_stats_web.json",
@@ -47,6 +47,8 @@ DATA_SOURCES = {
     "data/k87_farm_finder.json": "data/research/k87_farm_finder_pipeline/web/k87_farm_finder_web.json",
     "data/k88_field_bosses.json": "data/research/k88_field_bosses_pipeline/web/k88_field_bosses_web.json",
     "data/k89_crafted_items.json": "data/research/k89_crafted_items_pipeline/web/k89_crafted_items_web.json",
+    "data/k90_reference.json": "data/research/k90_status_reference_pipeline/web/k90_reference_web.json",
+    "data/k91_hero_costumes.json": "data/research/k91_hero_costumes_pipeline/web/k91_hero_costumes_web.json",
 }
 
 ICON_SIZES = {
@@ -102,14 +104,15 @@ def find_build_tools(sdk: Path) -> Path:
     root = sdk / "build-tools"
     if not root.exists():
         raise SystemExit(f"Missing build-tools directory: {root}")
+    def has_tool(bin_dir: Path, name: str) -> bool:
+        return (bin_dir / (name + ".exe")).exists() or (bin_dir / name).exists()
+
     for candidate in sorted(root.iterdir(), key=lambda p: version_key(p.name), reverse=True):
         needed = [
-            candidate / "aapt2.exe",
-            candidate / "zipalign.exe",
             candidate / "lib" / "d8.jar",
             candidate / "lib" / "apksigner.jar",
         ]
-        if all(p.exists() for p in needed):
+        if all(p.exists() for p in needed) and has_tool(candidate, "aapt2") and has_tool(candidate, "zipalign"):
             return candidate
     raise SystemExit("No complete Android build-tools found.")
 
@@ -137,12 +140,63 @@ def run(cmd, capture=False):
     return (result.stdout or "") if capture else ""
 
 
+def _remove_readonly(func, path, exc):
+    # Staged asset folders copy the source read-only attribute on Windows;
+    # clear it so a rebuild can replace the previous staging folder.
+    os.chmod(path, stat.S_IWRITE)
+    func(path)
+
+
+def inject_android_bridge(index_html: str) -> str:
+    """Add the Android bridge script tag before app.js, with or without a ?v= query."""
+    app_tag_re = re.compile(r'<script src="static/js/app\.js(?:\?[^"]*)?"></script>')
+    matches = app_tag_re.findall(index_html)
+    if len(matches) != 1:
+        raise SystemExit("Unexpected static/index.html script tag; cannot inject Android bridge.")
+    needle = matches[0]
+    return index_html.replace(
+        needle,
+        '<script src="static/js/gem-android-bridge.js"></script>\n  ' + needle,
+    )
+
+
+def check_app_version() -> str:
+    """Fail the build when version copies differ from package.json."""
+    tools_dir = str(ROOT / "tools")
+    if tools_dir not in sys.path:
+        sys.path.insert(0, tools_dir)
+    from sync_app_version import check_versions, read_source_version
+
+    problems = check_versions(ROOT)
+    if problems:
+        details = "\n  - ".join(problems)
+        raise SystemExit(
+            "App version files do not match package.json:\n  - "
+            f"{details}\nRun: python tools/sync_app_version.py"
+        )
+    return read_source_version(ROOT)
+
+
+def remove_build_tree(path: Path):
+    if not path.exists():
+        return
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(path, onexc=_remove_readonly)
+    else:
+        shutil.rmtree(path, onerror=_remove_readonly)
+
+
 def stage_assets():
-    if BUILD_DIR.exists():
-        shutil.rmtree(BUILD_DIR)
+    from PIL import Image
+
+    remove_build_tree(BUILD_DIR)
     WWW_DIR.mkdir(parents=True)
 
-    shutil.copytree(ROOT / "static", WWW_DIR / "static")
+    shutil.copytree(
+        ROOT / "static",
+        WWW_DIR / "static",
+        ignore=shutil.ignore_patterns("_samples", "_sample_candidates.png"),
+    )
     for folder in ("boss_icons", "loot_icons"):
         source = ROOT / folder
         if not source.exists():
@@ -157,15 +211,20 @@ def stage_assets():
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
 
+    tools_dir = str(ROOT / "tools")
+    if tools_dir not in sys.path:
+        sys.path.insert(0, tools_dir)
+    from prune_image_duplicates import prune_image_duplicates
+
+    alias_stats = prune_image_duplicates(WWW_DIR)
+    print(
+        f"Stored duplicate images once: {alias_stats['aliases']} aliases, "
+        f"{alias_stats['removed_bytes'] / 1048576:.2f} MiB removed"
+    )
+
     index_path = ROOT / "static" / "index.html"
     index_html = index_path.read_text(encoding="utf-8")
-    needle = '<script src="static/js/app.js"></script>'
-    if index_html.count(needle) != 1:
-        raise SystemExit("Unexpected static/index.html script tag; cannot inject Android bridge.")
-    injected = index_html.replace(
-        needle,
-        '<script src="static/js/gem-android-bridge.js"></script>\n  ' + needle,
-    )
+    injected = inject_android_bridge(index_html)
     (WWW_DIR / "index.html").write_text(injected, encoding="utf-8", newline="\n")
     shutil.copyfile(BRIDGE_SRC, WWW_DIR / "static" / "js" / "gem-android-bridge.js")
 
@@ -218,6 +277,7 @@ def main():
     d8_jar = build_tools / "lib" / "d8.jar"
     apksigner_jar = build_tools / "lib" / "apksigner.jar"
 
+    version_name = check_app_version()
     print("Staging web assets and launcher icons...")
     stage_assets()
 
@@ -272,10 +332,7 @@ def main():
     run([zipalign, "-f", "-p", "4", str(unaligned_apk), str(aligned_apk)])
     ensure_keystore(keytool)
     DIST_DIR.mkdir(parents=True, exist_ok=True)
-    version_match = re.search(r'android:versionName="([^"]+)"', MANIFEST.read_text(encoding="utf-8"))
-    if not version_match:
-        raise SystemExit("AndroidManifest.xml has no android:versionName")
-    out_apk = DIST_DIR / f"GEM-Index-{version_match.group(1)}.apk"
+    out_apk = DIST_DIR / f"GEM-Index-{version_name}.apk"
     run([
         java, "-jar", str(apksigner_jar), "sign",
         "--ks", str(KEYSTORE),

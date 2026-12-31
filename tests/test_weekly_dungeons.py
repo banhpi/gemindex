@@ -97,13 +97,13 @@ class WeeklyDungeonsDataTests(unittest.TestCase):
 
     def test_drop_pools_match_native_cdrop_and_remove_old_csv_rows(self):
         expected = {
-            "MON": (6101, 16, 110, 107, "Hero Piece RandomBox of Ages"),
-            "TUE": (6201, 12, 89, 86, "Hero Piece RandomBox of Hellfire"),
-            "WED": (6301, 13, 89, 86, "Hero Piece RandomBox of Floods"),
-            "THU": (6401, 11, 83, 80, "Hero Piece RandomBox of Forests"),
-            "FRI": (6501, 3, 3, 0, "Hero Piece RandomBox of Hearts"),
-            "SAT": (6601, 28, 225, 222, "Hero Piece RandomBox of Earth"),
-            "SUN": (6701, 30, 236, 233, "Hero Piece RandomBox of Solitude"),
+            "MON": (6101, 16, 3, 0, 107, "Hero Piece RandomBox of Ages"),
+            "TUE": (6201, 12, 3, 0, 86, "Hero Piece RandomBox of Hellfire"),
+            "WED": (6301, 13, 3, 0, 86, "Hero Piece RandomBox of Floods"),
+            "THU": (6401, 11, 3, 0, 80, "Hero Piece RandomBox of Forests"),
+            "FRI": (6501, 3, 3, 0, 0, "Hero Piece RandomBox of Hearts"),
+            "SAT": (6601, 28, 3, 0, 222, "Hero Piece RandomBox of Earth"),
+            "SUN": (6701, 30, 3, 0, 233, "Hero Piece RandomBox of Solitude"),
         }
         drop_items = self.payload["drop_items"]
         native = json.loads(
@@ -116,7 +116,7 @@ class WeeklyDungeonsDataTests(unittest.TestCase):
         self.assertIn("cDropTable", self.payload["rules"]["drops"])
         for day in self.days:
             with self.subTest(day=day["day_key"]):
-                drop_index, row_count, unique_count, piece_count, random_box = expected[day["day_key"]]
+                drop_index, row_count, unique_count, piece_count, excluded_pieces, random_box = expected[day["day_key"]]
                 summary = day["drop_summary"]
                 self.assertEqual(day["drop_index"], day["map_index"])
                 self.assertEqual(day["drop_index"], drop_index)
@@ -124,6 +124,7 @@ class WeeklyDungeonsDataTests(unittest.TestCase):
                 self.assertEqual(summary["unique_items"], unique_count)
                 self.assertEqual(len(day["drops"]), unique_count)
                 self.assertEqual(summary["monster_piece_items"], piece_count)
+                self.assertEqual(summary["excluded_monster_piece_items"], excluded_pieces)
                 self.assertEqual(summary["equipment_items"], 0)
                 self.assertEqual(summary["special_items"], ["Vis", "Crystal", random_box])
                 self.assertEqual(len(native_rows[drop_index]), row_count)
@@ -131,7 +132,9 @@ class WeeklyDungeonsDataTests(unittest.TestCase):
                 for row in native_rows[drop_index]:
                     for item_id in row["nonzero_items"]:
                         native_unique.add(101 if int(item_id) == 102 else int(item_id))
-                self.assertEqual({d["item_id"] for d in day["drops"]}, native_unique)
+                self.assertEqual(len(day["drops"]), 3)
+                self.assertTrue({d["item_id"] for d in day["drops"]} <= native_unique)
+                self.assertTrue(all(drop_items[str(d["item_id"])]["category"] != "Monster Piece" for d in day["drops"]))
                 vis = next(d for d in day["drops"] if d["item_id"] == 101)
                 self.assertEqual(vis["native_item_id"], 102)
                 self.assertEqual(vis["rate_pct"], 100.0)
@@ -140,8 +143,7 @@ class WeeklyDungeonsDataTests(unittest.TestCase):
                 box = next(d for d in day["drops"] if drop_items[str(d["item_id"])]["category"] == "Random Box")
                 self.assertEqual(drop_items[str(box["item_id"])]["name_en"], random_box)
                 self.assertEqual(box["rate_pct"], 0.0122)
-                first_piece_rate = {"MON": 0.5548, "TUE": 0.5548, "WED": 0.5548, "THU": 0.2774, "FRI": None, "SAT": 0.2774, "SUN": 0.2774}[day["day_key"]]
-                self.assertEqual(day["drops"][3]["rate_pct"] if piece_count else None, first_piece_rate)
+                self.assertEqual({d["item_id"] for d in day["drops"]}, {101, 4070110003, box["item_id"]})
                 for drop in day["drops"]:
                     meta = drop_items[str(drop["item_id"])]
                     self.assertTrue(meta["name_en"])
@@ -151,13 +153,16 @@ class WeeklyDungeonsDataTests(unittest.TestCase):
                 self.assertNotIn("Magic Mineral Ore", names)
                 self.assertNotIn("Bloody Mary Staff", names)
                 self.assertNotIn("Clean Armor", names)
+        self.assertEqual(len(drop_items), 9)
         self.assertEqual(self.summary["drop_rows_total"], 113)
         self.assertEqual(self.summary["drop_unique_items_total"], len(drop_items))
-        self.assertEqual(self.summary["drop_unique_items_total"], 368)
-        self.assertEqual(self.summary["drop_monster_piece_days"], ["MON", "TUE", "WED", "THU", "SAT", "SUN"])
-        self.assertEqual(self.summary["drop_no_monster_piece_days"], ["FRI"])
+        self.assertEqual(self.summary["drop_unique_items_total"], 9)
+        self.assertEqual(self.summary["drop_excluded_monster_piece_items"], 814)
+        self.assertEqual(self.summary["drop_monster_piece_days"], [])
+        self.assertEqual(self.summary["drop_no_monster_piece_days"], ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"])
         self.assertEqual(self.summary["drop_equipment_items"], 0)
-        self.assertIn("Friday's drop index 6501 has no Monster Piece rows", self.payload["drop_check"]["monster_pieces"])
+        self.assertIn("Friday's drop index 6501 has none", self.payload["drop_check"]["monster_pieces"])
+        self.assertIn("excludes them from every hall's drops", self.payload["drop_check"]["monster_pieces"])
         self.assertIn("no equipment drops", self.payload["drop_check"]["other_drops"])
 
     def test_weekly_mob_rosters_use_the_day_drop_index(self):
@@ -225,6 +230,7 @@ class WeeklyDungeonsDataTests(unittest.TestCase):
         self.assertIn("cMapLimitKeyTable", self.payload["source"]["native_tables"])
         self.assertIn("cCharLimitTable", self.payload["source"]["native_tables"])
 
+    @unittest.skipUnless((ROOT / "PatchTable_latest.bin").is_file(), "PatchTable_latest.bin is local-only")
     def test_builder_rebuild_matches_data_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "weekly_dungeons.json"
@@ -259,7 +265,7 @@ class WeeklyDungeonsDataTests(unittest.TestCase):
         js = (ROOT / "static" / "js" / "app.js").read_text(encoding="utf-8")
         css = (ROOT / "static" / "css" / "styles.css").read_text(encoding="utf-8")
         server_py = (ROOT / "server.py").read_text(encoding="utf-8")
-        self.assertIn("styles.css?v=27", index)
+        self.assertIn("styles.css?v=51", index)
         self.assertIn('fetch("/data/weekly_dungeons.json")', js)
         self.assertIn('@app.get("/data/weekly_dungeons.json")', server_py)
         self.assertIn("const WEEKLY_DUNGEONS = { days: [], summary: {}, rules: {}, open_hour_utc: 4 };", js)
@@ -314,6 +320,8 @@ class WeeklyDungeonsDataTests(unittest.TestCase):
                 self.assertIn(source_path, electron_files, f"package.json build.files is missing {source_path}")
 
     def test_updater_manifest_and_diff(self):
+        if not (ROOT / "updater" / "manifest.py").is_file():
+            self.skipTest("standalone PatchTable content updater is not part of this release")
         from updater.diffs import analyze
         from updater.manifest import production_manifest
         manifest = production_manifest()

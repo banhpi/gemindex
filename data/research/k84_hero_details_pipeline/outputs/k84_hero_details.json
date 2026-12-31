@@ -5,7 +5,7 @@
     "bytes": 53619518,
     "sha256": "d37ebf8a3c9af1bc25e901eea70602a86b3f521faea891382b236ebed37a3959",
     "matches_reference_sha256": true,
-    "k78_heroes_sha256": "8903c9b9d735bcb30e878d49b81c99b5fedc13c33e54d8c816b1544a651de594",
+    "k78_heroes_sha256": "4f2ef6e343ebbb1bdf193b905f708cdc7c8f636069ddc030313348db4ef9326d",
     "k78_progression_sha256": "46cfa757bd6f4f2bb964060e16a1ea2807acb58b48fcf522e5c5adbf7aeb1ab0"
   },
   "stat_fields": [
@@ -65,7 +65,8 @@
     "Promotion rows join cCharacterPromotionTable by CHARACTER_TYPE (tier 0 max level 60, tier 1 max level 80). Awakening rows join cCharacterAwakeningAddStatTable by AWAKENING_ADD_STAT_GROUP (10 levels per group).",
     "Readable skill text uses raw ability values; only ms -> seconds is converted when the template says 'seconds'.",
     "Top-level readable text and substitutions use Lv 1 values. Every skill level row also carries readable, substitutions and unresolved_tokens rendered from the same local template with that level's raw ability values; no damage or percent formula is applied.",
-    "Missing means absent from the local tables for this build; it does not prove the game has no such row."
+    "Missing means absent from the local tables for this build; it does not prove the game has no such row.",
+    "Skill upgrade costs come from the local K78 cSkillUpgradeTable (60 rows: 15 SKILL_LEVEL_INDEX values x 4 REQUIRE_CHARACTER_LEVEL gates; the 4 rows at each index carry identical costs). hero_pieces is the raw REQUIRE_CHARACTER_PIECE_VALUE: 0 for levels 1-5, then 1,1,1,1,2,2,3,3,4,5 for levels 6-15. Maxing one 15-level active skill from Lv 1 needs 23 hero pieces; all 266 passive skills have 1 level and need 0. Item and money costs are kept raw and are not shown as hero-piece values."
   ],
   "counts": {
     "heroes_total": 149,
@@ -77,6 +78,8 @@
     "global_character_level_rows": 150,
     "global_promotion_rows": 6,
     "global_awakening_rows": 30,
+    "skill_upgrade_cost_levels": 15,
+    "hero_pieces_to_max_active_skill": 23,
     "unattached_level_character_indexes": [],
     "skills_total": 1294,
     "active_skills": 1028,
@@ -23929,6 +23932,323 @@
       "code": "ZAVED",
       "name": "Javed",
       "reason": "No cCharacterBasicTable / cCharacterLevelTable progression rows exist for this hero code in local data."
+    }
+  ],
+  "skill_upgrade_costs": [
+    {
+      "level": 1,
+      "require_character_levels": [
+        1,
+        10,
+        20,
+        30
+      ],
+      "hero_pieces": 0,
+      "money_type": 103,
+      "money": 1000,
+      "items": [
+        {
+          "item_ids": [
+            4070110051,
+            4070115051
+          ],
+          "count": 1
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "require_character_levels": [
+        5,
+        15,
+        25,
+        35
+      ],
+      "hero_pieces": 0,
+      "money_type": 103,
+      "money": 2000,
+      "items": [
+        {
+          "item_ids": [
+            4070110051,
+            4070115051
+          ],
+          "count": 1
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "require_character_levels": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "hero_pieces": 0,
+      "money_type": 103,
+      "money": 3000,
+      "items": [
+        {
+          "item_ids": [
+            4070110051,
+            4070115051
+          ],
+          "count": 1
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "require_character_levels": [
+        15,
+        25,
+        35,
+        45
+      ],
+      "hero_pieces": 0,
+      "money_type": 103,
+      "money": 9000,
+      "items": [
+        {
+          "item_ids": [
+            4070110051,
+            4070115051
+          ],
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "require_character_levels": [
+        20,
+        30,
+        40,
+        50
+      ],
+      "hero_pieces": 0,
+      "money_type": 103,
+      "money": 27000,
+      "items": [
+        {
+          "item_ids": [
+            4070110051,
+            4070115051
+          ],
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "require_character_levels": [
+        25,
+        35,
+        45,
+        55
+      ],
+      "hero_pieces": 1,
+      "money_type": 103,
+      "money": 81000,
+      "items": [
+        {
+          "item_ids": [
+            4070110051,
+            4070115051
+          ],
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "require_character_levels": [
+        30,
+        40,
+        50,
+        60
+      ],
+      "hero_pieces": 1,
+      "money_type": 103,
+      "money": 89000,
+      "items": [
+        {
+          "item_ids": [
+            4070110051,
+            4070115051
+          ],
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "require_character_levels": [
+        35,
+        45,
+        55,
+        65
+      ],
+      "hero_pieces": 1,
+      "money_type": 103,
+      "money": 97800,
+      "items": [
+        {
+          "item_ids": [
+            4070110051,
+            4070115051
+          ],
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "require_character_levels": [
+        40,
+        50,
+        60,
+        70
+      ],
+      "hero_pieces": 1,
+      "money_type": 103,
+      "money": 116200,
+      "items": [
+        {
+          "item_ids": [
+            4070110051,
+            4070115051
+          ],
+          "count": 3
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "require_character_levels": [
+        45,
+        55,
+        65,
+        75
+      ],
+      "hero_pieces": 2,
+      "money_type": 103,
+      "money": 134600,
+      "items": [
+        {
+          "item_ids": [
+            4070110051,
+            4070115051
+          ],
+          "count": 4
+        }
+      ]
+    },
+    {
+      "level": 11,
+      "require_character_levels": [
+        50,
+        60,
+        70,
+        80
+      ],
+      "hero_pieces": 2,
+      "money_type": 103,
+      "money": 153000,
+      "items": [
+        {
+          "item_ids": [
+            4070110051,
+            4070115051
+          ],
+          "count": 4
+        }
+      ]
+    },
+    {
+      "level": 12,
+      "require_character_levels": [
+        55,
+        65,
+        75,
+        85
+      ],
+      "hero_pieces": 3,
+      "money_type": 103,
+      "money": 171400,
+      "items": [
+        {
+          "item_ids": [
+            4070110051,
+            4070115051
+          ],
+          "count": 5
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "require_character_levels": [
+        60,
+        70,
+        80,
+        90
+      ],
+      "hero_pieces": 3,
+      "money_type": 103,
+      "money": 189800,
+      "items": [
+        {
+          "item_ids": [
+            4070110051,
+            4070115051
+          ],
+          "count": 5
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "require_character_levels": [
+        65,
+        75,
+        85,
+        95
+      ],
+      "hero_pieces": 4,
+      "money_type": 103,
+      "money": 208200,
+      "items": [
+        {
+          "item_ids": [
+            4070110051,
+            4070115051
+          ],
+          "count": 6
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "require_character_levels": [
+        70,
+        80,
+        90,
+        100
+      ],
+      "hero_pieces": 5,
+      "money_type": 103,
+      "money": 226600,
+      "items": [
+        {
+          "item_ids": [
+            4070110051,
+            4070115051
+          ],
+          "count": 7
+        }
+      ]
     }
   ],
   "skills": {
@@ -751745,6 +752065,55 @@
         "name": "all_described_passive_skills_readable",
         "pass": true,
         "detail": 0
+      },
+      {
+        "name": "skill_upgrade_cost_table_60_rows_15_levels",
+        "pass": true,
+        "detail": {
+          "raw_rows": 60,
+          "levels": 15,
+          "gates_per_level": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        }
+      },
+      {
+        "name": "skill_upgrade_hero_pieces_start_at_level_6_23_to_max",
+        "pass": true,
+        "detail": {
+          "pieces_by_level": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1,
+            "10": 2,
+            "11": 2,
+            "12": 3,
+            "13": 3,
+            "14": 4,
+            "15": 5
+          },
+          "hero_pieces_to_max": 23
+        }
       }
     ]
   }

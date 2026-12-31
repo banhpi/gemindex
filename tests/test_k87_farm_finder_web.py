@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -14,6 +15,7 @@ PIPELINE = ROOT / "data" / "research" / "k87_farm_finder_pipeline"
 WEB_FILE = PIPELINE / "web" / "k87_farm_finder_web.json"
 APP_JS = ROOT / "static" / "js" / "app.js"
 CSS = ROOT / "static" / "css" / "styles.css"
+TOUCH_CSS = ROOT / "static" / "css" / "touch.css"
 INDEX_HTML = ROOT / "static" / "index.html"
 SERVER = ROOT / "server.py"
 
@@ -22,7 +24,7 @@ class K87FarmFinderWebTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.payload = json.loads(WEB_FILE.read_text(encoding="utf-8"))
-        cls.js = APP_JS.read_text(encoding="utf-8")
+        cls.js = APP_JS.read_text(encoding="utf-8") + "\n" + (APP_JS.parent / "search.js").read_text(encoding="utf-8")
         cls.css = CSS.read_text(encoding="utf-8")
         cls.index = INDEX_HTML.read_text(encoding="utf-8")
         cls.server = SERVER.read_text(encoding="utf-8")
@@ -68,7 +70,8 @@ class K87FarmFinderWebTests(unittest.TestCase):
         self.assertEqual(low[0]["id"], 10115)
 
     def test_app_boot_and_helpers_wired(self):
-        self.assertIn('fetch("/data/k87_farm_finder.json")', self.js)
+        self.assertNotIn('fetch("/data/k87_farm_finder.json")', self.js)
+        self.assertIn("farm data is not fetched at boot", self.js)
         self.assertIn("farmFinder: null", self.js)
         for fn in (
             "function farmData()", "function farmWindow(level)", "function farmRows()", "function farmSearchText(row)",
@@ -82,12 +85,42 @@ class K87FarmFinderWebTests(unittest.TestCase):
 
     def test_index_subnav_and_css(self):
         self.assertIn('id="monster-sub-nav"', self.index)
-        for sub in ("monsters", "farm", "bosses"):
+        for sub in ("monsters", "bosses"):
             self.assertIn(f'data-sub="{sub}"', self.index)
-        self.assertIn("styles.css?v=27", self.index)
+        self.assertNotIn('data-sub="farm"', self.index)
+        self.assertIn("styles.css?v=51", self.index)
+        combined_css = self.css + "\n" + TOUCH_CSS.read_text(encoding="utf-8")
         for cls in (".k87-farm-card", ".k87-window-box", ".k87-level-input", ".k87-ratio", ".k87-chip", ".k87-more", ".k87-missing", ".k87-ranking-note"):
             self.assertIn(cls, self.css)
         self.assertIn(".k87-level-field", self.css.split("@media (max-width: 600px)")[-1])
+        # Mobile audit regressions: touch layouts own Farm/Boss density, wrap sub-tabs and use 44 px targets.
+        self.assertIn(".grid.grid--farm, .grid.grid--bosses { grid-template-columns: 1fr; }", combined_css)
+        self.assertIn("button.k87-chip { min-height: 44px; }", combined_css)
+        self.assertIn("flex-wrap: wrap; overflow-x: visible", combined_css)
+        self.assertIn("min-height: 44px; padding: 8px 12px", combined_css)
+        self.assertIn(".btn.modal-close", combined_css)
+        self.assertLess(self.css.index(".icon-btn:hover"), self.css.index(".home-btn {"), "home button size rule stays after icon-btn")
+        self.assertNotIn(".drop-pct", combined_css, "dead drop percentage styles removed")
+        self.assertIn("function syncTopSearchPlaceholder()", self.js)
+        self.assertIn("Search farms or drops", self.js)
+        self.assertNotIn('<span class="drop-pct', self.js, "drop rows no longer render a duplicate percentage")
+        self.assertIn('placeholder="Search everything"', self.index)
+
+    def test_subview_labels_match_shared_map(self):
+        # One label source: JS SUBVIEW_LABELS must match the sub-nav button text.
+        m = re.search(r"const SUBVIEW_LABELS = \{(.*?)\n\};", self.js, re.S)
+        self.assertIsNotNone(m, "SUBVIEW_LABELS map exists in app.js")
+        js_labels = {}
+        for key, body in re.findall(r"(\w+): \{([^}]*)\}", m.group(1)):
+            js_labels[key] = dict(re.findall(r"(\w+): \"([^\"]+)\"", body))
+        nav_map = {"characters": "character-sub-nav", "items": "sub-nav", "monsters": "monster-sub-nav"}
+        for section, nav_id in nav_map.items():
+            block = re.search(rf'id="{nav_id}".*?</div>', self.index, re.S)
+            self.assertIsNotNone(block, f"{nav_id} exists in index.html")
+            html_labels = {sub: text.strip() for sub, text in re.findall(r'data-sub="([^"]+)"[^>]*>([^<]+)</button>', block.group(0))}
+            self.assertEqual(html_labels, js_labels.get(section), f"{section} sub-view labels match the shared map")
+        self.assertIn("function sectionViewTitle()", self.js)
+        self.assertIn("const labels = SUBVIEW_LABELS[currentSection] || {};", self.js)
 
     def test_server_route_serves_export(self):
         self.assertIn('@app.get("/data/k87_farm_finder.json")', self.server)

@@ -40,11 +40,31 @@ class K85EnhancementWebTests(unittest.TestCase):
         self.assertEqual(counts["linked_ladders"], 75)
         self.assertEqual(counts["unattached_ladders"], 81)
         self.assertEqual(counts["k82_rows_with_exclusive_select_index"], 38)
+        self.assertEqual(counts["k82_exclusive_selects_linked"], 25)
+        self.assertEqual(counts["k82_rows_with_price_index"], 1306)
+        self.assertEqual(counts["linked_price_indexes"], 9)
+        self.assertEqual(counts["cItemPriceTable_rows"], 12)
+        self.assertEqual(counts["cExclusiveOptionMainSelectTable_rows"], 38)
+        self.assertEqual(counts["cExclusiveOptionMainSelectTable_selects"], 25)
+        self.assertEqual(counts["cExclusiveOptionSubSelectTable_rows"], 394)
+        self.assertEqual(counts["cExclusiveOptionSubSelectTable_pools"], 38)
+        self.assertEqual(counts["cExclusiveOptionTable_rows"], 399)
+        self.assertEqual(counts["cExclusiveOptionTable_fixed"], 26)
+        self.assertEqual(counts["cExclusiveOptionTable_random"], 373)
+        self.assertEqual(counts["cExclusiveOptionTable_referenced"], 394)
+        self.assertEqual(counts["cExclusiveOptionTable_unreferenced"], 5)
+        self.assertEqual(counts["cExclusiveReinAbilityTable_rows"], 4672)
+        self.assertEqual(counts["cExclusiveReinAbilityTable_indexes"], 292)
         self.assertEqual(counts["cUpgrade_item_ids_missing_item_table"], 326)
         self.assertEqual(len(self.payload["ladders"]), 156)
         self.assertEqual(len(self.payload["pro_rates"]), 15)
         self.assertEqual(len(self.payload["upgrades"]), 198)
         self.assertEqual(len(self.payload["item_to_ladder"]), 1266)
+        self.assertEqual(len(self.payload["price_tables"]), 12)
+        self.assertEqual(len(self.payload["exclusive_selects"]), 25)
+        self.assertEqual(len(self.payload["exclusive_gear"]), 38)
+        self.assertEqual(len(self.payload["exclusive_ladders"]), 292)
+        self.assertIn("100% - success", self.payload["rules"]["failure"])
         self.assertEqual(self.payload["labels"]["currencies"]["103"], "VIS")
         self.assertIn("scale", self.payload["labels"]["rate_pct_note"].lower())
 
@@ -81,7 +101,16 @@ class K85EnhancementWebTests(unittest.TestCase):
         self.assertEqual(self.payload["pro_rates"]["111001"]["steps"][0][:11], [1, 1000000, 500000, 200000, 0, 0, 100, 50, 20, 0, 0])
         self.assertEqual(self.payload["pro_rates"]["111001"]["steps"][5][:11], [6, 850000, 250000, 100000, 250000, 500000, 85, 25, 10, 25, 50])
         self.assertEqual(self.payload["ladders"]["421001"]["pro_indexes"], [411001, 421001])
-        self.assertEqual(self.payload["item_to_ladder"]["5010910006"], {"rein_index": 421001, "pro_index": 411001})
+        self.assertEqual(self.payload["item_to_ladder"]["5010910006"], {
+            "rein_index": 421001, "pro_index": 411001, "price_index": 1001,
+            "exclusive_select_index": 0, "exclusive_option_count": 0,
+        })
+        self.assertEqual(self.payload["ladders"]["141001"]["price_indexes"], [1001])
+        wrath = self.payload["ladders"]["141001"]["attached_items"]
+        self.assertIn({"item_id": 4010170006, "name": "Wrath of the Dead", "pro_index": 111001, "price_index": 1001}, wrath)
+        self.assertEqual(self.payload["price_tables"]["1001"]["vis_steps"], [1000] * 15)
+        self.assertEqual(self.payload["price_tables"]["1007"]["vis_steps"][:6], [2000000, 2000000, 4000000, 4000000, 4000000, 10000000])
+        self.assertEqual(self.payload["pro_rates"]["111001"]["steps"][9][:11], [10, 450000, 100000, 50000, 450000, 500000, 45, 10, 5, 45, 50])
 
     def test_upgrade_samples_and_gaps(self):
         upgrade = next(u for u in self.payload["upgrades"] if u["index"] == 110910001)
@@ -110,7 +139,11 @@ class K85EnhancementWebTests(unittest.TestCase):
         self.assertEqual(gaps["pro_indexes_not_linked_to_k82"], [451001, 461001, 462001, 464001, 570001])
         self.assertEqual(len(gaps["ladders_with_multiple_pro_indexes"]), 3)
         self.assertEqual(gaps["exclusive_select_index_rows"], 38)
-        self.assertIn("not decoded", gaps["exclusive_option_scope_note"])
+        self.assertEqual(gaps["exclusive_option_unreferenced_indexes"], [110, 111, 112, 113, 114])
+        self.assertIn("decoded", gaps["exclusive_option_scope_note"])
+        self.assertNotIn("not decoded", gaps["exclusive_option_scope_note"])
+        self.assertIn("no slot total", gaps["exclusive_option_scope_note"])
+        self.assertIn("5 random REGION options", gaps["exclusive_option_scope_note"])
         self.assertEqual(gaps["cUpgrade_item_ids_missing_item_table"], 326)
 
     def test_app_boot_and_helpers_wired(self):
@@ -120,11 +153,20 @@ class K85EnhancementWebTests(unittest.TestCase):
             "function k85Data()",
             "function k85RateStep(proIndex, stepNo)",
             "function k85PctText(pct)",
+            "function k85Stone(key)",
+            "function k85VisSteps(priceIndex)",
+            "function k85VisStepPrice(priceIndex, stepNo)",
+            "function k85AttemptOutcomes(rate, stoneKey)",
             "function k85SafeUpTo(proIndex, maxStep)",
             "function k85RateSummaryHtml(rate)",
-            "function k85StepCardHtml(step, proIndex)",
-            "function k85StepPanelHtml(ladder, proIndex, stepNo)",
-            "function k85SliderHtml(ladder, proIndex, selectedStep)",
+            "function k85StepCardHtml(step, proIndex, priceIndex)",
+            "function k85StepPanelHtml(ladder, proIndex, stepNo, priceIndex)",
+            "function k85SliderHtml(ladder, proIndex, selectedStep, priceIndex)",
+            "function k85ExclusiveValues(ladderIndex)",
+            "function k85ExclusiveRangeText(opt)",
+            "function k85ExclusiveGroupHtml(group, select)",
+            "function k85ExclusiveOptionsPanelHtml()",
+            "function itemExclusiveSectionHtml(itemId)",
             "function updateK85Slider(input)",
             "function toggleK85Ladder(act)",
             "function k85LadderCard(ladder)",
@@ -132,23 +174,66 @@ class K85EnhancementWebTests(unittest.TestCase):
             "function itemEnhancementSectionHtml(itemId, itemType)",
             "function enhanceEntries()",
             "function enhanceEntryCard(entry)",
+            "function k85EnhanceTabsHtml(activeTab)",
             "function enhanceGridHtml(list)",
+            "function setK85EnhanceTab(tab)",
+            "function openHomeTool(tool)",
         ):
             self.assertIn(fn, self.js)
         self.assertIn('data-act="toggle-ladder"', self.js)
         self.assertIn('data-act="goto-enhance"', self.js)
+        self.assertIn('data-tab="ladders"', self.js)
+        self.assertIn('data-tab="exclusive"', self.js)
+        self.assertIn('data-act="k85-tab"', self.js)
+        self.assertIn('kind === "k85-tab"', self.js)
+        self.assertIn('kind === "home-tool"', self.js)
+        self.assertIn('data-k85-tab-panel="${key}"', self.js)
+        self.assertIn('[data-k85-tab-panel]', self.js)
+        self.assertNotIn('document.querySelectorAll("[data-k85-panel]")', self.js)
+        self.assertIn('class="k85-step-panel" data-k85-panel>', self.js)
+        self.assertIn('function focusSectionHeading()', self.js)
+        self.assertIn('function navigate(section, setup)', self.js)
+        self.assertNotIn('data-act="k85-calc"', self.js)
+        self.assertNotIn('data-act="k85-calc-example"', self.js)
+        self.assertNotIn('kind === "k85-calc-example"', self.js)
+        self.assertNotIn("k85CalculatorPanelHtml", self.js)
+        self.assertNotIn("Enhancement calculator", self.js)
+        self.assertNotIn("×2 destroy", self.js)
         self.assertIn("itemEnhancementSectionHtml(id, it.type)", self.js)
         self.assertIn("k85CurrencyLabel", self.js)
         self.assertIn("K85 enhancement export is not loaded", self.js)
 
     def test_index_subnav_css_and_cache_version(self):
-        self.assertIn('<button class="sub-btn" data-act="subview" data-sub="enhance">Enhancement</button>', self.index)
-        self.assertIn("styles.css?v=27", self.index)
-        for cls in (".k85-slider", ".k85-range", ".k85-step-panel", ".k85-step-card", ".k85-rates", ".k85-upgrade-card", ".k85-ladder-card", ".k85-group-head", ".k85-linklike", ".k85-missing-note"):
+        self.assertNotIn('data-sub="enhance"', self.index)
+        self.assertIn('<button class="sub-btn" data-act="subview" data-sub="collection">Collections</button>', self.index)
+        self.assertNotIn('id="home-tools"', self.index)
+        self.assertNotIn("Enhancement calculator", self.index)
+        self.assertNotIn("Farm finder", self.index)
+        self.assertNotIn('data-tool="enhance"', self.index)
+        self.assertNotIn('data-tool="farm"', self.index)
+        self.assertIn('data-tool="hero-collections"', self.js)
+        self.assertIn('data-tool="item-collections"', self.js)
+        self.assertIn('data-tool="monster-collections"', self.js)
+        self.assertIn('data-tool="reference"', self.js)
+        self.assertNotIn('data-tool="collections"', self.js)
+        self.assertIn('id="tools-btn"', self.index)
+        self.assertIn("Tools</span>", self.index)
+        self.assertNotIn(">Collection Book<", self.index)
+        self.assertIn("styles.css?v=51", self.index)
+        for cls in (".k85-slider", ".k85-range", ".k85-step-panel", ".k85-step-card", ".k85-rates", ".k85-upgrade-card", ".k85-ladder-card", ".k85-group-head", ".k85-linklike", ".k85-missing-note", ".k85-calc", ".k85-calc-controls", ".k85-calc-outcomes", ".k85-calc-tile", ".k85-calc-note", ".k85-excl-panel", ".k85-excl-select", ".k85-excl-fixed-chip", ".k85-excl-row", ".k85-excl-note", ".k85-tabs", ".k85-tab", ".k85-tab-panel", ".k85-panel-empty", ".tools-modal-grid", ".home-tool-btn"):
             self.assertIn(cls, self.css)
+        self.assertIn(".k85-tab-panel[hidden] { display: none !important; }", self.css)
+        self.assertIn("@media (min-width: 901px) and (max-width: 1439px)", self.css)
         block = self.css.split("/* K85 item modal + Enhancement sub-view */")[1].split("/* ---------------- Crafting recipes")[0]
+        self.assertIn("@media (max-width: 780px)", block)
         self.assertIn("@media (max-width: 600px)", block)
         self.assertIn(".k85-slider { padding: 8px; }", block)
+        self.assertIn(".k85-calc-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }", block)
+        self.assertIn(".k85-excl-select > summary { min-height: 44px; }", block)
+        self.assertIn('if (n > 0 && n < 0.005) return "<0.01%";', self.js)
+        self.assertIn("Item-specific rates", self.js)
+        self.assertIn("This differs from the general +1 to +5 guaranteed rule", self.js)
+        self.assertNotIn("from the chosen start level only", self.js)
 
     def test_server_route_serves_export(self):
         self.assertIn('@app.get("/data/k85_enhancement.json")', self.server)

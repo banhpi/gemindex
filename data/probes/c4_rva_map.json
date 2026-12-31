@@ -1,0 +1,679 @@
+{
+  "image_base": 6442450944,
+  "types": {
+    "TableManager": {
+      "LoadClientTablesAsync": [
+        {
+          "rva": "0x10FE450",
+          "dump_offset": "0x10FCC50",
+          "slot": null,
+          "file_offset": "0x10FCC50"
+        }
+      ],
+      "LoadPatchTablesAsync": [
+        {
+          "rva": "0x10FE490",
+          "dump_offset": "0x10FCC90",
+          "slot": null,
+          "file_offset": "0x10FCC90"
+        }
+      ],
+      "LoadPatchTablesFromBinaryAsync": [
+        {
+          "rva": "0x10FE560",
+          "dump_offset": "0x10FCD60",
+          "slot": null,
+          "file_offset": "0x10FCD60"
+        }
+      ],
+      "GetTableBytes": [
+        {
+          "rva": "0x10FE600",
+          "dump_offset": "0x10FCE00",
+          "slot": null,
+          "file_offset": "0x10FCE00"
+        }
+      ],
+      "LoadStringTableFromBinary": [
+        {
+          "rva": "0x10FE7C0",
+          "dump_offset": "0x10FCFC0",
+          "slot": null,
+          "file_offset": "0x10FCFC0"
+        }
+      ],
+      "LoadPatchTablesFromBinary": [
+        {
+          "rva": "0x10FE990",
+          "dump_offset": "0x10FD190",
+          "slot": null,
+          "file_offset": "0x10FD190"
+        }
+      ],
+      "InitPatchTables": [
+        {
+          "rva": "0x10FF6F0",
+          "dump_offset": "0x10FDEF0",
+          "slot": null,
+          "file_offset": "0x10FDEF0"
+        }
+      ],
+      "Initialize": [
+        {
+          "rva": "0x10FF7B0",
+          "dump_offset": "0x10FDFB0",
+          "slot": null,
+          "file_offset": "0x10FDFB0"
+        }
+      ],
+      "Terminate": [
+        {
+          "rva": "0x847170",
+          "dump_offset": "0x845970",
+          "slot": null,
+          "file_offset": "0x845970"
+        }
+      ]
+    },
+    "cCharacterBasicTable": {
+      "SerializeRecord": [
+        {
+          "rva": "0x12F7750",
+          "dump_offset": "0x12F5F50",
+          "slot": null,
+          "file_offset": "0x12F5F50"
+        }
+      ],
+      "DeserializeRecord": [
+        {
+          "rva": "0x12F7BE0",
+          "dump_offset": "0x12F63E0",
+          "slot": null,
+          "file_offset": "0x12F63E0"
+        }
+      ],
+      "AddRecord": [
+        {
+          "rva": "0x12F8CB0",
+          "dump_offset": "0x12F74B0",
+          "slot": null,
+          "file_offset": "0x12F74B0"
+        }
+      ]
+    },
+    "cCharacterResourceTable": {
+      "SerializeRecord": [
+        {
+          "rva": "0x12FCA30",
+          "dump_offset": "0x12FB230",
+          "slot": null,
+          "file_offset": "0x12FB230"
+        }
+      ],
+      "DeserializeRecord": [
+        {
+          "rva": "0x12FCC90",
+          "dump_offset": "0x12FB490",
+          "slot": null,
+          "file_offset": "0x12FB490"
+        }
+      ]
+    },
+    "cClientStringTable": {
+      "SerializeRecord": [
+        {
+          "rva": "0x12FE1C0",
+          "dump_offset": "0x12FC9C0",
+          "slot": null,
+          "file_offset": "0x12FC9C0"
+        }
+      ],
+      "DeserializeRecord": [
+        {
+          "rva": "0x12FE340",
+          "dump_offset": "0x12FCB40",
+          "slot": null,
+          "file_offset": "0x12FCB40"
+        }
+      ],
+      "Serialize": [
+        {
+          "rva": "0x12FE7E0",
+          "dump_offset": "0x12FCFE0",
+          "slot": null,
+          "file_offset": "0x12FCFE0"
+        }
+      ],
+      "Deserialize": [
+        {
+          "rva": "0x12FEBE0",
+          "dump_offset": "0x12FD3E0",
+          "slot": null,
+          "file_offset": "0x12FD3E0"
+        }
+      ]
+    },
+    "cDropTable": {
+      "SerializeRecord": [
+        {
+          "rva": "0x130AF80",
+          "dump_offset": "0x1309780",
+          "slot": null,
+          "file_offset": "0x1309780"
+        }
+      ],
+      "DeserializeRecord": [
+        {
+          "rva": "0x130B290",
+          "dump_offset": "0x1309A90",
+          "slot": null,
+          "file_offset": "0x1309A90"
+        }
+      ]
+    },
+    "cEventItemTable": {
+      "SerializeRecord": [
+        {
+          "rva": "0x1312390",
+          "dump_offset": "0x1310B90",
+          "slot": null,
+          "file_offset": "0x1310B90"
+        }
+      ],
+      "DeserializeRecord": [
+        {
+          "rva": "0x1312420",
+          "dump_offset": "0x1310C20",
+          "slot": null,
+          "file_offset": "0x1310C20"
+        }
+      ]
+    },
+    "cItemBasicTable": {
+      "SerializeRecord": [
+        {
+          "rva": "0x1332740",
+          "dump_offset": "0x1330F40",
+          "slot": null,
+          "file_offset": "0x1330F40"
+        }
+      ],
+      "DeserializeRecord": [
+        {
+          "rva": "0x1332A90",
+          "dump_offset": "0x1331290",
+          "slot": null,
+          "file_offset": "0x1331290"
+        }
+      ]
+    },
+    "cItemEquipTable": {
+      "SerializeRecord": [
+        {
+          "rva": "0x1334010",
+          "dump_offset": "0x1332810",
+          "slot": null,
+          "file_offset": "0x1332810"
+        }
+      ],
+      "DeserializeRecord": [
+        {
+          "rva": "0x13344D0",
+          "dump_offset": "0x1332CD0",
+          "slot": null,
+          "file_offset": "0x1332CD0"
+        }
+      ]
+    },
+    "cItemSetEffectTable": {
+      "SerializeRecord": [
+        {
+          "rva": "0x1337B00",
+          "dump_offset": "0x1336300",
+          "slot": null,
+          "file_offset": "0x1336300"
+        }
+      ],
+      "DeserializeRecord": [
+        {
+          "rva": "0x1337C40",
+          "dump_offset": "0x1336440",
+          "slot": null,
+          "file_offset": "0x1336440"
+        }
+      ],
+      "AddRecord": [
+        {
+          "rva": "0x1337D80",
+          "dump_offset": "0x1336580",
+          "slot": null,
+          "file_offset": "0x1336580"
+        }
+      ]
+    },
+    "cLevelDropTable": {
+      "SerializeRecord": [
+        {
+          "rva": "0x132A810",
+          "dump_offset": "0x1329010",
+          "slot": null,
+          "file_offset": "0x1329010"
+        }
+      ],
+      "DeserializeRecord": [
+        {
+          "rva": "0x132A8A0",
+          "dump_offset": "0x13290A0",
+          "slot": null,
+          "file_offset": "0x13290A0"
+        }
+      ]
+    },
+    "cMapBasicTable": {
+      "SerializeRecord": [
+        {
+          "rva": "0x133A810",
+          "dump_offset": "0x1339010",
+          "slot": null,
+          "file_offset": "0x1339010"
+        }
+      ],
+      "DeserializeRecord": [
+        {
+          "rva": "0x133AFC0",
+          "dump_offset": "0x13397C0",
+          "slot": null,
+          "file_offset": "0x13397C0"
+        }
+      ]
+    },
+    "cMapSectorTable": {
+      "SerializeRecord": [
+        {
+          "rva": "0x133F860",
+          "dump_offset": "0x133E060",
+          "slot": null,
+          "file_offset": "0x133E060"
+        }
+      ],
+      "DeserializeRecord": [
+        {
+          "rva": "0x133F980",
+          "dump_offset": "0x133E180",
+          "slot": null,
+          "file_offset": "0x133E180"
+        }
+      ]
+    },
+    "cMonsterBasicTable": {
+      "SerializeRecord": [
+        {
+          "rva": "0x1341290",
+          "dump_offset": "0x133FA90",
+          "slot": null,
+          "file_offset": "0x133FA90"
+        }
+      ],
+      "DeserializeRecord": [
+        {
+          "rva": "0x1341DB0",
+          "dump_offset": "0x13405B0",
+          "slot": null,
+          "file_offset": "0x13405B0"
+        }
+      ]
+    },
+    "cMonsterSpawnListTable": {
+      "SerializeRecord": [
+        {
+          "rva": "0x1345500",
+          "dump_offset": "0x1343D00",
+          "slot": null,
+          "file_offset": "0x1343D00"
+        }
+      ],
+      "DeserializeRecord": [
+        {
+          "rva": "0x13457A0",
+          "dump_offset": "0x1343FA0",
+          "slot": null,
+          "file_offset": "0x1343FA0"
+        }
+      ],
+      "LoadAsync": [
+        {
+          "rva": "0x1345A30",
+          "dump_offset": "0x1344230",
+          "slot": null,
+          "file_offset": "0x1344230"
+        }
+      ]
+    },
+    "cMonsterSpawnTable": {
+      "SerializeRecord": [
+        {
+          "rva": "0x1343700",
+          "dump_offset": "0x1341F00",
+          "slot": null,
+          "file_offset": "0x1341F00"
+        }
+      ],
+      "DeserializeRecord": [
+        {
+          "rva": "0x1343860",
+          "dump_offset": "0x1342060",
+          "slot": null,
+          "file_offset": "0x1342060"
+        }
+      ],
+      "LoadAsync": [
+        {
+          "rva": "0x1346FC0",
+          "dump_offset": "0x13457C0",
+          "slot": null,
+          "file_offset": "0x13457C0"
+        }
+      ]
+    },
+    "cSkillAbilityTable": {
+      "SerializeRecord": [
+        {
+          "rva": "0x1369E20",
+          "dump_offset": "0x1368620",
+          "slot": null,
+          "file_offset": "0x1368620"
+        }
+      ],
+      "DeserializeRecord": [
+        {
+          "rva": "0x136A020",
+          "dump_offset": "0x1368820",
+          "slot": null,
+          "file_offset": "0x1368820"
+        }
+      ]
+    },
+    "cSkillAbilityValueTable": {
+      "SerializeRecord": [
+        {
+          "rva": "0x136A550",
+          "dump_offset": "0x1368D50",
+          "slot": null,
+          "file_offset": "0x1368D50"
+        }
+      ],
+      "DeserializeRecord": [
+        {
+          "rva": "0x136A8B0",
+          "dump_offset": "0x13690B0",
+          "slot": null,
+          "file_offset": "0x13690B0"
+        }
+      ],
+      "AddRecord": [
+        {
+          "rva": "0x136ACB0",
+          "dump_offset": "0x13694B0",
+          "slot": null,
+          "file_offset": "0x13694B0"
+        }
+      ]
+    },
+    "cSkillBasicTable": {
+      "SerializeRecord": [
+        {
+          "rva": "0x136B610",
+          "dump_offset": "0x1369E10",
+          "slot": null,
+          "file_offset": "0x1369E10"
+        }
+      ],
+      "DeserializeRecord": [
+        {
+          "rva": "0x136B9C0",
+          "dump_offset": "0x136A1C0",
+          "slot": null,
+          "file_offset": "0x136A1C0"
+        }
+      ],
+      "AddRecord": [
+        {
+          "rva": "0x136BFF0",
+          "dump_offset": "0x136A7F0",
+          "slot": null,
+          "file_offset": "0x136A7F0"
+        }
+      ]
+    },
+    "cStanceBasicTable": {
+      "SerializeRecord": [
+        {
+          "rva": "0x136F080",
+          "dump_offset": "0x136D880",
+          "slot": null,
+          "file_offset": "0x136D880"
+        }
+      ],
+      "DeserializeRecord": [
+        {
+          "rva": "0x136F520",
+          "dump_offset": "0x136DD20",
+          "slot": null,
+          "file_offset": "0x136DD20"
+        }
+      ]
+    },
+    "cStringTable": {
+      "SerializeRecord": [
+        {
+          "rva": "0x12FE1C0",
+          "dump_offset": "0x12FC9C0",
+          "slot": null,
+          "file_offset": "0x12FC9C0"
+        }
+      ],
+      "DeserializeRecord": [
+        {
+          "rva": "0x12FE340",
+          "dump_offset": "0x12FCB40",
+          "slot": null,
+          "file_offset": "0x12FCB40"
+        }
+      ],
+      "Serialize": [
+        {
+          "rva": "0x1370600",
+          "dump_offset": "0x136EE00",
+          "slot": null,
+          "file_offset": "0x136EE00"
+        }
+      ],
+      "Deserialize": [
+        {
+          "rva": "0x1370A00",
+          "dump_offset": "0x136F200",
+          "slot": null,
+          "file_offset": "0x136F200"
+        }
+      ]
+    },
+    "BinaryReader": {
+      "Read": [
+        {
+          "rva": "0x48A64C0",
+          "dump_offset": "0x48A4CC0",
+          "slot": null,
+          "file_offset": "0x48A4CC0"
+        },
+        {
+          "rva": "0x48A7960",
+          "dump_offset": "0x48A6160",
+          "slot": null,
+          "file_offset": "0x48A6160"
+        }
+      ],
+      "ReadBoolean": [
+        {
+          "rva": "0x48A64E0",
+          "dump_offset": "0x48A4CE0",
+          "slot": null,
+          "file_offset": "0x48A4CE0"
+        }
+      ],
+      "ReadByte": [
+        {
+          "rva": "0x48A6530",
+          "dump_offset": "0x48A4D30",
+          "slot": null,
+          "file_offset": "0x48A4D30"
+        }
+      ],
+      "ReadChar": [
+        {
+          "rva": "0x48A65C0",
+          "dump_offset": "0x48A4DC0",
+          "slot": null,
+          "file_offset": "0x48A4DC0"
+        }
+      ],
+      "ReadInt16": [
+        {
+          "rva": "0x48A65F0",
+          "dump_offset": "0x48A4DF0",
+          "slot": null,
+          "file_offset": "0x48A4DF0"
+        }
+      ],
+      "ReadUInt16": [
+        {
+          "rva": "0x48A65F0",
+          "dump_offset": "0x48A4DF0",
+          "slot": null,
+          "file_offset": "0x48A4DF0"
+        }
+      ],
+      "ReadInt32": [
+        {
+          "rva": "0x48A6650",
+          "dump_offset": "0x48A4E50",
+          "slot": null,
+          "file_offset": "0x48A4E50"
+        }
+      ],
+      "ReadUInt32": [
+        {
+          "rva": "0x48A6870",
+          "dump_offset": "0x48A5070",
+          "slot": null,
+          "file_offset": "0x48A5070"
+        }
+      ],
+      "ReadInt64": [
+        {
+          "rva": "0x48A68F0",
+          "dump_offset": "0x48A50F0",
+          "slot": null,
+          "file_offset": "0x48A50F0"
+        }
+      ],
+      "ReadUInt64": [
+        {
+          "rva": "0x48A68F0",
+          "dump_offset": "0x48A50F0",
+          "slot": null,
+          "file_offset": "0x48A50F0"
+        }
+      ],
+      "ReadSingle": [
+        {
+          "rva": "0x48A6A10",
+          "dump_offset": "0x48A5210",
+          "slot": null,
+          "file_offset": "0x48A5210"
+        }
+      ],
+      "ReadDouble": [
+        {
+          "rva": "0x48A6A90",
+          "dump_offset": "0x48A5290",
+          "slot": null,
+          "file_offset": "0x48A5290"
+        }
+      ],
+      "ReadDecimal": [
+        {
+          "rva": "0x48A6B00",
+          "dump_offset": "0x48A5300",
+          "slot": null,
+          "file_offset": "0x48A5300"
+        }
+      ],
+      "ReadString": [
+        {
+          "rva": "0x48A6D70",
+          "dump_offset": "0x48A5570",
+          "slot": null,
+          "file_offset": "0x48A5570"
+        }
+      ],
+      "ReadBytes": [
+        {
+          "rva": "0x48A7B50",
+          "dump_offset": "0x48A6350",
+          "slot": null,
+          "file_offset": "0x48A6350"
+        }
+      ]
+    },
+    "cBaseTable": {
+      "LoadAsync": [
+        {
+          "rva": "0x1BA7B30",
+          "dump_offset": "0x1BA6330",
+          "slot": null,
+          "file_offset": "0x1BA6330"
+        }
+      ],
+      "Parse": [
+        {
+          "rva": "0x8B9F60",
+          "dump_offset": "0x8B8760",
+          "slot": null,
+          "file_offset": "0x8B8760"
+        }
+      ],
+      "Clear": [
+        {
+          "rva": "0x847170",
+          "dump_offset": "0x845970",
+          "slot": null,
+          "file_offset": "0x845970"
+        }
+      ],
+      "New": [
+        {
+          "rva": "0x847170",
+          "dump_offset": "0x845970",
+          "slot": null,
+          "file_offset": "0x845970"
+        }
+      ],
+      "Serialize": [
+        {
+          "rva": "0x847170",
+          "dump_offset": "0x845970",
+          "slot": null,
+          "file_offset": "0x845970"
+        }
+      ],
+      "Deserialize": [
+        {
+          "rva": "0x847170",
+          "dump_offset": "0x845970",
+          "slot": null,
+          "file_offset": "0x845970"
+        }
+      ]
+    }
+  }
+}

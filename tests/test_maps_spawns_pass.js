@@ -10,6 +10,7 @@ const vm = require("vm");
 
 const ROOT = path.join(__dirname, "..");
 const APP_JS = path.join(ROOT, "static", "js", "app.js");
+const SEARCH_JS = path.join(ROOT, "static", "js", "search.js");
 const CSS = fs.readFileSync(path.join(ROOT, "static", "css", "styles.css"), "utf8");
 const INDEX_HTML = fs.readFileSync(path.join(ROOT, "static", "index.html"), "utf8");
 const appSrc = fs.readFileSync(APP_JS, "utf8");
@@ -20,6 +21,7 @@ const nativeRegions = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "map_sp
 const nativeAudit = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "map_monster_spawn_audit.json"), "utf8"));
 const zoneArt = JSON.parse(fs.readFileSync(path.join(ROOT, "static", "images", "maps", "zone_maps.json"), "utf8"));
 const weekly = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "weekly_dungeons.json"), "utf8"));
+const k88FieldBosses = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "research", "k88_field_bosses_pipeline", "web", "k88_field_bosses_web.json"), "utf8"));
 
 function fakeEl() {
   const classes = new Set();
@@ -49,9 +51,13 @@ const modal = fakeEl();
 const panel = fakeEl();
 const status = fakeEl();
 const clearBtn = fakeEl();
+const legend = fakeEl();
+const regionMonsters = fakeEl();
+regionMonsters.hidden = true;
 clearBtn.hidden = true;
 let regions = [];
 let cards = [];
+let bossMarkers = [];
 
 const sandbox = {
   console,
@@ -68,11 +74,14 @@ const sandbox = {
       if (sel === "#modal-panel") return panel;
       if (sel === "#map-highlight-status") return status;
       if (sel === "#map-clear-highlight") return clearBtn;
+      if (sel === "#map-spawn-legend") return legend;
+      if (sel === "#map-region-monsters") return regionMonsters;
       return null;
     },
     querySelectorAll(sel) {
       if (sel.includes("spawn-region")) return regions;
       if (sel.includes("k50-monster-card")) return cards;
+      if (sel.includes("map-loc-marker--fieldboss")) return bossMarkers;
       return [];
     },
     createElement() { return { textContent: "", style: {}, setAttribute() {}, appendChild() {}, remove() {}, click() {} }; },
@@ -87,9 +96,11 @@ const sandbox = {
   __nativeAudit: nativeAudit,
   __zoneArt: zoneArt,
   __weekly: weekly,
+  __k88FieldBosses: k88FieldBosses,
 };
 vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(APP_JS, "utf8"), sandbox, { filename: "static/js/app.js" });
+vm.runInContext(fs.readFileSync(SEARCH_JS, "utf8"), sandbox, { filename: "static/js/search.js" });
 
 function run(code) { return vm.runInContext(code, sandbox); }
 
@@ -98,6 +109,7 @@ run(`
   DB.monsters = __gem.monsters || [];
   DB.maps = __gem.maps || [];
   DB.monster_codex = __gem.monster_codex || [];
+  DB.fieldBosses = __k88FieldBosses;
   DB.characters = [];
   DB.items.forEach((x) => { if (x.name == null) x.name = x.name_en || ""; byId.item.set(x.id, x); });
   DB.monsters.forEach((x) => { if (x.name == null) x.name = x.name_en || ""; byId.monster.set(x.id, x); });
@@ -267,6 +279,10 @@ check(panel.innerHTML.includes("map-region-layer") && panel.innerHTML.includes("
 check(panel.innerHTML.includes("Native spawn regions from PatchTable K77"), "map preview labels native spawn regions and source");
 check(!panel.innerHTML.includes("spawn-marker") && !panel.innerHTML.includes("Schematic spawn areas"), "fake schematic dotted marker grid is removed");
 check(panel.innerHTML.includes("data-act=\"highlight-map-monster\""), "monster roster includes a highlight-on-map button");
+check(panel.innerHTML.includes('class="map-region-monsters" id="map-region-monsters" role="region" aria-label="Monsters in this area" aria-live="polite" hidden'), "map preview has a hidden, announced spawn-region monster list");
+const previewOrder = ['class="map-stage"', 'id="map-region-monsters"', 'id="map-spawn-legend"'].map((s) => panel.innerHTML.indexOf(s));
+check(previewOrder.every((i) => i >= 0) && previewOrder[0] < previewOrder[1] && previewOrder[1] < previewOrder[2], "spawn-region monster list sits directly under the map art, above the spawn legend");
+check(panel.innerHTML.includes('class="btn sm map-stats-btn" data-act="monster" data-id="210015"') && panel.innerHTML.includes(">Monster stats</button>"), "each map monster card has a Monster stats button that opens the monster details");
 check(panel.innerHTML.includes('<nav class="map-jump-bar" aria-label="Map sections">') && panel.innerHTML.includes('data-target="map-monsters-section"') && panel.innerHTML.includes('data-target="map-items-section"') && panel.innerHTML.includes('data-target="map-data-notes"'), "map detail has jump controls for monsters, items and data notes");
 check(panel.innerHTML.includes(">◎ Highlight on map (") && /title="Highlight \d+ map regions? drawn from \d+ native points?"/.test(panel.innerHTML), "monster highlight buttons label map regions separately from native spawn points");
 check(panel.innerHTML.includes("map-roster-card g-elite") && panel.innerHTML.includes("grade-tag g-elite"), "map roster cards show grade color classes");
@@ -320,6 +336,7 @@ check(/\.map-artbox--card \.map-artimg\s*\{[^}]*position:\s*absolute[^}]*height:
 check(/\.map-artbox--detail \.map-artimg\s*\{[^}]*position:\s*absolute[^}]*inset:\s*0/.test(CSS), "map detail art is pinned inside its art box");
 check(/\.map-artbox--zone \.map-artimg\s*\{[^}]*inset:\s*8px[^}]*width:\s*calc\(100% - 16px\)/.test(CSS), "zone map art inset matches the spawn overlay");
 check(CSS.includes(".map-detail-layout") && CSS.includes(".spawn-region.is-highlighted") && CSS.includes(".map-region-layer"), "map detail and region highlight/mask styles exist");
+check(CSS.includes(".map-stats-btn") && CSS.includes(".map-region-monster-btn") && CSS.includes(".map-region-monsters[hidden]"), "monster stats and spawn-region monster list styles exist");
 check(/mask-size:\s*contain/.test(CSS), "region mask uses contain sizing to match the fitted map art");
 check(CSS.includes("#3ee6a8") && CSS.includes(".region-card"), "region and mint highlight styles exist");
 check(/\.region-artimg\s*\{[^}]*object-fit:\s*contain/.test(CSS), "region card preview is fitted with contain");
@@ -349,12 +366,20 @@ check(regions[0].classList.contains("is-highlighted") && !regions[0].classList.c
 check(regions[1].classList.contains("is-dimmed"), "non-matching spawn region is dimmed");
 check(cards[1].classList.contains("is-map-highlighted") && !cards[0].classList.contains("is-map-highlighted"), "matching roster card is highlighted");
 check(status.textContent === "Highlighted: Beta Wolf · Lv 5 · shared with Alpha Wolf", "highlight status names monsters that share the region");
+check(regionMonsters.hidden === false && regionMonsters.innerHTML.includes("Monster in this area") && regionMonsters.innerHTML.includes('data-act="monster" data-id="102"') && regionMonsters.innerHTML.includes("Beta Wolf") && regionMonsters.innerHTML.includes("Lv 5"), "selecting a spawn region shows a tappable button for its monster");
+const multiArea = run(`mapRegionMonstersHtml("101,102")`);
+check(multiArea.includes("Monsters in this area (2)") && multiArea.includes('data-act="monster" data-id="101"') && multiArea.includes('data-act="monster" data-id="102"'), "a shared spawn region lists every monster in it as its own stats button");
+run(`byId.monster.set(999, { id: 999, name: "<b>Bad</b> Wolf", level: 1 });`);
+const escapedArea = run(`mapRegionMonstersHtml("999")`);
+check(escapedArea.includes("&lt;b&gt;Bad&lt;/b&gt; Wolf") && !escapedArea.includes("<b>Bad</b>"), "spawn-region monster names are escaped in button markup");
+run(`byId.monster.delete(999);`);
 check(clearBtn.hidden === false, "clear highlight button becomes visible");
 run("clearMapHighlight()");
 check(!regions[0].classList.contains("is-highlighted") && !regions[1].classList.contains("is-dimmed"), "clear removes region highlight states");
 check(!cards[0].classList.contains("is-map-highlighted") && !cards[1].classList.contains("is-map-highlighted"), "clear removes roster highlight state");
 check(clearBtn.hidden === true, "clear hides the clear-highlight button");
 check(status.textContent === "All monsters", "clear resets status text");
+check(regionMonsters.hidden === true && regionMonsters.innerHTML === "", "clear hides the spawn-region monster list");
 run(`byId.monster.delete(101); byId.monster.delete(102);`);
 // Shared names stop at three and add a count.
 regions = [fakeToken({ "data-monster-ids": "101,102,103,104,105" })];
@@ -364,6 +389,69 @@ run(`highlightMapMonsterIds("101", "Alpha")`);
 check(status.textContent === "Highlighted: Alpha · shared with Share 1, Share 2, Share 3 +1 more", "shared monster names stop at three and add a count");
 run(`[101,102,103,104,105].forEach((id) => byId.monster.delete(id));`);
 run("clearMapHighlight()");
+
+// ---- 4b. Field boss spawn highlight uses the monster icon, not a green region ----
+bossMarkers = [fakeToken({ "data-boss-id": "220022" })];
+regions = [
+  fakeToken({ "data-monster-ids": "220022", "data-boss-id": "220022", "data-boss-name": "Muertos Chief" }),
+  fakeToken({ "data-monster-ids": "260091" }),
+];
+cards = [fakeToken({ "data-monster-id": "220022" }), fakeToken({ "data-monster-id": "260091" })];
+run(`highlightMapMonsterIds("220022", "Spawn region div 22")`);
+check(regions[0].classList.contains("is-boss-highlighted") && !regions[0].classList.contains("is-highlighted"), "a highlighted Field boss region avoids the green highlight class");
+check(regions[1].classList.contains("is-dimmed") && !regions[1].classList.contains("is-highlighted"), "other spawn regions dim when a Field boss is highlighted");
+check(bossMarkers[0].classList.contains("is-boss-highlighted"), "the Field boss monster icon receives the highlight");
+check(status.textContent === "Field boss: Muertos Chief · Lv 90" && status.classList.contains("is-boss-highlighted"), "highlight status names the Field boss and switches off green");
+check(clearBtn.classList.contains("is-boss-highlighted") && clearBtn.hidden === false, "clear highlight button uses the Field boss highlight style");
+check(legend.classList.contains("is-boss-highlighted"), "the spawn legend switches from the green swatch to the Field boss icon");
+check(cards[0].classList.contains("is-map-highlighted") && !cards[1].classList.contains("is-map-highlighted"), "the Field boss roster card is highlighted");
+run("clearMapHighlight()");
+check(!regions[0].classList.contains("is-boss-highlighted") && !regions[1].classList.contains("is-dimmed") && !bossMarkers[0].classList.contains("is-boss-highlighted"), "clear removes the Field boss region and icon highlight");
+check(status.textContent === "All monsters" && !status.classList.contains("is-boss-highlighted") && clearBtn.hidden === true && !clearBtn.classList.contains("is-boss-highlighted") && !legend.classList.contains("is-boss-highlighted"), "clear resets the Field boss status, clear button and legend");
+run(`highlightMapMonsterIds("260091", "Demonio")`);
+check(regions[1].classList.contains("is-highlighted") && !regions[0].classList.contains("is-highlighted") && regions[0].classList.contains("is-dimmed"), "normal monsters keep the green region highlight");
+check(!bossMarkers[0].classList.contains("is-boss-highlighted") && status.textContent === "Highlighted: Demonio" && !status.classList.contains("is-boss-highlighted") && !clearBtn.classList.contains("is-boss-highlighted") && !legend.classList.contains("is-boss-highlighted"), "normal monster highlight does not light the Field boss icon or use boss colors");
+run("clearMapHighlight()");
+regions = [];
+cards = [fakeToken({ "data-monster-id": "220001" })];
+bossMarkers = [fakeToken({ "data-boss-id": "220001" })];
+run(`highlightMapMonsterIds("220001", "Spawn region div 49")`);
+check(bossMarkers[0].classList.contains("is-boss-highlighted"), "an off-land Field boss still highlights its icon without a region");
+check(status.textContent === "Field boss: Hill Giant · Lv 13 · spawn point off visible map art", "off-land Field boss highlight explains the off-art icon");
+run("clearMapHighlight()");
+regions = []; cards = []; bossMarkers = [];
+
+// ---- 4c. Field boss map markup and region tagging ----
+const bossRegionCounts = run(`(function(){ var tagged = 0, offLand = 0; (DB.fieldBosses.bosses || []).forEach(function(b){ (b.maps || []).forEach(function(e){ var o = buildNativeSpawnOverlay(e.world_key, e.app_map_id); var n = (o.html.match(/spawn-region--fieldboss/g) || []).length; if (n === 1) tagged++; if (n === 0) offLand++; }); }); return { tagged: tagged, offLand: offLand }; })()`);
+check(bossRegionCounts.tagged === 16 && bossRegionCounts.offLand === 3, "16 on-land Field boss regions are tagged for icon highlighting and 3 off-land entries have no region");
+run(`openMap(DB.maps.find((m) => m.world_key === "WORLD_LOSTOLDOSBATTLE_01").id)`);
+const muertosHtml = panel.innerHTML;
+check(muertosHtml.includes('class="spawn-region spawn-region--fieldboss"') && muertosHtml.includes('data-boss-id="220022"') && !muertosHtml.includes("data-boss-name="), "Muertos Chief's spawn region carries only the Field boss id needed for icon highlighting");
+const muertosBossSection = (muertosHtml.match(/<details class="k50-collapsible-section map-boss-section"[\s\S]*?<\/details>/) || [""])[0];
+check(muertosBossSection.includes("map-boss-highlight-btn") && muertosBossSection.includes('data-act="highlight-map-monster" data-id="220022"') && muertosBossSection.includes("map-highlight-btn-icon") && muertosBossSection.includes("Highlight spawn") && muertosBossSection.includes("Open boss"), "the always-visible Field bosses section has an icon Highlight spawn action beside Open boss");
+check(muertosHtml.includes("map-roster-card--fieldboss") && muertosHtml.includes("map-highlight-btn--fieldboss") && muertosHtml.includes("map-highlight-btn-icon") && muertosHtml.includes('src="static/images/maps/marker_field_boss.webp"'), "the Field boss roster card uses the monster icon in its map highlight button");
+const muertosRosterButton = (muertosHtml.match(/<button[^>]*class="btn sm map-highlight-btn map-highlight-btn--fieldboss"[^>]*>[\s\S]*?<\/button>/) || [""])[0];
+check(muertosRosterButton.includes("map-highlight-btn-icon") && muertosRosterButton.includes("> Highlight on map (1 region)</button>") && !muertosRosterButton.includes("◎"), "the Field boss highlight button keeps its region count and replaces the green ◎ icon");
+run(`openMap(DB.maps.find((m) => m.world_key === "WORLD_REBOLDOEUXBATTLE4_01").id)`);
+const hillHtml = panel.innerHTML;
+check(!hillHtml.includes("spawn-region--fieldboss") && hillHtml.includes("map-loc-marker map-loc-marker--fieldboss map-loc-marker--offland"), "Hill Giant's off-land map has the icon marker but no visible boss region");
+check(hillHtml.includes("map-roster-card--fieldboss") && hillHtml.includes('title="Highlight the Field boss monster icon on the map"') && hillHtml.includes("1 of 1 spawn point outside map art"), "Hill Giant's card can highlight the off-land Field boss icon and notes the off-art spawn");
+check(CSS.includes(".spawn-region.is-boss-highlighted") && CSS.includes(".map-loc-marker--fieldboss.is-boss-highlighted") && CSS.includes("field-boss-marker-ring") && CSS.includes("prefers-reduced-motion: reduce"), "Field boss icon highlight, pulse ring and reduced-motion rule exist");
+const bossRegionCss = CSS.slice(CSS.indexOf(".spawn-region.is-boss-highlighted"), CSS.indexOf("}", CSS.indexOf(".spawn-region.is-boss-highlighted")));
+check(!bossRegionCss.includes("62, 230, 168"), "the Field boss region highlight has no green fill");
+check(CSS.includes(".map-roster-card--fieldboss.is-map-highlighted") && CSS.includes(".map-highlight-btn--fieldboss") && CSS.includes("#map-highlight-status.is-boss-highlighted") && CSS.includes(".map-clear-highlight.is-boss-highlighted"), "Field boss card, button, status and clear controls use gold icon styling");
+check(muertosHtml.includes('id="map-spawn-legend"') && muertosHtml.includes("map-spawn-legend-boss") && muertosHtml.includes("Field boss icon highlighted") && CSS.includes(".map-spawn-legend.is-boss-highlighted .map-spawn-legend-boss { display: inline-flex; }"), "the spawn legend swaps the green Highlighted key for the Field boss icon key");
+const keyNav = run(`(function(){
+  var evt = null;
+  globalThis.MouseEvent = function(type, opts) { this.type = type; this.opts = opts; };
+  var act = { matches: function() { return false; }, closest: function(sel) { return sel === "[data-act]" ? act : null; }, getAttribute: function() { return null; }, dispatchEvent: function(e) { evt = e; } };
+  var prevented = false;
+  onKeydownDelegate({ key: "Enter", target: act, preventDefault: function() { prevented = true; } });
+  var out = { prevented: prevented, type: evt && evt.type, bubbles: !!(evt && evt.opts && evt.opts.bubbles) };
+  delete globalThis.MouseEvent;
+  return out;
+})()`);
+check(keyNav.prevented && keyNav.type === "click" && keyNav.bubbles, "Enter on an SVG spawn region dispatches a bubbling click instead of throwing");
 
 // ---- 5. Custom spawn link picker is removed ----
 check(!INDEX_HTML.includes("spawn-btn") && !INDEX_HTML.includes("Add spawn link"), "toolbar has no add spawn link button");
@@ -425,8 +513,9 @@ const friItemsSection = panel.innerHTML.split('id="map-items-section"')[1]?.spli
 check(friItemsSection.includes("Obtainable items (3)") && friItemsSection.includes("Hero Piece RandomBox of Hearts") && !friItemsSection.includes("Magic Mineral Ore") && !friItemsSection.includes("Bloody Mary Staff"), "Friday weekly map shows the 3 native cDropTable items and no old equipment rows");
 const phobitanCard = cardSlice(panel.innerHTML, "280105");
 check(!phobitanCard.includes("no recorded drops") && phobitanCard.includes("3 drops") && !phobitanCard.includes("map-monster-audit-note"), "weekly Phobitan card shows its native drops instead of the old zero-drop gap");
+check((panel.innerHTML.match(/class="btn sm map-stats-btn"/g) || []).length === 8 && panel.innerHTML.includes('data-act="monster" data-id="280105"'), "all eight Friday Hero Trials monsters have a Monster stats button");
 const weeklyDataNotes = panel.innerHTML.slice(panel.innerHTML.indexOf('id="map-data-notes"'));
-check(weeklyDataNotes.includes("Weekly dungeon drop check") && weeklyDataNotes.includes("Drop_Index 6501") && weeklyDataNotes.includes("No Monster Piece (codex) items") && !weeklyDataNotes.includes("filter_nonmatching_codex_drops"), "weekly drop check in Data notes names the native table and Friday's no-codex result");
+check(weeklyDataNotes.includes("Weekly dungeon drop check") && weeklyDataNotes.includes("Drop_Index 6501") && weeklyDataNotes.includes("Drops: Vis, Crystal, Hero Piece RandomBox of Hearts.") && weeklyDataNotes.includes("Only hall drops are shown.") && !weeklyDataNotes.includes("Monster Piece") && !weeklyDataNotes.includes("filter_nonmatching_codex_drops"), "weekly drop check in Data notes lists only the hall drops and no Monster Pieces");
 check(!panel.innerHTML.includes("spawn data not yet verified") && !panel.innerHTML.includes("Spawn data pending"), "weekly dungeon is not shown as spawn-data pending");
 
 // ---- 6e. Colony War is honest about missing zone art ----
@@ -476,6 +565,44 @@ const spawnTap = run(`(() => {
   return calls;
 })()`);
 check(spawnTap.length === 3 && spawnTap[0] === "open:map::WORLD_PORTOBELLOBATTLE2_01" && spawnTap[1] === "highlight:220019" && spawnTap[2] === "open:map::WORLD_PORTOBELLOBATTLE2_01", "tapping a native spawn opens the map and highlights that monster; plain map links do not auto-highlight");
+
+// ---- 6i. Map monster stats buttons open the same details modal as a Field boss icon ----
+const statsClick = run(`(() => {
+  let opened = null;
+  const originalOpenMonster = openMonster;
+  openMonster = function(id) { opened = id; };
+  try {
+    onClickDelegate({ target: { closest: (sel) => {
+      if (sel === "[data-close]") return null;
+      if (sel === "[data-act]") return { getAttribute: (k) => (k === "data-act" ? "monster" : (k === "data-id" ? "280105" : null)) };
+      return null;
+    } } });
+  } finally {
+    openMonster = originalOpenMonster;
+  }
+  return opened;
+})()`);
+check(statsClick === 280105, "tapping a map monster stats button opens that monster details modal");
+const regionReveal = run(`(() => {
+  const calls = [];
+  const originalHighlight = highlightMapMonsterIds;
+  const originalReveal = revealMapPreview;
+  highlightMapMonsterIds = function(ids, label) { calls.push("highlight:" + ids + ":" + label); };
+  revealMapPreview = function() { calls.push("reveal"); };
+  try {
+    const attrs = { "data-act": "highlight-map-marker", "data-label": "Spawn region div 1", "data-monster-ids": "101,102" };
+    onClickDelegate({ target: { closest: (sel) => {
+      if (sel === "[data-close]") return null;
+      if (sel === "[data-act]") return { getAttribute: (k) => (k in attrs ? attrs[k] : null) };
+      return null;
+    } } });
+  } finally {
+    highlightMapMonsterIds = originalHighlight;
+    revealMapPreview = originalReveal;
+  }
+  return calls;
+})()`);
+check(regionReveal.length === 2 && regionReveal[0] === "highlight:101,102:Spawn region div 1" && regionReveal[1] === "reveal", "tapping a spawn region shows its monster list and brings the map preview into view");
 
 // ---- 7. K68 matching is ID-strict (Lloyd 10267 vs 280080 collision) ----
 const collision = run(`(() => {

@@ -12,6 +12,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LOC_FILE = ROOT / "data" / "map_locations.json"
+PATCHTABLE_AVAILABLE = (ROOT / "PatchTable_latest.bin").is_file()
+requires_patchtable = unittest.skipUnless(
+    PATCHTABLE_AVAILABLE, "PatchTable_latest.bin is local-only"
+)
 
 
 def _load_builder():
@@ -180,6 +184,7 @@ class MapLocationsDataTests(unittest.TestCase):
                 self.assertGreaterEqual(item["map_py"], 0, wk)
                 self.assertLessEqual(item["map_py"], 512, wk)
 
+    @requires_patchtable
     def test_waypoint_projection_matches_hound_evidence(self):
         builder = _load_builder()
         data = (ROOT / "PatchTable_latest.bin").read_bytes()
@@ -199,6 +204,7 @@ class MapLocationsDataTests(unittest.TestCase):
         )
         self.assertEqual((map_wp["map_px"], map_wp["map_py"]), (px, py))
 
+    @requires_patchtable
     def test_builder_matches_committed_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "map_locations.json"
@@ -219,6 +225,7 @@ class MapLocationsDataTests(unittest.TestCase):
             rebuilt = json.loads(out.read_text(encoding="utf-8"))
         self.assertEqual(rebuilt, self.payload)
 
+    @requires_patchtable
     def test_builder_tables_are_found_by_structure(self):
         builder = _load_builder()
         data = (ROOT / "PatchTable_latest.bin").read_bytes()
@@ -241,6 +248,7 @@ class MapLocationsDataTests(unittest.TestCase):
         self.assertAlmostEqual(tw_waypoints[0]["pos_x"], 92.36, places=2)
         self.assertAlmostEqual(tw_waypoints[0]["pos_z"], 239.82, places=2)
 
+    @requires_patchtable
     def test_map_parser_matches_k77_pipeline(self):
         builder = _load_builder()
         k77_path = (
@@ -261,6 +269,7 @@ class MapLocationsDataTests(unittest.TestCase):
         self.assertEqual(ours, theirs)
         self.assertEqual(len(ours), 135)
 
+    @requires_patchtable
     def test_localization_reads_keys_followed_by_digits(self):
         builder = _load_builder()
         data = (ROOT / "PatchTable_latest.bin").read_bytes()
@@ -307,7 +316,7 @@ class MapLocationsDataTests(unittest.TestCase):
         js = (ROOT / "static" / "js" / "app.js").read_text(encoding="utf-8")
         css = (ROOT / "static" / "css" / "styles.css").read_text(encoding="utf-8")
         server_py = (ROOT / "server.py").read_text(encoding="utf-8")
-        self.assertIn("styles.css?v=27", index)
+        self.assertIn("styles.css?v=51", index)
         self.assertIn('fetch("/data/map_locations.json")', js)
         self.assertIn('@app.get("/data/map_locations.json")', server_py)
         self.assertIn('data-act="map-exit"', js)
@@ -324,6 +333,8 @@ class MapLocationsDataTests(unittest.TestCase):
         self.assertIn("id=\"map-loc-hint\"", js)
 
     def test_updater_manifest_and_diff(self):
+        if not (ROOT / "updater" / "manifest.py").is_file():
+            self.skipTest("standalone PatchTable content updater is not part of this release")
         from updater.diffs import analyze
         from updater.manifest import production_manifest
         manifest = production_manifest()

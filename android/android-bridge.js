@@ -69,6 +69,43 @@
         return jsonResponse(state);
       }
 
+      if (path === "/api/state/collection/toggle" && method === "POST") {
+        if (typeof bridge.toggleCollection !== "function") return jsonResponse({ detail: "Not available in the offline beta" }, 404);
+        var payload = {};
+        try {
+          payload = JSON.parse(String((init && init.body) || "{}"));
+        } catch (e) {
+          return jsonResponse({ detail: "Invalid JSON body" }, 400);
+        }
+        var collectionState = JSON.parse(bridge.toggleCollection(String((payload && payload.list) || ""), String((payload && payload.key) || "")));
+        if (collectionState && collectionState.error) return jsonResponse({ detail: collectionState.error }, 400);
+        return jsonResponse(collectionState);
+      }
+
+      if (path === "/api/state/collection/hero-grow" && method === "POST") {
+        if (typeof bridge.setCollectionHeroGrow !== "function") return jsonResponse({ detail: "Not available in the offline beta" }, 404);
+        var growPayload = {};
+        try {
+          growPayload = JSON.parse(String((init && init.body) || "{}"));
+        } catch (e) {
+          return jsonResponse({ detail: "Invalid JSON body" }, 400);
+        }
+        var growValue = Number(growPayload && growPayload.value);
+        var heroGrowState = JSON.parse(bridge.setCollectionHeroGrow(
+          String((growPayload && growPayload.key) || ""),
+          isFinite(growValue) ? Math.trunc(growValue) : -1
+        ));
+        if (heroGrowState && heroGrowState.error) return jsonResponse({ detail: heroGrowState.error }, 400);
+        return jsonResponse(heroGrowState);
+      }
+
+      if (path === "/api/state/collection/reset" && method === "POST") {
+        if (typeof bridge.resetCollection !== "function") return jsonResponse({ detail: "Not available in the offline beta" }, 404);
+        var resetState = JSON.parse(bridge.resetCollection());
+        if (resetState && resetState.error) return jsonResponse({ detail: resetState.error }, 400);
+        return jsonResponse(resetState);
+      }
+
       return jsonResponse({ detail: "Not available in the offline beta" }, 404);
     }
 

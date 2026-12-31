@@ -20,6 +20,13 @@ REGIONS_PATH = ROOT / "data" / "map_spawn_regions.json"
 RION_PATH = ROOT / "data" / "rion_dungeon_audit.json"
 PATCHTABLE_PATH = ROOT / "PatchTable_latest.bin"
 STRINGS_PATH = ROOT / "data" / "probes" / "patchtable_full_keys.json"
+requires_patchtable = unittest.skipUnless(
+    PATCHTABLE_PATH.is_file(), "PatchTable_latest.bin is local-only"
+)
+requires_patchtable_and_strings = unittest.skipUnless(
+    PATCHTABLE_PATH.is_file() and STRINGS_PATH.is_file(),
+    "needs local PatchTable_latest.bin and patchtable_full_keys.json",
+)
 BUILDER_PATH = ROOT / "tools" / "build_map_pvp_tags.py"
 SERVER_PATH = ROOT / "server.py"
 APP_PATH = ROOT / "static" / "js" / "app.js"
@@ -207,6 +214,25 @@ class MapPvpTagDataTests(unittest.TestCase):
             self.assertEqual(entry["title_key"], title_key, wk)
             self.assertEqual(entry["tag"], tag, wk)
 
+    def test_staged_paths_use_logical_provenance(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import build_map_pvp_tags as builder
+        stage = Path(tempfile.gettempdir()) / "gemminer_stage"
+        self.assertEqual(builder.rel_str(TAGS_PATH), "data/map_pvp_tags.json")
+        self.assertEqual(
+            builder.rel_str(stage / "data" / "map_spawn_regions.json"),
+            "data/map_spawn_regions.json",
+        )
+        self.assertEqual(
+            builder.rel_str(stage / "data" / "nested" / "file.json"),
+            "data/nested/file.json",
+        )
+        self.assertEqual(
+            builder.rel_str(stage / "PatchTable_latest.bin"),
+            "PatchTable_latest.bin",
+        )
+
+    @requires_patchtable_and_strings
     def test_builder_reproduces_committed_data(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "map_pvp_tags.json"
@@ -227,6 +253,7 @@ class MapPvpTagDataTests(unittest.TestCase):
         self.assertEqual(rebuilt, self.tags)
         self.assertEqual(rebuilt["summary"]["app_maps"], 66)
 
+    @requires_patchtable
     def test_builder_reads_modified_pk_trigger_from_input(self):
         # Change PK_TYPE SAFE -> PK for map 44 inside an in-memory copy of the
         # record and check the parser follows the native byte, not a fixed list.
@@ -284,14 +311,17 @@ class MapPvpTagDataTests(unittest.TestCase):
         gitignore = (ROOT / ".gitignore").read_text(encoding="utf-8")
         self.assertIn("!/data/map_pvp_tags.json", gitignore)
 
-        manifest_src = (ROOT / "updater" / "manifest.py").read_text(encoding="utf-8")
-        self.assertIn('id="map_pvp_tags"', manifest_src)
-        self.assertIn("tools/build_map_pvp_tags.py", manifest_src)
-        diffs_src = (ROOT / "updater" / "diffs.py").read_text(encoding="utf-8")
-        self.assertIn('details["map_pvp_tags"]', diffs_src)
-        self.assertIn("data/map_pvp_tags.json", diffs_src)
+        if (ROOT / "updater" / "manifest.py").is_file():
+            manifest_src = (ROOT / "updater" / "manifest.py").read_text(encoding="utf-8")
+            self.assertIn('id="map_pvp_tags"', manifest_src)
+            self.assertIn("tools/build_map_pvp_tags.py", manifest_src)
+            diffs_src = (ROOT / "updater" / "diffs.py").read_text(encoding="utf-8")
+            self.assertIn('details["map_pvp_tags"]', diffs_src)
+            self.assertIn("data/map_pvp_tags.json", diffs_src)
 
     def test_updater_manifest_outputs_and_diff(self):
+        if not (ROOT / "updater" / "manifest.py").is_file():
+            self.skipTest("standalone PatchTable content updater is not part of this release")
         from updater.diffs import analyze
         from updater.manifest import production_manifest
         manifest = production_manifest()

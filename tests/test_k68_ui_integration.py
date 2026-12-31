@@ -123,7 +123,7 @@ class K68UIIntegrationTests(unittest.TestCase):
         self.assertIn("const k68 = K68_BY_WORLD_KEY[worldKey] || null", self.js)
         self.assertIn("k68Html", self.js)
         self.assertIn("K68 verified spawns", self.js)
-        self.assertIn("${k68Html}", self.js)
+        self.assertIn("dataNotesParts.push(k68Html)", self.js)
 
     def test_open_map_provenance_labels(self):
         self.assertIn("MAP_VIEW_VERIFIED", self.js)

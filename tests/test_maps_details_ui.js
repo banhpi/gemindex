@@ -9,7 +9,8 @@ const vm = require("vm");
 
 const ROOT = path.join(__dirname, "..");
 const APP_JS = path.join(ROOT, "static", "js", "app.js");
-const CSS = fs.readFileSync(path.join(ROOT, "static", "css", "styles.css"), "utf8");
+const SEARCH_JS = path.join(ROOT, "static", "js", "search.js");
+const CSS = fs.readFileSync(path.join(ROOT, "static", "css", "styles.css"), "utf8") + "\n" + fs.readFileSync(path.join(ROOT, "static", "css", "touch.css"), "utf8");
 const INDEX_HTML = fs.readFileSync(path.join(ROOT, "static", "index.html"), "utf8");
 const gem = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "gem_loot_finder.json"), "utf8"));
 const mm = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "monster_map_complete.json"), "utf8"));
@@ -75,6 +76,7 @@ const sandbox = {
 };
 vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(APP_JS, "utf8"), sandbox, { filename: "static/js/app.js" });
+vm.runInContext(fs.readFileSync(SEARCH_JS, "utf8"), sandbox, { filename: "static/js/search.js" });
 
 function run(code) { return vm.runInContext(code, sandbox); }
 function fire(el, type, extra) {
@@ -192,10 +194,9 @@ assert(alqHtml.includes("Recommended Level is based on local monster levels on t
 assert(alqHtml.includes("Map type") && alqHtml.includes("Field / combat zone"), "summary shows the local map type");
 assert(alqHtml.includes(`<b>${alqInfo.roster}</b><span>Monsters</span>`) && alqHtml.includes(`<b>${alqInfo.items}</b><span>Obtainable items</span>`) && alqHtml.includes(`title="Unique items from recorded drops of this map's monsters"`), "summary counts obtainable items and explains the count");
 assert(alqHtml.includes(`<b>${alqInfo.bosses}</b><span>Field bosses</span>`) && alqHtml.includes(`<b>${alqInfo.spawns}</b><span>Spawn points</span>`), "summary counts field bosses and spawn points");
-assert(alqHtml.includes(`data-act="farm-here" data-id="${alqInfo.id}"`) && alqHtml.includes(">Farm here<"), "summary has a Farm here button with the map ID");
+assert(!alqHtml.includes('data-act="farm-here"') && !alqHtml.includes(">Farm here<"), "map summary has no Farm here button");
 assert(alqHtml.includes("aria-label=\"Data coverage\"") && !alqHtml.includes(">level range<") && !alqHtml.includes("level range</div>"), "legacy level range coverage tile is removed so Recommended Level has one label");
-assert(alqHtml.includes("map-farm-note") && alqHtml.includes("7 ranked Normal monsters in Farm Finder."), "map summary shows the Farm Finder row count for this map");
-assert(alqHtml.includes("btn sm primary map-farm-btn"), "Farm here is primary when the map has ranked Farm Finder rows");
+assert(!alqHtml.includes("map-farm-note") && !alqHtml.includes("map-farm-btn") && !alqHtml.includes("Farm Finder"), "map summary no longer mentions Farm Finder");
 assert(alqHtml.includes("Monsters here (") && alqHtml.includes("Obtainable items ("), "existing monster and item sections remain in map detail");
 assert(alqHtml.includes('class="k50-collapsible-section map-monsters-section" id="map-monsters-section"') && alqHtml.includes('class="k50-collapsible-section map-items-section" id="map-items-section"'), "monster and item sections have jump targets");
 assert(alqHtml.includes('<nav class="map-jump-bar" aria-label="Map sections">') && alqHtml.includes('data-act="map-jump" data-target="map-monsters-section"') && alqHtml.includes('data-act="map-jump" data-target="map-items-section"') && alqHtml.includes('data-act="map-jump" data-target="map-data-notes"'), "map detail has jump controls for monsters, items and data notes");
@@ -244,11 +245,27 @@ const nonBossMap = run(`(() => {
 const nonBossDetail = openMapDetail(nonBossMap.wk);
 assert(!nonBossDetail.html.includes("Field bosses &amp; spawn points") && nonBossDetail.html.includes("<b>0</b><span>Field bosses</span>"), "map without a field boss shows count 0 and no empty boss section");
 
+// ---- 2a. Field boss map tags (map cards, region cards, detail title) ----
+const bossCardHtml = run(`mapCard(DB.maps.find((x) => x.world_key === ${JSON.stringify(bossMapInfo.wk)}))`);
+assert(bossCardHtml.includes("map-field-boss-tag") && bossCardHtml.includes('data-field-boss="1"') && plain(bossCardHtml).includes("Field boss") && bossCardHtml.includes("marker_field_boss.webp"), "map card with a field boss carries a Field boss tag with the monster icon");
+assert(bossCardHtml.includes(`title="Field boss on this map: ${bossMapInfo.bossName}"`) && bossCardHtml.includes("map-has-field-boss"), "field boss map card tag names the boss and marks the card");
+const nonBossCardHtml = run(`mapCard(DB.maps.find((x) => x.world_key === ${JSON.stringify(nonBossMap.wk)}))`);
+assert(!nonBossCardHtml.includes("map-field-boss-tag") && !nonBossCardHtml.includes("map-has-field-boss"), "map card without a field boss has no Field boss tag");
+const bossDetailTitle = bossDetail.html.split('class="m-title"')[1]?.split("</div>")[0] || "";
+assert(bossDetailTitle.includes("map-field-boss-tag") && bossDetailTitle.includes(bossMapInfo.bossName), "map detail title carries the Field boss tag");
+assert(!nonBossDetail.html.includes("map-field-boss-tag"), "map detail without a field boss has no Field boss tag");
+const toldosRegion = run(`mapRegionCard(groupMapsByArea(visibleMaps()).find((g) => g.area === "Los Toldos"))`);
+assert(toldosRegion.includes("region-field-boss-summary") && toldosRegion.includes('data-region-field-boss="1"') && plain(toldosRegion).includes("Field boss · 1 map") && toldosRegion.includes("Muertos Chief"), "region card with a field boss map shows the Field boss tag with count and boss name tooltip");
+const heroTrialsRegion = run(`mapRegionCard(groupMapsByArea(visibleMaps()).find((g) => g.area === "Hero Trials"))`);
+assert(!heroTrialsRegion.includes("map-field-boss-tag"), "region card without field boss maps has no Field boss tag");
+assertEqual(run(`visibleMaps().filter((m) => mapFieldBossTagHtml(m)).length`), 19, "all 19 field boss maps carry the Field boss tag");
+assertEqual(run(`visibleMaps().filter((m) => mapCard(m).includes("map-field-boss-tag")).length`), 19, "19 map cards render the Field boss tag");
+
 const townInfo = run(`(() => { const m = visibleMaps().find((x) => mapTypeInfo(x).key === "town"); return { wk: m.world_key, id: m.id }; })()`);
 const townDetail = openMapDetail(townInfo.wk);
 assert(townDetail.html.includes("Town / safe zone") && townDetail.html.includes(`map-rec-level">Not available<`), "town map shows Town / safe zone and Not available for Recommended Level");
-assert(townDetail.html.includes("No local monster levels are linked to this map.") && townDetail.html.includes(`data-act="farm-here" data-id="${townInfo.id}"`), "town map keeps an honest Recommended Level note and Farm here button");
-assert(townDetail.html.includes("No ranked Normal monsters in Farm Finder for this map.") && townDetail.html.includes("btn sm ghost map-farm-btn"), "town map shows no ranked farm rows honestly and styles Farm here as secondary");
+assert(townDetail.html.includes("No local monster levels are linked to this map.") && townDetail.html.includes("map-rec-note"), "town map keeps an honest Recommended Level note");
+assert(!townDetail.html.includes('data-act="farm-here"') && !townDetail.html.includes("Farm Finder"), "town map has no Farm here button or Farm Finder note");
 assert(!townDetail.html.includes("map-jump-bar"), "town map with fewer than two content sections has no jump bar");
 const weeklyInfo = run(`(() => { const m = visibleMaps().find((x) => mapTypeInfo(x).key === "weekly"); return { wk: m.world_key }; })()`);
 assert(openMapDetail(weeklyInfo.wk).html.includes("Weekly dungeon"), "weekly map shows Weekly dungeon");
@@ -401,21 +418,26 @@ assert(openMapDetail(unconfirmedInfo.wk).html.includes("Unconfirmed"), "unconfir
   run(`jumpToMapSection("map-data-notes");`);
   assert(notesEl.open === true && scrollCalls[1].top === 1500 - 100 + 2400 - 52, "jump to Data notes opens the disclosure and scrolls to it");
   sandbox.window.getComputedStyle = () => ({ position: "sticky" });
+  previewEl.getBoundingClientRect = () => ({ top: 150, bottom: 560 });
   run(`revealMapPreview();`);
-  assert(scrollCalls.length === 2, "sticky desktop preview is not scrolled on highlight");
+  assert(scrollCalls.length === 2, "sticky desktop preview fully visible is not scrolled on highlight");
+  previewEl.getBoundingClientRect = () => ({ top: 300, bottom: 900 });
+  run(`revealMapPreview();`);
+  assert(scrollCalls.length === 3 && scrollCalls[2].top === 300 - 100 + 2400 - 52, "sticky desktop preview cut off at the panel bottom scrolls into view when the region monster list opens");
   sandbox.window.getComputedStyle = () => ({ position: "static" });
+  previewEl.getBoundingClientRect = () => ({ top: -500, bottom: -100 });
   run(`revealMapPreview();`);
-  assert(scrollCalls.length === 3 && scrollCalls[2].top === -500 - 100 + 2400 - 52, "hidden mobile preview scrolls into view after Highlight on map");
+  assert(scrollCalls.length === 4 && scrollCalls[3].top === -500 - 100 + 2400 - 52, "hidden mobile preview scrolls into view after Highlight on map");
   barEl.getBoundingClientRect = () => ({ top: 100, bottom: 144 });
   previewEl.getBoundingClientRect = () => ({ top: 120, bottom: 520 });
   run(`revealMapPreview();`);
-  assert(scrollCalls.length === 4 && scrollCalls[3].top === 120 - 100 + 2400 - 52, "preview partly behind the sticky jump bar scrolls into view");
+  assert(scrollCalls.length === 5 && scrollCalls[4].top === 120 - 100 + 2400 - 52, "preview partly behind the sticky jump bar scrolls into view");
   previewEl.getBoundingClientRect = () => ({ top: 150, bottom: 560 });
   run(`revealMapPreview();`);
-  assert(scrollCalls.length === 4, "preview fully visible below the sticky bar is not scrolled again");
+  assert(scrollCalls.length === 5, "preview fully visible below the sticky bar is not scrolled again");
   previewEl.getBoundingClientRect = () => ({ top: 300, bottom: 900 });
   run(`revealMapPreview();`);
-  assert(scrollCalls.length === 5 && scrollCalls[4].top === 300 - 100 + 2400 - 52, "preview cut off at the panel bottom scrolls into view");
+  assert(scrollCalls.length === 6 && scrollCalls[5].top === 300 - 100 + 2400 - 52, "preview cut off at the panel bottom scrolls into view");
   delete sandbox.window.getComputedStyle;
   delete elements["modal-panel"];
   delete elements["map-items-section"];
@@ -585,18 +607,19 @@ assertEqual(run(`__farmClick`), "map::WORLD_STARTONIABATTLE_01", "the Farm here 
 // ---- 6. Markup and style wiring ----
 assert(INDEX_HTML.includes('id="f2"') && INDEX_HTML.includes('id="map-level-min"') && INDEX_HTML.includes('id="map-level-max"') && INDEX_HTML.includes('id="map-boss-toggle"'), "index has map type, Recommended Level and Has field boss controls");
 assert(INDEX_HTML.includes("Recommended Level") && INDEX_HTML.includes("Has field boss"), "index labels the new map filters");
-assert(INDEX_HTML.includes("styles.css?v=27") && !INDEX_HTML.includes("styles.css?v=26"), "index bumps the stylesheet cache version to 27");
+assert(INDEX_HTML.includes("styles.css?v=51") && !INDEX_HTML.includes("styles.css?v=29"), "index bumps the stylesheet cache version to 49");
 assert(CSS.includes('grid-template-areas: "preview top" "preview main"'), "desktop map layout keeps the map left and the summary top-right");
 assert(CSS.includes('grid-template-areas: "top" "preview" "main"'), "mobile map layout puts the summary before the map and detail lists");
 assert(CSS.includes(".map-detail-layout [hidden]") && CSS.includes(".map-show-all") && CSS.includes(".map-item-tools") && CSS.includes(".map-data-notes-body"), "compact map list, hidden rows, item search and data notes styles exist");
 assert(CSS.includes(".map-jump-bar") && /\.map-jump-bar\s*\{[^}]*position:\s*sticky/.test(CSS) && CSS.includes(".map-jump-btn") && CSS.includes(".k50-detail-id"), "map jump bar, jump buttons and detail ID styles exist");
 assert(CSS.includes("--modal-pad-top: calc(clamp(16px, 2vw, 32px) + 32px)") && CSS.includes("top: calc(-1 * var(--modal-pad-top) - 1px)") && CSS.includes("top: calc(52px - var(--modal-pad-top) - 1px)"), "sticky jump bar and preview positions derive from the modal top padding");
 assert(!/\.map-jump-btn:hover[^{]*\{[^}]*outline:\s*none/.test(CSS), "jump buttons keep the global keyboard focus outline");
-assert(CSS.includes(".map-item-search, .map-chip, .map-show-all, .map-jump-btn { min-height: 44px; }"), "map jump buttons keep 44px touch targets on mobile");
+assert(CSS.includes(".map-item-search, .map-chip, .map-show-all, .map-jump-btn, .map-stats-btn, .map-region-monster-btn { min-height: 44px; }"), "map jump buttons and monster stats controls keep 44px touch targets on mobile");
 assert(CSS.includes("@media (max-width: 374px)") && CSS.includes(".map-jump-btn { padding: 5px 8px; font-size: 11px; }") && CSS.includes("@media (max-width: 340px)") && CSS.includes(".map-jump-btn { padding: 4px 5px; font-size: 10px; }"), "very narrow phones compact the jump buttons");
 assert(CSS.includes(".map-item-result:empty { height: 0;") && !CSS.includes(".map-item-result:empty { display: none"), "empty item result stays rendered for screen readers");
-assert(CSS.includes(".modal-panel--map { --modal-pad-top: 24px; padding-top: var(--modal-pad-top); }") && CSS.includes(".modal-panel--map .map-farm-btn { min-height: 36px; }"), "short landscape map modal compacts its header and primary action");
+assert(CSS.includes(".modal-panel--map { --modal-pad-top: 24px; padding-top: var(--modal-pad-top); }") && CSS.includes(".modal-panel--map .map-farm-btn { min-height: 44px; }") && CSS.includes("Consolidated touch rules"), "short landscape map modal compacts its header and keeps a 44px primary action");
 assert(CSS.includes(".map-summary") && CSS.includes(".map-boss-row") && CSS.includes(".map-level-filter") && CSS.includes(".k87-map-filter") && CSS.includes(".map-farm-note"), "new map summary, boss row, map filter and farm filter styles exist");
+assert(CSS.includes(".badge.map-field-boss-tag") && CSS.includes(".map-field-boss-tag-icon") && CSS.includes(".region-field-boss-summary") && CSS.includes(".map-card.map-has-field-boss"), "Field boss map tag styles exist");
 
 console.log("\nMaps details UI tests: " + passed + " passed, " + failed + " failed");
 process.exit(failed > 0 ? 1 : 0);

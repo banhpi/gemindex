@@ -84,6 +84,15 @@ assertEqual(run("k84DefaultTab(DB.heroDetails.heroes.RETIFF)"), "stats", "hero w
 assertEqual(run("k84DefaultTab(DB.heroDetails.heroes.GARCIA)"), "stances", "hero without stats defaults to stances tab");
 assertEqual(run("k84DefaultTab(DB.heroDetails.heroes.HELLGATEHUNTER)"), "stats", "Hellgate Crocker defaults to stats tab");
 assertEqual(run("k84DefaultTab(DB.heroDetails.heroes.GRANDIES2)"), "stances", "Berserker Grandis without stats defaults to stances tab");
+assertEqual(run("Object.keys(k84SkillUpgradeCostMap()).length"), 15, "skill upgrade cost map has 15 skill level rows");
+assertEqual(run("k84SkillPiecesAtLevel(1)"), 0, "skill Lv 1 needs 0 hero pieces");
+assertEqual(run("k84SkillPiecesAtLevel(5)"), 0, "skill Lv 5 needs 0 hero pieces");
+assertEqual(run("k84SkillPiecesAtLevel(6)"), 1, "skill Lv 6 needs 1 hero piece");
+assertEqual(run("k84SkillPiecesAtLevel(15)"), 5, "skill Lv 15 needs 5 hero pieces");
+assertEqual(run("k84SkillPiecesToMax(DB.heroDetails.skills['3100100100']).pieces"), 23, "DeepStraight needs 23 hero pieces to reach Lv 15");
+assertEqual(run("k84SkillPiecesToMax(DB.heroDetails.skills['3100100100']).firstPaidLevel"), 6, "DeepStraight hero pieces start at Lv 6");
+assertEqual(run("k84SkillPiecesBreakdown(k84SkillPiecesToMax(DB.heroDetails.skills['3100100100']))"), "Lv 6–15: 1+1+1+1+2+2+3+3+4+5", "DeepStraight hero piece breakdown lists each paid level");
+assert(run("k84SkillPiecesToMax(Object.values(DB.heroDetails.skills).find(s => s.kind === 'passive')) === null"), "passive skills have no hero piece upgrade total");
 
 // ---- Hellgate Crocker and Berserker Grandis (added Collect heroes) ----
 run("openK78Character(DB.characters.find(c => c.code === 'HELLGATEHUNTER'));");
@@ -118,6 +127,22 @@ assert(modal.includes('data-panel="overview" role="tabpanel" hidden'), "overview
 assert(!modal.includes('data-panel="stats" role="tabpanel" hidden'), "stats panel is visible by default when stats is active");
 assert(modal.includes('data-panel="stances" role="tabpanel" hidden'), "stances panel is hidden by default when stats is active");
 assert(modal.includes('class="k78-hero-head"') && modal.includes('class="k78-hero-id"') && modal.includes('class="char-portrait k78-hero-portrait"'), "hero modal wraps portrait and identity in a compact header");
+assert(modal.includes('class="k78-hero-more"') && modal.includes('class="k78-hero-more-toggle"') && modal.includes(">Hero profile details</button>") && modal.includes('class="k78-hero-more-body"') && modal.includes('class="k78-facts"'), "hero modal folds chips, bio and facts into a profile details block");
+
+// Profile toggle: button state is the only fold owner; portrait CSS hides the closed body.
+assert(modal.includes('<button type="button" class="k78-hero-more-toggle" data-act="hero-profile-toggle" aria-expanded="false" aria-controls="k78-hero-more-body">Hero profile details</button>'), "hero profile fold has an accessible toggle button");
+assert(modal.includes('class="k78-hero-more-body" id="k78-hero-more-body"'), "hero profile body has the toggle target id");
+assert(!modal.includes('<details class="k78-hero-more"') && !modal.includes("<summary>Hero profile details"), "hero profile fold does not depend on native details open state");
+const profileToggle = {
+  attrs: { "aria-expanded": "false" },
+  getAttribute(k) { return this.attrs[k] ?? null; },
+  setAttribute(k, v) { this.attrs[k] = String(v); },
+};
+sandbox.__profileToggle = profileToggle;
+run("toggleHeroProfileMore(__profileToggle);");
+assertEqual(profileToggle.attrs["aria-expanded"], "true", "profile toggle expands the profile");
+run("toggleHeroProfileMore(__profileToggle);");
+assertEqual(profileToggle.attrs["aria-expanded"], "false", "profile toggle collapses the profile");
 
 // Base stats + growth for tier 1 and tier 2.
 assert(text.includes("Tier 1") && text.includes("Tier 2"), "Retiff shows both hero tiers");
@@ -152,6 +177,11 @@ assert(modal.includes("k84-readable-head") && modal.includes("data-k84-readable-
 assert(modal.includes("data-k84-chips") && modal.includes("data-k84-unresolved"), "readable block has slider-update hooks");
 assert(modal.includes('data-skill-index="3100100100"'), "slider is linked to its skill index");
 assert(modal.includes("Gate Lv <b>25</b>") && modal.includes("SP cost <b>13</b>"), "level pane shows gate level and SP cost for that level");
+assert(modal.includes('data-k84-pieces-to-max="23"'), "active skill card shows 23 hero pieces to max");
+assert(modal.includes("<span>Hero pieces to max (from Lv 1)</span>") && modal.includes("from Lv 1 to Lv 15: Lv 6–15: 1+1+1+1+2+2+3+3+4+5 = 23"), "active skill card labels hero pieces to max from Lv 1 with a per-level breakdown");
+assert(modal.includes('data-k84-level-pieces="0"') && modal.includes('data-k84-level-pieces="1"') && modal.includes('data-k84-level-pieces="5"'), "level panes show raw hero piece cost per level (Lv 1 = 0, Lv 6 = 1, Lv 15 = 5)");
+assert(modal.includes('data-k84-hero-pieces="184"'), "stances panel totals hero pieces for Retiff's 8 unique active skills");
+assert(text.includes("Hero pieces to max all active skills (from Lv 1): 184") && text.includes("passive skills need 0"), "stances panel explains the hero total from Lv 1 and passive skills");
 assert(modal.includes("k84-fact-delta") && modal.includes("k84-ability-delta"), "level panes show changes from Lv 1");
 assert(modal.includes("additional 185 damage"), "Lv 1 readable description is rendered initially");
 
@@ -199,11 +229,46 @@ assert(slider6.chips.includes("Active_Hit</b> 234") && slider6.chips.includes("+
 assert(slider6.chips.includes("Mez_Taunt") && slider6.chips.includes("ms→s"), "seconds conversion chip stays available at Lv 6");
 assertEqual(slider6.pane1Hidden, true, "Lv 1 pane hides when slider moves to Lv 6");
 assertEqual(slider6.pane6Hidden, false, "Lv 6 pane shows when slider moves to Lv 6");
-assert(/Level 6, gate level 25, SP cost 13, range 2.5, targets 1/.test(slider6.aria), "slider aria-valuetext includes the selected level costs");
+assert(/Level 6, gate level 25, SP cost 13, range 2.5, targets 1, hero pieces 1/.test(slider6.aria), "slider aria-valuetext includes the selected level costs and hero pieces");
 assertEqual(slider6.unresolved, "", "resolved skill has no unresolved note at Lv 6");
 const levelUnresolved = run("k84UnresolvedHtml([{ token: 'ABILITY_2_1' }, { token: 'ABILITY_3_1' }], 'level')");
 assert(levelUnresolved.includes("no usable ability value at this level for that slot") && levelUnresolved.includes("ABILITY_2_1"), "level-scope unresolved note names unusable ability values at the selected level");
 assertEqual(run("k84AbilityDeltaHtml(['2', 'NONE', [5, 5, 0, 63, 0]], [['2', 'NONE', [1, 1, 0, 0, 0]]], 1, 6)"), "", "NONE ability rows do not show misleading value deltas");
+const noPieceCosts = run(`(() => {
+  const saved = DB.heroDetails.skill_upgrade_costs;
+  try {
+    DB.heroDetails.skill_upgrade_costs = [];
+    const retiff = DB.characters.find(c => c.code === 'RETIFF');
+    const html = k84LevelSliderHtml(k84SkillEntry({ index: '3100100100' }), '3100100100');
+    const summary = k84HeroSkillPiecesSummary(retiff.stances);
+    return { html, summaryNull: summary === null };
+  } finally {
+    DB.heroDetails.skill_upgrade_costs = saved;
+  }
+})()`);
+assert(!noPieceCosts.html.includes("Hero pieces") && !noPieceCosts.html.includes("data-k84-level-pieces") && noPieceCosts.summaryNull, "missing skill upgrade costs hide hero piece lines without breaking the slider or summary");
+const zeroPieceCosts = run(`(() => {
+  const saved = DB.heroDetails.skill_upgrade_costs;
+  try {
+    DB.heroDetails.skill_upgrade_costs = saved.map(row => ({ ...row, hero_pieces: 0 }));
+    const retiff = DB.characters.find(c => c.code === 'RETIFF');
+    const html = k78StanceHtml(retiff.stances[0]);
+    const summary = k84HeroSkillPiecesSummary(retiff.stances);
+    const modalHtml = (() => {
+      const oldOpen = openModal;
+      let captured = '';
+      openModal = (h) => { captured = h; };
+      try { openK78Character(retiff); } finally { openModal = oldOpen; }
+      return captured;
+    })();
+    return { html, summary, noteShown: modalHtml.includes('data-k84-hero-pieces="0"') };
+  } finally {
+    DB.heroDetails.skill_upgrade_costs = saved;
+  }
+})()`);
+assert(zeroPieceCosts.summary && zeroPieceCosts.summary.pieces === 0 && zeroPieceCosts.summary.skills === 8, "zeroed hero piece costs still count active skills");
+assert(zeroPieceCosts.html.includes('data-k84-pieces-to-max="0"'), "zeroed hero piece costs show 0 on skill cards");
+assert(zeroPieceCosts.noteShown, "zeroed hero piece costs keep the hero total note with 0");
 run("openK78Character(DB.characters.find(c => c.code === 'RETIFF'));");
 modal = run("__modalHtml");
 text = plain(modal);
@@ -248,9 +313,9 @@ run("openK78Character(DB.characters.find(c => c.code === 'GARCIA'));");
 modal = run("__modalHtml");
 text = plain(modal);
 assert(modal.includes('class="k84-tab active" role="tab" data-act="hero-tab" data-tab="stances"'), "hero without stats defaults to stances tab");
-assert(modal.includes("No cCharacterLevelTable stats exist for this hero in local data"), "overview shows honest no-stats line");
+assert(modal.includes("No base stats are available for this hero") && modal.includes("No row for this hero in the local cCharacterLevelTable"), "overview shows honest no-stats line with a data note");
 assert(text.includes("Base stats and growth unavailable"), "stats panel says base stats are unavailable");
-assert(text.includes("No cCharacterLevelTable row exists for hero code GARCIA"), "gap names the missing hero row");
+assert(text.includes("No row for hero code GARCIA") && text.includes("cCharacterLevelTable"), "gap names the missing hero row in its data note");
 assert(text.includes("no values were copied from another hero"), "gap says no values were copied");
 assert(modal.includes("Hero details export not loaded") === false, "loaded export is not reported as missing");
 
@@ -402,7 +467,7 @@ assert(retiffMaxCard.includes('data-compare-mode="max"') && retiffMaxCard.includ
 assert(retiffMaxCard.includes('k84-compare-stat-value">162<') && retiffMaxCard.includes('k84-compare-stat-value">4,756<'), "Max comparison card shows calculated advanced values");
 assert(retiffMaxCard.includes("+154 vs base") && retiffMaxCard.includes("Tier 2 base + growth × 79 levels + awakening Lv 10 bonus."), "Max comparison card shows change from base and its formula summary");
 const garciaMaxCard = run("k84CompareCardHtml(DB.characters.find(c => c.code === 'GARCIA'), 'max', 'B')");
-assert(garciaMaxCard.includes("No local cCharacterLevelTable stats") && garciaMaxCard.includes("No values were copied from another hero") && !garciaMaxCard.includes("k84-compare-stat-value"), "hero without local stats shows an honest gap and no invented values");
+assert(garciaMaxCard.includes("No base stats are available for this hero") && garciaMaxCard.includes("No values were copied from another hero") && !garciaMaxCard.includes("k84-compare-stat-value"), "hero without local stats shows an honest gap and no invented values");
 run("DB.heroDetails = null;");
 const noExportCard = run("k84CompareCardHtml(DB.characters.find(c => c.code === 'RETIFF'), 'base', 'A')");
 assert(noExportCard.includes("Hero details export not loaded") && !noExportCard.includes("k84-compare-stat-value"), "missing K84 export shows a fallback note in comparison cards");
@@ -412,7 +477,7 @@ run('heroCompare = { a: "RETIFF", b: "HELLGATEHUNTER", mode: "base" }; openHeroC
 const compareModal = run("__modalHtml");
 assert(compareModal.includes('class="k84-compare-mode" role="group" aria-label="Stat level"'), "comparison modal has a Base/Max toggle group");
 assert(compareModal.includes('data-act="hero-compare-mode" data-mode="base" aria-pressed="true"') && compareModal.includes('data-act="hero-compare-mode" data-mode="max" aria-pressed="false"'), "Base is active by default and Max is available");
-assert(compareModal.includes("Base</button>") && compareModal.includes("Max</button>") && compareModal.includes("Base / Max toggle"), "toggle buttons are labelled Base and Max");
+assert(compareModal.includes("Base</button>") && compareModal.includes("Max</button>") && compareModal.includes("Base / Max / Level modes"), "toggle buttons are labelled Base and Max with a mode caption");
 assert(compareModal.includes('data-k84-compare-grid') && compareModal.includes("Retiff") && compareModal.includes("Hellgate Crocker"), "comparison modal shows both selected heroes side by side");
 assert(compareModal.includes("tier 2 advancement") && compareModal.includes("Awakening rows are treated as stored level totals and are not summed") && compareModal.includes("game's exact formula is not verified"), "comparison modal explains the max calculation, awakening rule and its limit");
 assert(compareModal.includes('data-act="hero-compare-swap"') && compareModal.includes("Swap A/B"), "comparison modal includes a Swap A/B control");
@@ -462,7 +527,7 @@ run('setHeroComparePick("b", "ROIZIA");');
 assertEqual(run("heroCompare.b"), "ROIZIA", "combobox pick updates slot B");
 assert(run("__compareStore.grid.innerHTML.includes('Roizia')") && run("!__compareStore.grid.innerHTML.includes('Hellgate Crocker')"), "combobox pick refreshes the comparison grid");
 run('setHeroComparePick("a", "GARCIA");');
-assert(run("__compareStore.grid.innerHTML.includes('Garcia')") && run("__compareStore.grid.innerHTML.includes('No local cCharacterLevelTable stats')"), "combobox pick allows a hero with no local stats and shows the gap");
+assert(run("__compareStore.grid.innerHTML.includes('Garcia')") && run("__compareStore.grid.innerHTML.includes('No base stats are available for this hero')"), "combobox pick allows a hero with no local stats and shows the gap");
 run('setHeroComparePick("a", "RETIFF"); setHeroCompareMode("base");');
 const compareGridBase = run("__compareStore.grid.innerHTML");
 assert(compareGridBase.includes('data-compare-mode="base"') && compareGridBase.includes("Base · Lv 1 · Tier 1") && compareGridBase.includes('k84-compare-stat-value">8<'), "Base toggle returns both cards to Lv 1 stats");
@@ -680,10 +745,11 @@ DB.heroDetails = __k84Payload;`);
   assert(app.includes("function k84UnresolvedHtml(tokens, scope)"), "unresolved placeholder helper is wired");
   assert(app.includes("function k84HeroMaxStats(heroDetail)"), "hero max-level calculation helper is wired");
   assert(html.includes('id="hero-compare-bar"') && html.includes('data-act="hero-compare-toggle"') && html.includes("Compare heroes"), "Heroes page has a Compare heroes button in the compare toolbar");
-  assert(html.includes('id="hero-compare-hint"') && html.includes("styles.css?v=27"), "compare toolbar has a hint area and cache version 27");
+  assert(html.includes('id="hero-compare-hint"') && html.includes("styles.css?v=51"), "compare toolbar has a hint area and cache version 49");
   assert(css.includes(".k78-hero-side .char-portrait, .char-portrait.k78-hero-portrait { width: 100%; max-width: 220px; aspect-ratio: 1 / 1;"), "hero detail portrait uses a square frame that matches the 512x512 texture");
   assert(css.includes(".k78-hero-side .char-portrait.k78-hero-portrait .portrait { object-fit: cover; object-position: center bottom; }"), "hero detail portrait fills its frame");
   assert(css.includes(".k78-hero-head { display: flex; flex-direction: column; align-items: center; gap: 9px;") && css.includes(".k78-hero-head { flex-direction: row; align-items: center; gap: 14px; }") && css.includes("padding-right: 38px;"), "narrow hero modal puts the portrait beside the name and keeps text clear of the close button");
+  assert(css.includes(".k78-hero-head { flex-direction: column; align-items: center; gap: 7px; }") && css.includes(".k78-hero-id { align-items: center; gap: 4px; padding-right: 0; }") && css.includes(".k78-hero-side .char-portrait, .char-portrait.k78-hero-portrait { width: 104px; max-width: 104px; margin: 0 auto; flex: none; }") && css.includes(".k78-hero-side .k78-facts { display: block; }"), "short landscape hero modal stacks portrait above identity and keeps facts readable");
   assert(css.includes(".modal-panel.modal-panel--hero { padding-top: clamp(12px, 2vw, 16px); }"), "narrow hero modal drops the tall empty top strip");
   assert(css.includes("@media (min-width: 600px) and (max-width: 900px)"), "tablet hero modal lays out the facts in two columns");
   assert(app.includes("function k84CompareHintHtml()") && app.includes("function toggleHeroCompareMode()") && app.includes("function pickHeroForCompare(id)") && app.includes("function k84CompareComboHtml(slot, selectedId)"), "compare mode and combobox helpers are wired");

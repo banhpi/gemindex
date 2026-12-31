@@ -10,6 +10,7 @@ const vm = require("vm");
 
 const ROOT = path.join(__dirname, "..");
 const APP_JS = path.join(ROOT, "static", "js", "app.js");
+const SEARCH_JS = path.join(ROOT, "static", "js", "search.js");
 const GEM_JSON = path.join(ROOT, "data", "gem_loot_finder.json");
 const MM_JSON = path.join(ROOT, "data", "monster_map_complete.json");
 const HEROES_JSON = path.join(ROOT, "data", "research", "k78_hero_pipeline", "web", "k78_heroes_web.json");
@@ -41,6 +42,7 @@ const sandbox = {
 };
 vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(APP_JS, "utf8"), sandbox, { filename: "static/js/app.js" });
+vm.runInContext(fs.readFileSync(SEARCH_JS, "utf8"), sandbox, { filename: "static/js/search.js" });
 
 function run(code) {
   return vm.runInContext(code, sandbox);
@@ -220,8 +222,8 @@ assert(retiffHtml.includes("ATK <b>2</b>") || retiffHtml.includes("ATK <b>3</b>"
 assert(retiffHtml.includes("Support <b>1</b>"), "Retiff modal shows Support role rating");
 
 const irawanHtml = run('openK78Character(DB.characters.find((c) => c.code === "IRAWAN")); globalThis.__auditModal');
-assert(irawanHtml.includes("raw stance resource row"), "Irawan modal reports raw stance resource gap");
-assert(irawanHtml.includes("2 of 2 raw stance resource rows missing"), "Irawan modal shows 2 missing resource rows");
+assert(irawanHtml.includes("resource data row"), "Irawan modal reports resource data gap");
+assert(irawanHtml.includes("2 of 2 resource data rows missing"), "Irawan modal shows 2 missing resource rows");
 assert(!irawanHtml.includes("of 2 stance icon"), "Irawan modal does not mislabel resource gap as missing icons");
 
 const seolhwaHtml = run('openK78Character(DB.characters.find((c) => c.code === "SEOLHWA")); globalThis.__auditModal');
@@ -229,8 +231,8 @@ assert(seolhwaHtml.includes("1 of 2 stance icon"), "Seolhwa modal reports missin
 assert(!seolhwaHtml.includes("raw stance resource row"), "Seolhwa modal does not report a resource gap when none exists");
 
 const stanceHtml = run("k78StanceHtml({ index: 1, name: 'Test Stance', icon_missing: true, resource_missing: true, role_ratings: { atk: 2, def: 3, range: 1, support: 1, cc: 2 } })");
-assert(stanceHtml.includes("Stance icon missing"), "stance card flags missing local icon");
-assert(stanceHtml.includes("Stance resource row missing"), "stance card flags missing raw resource row");
+assert(stanceHtml.includes("Icon missing"), "stance card flags missing icon");
+assert(stanceHtml.includes("Resource data missing"), "stance card flags missing resource data");
 assert(stanceHtml.includes("Role ratings from local cCharacterBasicStatus"), "stance card shows role ratings");
 assert(stanceHtml.includes("CC <b>2</b>"), "stance card shows CC role rating");
 
@@ -274,6 +276,17 @@ assertEqual(run('mapIdByName("Reboldoeux Quarry") !== null'), true, "unique map 
 const lostWk = "WORLD_LOSTOLDOSBATTLE_01";
 const lostMapId = run(`mapIdForLocation({ map_world_key: ${JSON.stringify(lostWk)} })`);
 assertEqual(run(`byId.map.get(${JSON.stringify(lostMapId)}).world_key`), lostWk, "verified location links by world key, not duplicate display name");
+
+// ---- Section navigation resets the section scroll position ----
+const fakeSectionView = { hidden: false, scrollTop: 420 };
+const fakeHomeHub = { hidden: true };
+const originalQuerySelector = sandbox.document.querySelector;
+sandbox.document.querySelector = (sel) => (sel === "#section-view" ? fakeSectionView : sel === "#home-hub" ? fakeHomeHub : null);
+run('render = function() {}; configureToolbar = function() {}; syncHeroCompareUi = function() {}; clearTopSearch = function() {}; resetFilters = function() {};');
+run('navigate("items");');
+assertEqual(fakeSectionView.scrollTop, 0, "navigate() resets the section scroll position when switching sections");
+assertEqual(run('currentSection'), "items", "navigate() switches to the requested section");
+sandbox.document.querySelector = originalQuerySelector;
 
 console.log(`index app audit UI checks: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

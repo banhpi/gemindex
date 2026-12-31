@@ -103,7 +103,7 @@ assert(text.includes("Attack type Melee"), "Wolf card shows Melee attack type");
 assert(text.includes("Aggro range 8 m") && text.includes("Sight range 8 m"), "Wolf card shows 8 m aggro/sight ranges");
 assert(text.includes("Non-aggressive · AI flag"), "Wolf card shows local-AI Non-aggressive tag");
 assert(!modal.includes("aggro-badge--aggressive"), "Wolf card does not use red Aggressive badge");
-assert(text.includes("No separate monster description in local data"), "Wolf card explains missing separate description");
+assert(text.includes("No description is available for this monster") && text.includes("No separate monster description in local data"), "Wolf card shows a plain missing description with the data note");
 assert(modal.includes('<details class="profile-source">'), "Wolf card collapses provenance into a details control");
 assert(text.includes("cMonsterBasicTable @ offset 41751238"), "Wolf card details show table provenance");
 assert(text.includes("Behaviour is the local table flag; in-game aggression is not verified"), "Wolf card scopes behaviour as a local AI flag");
@@ -159,7 +159,7 @@ run("openMonster(10427);");
 modal = run("__modalHtml");
 text = plain(modal);
 assert(text.includes("Jacquin Wild Dog"), "Missing-profile monster still opens from dataset");
-assert(text.includes("No local cMonsterBasicTable row exists for this monster ID"), "Missing-profile monster reports stats unavailable");
+assert(text.includes("No profile data is available for this monster") && text.includes("No row for this monster ID in the local cMonsterBasicTable") && modal.includes("<summary>Data note</summary>"), "Missing-profile monster reports stats unavailable with a collapsed data note");
 assert(text.includes("Behaviour unknown"), "Missing-profile monster shows unknown behaviour badge");
 assert(!modal.includes("monster-stat-grid"), "Missing-profile monster has no fabricated stat tiles");
 

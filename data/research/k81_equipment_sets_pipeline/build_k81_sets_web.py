@@ -41,6 +41,8 @@ def _project_piece(piece: dict) -> dict:
         "primary_item_id": piece["primary_item_id"],
         "item_ids": piece["item_ids"],
         "category": piece["category"],
+        "rarity": piece["rarity"],
+        "grade_value": piece["grade_value"],
         "row_count": piece["row_count"],
     }
 
@@ -58,6 +60,8 @@ def build_payload(source_path: Path | str = DEFAULT_SOURCE) -> dict:
             "label_basis": entry["label_basis"],
             "label_coverage": entry["label_coverage"],
             "official_name": entry.get("official_name"),
+            "rarity": entry["rarity"],
+            "grade_value": entry["grade_value"],
             "piece_count": entry["piece_count"],
             "equip_row_count": entry["equip_row_count"],
             "bonus_keys": entry["bonus_keys"],

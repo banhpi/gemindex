@@ -12,11 +12,13 @@ import tempfile
 import unittest
 from collections import defaultdict
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from tools import build_collection_data as collection_module  # noqa: E402
 from tools.build_collection_data import build_collection_data  # noqa: E402
 
 DATA_PATH = ROOT / "data" / "collection_data.json"
@@ -36,8 +38,9 @@ class CollectionDataTests(unittest.TestCase):
     def test_schema_source_and_summary(self):
         self.assertEqual(self.data["schema"], "gem_index.collections.v1")
         self.assertEqual(self.data["source"]["patch_table"], "PatchTable_latest.bin")
-        digest = hashlib.sha256(PATCH_PATH.read_bytes()).hexdigest()
-        self.assertEqual(self.data["source"]["patch_table_sha256"], digest)
+        if PATCH_PATH.is_file():
+            digest = hashlib.sha256(PATCH_PATH.read_bytes()).hexdigest()
+            self.assertEqual(self.data["source"]["patch_table_sha256"], digest)
         self.assertEqual(self.data["summary"], {
             "hero_groups": 25,
             "heroes": 71,
@@ -69,16 +72,22 @@ class CollectionDataTests(unittest.TestCase):
         self.assertEqual(first["heroes"][0]["source_en"], "Basic")
         effect = {b["ability"]: b["value"] for b in first["growth"]["effect"]}
         self.assertEqual(effect["MHP_IN"], 70)
-        self.assertEqual(effect["MSP_IN"], 8)
+        self.assertEqual(effect["MSP_IN"], 28)
         self.assertEqual(effect["ATK_IN"], 6)
         self.assertEqual(effect["IDEF_IN"], 8)
         self.assertEqual(effect["CRI_IN"], 2)
         self.assertEqual(effect["CRI_ATK_IN"], 36)
-        self.assertEqual(effect["COOL_TIME_IN"], 30)  # raw native sum (Level + Skill Level)
+        self.assertEqual(effect["COOL_TIME_IN"], 30)  # raw native sum of all growth rows
         self.assertEqual(effect["CC_HIT_PROB_IN"], 14)
         self.assertEqual(effect["DEF_IN"], 12)
-        self.assertEqual(effect["CRI_RES_IN"], 9)
-        self.assertEqual(effect["CC_RES_PROB_IN"], 10)
+        self.assertEqual(effect["CRI_RES_IN"], 26)
+        self.assertEqual(effect["CC_RES_PROB_IN"], 27)
+        self.assertEqual(effect["IDEF_DEF_IN"], 20)
+        self.assertEqual(effect["EVA_IN"], 10)
+        self.assertEqual(effect["ICE_ATK_IN"], 30)
+        self.assertEqual(effect["SP_REGEN_IN"], 2)
+        self.assertEqual(effect["HIT_IN"], 10)
+        self.assertIn("Level, Skill Level and Costume", first["growth"]["effect_note"])
         self.assertEqual({t["grow_type"] for t in first["growth"]["types"]}, {0, 1, 2})
         all_sources = "\n".join(hrow["source_label"] for g in h["groups"] for hrow in g["heroes"])
         self.assertIn("Event - Attendance Event Reward", all_sources)
@@ -158,10 +167,10 @@ class CollectionDataTests(unittest.TestCase):
         self.assertEqual(s["summon_ticket_types"], 31)
         pets = {x["pet_index"]: x for x in p["pets"]}
         self.assertEqual(len(pets), 44)
-        self.assertEqual(len(list(ICON_DIR.glob("*.png"))), 44)
+        self.assertEqual(len(list(ICON_DIR.glob("*.webp"))), 44)
         for pet in p["pets"]:
             self.assertTrue(pet["icon_file_exists"])
-            self.assertTrue((ROOT / "static" / "images" / "pets" / f"{pet['pet_index']}.png").exists())
+            self.assertTrue((ROOT / "static" / "images" / "pets" / f"{pet['pet_index']}.webp").exists())
             self.assertNotIn(pet["name"], ("", None))
             self.assertFalse(pet["name"].startswith(("PET_", "UI_")))
             self.assertTrue(pet["skills"], pet["name"])
@@ -277,6 +286,10 @@ class CollectionDataTests(unittest.TestCase):
         self.assertTrue(all(isinstance(c, int) and c > 0 for c in all_costs))
         self.assertTrue({1, 75, 200, 800, 5000, 10000}.issubset(set(all_costs)))
 
+    @unittest.skipUnless(
+        PATCH_PATH.is_file() and (ROOT / "data" / "probes" / "patchtable_full_keys.json").is_file(),
+        "needs local PatchTable_latest.bin and patchtable_full_keys.json",
+    )
     def test_builder_reproduces_checked_in_dataset(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "collection_data.json"
@@ -286,6 +299,27 @@ class CollectionDataTests(unittest.TestCase):
             self.assertEqual(built["source"]["patch_table_sha256"], self.data["source"]["patch_table_sha256"])
             # Deterministic summary and pet sources across a fresh build.
             self.assertEqual(len(built["pets"]["pets"]), 44)
+
+    @unittest.skipUnless(PATCH_PATH.is_file(), "needs local PatchTable_latest.bin")
+    def test_allow_content_drift_relocates_shifted_tables(self):
+        raw = PATCH_PATH.read_bytes()
+        expected = collection_module.parse_tables(raw)
+        shifted = {
+            name: (offset + 4096, count + 7)
+            for name, (offset, count) in collection_module.TABLE_ANCHORS.items()
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "collection_data.json"
+            with mock.patch.dict(collection_module.TABLE_ANCHORS, shifted, clear=True):
+                with self.assertRaises(ValueError):
+                    collection_module.parse_tables(raw)
+                located = collection_module.parse_tables(raw, allow_content_drift=True)
+                self.assertEqual(located, expected)
+                built = build_collection_data(
+                    as_of="2026-12-28", out_path=out, allow_content_drift=True
+                )
+        self.assertEqual(built["summary"], self.data["summary"])
+        self.assertEqual(len(built["pets"]["pets"]), 44)
 
 
 if __name__ == "__main__":

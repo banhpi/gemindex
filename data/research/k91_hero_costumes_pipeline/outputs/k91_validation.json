@@ -1,0 +1,138 @@
+{
+ "schema": "k91.hero_costumes.validation.v1",
+ "checks": [
+  {
+   "name": "roster heroes with costumes = 75",
+   "pass": true,
+   "detail": "75",
+   "drift_tolerated": true
+  },
+  {
+   "name": "roster clothing costumes = 129",
+   "pass": true,
+   "detail": "129",
+   "drift_tolerated": true
+  },
+  {
+   "name": "roster weapon costumes = 130",
+   "pass": true,
+   "detail": "130",
+   "drift_tolerated": true
+  },
+  {
+   "name": "default outfits = 75",
+   "pass": true,
+   "detail": "75",
+   "drift_tolerated": true
+  },
+  {
+   "name": "default weapons = 75",
+   "pass": true,
+   "detail": "75",
+   "drift_tolerated": true
+  },
+  {
+   "name": "purchaseable costumes = 109",
+   "pass": true,
+   "detail": "109",
+   "drift_tolerated": true
+  },
+  {
+   "name": "all purchaseable costumes have a shop cost",
+   "pass": true,
+   "detail": "",
+   "drift_tolerated": false
+  },
+  {
+   "name": "default costumes have no cost",
+   "pass": true,
+   "detail": "",
+   "drift_tolerated": false
+  },
+  {
+   "name": "all costumes have an image sprite",
+   "pass": true,
+   "detail": "259",
+   "drift_tolerated": false
+  },
+  {
+   "name": "no missing English names",
+   "pass": true,
+   "detail": "0",
+   "drift_tolerated": false
+  },
+  {
+   "name": "Clair2 Sunset Rouge = 9 Normal Costume Tickets",
+   "pass": true,
+   "detail": "{\"currency_item_id\": 4022310001, \"amount\": 9, \"list_amount\": 9, \"discount_amount\": 0, \"currency_name\": \"Normal Costume Ticket\", \"currency_icon\": \"/static/images/costumes/currency_4022310001.webp\"}",
+   "drift_tolerated": true
+  },
+  {
+   "name": "Clair2 Shooter School Outfit = 6 Special Costume Tickets",
+   "pass": true,
+   "detail": "{\"currency_item_id\": 4022410001, \"amount\": 6, \"list_amount\": 6, \"discount_amount\": 0, \"currency_name\": \"Special Costume Ticket\", \"currency_icon\": \"/static/images/costumes/currency_4022410001.webp\"}",
+   "drift_tolerated": true
+  },
+  {
+   "name": "Retiff Black Dragonic weapon = 5 Normal Costume Tickets",
+   "pass": true,
+   "detail": "{\"currency_item_id\": 4022310001, \"amount\": 5, \"list_amount\": 5, \"discount_amount\": 0, \"currency_name\": \"Normal Costume Ticket\", \"currency_icon\": \"/static/images/costumes/currency_4022310001.webp\"}",
+   "drift_tolerated": true
+  },
+  {
+   "name": "Jaina Black Dragonic Shotgun = 5 Jaina Exclusive Costume Tickets",
+   "pass": true,
+   "detail": "{\"currency_item_id\": 4022413001, \"amount\": 5, \"list_amount\": 5, \"discount_amount\": 0, \"currency_name\": \"Jaina Exclusive Costume Ticket\", \"currency_icon\": \"/static/images/costumes/currency_4022413001.webp\"}",
+   "drift_tolerated": true
+  },
+  {
+   "name": "currencies found = 3",
+   "pass": true,
+   "detail": "4022310001,4022410001,4022413001",
+   "drift_tolerated": true
+  },
+  {
+   "name": "costume table rows = 592",
+   "pass": true,
+   "detail": "",
+   "drift_tolerated": true
+  },
+  {
+   "name": "shop table rows = 341",
+   "pass": true,
+   "detail": "",
+   "drift_tolerated": true
+  },
+  {
+   "name": "item-costume link rows = 461",
+   "pass": true,
+   "detail": "461",
+   "drift_tolerated": true
+  },
+  {
+   "name": "item-costume link runs = 7",
+   "pass": true,
+   "detail": "7",
+   "drift_tolerated": true
+  },
+  {
+   "name": "no purchaseable costume without shop cost",
+   "pass": true,
+   "detail": "",
+   "drift_tolerated": false
+  },
+  {
+   "name": "all costume WebP images exist",
+   "pass": true,
+   "detail": "0 missing",
+   "drift_tolerated": true
+  },
+  {
+   "name": "all currency icons exist",
+   "pass": true,
+   "detail": "",
+   "drift_tolerated": true
+  }
+ ],
+ "all_checks_pass": true
+}

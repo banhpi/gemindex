@@ -1,6 +1,6 @@
 {
  "schema": "k87.farm_finder.v1",
- "generated_at": "2026-12-26T01:12:48.435093+00:00",
+ "generated_at": "2026-12-29T14:53:54.792873+00:00",
  "generated_by": "data/research/k87_farm_finder_pipeline/build_k87_farm_finder.py",
  "window": {
   "radius": 5,
@@ -11,7 +11,7 @@
  "source": {
   "dataset": {
    "path": "data/gem_loot_finder.json",
-   "sha256": "ef2993fbaabed5ec9859d3b2623e1398e718802dc9e1b4f71443713de32af247"
+   "sha256": "4da8bf62e77751a6812a3388d94cad818103eb43bbf5484296df6a7d0d35dc1c"
   },
   "k83_profiles_web": {
    "path": "data/research/k83_monster_profiles_pipeline/web/k83_monster_profiles_web.json",
@@ -19,7 +19,7 @@
   },
   "map_spawn_regions": {
    "path": "data/map_spawn_regions.json",
-   "sha256": "77069902d7b505aafd4bc40c859d5de90bcaee9cb5aa64309938cf09fd11b42f"
+   "sha256": "0d761429ddecf0c621311e11661874a35b9ea4d6bc4f3795aa2afc7ae340b99b"
   },
   "monster_map_complete": {
    "path": "data/monster_map_complete.json",

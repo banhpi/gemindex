@@ -33,11 +33,15 @@ def build_payload(out_dir: Path) -> dict:
                 "item_id": link.get("item_id"),
                 "name": link.get("name") or "",
                 "pro_index": link.get("pro_index") or 0,
+                "price_index": link.get("price_index") or 0,
             })
             if link.get("item_id") is not None:
                 item_to_ladder[str(link["item_id"])] = {
                     "rein_index": ladder.get("rein_index"),
                     "pro_index": link.get("pro_index") or 0,
+                    "price_index": link.get("price_index") or 0,
+                    "exclusive_select_index": link.get("exclusive_select_index") or 0,
+                    "exclusive_option_count": link.get("exclusive_option_count") or 0,
                 }
         steps = []
         for step in ladder.get("steps") or []:
@@ -89,6 +93,7 @@ def build_payload(out_dir: Path) -> dict:
             "attached_count": ladder.get("attached_count"),
             "attached_items": attached,
             "pro_indexes": ladder.get("pro_indexes") or [],
+            "price_indexes": ladder.get("price_indexes") or [],
             "steps": steps,
         }
 
@@ -143,6 +148,68 @@ def build_payload(out_dir: Path) -> dict:
             "flags": up.get("flags"),
         })
 
+    price_tables = {}
+    for key, price in (full.get("price_tables") or {}).items():
+        price_tables[key] = {
+            "price_index": price.get("price_index"),
+            "vis_steps": price.get("vis_steps") or [],
+            "exclusive_reoption_price": price.get("exclusive_reoption_price"),
+        }
+
+    exclusive_selects = {}
+    for key, select in (full.get("exclusive_selects") or {}).items():
+        groups = []
+        for group in select.get("groups") or []:
+            groups.append({
+                "group": group.get("group"),
+                "pro": group.get("pro"),
+                "pro_pct": group.get("pro_pct"),
+                "sub_select_index": group.get("sub_select_index"),
+                "random_pro_total": group.get("random_pro_total"),
+                "option_count": group.get("option_count"),
+                "fixed_options": [
+                    {
+                        "index": opt.get("option_index"),
+                        "type": opt.get("type"),
+                        "type_name": opt.get("type_name"),
+                        "key": opt.get("key"),
+                        "label": opt.get("label"),
+                        "ladder_index": opt.get("ladder_index"),
+                        "pro": opt.get("pro"),
+                        "pro_pct": opt.get("pro_pct"),
+                    }
+                    for opt in group.get("fixed_options") or []
+                ],
+                "random_pool": [
+                    {
+                        "index": opt.get("option_index"),
+                        "type": opt.get("type"),
+                        "type_name": opt.get("type_name"),
+                        "key": opt.get("key"),
+                        "label": opt.get("label"),
+                        "ladder_index": opt.get("ladder_index"),
+                        "pro": opt.get("pro"),
+                        "pro_pct": opt.get("pro_pct"),
+                    }
+                    for opt in group.get("random_pool") or []
+                ],
+            })
+        exclusive_selects[key] = {
+            "select_index": select.get("select_index"),
+            "gear": select.get("gear") or [],
+            "groups": groups,
+        }
+
+    exclusive_gear = {}
+    for key, row in (full.get("exclusive_gear") or {}).items():
+        exclusive_gear[key] = {
+            "item_id": row.get("item_id"),
+            "name": row.get("name"),
+            "select_index": row.get("select_index"),
+            "exclusive_option_count": row.get("exclusive_option_count"),
+            "price_index": row.get("price_index"),
+        }
+
     gaps = full.get("gaps") or {}
     web_gaps = {
         "missing_ability_indexes": gaps.get("missing_ability_indexes") or [],
@@ -150,6 +217,7 @@ def build_payload(out_dir: Path) -> dict:
         "pro_indexes_not_linked_to_k82": gaps.get("pro_indexes_not_linked_to_k82") or [],
         "ladders_with_multiple_pro_indexes": gaps.get("ladders_with_multiple_pro_indexes") or [],
         "exclusive_select_index_rows": len(gaps.get("exclusive_select_index_rows") or []),
+        "exclusive_option_unreferenced_indexes": gaps.get("exclusive_option_unreferenced_indexes") or [],
         "exclusive_option_scope_note": gaps.get("exclusive_option_scope_note"),
         "cUpgrade_item_ids_missing_item_table": len(gaps.get("cUpgrade_item_ids_missing_item_table") or []),
         "scope_note": gaps.get("scope_note"),
@@ -162,8 +230,13 @@ def build_payload(out_dir: Path) -> dict:
         "counts": full["counts"],
         "notes": full["notes"],
         "labels": full["labels"],
+        "rules": full.get("rules") or {},
         "ladders": ladders,
         "pro_rates": pro_rates,
+        "price_tables": price_tables,
+        "exclusive_ladders": full.get("exclusive_ladders") or {},
+        "exclusive_selects": exclusive_selects,
+        "exclusive_gear": exclusive_gear,
         "item_to_ladder": item_to_ladder,
         "upgrades": upgrades,
         "gaps": web_gaps,
@@ -183,6 +256,7 @@ def main() -> int:
     print(
         f"Wrote {args.out} ({args.out.stat().st_size:,} bytes): "
         f"{len(payload['ladders'])} ladders, {len(payload['pro_rates'])} rate sets, "
+        f"{len(payload['price_tables'])} price rows, {len(payload['exclusive_selects'])} exclusive selects, "
         f"{len(payload['upgrades'])} artifact upgrade rows, {len(payload['item_to_ladder'])} item links"
     )
     return 0

@@ -50,6 +50,10 @@ import build_k78_crafting_pipeline as k78_crafting  # noqa: E402
 
 K82_DIR = ROOT / "data" / "research" / "k82_equipment_base_stats_pipeline" / "outputs"
 K82_INPUT = K82_DIR / "k82_equipment_base_stats.json"
+K78_OUTPUTS = ROOT / "data" / "research" / "k78_hero_pipeline" / "outputs"
+K78_HEROES_CSV = K78_OUTPUTS / "k78_heroes.csv"
+K78_SKILLS_CSV = K78_OUTPUTS / "k78_skills.csv"
+K78_STANCES_CSV = K78_OUTPUTS / "k78_stances.csv"
 ABILITY_MAP_PATH = ROOT / "data" / "ability_type_map.json"
 
 REFERENCE_SHA256 = "d37ebf8a3c9af1bc25e901eea70602a86b3f521faea891382b236ebed37a3959"
@@ -90,6 +94,54 @@ ITEM_TABLE = {
     "expected_count": 6583,
     "expected_end": 45_501_714,
 }
+ITEM_PRICE_TABLE = {
+    "header_offset": 46_305_086,
+    "records_start": 46_305_090,
+    "expected_count": 12,
+    "record_size": 88,
+    "expected_end": 46_306_146,
+}
+EXCLUSIVE_MAIN_TABLE = {
+    "header_offset": 51_534_909,
+    "records_start": 51_534_913,
+    "expected_count": 38,
+    "record_size": 28,
+    "expected_end": 51_535_977,
+}
+EXCLUSIVE_SUB_TABLE = {
+    "header_offset": 51_535_977,
+    "records_start": 51_535_981,
+    "expected_count": 394,
+    "record_size": 28,
+    "expected_end": 51_547_013,
+}
+EXCLUSIVE_OPTION_TABLE = {
+    "header_offset": 51_547_013,
+    "records_start": 51_547_017,
+    "expected_count": 399,
+    "expected_end": 51_569_079,
+}
+EXCLUSIVE_REIN_ABILITY_TABLE = {
+    "header_offset": 51_569_079,
+    "records_start": 51_569_083,
+    "expected_count": 4672,
+    "record_size": 16,
+    "expected_end": 51_643_835,
+}
+EXCLUSIVE_OPTION_TYPES = {
+    2: "CHARACTER_STANCE",
+    3: "CHARACTER_STANCE_PASSIVE",
+    4: "CHARACTER_SKILL",
+    5: "CHARACTER",
+    6: "REGION",
+    7: "SPECIALTY",
+    8: "JOB",
+}
+STONE_RULES = [
+    {"key": "shiny", "label": "Shiny", "max_bonus": 1},
+    {"key": "mysterious", "label": "Mysterious", "max_bonus": 2},
+    {"key": "blessed", "label": "Blessed", "max_bonus": 3},
+]
 
 # Set by ``--allow-content-drift`` (updater builds): parse cItemBasicTable using
 # its header count so added item rows work without fixed reference counts.
@@ -242,6 +294,66 @@ def _shifted_spec(spec: dict, shift: int) -> dict:
         if key in out:
             out[key] = out[key] + shift
     return out
+
+
+def _valid_exclusive_block(raw: bytes, header_offset: int, count: int, stride: int) -> bool:
+    """Check the exclusive-option table chain starting at a candidate header."""
+    if header_offset < 0 or header_offset + 4 + count * stride + 4 > len(raw):
+        return False
+    sub_header = header_offset + 4 + count * stride
+    sub_count = struct.unpack_from("<i", raw, sub_header)[0]
+    if not 1 <= sub_count <= 100_000:
+        return False
+    opt_header = sub_header + 4 + sub_count * stride
+    if opt_header + 4 > len(raw):
+        return False
+    opt_count = struct.unpack_from("<i", raw, opt_header)[0]
+    if not 1 <= opt_count <= 100_000:
+        return False
+    pos = opt_header + 4
+    for _ in range(opt_count):
+        if pos + 15 > len(raw):
+            return False
+        key_len = raw[pos + 14]
+        pos += 15
+        if key_len > 200 or pos + key_len + 34 > len(raw):
+            return False
+        try:
+            raw[pos:pos + key_len].decode("utf-8")
+        except UnicodeDecodeError:
+            return False
+        pos += key_len + 34
+    if pos + 4 > len(raw):
+        return False
+    rein_count = struct.unpack_from("<i", raw, pos)[0]
+    if not 1 <= rein_count <= 100_000 or rein_count % 16 != 0:
+        return False
+    if pos + 4 + rein_count * 16 > len(raw):
+        return False
+    ladders: dict[int, set[int]] = {}
+    cursor = pos + 4
+    for _ in range(rein_count):
+        ladder_index, _unknown, step, _value = struct.unpack_from("<4i", raw, cursor)
+        cursor += 16
+        if not 0 <= step <= 15:
+            return False
+        steps = ladders.setdefault(ladder_index, set())
+        steps.add(step)
+        if len(steps) > 16:
+            return False
+    return all(len(steps) == 16 for steps in ladders.values())
+
+
+def discover_exclusive_shift(raw: bytes) -> int:
+    """Locate the exclusive-option block, which can move separately from gear tables."""
+    spec = EXCLUSIVE_MAIN_TABLE
+    pattern = struct.pack("<i", spec["expected_count"])
+    pos = raw.find(pattern)
+    while pos >= 0:
+        if _valid_exclusive_block(raw, pos, spec["expected_count"], spec["record_size"]):
+            return pos - spec["header_offset"]
+        pos = raw.find(pattern, pos + 1)
+    raise ValueError("could not locate cExclusiveOptionMainSelectTable block")
 
 
 # ---------------------------------------------------------------------------
@@ -415,6 +527,263 @@ def parse_upgrade_table(raw: bytes, spec: dict | None = None) -> tuple[list[dict
     return rows, meta
 
 
+def parse_item_price_table(raw: bytes, spec: dict | None = None) -> tuple[dict[int, dict], dict]:
+    spec = spec or ITEM_PRICE_TABLE
+    count = _header_count(raw, spec, "cItemPriceTable")
+    pos = spec["records_start"]
+    rows: dict[int, dict] = {}
+    for _ in range(count):
+        start = pos
+        price_index = struct.unpack_from("<q", raw, pos)[0]
+        values = struct.unpack_from("<20i", raw, pos + 8)
+        row = {
+            "PRICE_INDEX": price_index,
+            "ENCHANT_PRICE_VALUE_01": values[0],
+            "ENCHANT_PRICE_VALUE_02": values[1],
+            "REOPTION_PRICE_VALUE_01": values[2],
+            "REOPTION_PRICE_VALUE_02": values[3],
+            "EXCLUSIVE_REOPTION_PRICE_VALUE": values[4],
+            "source_offset": start,
+        }
+        for step in range(1, 16):
+            row[f"REIN_PRICE_VALUE_{step:02d}"] = values[4 + step]
+        rows[price_index] = row
+        pos += spec["record_size"]
+    if pos != spec["expected_end"]:
+        raise ValueError(
+            f"cItemPriceTable end offset changed: expected {spec['expected_end']}, found {pos}."
+        )
+    meta = {
+        "header_offset": spec["header_offset"],
+        "records_start": spec["records_start"],
+        "count": count,
+        "record_size": spec["record_size"],
+        "records_end": pos,
+        "expected_records_end": spec["expected_end"],
+    }
+    return rows, meta
+
+
+def parse_exclusive_main_table(raw: bytes, spec: dict | None = None) -> tuple[list[dict], dict]:
+    spec = spec or EXCLUSIVE_MAIN_TABLE
+    count = _header_count(raw, spec, "cExclusiveOptionMainSelectTable")
+    pos = spec["records_start"]
+    rows = []
+    for _ in range(count):
+        main_select, unknown_1, group, pro, unknown_2, sub_select, unknown_3 = struct.unpack_from("<7i", raw, pos)
+        rows.append({
+            "MAIN_SELECT_INDEX": main_select,
+            "UNKNOWN_01": unknown_1,
+            "GROUP_INDEX": group,
+            "PRO": pro,
+            "UNKNOWN_02": unknown_2,
+            "SUB_SELECT_INDEX": sub_select,
+            "UNKNOWN_03": unknown_3,
+            "source_offset": pos,
+        })
+        pos += spec["record_size"]
+    if pos != spec["expected_end"]:
+        raise ValueError(
+            f"cExclusiveOptionMainSelectTable end offset changed: expected {spec['expected_end']}, found {pos}."
+        )
+    meta = {
+        "header_offset": spec["header_offset"],
+        "records_start": spec["records_start"],
+        "count": count,
+        "record_size": spec["record_size"],
+        "records_end": pos,
+        "expected_records_end": spec["expected_end"],
+    }
+    return rows, meta
+
+
+def parse_exclusive_sub_table(raw: bytes, spec: dict | None = None) -> tuple[list[dict], dict]:
+    spec = spec or EXCLUSIVE_SUB_TABLE
+    count = _header_count(raw, spec, "cExclusiveOptionSubSelectTable")
+    pos = spec["records_start"]
+    rows = []
+    for _ in range(count):
+        (sub_select, unknown_1, slot, pro, unknown_2, option_index, unknown_3) = struct.unpack_from("<7i", raw, pos)
+        rows.append({
+            "SUB_SELECT_INDEX": sub_select,
+            "UNKNOWN_01": unknown_1,
+            "ORDER_INDEX": slot,
+            "PRO": pro,
+            "UNKNOWN_02": unknown_2,
+            "OPTION_INDEX": option_index,
+            "UNKNOWN_03": unknown_3,
+            "source_offset": pos,
+        })
+        pos += spec["record_size"]
+    if pos != spec["expected_end"]:
+        raise ValueError(
+            f"cExclusiveOptionSubSelectTable end offset changed: expected {spec['expected_end']}, found {pos}."
+        )
+    meta = {
+        "header_offset": spec["header_offset"],
+        "records_start": spec["records_start"],
+        "count": count,
+        "record_size": spec["record_size"],
+        "records_end": pos,
+        "expected_records_end": spec["expected_end"],
+    }
+    return rows, meta
+
+
+def parse_exclusive_option_table(raw: bytes, spec: dict | None = None) -> tuple[list[dict], dict]:
+    spec = spec or EXCLUSIVE_OPTION_TABLE
+    count = _header_count(raw, spec, "cExclusiveOptionTable")
+    pos = spec["records_start"]
+    rows = []
+    for _ in range(count):
+        start = pos
+        option_index, unknown_1, check_fix, option_type = struct.unpack_from("<iiih", raw, pos)
+        pos += 14
+        key_len = raw[pos]
+        pos += 1
+        if key_len > 200 or pos + key_len + 34 > len(raw):
+            raise ValueError(f"cExclusiveOptionTable invalid key length {key_len} at offset {start}")
+        key = raw[pos:pos + key_len].decode("utf-8")
+        pos += key_len
+        q0, q1, q2, q3 = struct.unpack_from("<4q", raw, pos)
+        pos += 32
+        tail = struct.unpack_from("<h", raw, pos)[0]
+        pos += 2
+        rows.append({
+            "OPTION_INDEX": option_index,
+            "UNKNOWN_01": unknown_1,
+            "CHECK_FIX_ABILITY": check_fix,
+            "OPTION_TYPE": option_type,
+            "OPTION_KEY": key,
+            "CHARACTER_INDEX": q0,
+            "STANCE_INDEX": q1,
+            "SKILL_INDEX": q2,
+            "VALUE_PACK": q3,
+            "TAIL": tail,
+            "source_offset": start,
+            "record_size": pos - start,
+        })
+    if pos != spec["expected_end"]:
+        raise ValueError(
+            f"cExclusiveOptionTable end offset changed: expected {spec['expected_end']}, found {pos}."
+        )
+    meta = {
+        "header_offset": spec["header_offset"],
+        "records_start": spec["records_start"],
+        "count": count,
+        "records_end": pos,
+        "expected_records_end": spec["expected_end"],
+        "record_sizes": sorted({r["record_size"] for r in rows}),
+    }
+    return rows, meta
+
+
+def parse_exclusive_rein_ability_table(raw: bytes, spec: dict | None = None) -> tuple[dict[int, dict], dict]:
+    spec = spec or EXCLUSIVE_REIN_ABILITY_TABLE
+    count = _header_count(raw, spec, "cExclusiveReinAbilityTable")
+    pos = spec["records_start"]
+    rows: dict[int, dict] = {}
+    for _ in range(count):
+        ladder_index, unknown, step, value = struct.unpack_from("<4i", raw, pos)
+        entry = rows.setdefault(ladder_index, {"steps": {}, "unknowns": set()})
+        entry["steps"][step] = value
+        entry["unknowns"].add(unknown)
+        pos += spec["record_size"]
+    if pos != spec["expected_end"]:
+        raise ValueError(
+            f"cExclusiveReinAbilityTable end offset changed: expected {spec['expected_end']}, found {pos}."
+        )
+    ladders: dict[int, dict] = {}
+    for ladder_index in sorted(rows):
+        steps = rows[ladder_index]["steps"]
+        if sorted(steps) != list(range(16)):
+            raise ValueError(
+                f"cExclusiveReinAbilityTable ladder {ladder_index} does not have steps 0..15: {sorted(steps)}"
+            )
+        ladders[ladder_index] = {
+            "ladder_index": ladder_index,
+            "values": [steps[step] for step in range(16)],
+        }
+    meta = {
+        "header_offset": spec["header_offset"],
+        "records_start": spec["records_start"],
+        "count": count,
+        "record_size": spec["record_size"],
+        "records_end": pos,
+        "expected_records_end": spec["expected_end"],
+        "ladder_indexes": len(ladders),
+    }
+    return ladders, meta
+
+
+def load_k78_name_maps() -> tuple[dict[int, str], dict[int, str], dict[int, str]]:
+    def read_map(path: Path, key_field: str, value_field: str) -> dict[int, str]:
+        out: dict[int, str] = {}
+        if not path.exists():
+            return out
+        with path.open("r", encoding="utf-8-sig", newline="") as handle:
+            for row in csv.DictReader(handle):
+                try:
+                    key = int(row.get(key_field) or 0)
+                except ValueError:
+                    continue
+                value = (row.get(value_field) or "").strip()
+                if key and value:
+                    out[key] = value
+        return out
+
+    return (
+        read_map(K78_HEROES_CSV, "character_index", "name"),
+        read_map(K78_STANCES_CSV, "stance_index", "stance_name"),
+        read_map(K78_SKILLS_CSV, "skill_index", "skill_name"),
+    )
+
+
+def exclusive_option_label(row: dict, character_names: dict[int, str],
+                           stance_names: dict[int, str], skill_names: dict[int, str]) -> str:
+    option_type = row["OPTION_TYPE"]
+    key = row["OPTION_KEY"]
+    character_index = row["CHARACTER_INDEX"]
+    stance_index = row["STANCE_INDEX"]
+    skill_index = row["SKILL_INDEX"]
+    if option_type in (2, 3, 4, 5):
+        character = character_names.get(character_index) or key.replace("_", " ").title()
+        if option_type == 4:
+            skill = skill_names.get(skill_index) or f"Skill {skill_index}"
+            return f"{character} · {skill}"
+        if option_type == 3:
+            stance = stance_names.get(stance_index) or f"Stance {stance_index}"
+            return f"{character} · {stance} passive"
+        if option_type == 2:
+            stance = stance_names.get(stance_index) or f"Stance {stance_index}"
+            return f"{character} · {stance}"
+        return f"{character} · SKILL_ATK_IN"
+    if option_type in (6, 7, 8):
+        return key.replace("_", " ").title()
+    return key
+
+
+def rate_outcome_pct(row: dict, stone_key: str) -> dict:
+    success = row["success_pct"] / 100.0
+    double_share = max(0.0, min(1.0, row["double_pct"] / 100.0))
+    triple_share = max(0.0, min(1.0, row["triple_pct"] / 100.0))
+    p3 = 0.0
+    p2 = 0.0
+    if stone_key == "blessed":
+        p3 = success * triple_share
+        p2 = success * double_share
+    elif stone_key == "mysterious":
+        p2 = success * double_share
+    p1 = max(0.0, success - p2 - p3)
+    destroy = max(0.0, 1.0 - p1 - p2 - p3)
+    return {
+        "plus1_pct": round(p1 * 100.0, 4),
+        "plus2_pct": round(p2 * 100.0, 4),
+        "plus3_pct": round(p3 * 100.0, 4),
+        "destroy_pct": round(destroy * 100.0, 4),
+    }
+
+
 # ---------------------------------------------------------------------------
 # Main build
 # ---------------------------------------------------------------------------
@@ -496,6 +865,7 @@ def build_payload(raw: bytes) -> tuple[dict, dict, dict, dict]:
         table_shift = equip_block["header_offset"] - REFERENCE_EQUIP_HEADER_OFFSET
     except ValueError:
         table_shift = 0
+    exclusive_shift = discover_exclusive_shift(raw)
     rein_rows, rein_meta = parse_rein_table(
         raw, _shifted_spec(REIN_TABLE, table_shift)
     )
@@ -508,6 +878,163 @@ def build_payload(raw: bytes) -> tuple[dict, dict, dict, dict]:
     upgrade_rows, upgrade_meta = parse_upgrade_table(
         raw, _shifted_spec(UPGRADE_TABLE, table_shift)
     )
+    price_rows, price_meta = parse_item_price_table(
+        raw, _shifted_spec(ITEM_PRICE_TABLE, table_shift)
+    )
+    exclusive_main_rows, exclusive_main_meta = parse_exclusive_main_table(
+        raw, _shifted_spec(EXCLUSIVE_MAIN_TABLE, exclusive_shift)
+    )
+    exclusive_sub_rows, exclusive_sub_meta = parse_exclusive_sub_table(
+        raw, _shifted_spec(EXCLUSIVE_SUB_TABLE, exclusive_shift)
+    )
+    exclusive_option_rows, exclusive_option_meta = parse_exclusive_option_table(
+        raw, _shifted_spec(EXCLUSIVE_OPTION_TABLE, exclusive_shift)
+    )
+    exclusive_ladders_raw, exclusive_ladder_meta = parse_exclusive_rein_ability_table(
+        raw, _shifted_spec(EXCLUSIVE_REIN_ABILITY_TABLE, exclusive_shift)
+    )
+    character_names, stance_names, skill_names = load_k78_name_maps()
+    k82_rows = k82.get("rows") or []
+
+    price_tables: dict[str, dict] = {}
+    for price_index in sorted(price_rows):
+        row = price_rows[price_index]
+        price_tables[str(price_index)] = {
+            "price_index": price_index,
+            "enchant_prices": [row["ENCHANT_PRICE_VALUE_01"], row["ENCHANT_PRICE_VALUE_02"]],
+            "reoption_prices": [row["REOPTION_PRICE_VALUE_01"], row["REOPTION_PRICE_VALUE_02"]],
+            "exclusive_reoption_price": row["EXCLUSIVE_REOPTION_PRICE_VALUE"],
+            "vis_steps": [row[f"REIN_PRICE_VALUE_{step:02d}"] for step in range(1, 16)],
+            "source_offset": row["source_offset"],
+        }
+
+    # Exclusive options: 25 selects -> groups -> sub-select pools -> options.
+    exclusive_option_by_index: dict[int, dict] = {}
+    for row in exclusive_option_rows:
+        option_type = row["OPTION_TYPE"]
+        direct_ladder = row["OPTION_INDEX"] in exclusive_ladders_raw
+        derived_ladder = (row["VALUE_PACK"] >> 16) & 0xFFFF
+        ladder_index = row["OPTION_INDEX"] if direct_ladder else derived_ladder
+        if ladder_index not in exclusive_ladders_raw:
+            raise ValueError(
+                f"cExclusiveOptionTable option {row['OPTION_INDEX']} has no cExclusiveReinAbilityTable ladder "
+                f"(direct={direct_ladder}, derived={derived_ladder})"
+            )
+        exclusive_option_by_index[row["OPTION_INDEX"]] = {
+            "option_index": row["OPTION_INDEX"],
+            "fixed": row["CHECK_FIX_ABILITY"] == 1,
+            "type": option_type,
+            "type_name": EXCLUSIVE_OPTION_TYPES.get(option_type, f"UNKNOWN_{option_type}"),
+            "key": row["OPTION_KEY"],
+            "label": exclusive_option_label(row, character_names, stance_names, skill_names),
+            "character_index": row["CHARACTER_INDEX"],
+            "stance_index": row["STANCE_INDEX"],
+            "skill_index": row["SKILL_INDEX"],
+            "value_pack": row["VALUE_PACK"],
+            "ladder_index": ladder_index,
+            "ladder_join": "option_index" if direct_ladder else "value_pack_bits_16_31",
+            "source_offset": row["source_offset"],
+        }
+
+    exclusive_sub_by_index: dict[int, list[dict]] = collections.defaultdict(list)
+    for row in exclusive_sub_rows:
+        exclusive_sub_by_index[row["SUB_SELECT_INDEX"]].append(row)
+    exclusive_pools: dict[str, dict] = {}
+    for sub_index in sorted(exclusive_sub_by_index):
+        sub_rows = sorted(exclusive_sub_by_index[sub_index], key=lambda r: (r["ORDER_INDEX"], r["OPTION_INDEX"]))
+        fixed_options = []
+        random_options = []
+        for row in sub_rows:
+            opt = exclusive_option_by_index.get(row["OPTION_INDEX"])
+            if opt is None:
+                raise ValueError(
+                    f"cExclusiveOptionSubSelectTable pool {sub_index} references missing option {row['OPTION_INDEX']}"
+                )
+            ref = {
+                "option_index": opt["option_index"],
+                "fixed": opt["fixed"],
+                "type": opt["type"],
+                "type_name": opt["type_name"],
+                "key": opt["key"],
+                "label": opt["label"],
+                "ladder_index": opt["ladder_index"],
+                "pro": row["PRO"],
+                "pro_pct": pct_of_rate(row["PRO"]),
+                "source_offset": row["source_offset"],
+            }
+            if opt["fixed"]:
+                fixed_options.append(ref)
+            else:
+                random_options.append(ref)
+        random_total = sum(r["pro"] for r in random_options)
+        exclusive_pools[str(sub_index)] = {
+            "sub_select_index": sub_index,
+            "fixed_options": fixed_options,
+            "random_pool": random_options,
+            "random_pro_total": random_total,
+            "option_count": len(sub_rows),
+        }
+
+    exclusive_main_by_select: dict[int, list[dict]] = collections.defaultdict(list)
+    for row in exclusive_main_rows:
+        exclusive_main_by_select[row["MAIN_SELECT_INDEX"]].append(row)
+    exclusive_gear_rows = [
+        {
+            "item_id": row.get("item_index"),
+            "name": row.get("name") or "",
+            "select_index": (row.get("other_table_fields") or {}).get("exclusive_select_index") or 0,
+            "exclusive_option_count": (row.get("other_table_fields") or {}).get("exclusive_option_count") or 0,
+            "price_index": (row.get("other_table_fields") or {}).get("price_index") or 0,
+            "rein_index": (row.get("other_table_fields") or {}).get("rein_index") or 0,
+            "pro_index": (row.get("other_table_fields") or {}).get("rein_pro_index") or 0,
+        }
+        for row in k82_rows
+        if (row.get("other_table_fields") or {}).get("exclusive_select_index")
+    ]
+    gear_by_select: dict[int, list[dict]] = collections.defaultdict(list)
+    for row in exclusive_gear_rows:
+        gear_by_select[row["select_index"]].append({
+            "item_id": row["item_id"],
+            "name": row["name"],
+            "exclusive_option_count": row["exclusive_option_count"],
+            "price_index": row["price_index"],
+        })
+    exclusive_selects: dict[str, dict] = {}
+    for select_index in sorted(exclusive_main_by_select):
+        main_rows = sorted(
+            exclusive_main_by_select[select_index],
+            key=lambda r: (r["GROUP_INDEX"], r["SUB_SELECT_INDEX"]),
+        )
+        groups = []
+        for group_row in main_rows:
+            pool = exclusive_pools.get(str(group_row["SUB_SELECT_INDEX"]))
+            if pool is None:
+                raise ValueError(
+                    f"cExclusiveOptionMainSelectTable select {select_index} references missing sub pool "
+                    f"{group_row['SUB_SELECT_INDEX']}"
+                )
+            groups.append({
+                "group": group_row["GROUP_INDEX"],
+                "pro": group_row["PRO"],
+                "pro_pct": pct_of_rate(group_row["PRO"]),
+                "sub_select_index": group_row["SUB_SELECT_INDEX"],
+                "fixed_options": pool["fixed_options"],
+                "random_pool": pool["random_pool"],
+                "random_pro_total": pool["random_pro_total"],
+                "option_count": pool["option_count"],
+                "source_offset": group_row["source_offset"],
+            })
+        exclusive_selects[str(select_index)] = {
+            "select_index": select_index,
+            "groups": groups,
+            "gear": gear_by_select.get(select_index, []),
+        }
+
+    exclusive_select_indexes_used = sorted({
+        (row.get("other_table_fields") or {}).get("exclusive_select_index")
+        for row in k82_rows
+        if (row.get("other_table_fields") or {}).get("exclusive_select_index")
+    })
 
     def resolve_ability(index: int) -> dict:
         row = rein_abilities.get(index)
@@ -550,6 +1077,8 @@ def build_payload(raw: bytes) -> tuple[dict, dict, dict, dict]:
             "category": row.get("category"),
             "equip_type": row.get("equip_type"),
             "set_index": row.get("set_index"),
+            "price_index": fields.get("price_index") or 0,
+            "exclusive_option_count": fields.get("exclusive_option_count") or 0,
             "exclusive_select_index": fields.get("exclusive_select_index") or 0,
         })
 
@@ -566,6 +1095,7 @@ def build_payload(raw: bytes) -> tuple[dict, dict, dict, dict]:
         steps_src = sorted(rows_by_rein[rein_index], key=lambda r: r["REIN_STEP"])
         links = sorted(links_by_rein.get(rein_index) or [], key=lambda x: x["item_id"])
         pro_indexes = sorted({link["pro_index"] for link in links if link["pro_index"]})
+        price_indexes = sorted({link["price_index"] for link in links if link["price_index"]})
         pro_indexes_linked.update(pro_indexes)
         steps = []
         for row in steps_src:
@@ -639,6 +1169,7 @@ def build_payload(raw: bytes) -> tuple[dict, dict, dict, dict]:
             "attached_items": links,
             "attached_count": len(links),
             "pro_indexes": pro_indexes,
+            "price_indexes": price_indexes,
         }
 
     # Pro rates grouped by REIN_PRO_INDEX.
@@ -814,6 +1345,19 @@ def build_payload(raw: bytes) -> tuple[dict, dict, dict, dict]:
 
     # Counts.
     all_pro_indexes_defined = sorted(pro_by_index)
+    k82_rows_with_price_index = sum(
+        1 for row in k82_rows if (row.get("other_table_fields") or {}).get("price_index")
+    )
+    linked_price_indexes = sorted({
+        link["price_index"] for links in links_by_rein.values() for link in links if link["price_index"]
+    })
+    exclusive_fixed_count = sum(1 for opt in exclusive_option_by_index.values() if opt["fixed"])
+    exclusive_random_count = len(exclusive_option_by_index) - exclusive_fixed_count
+    exclusive_referenced_option_indexes = sorted({row["OPTION_INDEX"] for row in exclusive_sub_rows})
+    exclusive_unreferenced_option_indexes = sorted(
+        set(exclusive_option_by_index) - set(exclusive_referenced_option_indexes)
+    )
+    exclusive_type_counts = collections.Counter(opt["type"] for opt in exclusive_option_by_index.values())
     counts = {
         "cReinTable_rows": len(rein_rows),
         "cReinTable_ladders": len(ladders),
@@ -832,7 +1376,22 @@ def build_payload(raw: bytes) -> tuple[dict, dict, dict, dict]:
         "linked_pro_indexes": len(pro_indexes_linked),
         "pro_indexes_not_linked": len(set(all_pro_indexes_defined) - pro_indexes_linked),
         "ladders_with_multiple_pro_indexes": len(multi_pro_ladders),
+        "k82_rows_with_price_index": k82_rows_with_price_index,
+        "linked_price_indexes": len(linked_price_indexes),
+        "cItemPriceTable_rows": len(price_tables),
+        "cExclusiveOptionMainSelectTable_rows": len(exclusive_main_rows),
+        "cExclusiveOptionMainSelectTable_selects": len(exclusive_selects),
+        "cExclusiveOptionSubSelectTable_rows": len(exclusive_sub_rows),
+        "cExclusiveOptionSubSelectTable_pools": len(exclusive_pools),
+        "cExclusiveOptionTable_rows": len(exclusive_option_by_index),
+        "cExclusiveOptionTable_fixed": exclusive_fixed_count,
+        "cExclusiveOptionTable_random": exclusive_random_count,
+        "cExclusiveOptionTable_referenced": len(exclusive_referenced_option_indexes),
+        "cExclusiveOptionTable_unreferenced": len(exclusive_unreferenced_option_indexes),
+        "cExclusiveReinAbilityTable_rows": exclusive_ladder_meta["count"],
+        "cExclusiveReinAbilityTable_indexes": len(exclusive_ladders_raw),
         "k82_rows_with_exclusive_select_index": len(exclusive_rows),
+        "k82_exclusive_selects_linked": len(exclusive_select_indexes_used),
         "cReinTable_output_item_ids": len(output_item_ids),
         "cReinTable_output_items_missing_table": len(output_missing_table),
         "cReinTable_output_items_missing_name": len(output_missing_name),
@@ -846,9 +1405,12 @@ def build_payload(raw: bytes) -> tuple[dict, dict, dict, dict]:
         "All values come from local PatchTable_latest.bin tables and K82 equipment rows; nothing is copied from an external wiki.",
         "cReinTable main/bonus ability values come from cReinAbilityTable; unresolved ability indexes keep the raw index and resolved=false.",
         "Rate columns are raw REIN_PRO / REIN_DOUBLE_PRO / REIN_TRIPLE_PRO / REIN_DOWN_PRO / REIN_DOUBLE_DOWN_PRO units. Percent display = units / 10,000 (1,000,000 units = 100%); this scale is INFERRED from the table values and raw units are always kept.",
+        "Outcome rule: REIN_PRO is the total success chance. REIN_DOUBLE_PRO and REIN_TRIPLE_PRO are shares of that success. Failure = 100% - success and destroys the item in the calculator; REIN_DOWN_PRO and REIN_DOUBLE_DOWN_PRO are kept raw and are not used as destroy rates.",
+        "Cost rule: one selected enhancement stone and the next step VIS price per attempt. Bonus level gains from Mysterious (+2) and Blessed (+3) stop at +15. cReinTable step items and other materials are not priced.",
         "cUpgradeTable rows are artifact upgrade recipes (base artifact at REIN_NUMBER 15 -> result item). They are not regular equipment enhancement steps.",
         "Missing item names mean the ID has no cItemBasicTable row with English TLV text in this local build; it does not prove the game has no such item.",
-        "Exclusive option tables (cExclusiveOptionTable / cExclusiveReinAbilityTable) are not decoded in K85. K82 rows with exclusive_select_index are listed as a gap.",
+        "Exclusive options come from cExclusiveOptionMainSelectTable, cExclusiveOptionSubSelectTable, cExclusiveOptionTable and cExclusiveReinAbilityTable. Fixed options have CHECK_FIX_ABILITY=1; random options use the listed sub-select weights (sum 1,000,000). 394 of 399 option rows are referenced by sub-select rows; 5 random REGION options (110-114, Reboldoeux) are not referenced by any select and stay raw. Fixed-option slot usage is not claimed.",
+        "cItemAbilityTable random enhancement bonus pools are not exported in this pass; the 33 cReinAbilityTable index gaps stay raw. LOW_PRO/UPPER_PRO value distribution is not modeled.",
     ]
 
     gaps = {
@@ -865,9 +1427,14 @@ def build_payload(raw: bytes) -> tuple[dict, dict, dict, dict]:
         "cUpgrade_item_ids_missing_item_table": upgrade_missing_table,
         "cUpgrade_item_ids_missing_english_name": upgrade_missing_name,
         "exclusive_select_index_rows": exclusive_rows,
+        "exclusive_option_unreferenced_indexes": exclusive_unreferenced_option_indexes,
         "exclusive_option_scope_note": (
-            "cExclusiveOptionTable and cExclusiveReinAbilityTable are not decoded. "
-            "38 K82 equipment rows have a nonzero exclusive_select_index; their exclusive options are unknown in K85."
+            "Exclusive option tables are decoded. 38 K82 equipment rows link to 25 selects; fixed options "
+            "(CHECK_FIX_ABILITY=1) and random sub-select pools are listed with their table weights. "
+            "394 of 399 option rows are referenced by sub-select rows; 5 random REGION options (110-114, Reboldoeux) "
+            "are not referenced by any select and are not listed. "
+            "The tables do not show whether a fixed option uses an EXCLUSIVE_OPTION_COUNT slot; no slot total is claimed. "
+            "Reroll duplicate and cost rules are not modeled beyond the user rule that an item cannot hold duplicate options."
         ),
         "scope_note": "Missing means absent from the local tables for this build; it does not prove the game has no such row or item.",
     }
@@ -899,9 +1466,17 @@ def build_payload(raw: bytes) -> tuple[dict, dict, dict, dict]:
         and pro_meta["records_end"] == pro_meta["expected_records_end"]
         and upgrade_meta["records_end"] == upgrade_meta["expected_records_end"]
         and item_table_meta["records_end"] == item_table_meta["expected_records_end"]
+        and price_meta["records_end"] == price_meta["expected_records_end"]
+        and exclusive_main_meta["records_end"] == exclusive_main_meta["expected_records_end"]
+        and exclusive_sub_meta["records_end"] == exclusive_sub_meta["expected_records_end"]
+        and exclusive_option_meta["records_end"] == exclusive_option_meta["expected_records_end"]
+        and exclusive_ladder_meta["records_end"] == exclusive_ladder_meta["expected_records_end"]
     ), {"rein": rein_meta["records_end"], "ability": ability_meta["records_end"],
         "pro": pro_meta["records_end"], "upgrade": upgrade_meta["records_end"],
-        "item": item_table_meta["records_end"]})
+        "item": item_table_meta["records_end"], "price": price_meta["records_end"],
+        "exclusive_main": exclusive_main_meta["records_end"], "exclusive_sub": exclusive_sub_meta["records_end"],
+        "exclusive_option": exclusive_option_meta["records_end"],
+        "exclusive_ladder": exclusive_ladder_meta["records_end"]})
     add_check("ability_references_1498_missing_33",
               len(referenced_ability_indexes) == 1498 and len(missing_ability_refs) == 33,
               {"referenced": len(referenced_ability_indexes), "missing": len(missing_ability_refs)})
@@ -1043,6 +1618,100 @@ def build_payload(raw: bytes) -> tuple[dict, dict, dict, dict]:
     add_check("pro_indexes_not_linked_5", len(set(all_pro_indexes_defined) - pro_indexes_linked) == 5,
               sorted(set(all_pro_indexes_defined) - pro_indexes_linked))
     add_check("exclusive_select_rows_38", len(exclusive_rows) == 38, len(exclusive_rows))
+    wrath_step10 = next(
+        (step for step in pro_rates.get("111001", {}).get("steps", []) if step.get("step") == 10),
+        None,
+    )
+    wrath_shiny = rate_outcome_pct(wrath_step10, "shiny") if wrath_step10 else None
+    wrath_mysterious = rate_outcome_pct(wrath_step10, "mysterious") if wrath_step10 else None
+    wrath_blessed = rate_outcome_pct(wrath_step10, "blessed") if wrath_step10 else None
+    add_check("cItemPriceTable_12_rows_1001_1007_vis_steps",
+              len(price_tables) == 12
+              and price_tables.get("1001", {}).get("vis_steps") == [1000] * 15
+              and price_tables.get("1007", {}).get("vis_steps")
+              == [2000000, 2000000, 4000000, 4000000, 4000000, 10000000, 10000000, 10000000,
+                  20000000, 20000000, 20000000, 36000000, 36000000, 36000000, 60000000]
+              and price_tables.get("1007", {}).get("exclusive_reoption_price") == 10000000,
+              {k: price_tables[k]["vis_steps"] for k in ("1001", "1007") if k in price_tables})
+    group_sums_ok = all(
+        sum(group["pro"] for group in select["groups"]) == RATE_SCALE
+        for select in exclusive_selects.values()
+    )
+    add_check("cExclusive_main_38_selects_25_group_pro_1m",
+              len(exclusive_main_rows) == 38 and len(exclusive_selects) == 25 and group_sums_ok,
+              {"rows": len(exclusive_main_rows), "selects": len(exclusive_selects), "group_sums_ok": group_sums_ok})
+    pool_weights_ok = True
+    pool_fixed_ok = True
+    pool_no_duplicates = True
+    for pool in exclusive_pools.values():
+        if pool["random_pro_total"] != RATE_SCALE:
+            pool_weights_ok = False
+        if any(opt["pro"] != RATE_SCALE for opt in pool["fixed_options"]):
+            pool_fixed_ok = False
+        ids = [opt["option_index"] for opt in pool["fixed_options"]] + [opt["option_index"] for opt in pool["random_pool"]]
+        if len(ids) != len(set(ids)):
+            pool_no_duplicates = False
+    add_check("cExclusive_sub_394_pools_38_random_weights_1m",
+              len(exclusive_sub_rows) == 394 and len(exclusive_pools) == 38 and pool_weights_ok
+              and pool_fixed_ok and pool_no_duplicates,
+              {"rows": len(exclusive_sub_rows), "pools": len(exclusive_pools),
+               "random_weights_ok": pool_weights_ok, "fixed_pro_1m": pool_fixed_ok,
+               "no_duplicate_options": pool_no_duplicates})
+    expected_type_counts = {2: 2, 3: 23, 4: 234, 5: 25, 6: 35, 7: 70, 8: 10}
+    add_check("cExclusive_options_399_fixed_26_types",
+              len(exclusive_option_by_index) == 399 and exclusive_fixed_count == 26
+              and exclusive_random_count == 373
+              and dict(sorted(exclusive_type_counts.items())) == expected_type_counts,
+              {"options": len(exclusive_option_by_index), "fixed": exclusive_fixed_count,
+               "types": dict(sorted(exclusive_type_counts.items()))})
+    add_check("exclusive_options_394_referenced_5_unreferenced",
+              len(exclusive_referenced_option_indexes) == 394
+              and exclusive_unreferenced_option_indexes == [110, 111, 112, 113, 114]
+              and len(exclusive_option_by_index) - len(exclusive_unreferenced_option_indexes) == 394
+              and all(not exclusive_option_by_index[i]["fixed"] for i in exclusive_unreferenced_option_indexes),
+              {"referenced": len(exclusive_referenced_option_indexes),
+               "unreferenced": exclusive_unreferenced_option_indexes})
+    add_check("cExclusiveReinAbility_4672_292x16",
+              exclusive_ladder_meta["count"] == 4672 and len(exclusive_ladders_raw) == 292
+              and all(len(l["values"]) == 16 for l in exclusive_ladders_raw.values()),
+              {"rows": exclusive_ladder_meta["count"], "indexes": len(exclusive_ladders_raw)})
+    add_check("exclusive_options_399_join_ladders",
+              len(exclusive_option_by_index) == 399
+              and exclusive_option_by_index[101]["ladder_index"] == 1
+              and exclusive_option_by_index[400010101]["ladder_index"] == 401
+              and exclusive_option_by_index[500110101]["ladder_index"] == 500110101,
+              {"option_101": exclusive_option_by_index[101]["ladder_index"],
+               "option_400010101": exclusive_option_by_index[400010101]["ladder_index"],
+               "option_500110101": exclusive_option_by_index[500110101]["ladder_index"]})
+    add_check("k82_exclusive_38_rows_25_selects_join",
+              len(exclusive_gear_rows) == 38 and len(exclusive_select_indexes_used) == 25
+              and all(str(idx) in exclusive_selects for idx in exclusive_select_indexes_used)
+              and sum(len(select["gear"]) for select in exclusive_selects.values()) == 38,
+              {"rows": len(exclusive_gear_rows), "selects": len(exclusive_select_indexes_used),
+               "selects_joined": sum(len(select["gear"]) for select in exclusive_selects.values())})
+    add_check("wrath_step10_outcome_example",
+              bool(wrath_step10)
+              and wrath_step10["success_pct"] == 45.0
+              and wrath_step10["double_pct"] == 10.0
+              and wrath_step10["triple_pct"] == 5.0
+              and wrath_shiny["plus1_pct"] == 45.0 and wrath_shiny["destroy_pct"] == 55.0
+              and wrath_mysterious["plus1_pct"] == 40.5 and wrath_mysterious["plus2_pct"] == 4.5
+              and wrath_mysterious["destroy_pct"] == 55.0
+              and wrath_blessed["plus3_pct"] == 2.25 and wrath_blessed["plus2_pct"] == 4.5
+              and wrath_blessed["plus1_pct"] == 38.25 and wrath_blessed["destroy_pct"] == 55.0,
+              {"shiny": wrath_shiny, "mysterious": wrath_mysterious, "blessed": wrath_blessed})
+    add_check("bonus_no_overshoot_step15_and_step14",
+              all(
+                  step["double_pct"] == 0.0 and step["triple_pct"] == 0.0
+                  for pro in pro_rates.values()
+                  for step in pro["steps"] if step["step"] == 15
+              )
+              and all(
+                  step["triple_pct"] == 0.0
+                  for pro in pro_rates.values()
+                  for step in pro["steps"] if step["step"] == 14
+              ),
+              {"checked_rate_sets": len(pro_rates)})
     add_check("material_names_resolved",
               item_info(4070110001)["name"] == "Abrasive"
               and item_info(4070110002)["name"] == "Piece of Leather"
@@ -1062,8 +1731,24 @@ def build_payload(raw: bytes) -> tuple[dict, dict, dict, dict]:
         "cReinAbilityTable": ability_meta,
         "cReinProTable": pro_meta,
         "cUpgradeTable": upgrade_meta,
+        "cItemPriceTable": price_meta,
+        "cExclusiveOptionMainSelectTable": exclusive_main_meta,
+        "cExclusiveOptionSubSelectTable": exclusive_sub_meta,
+        "cExclusiveOptionTable": exclusive_option_meta,
+        "cExclusiveReinAbilityTable": exclusive_ladder_meta,
         "cItemBasicTable": item_table_meta,
         "tlv_item_names": {"keys_with_merged_locales": len(tlv_names), "english_slots": list(ENGLISH_LOCALE_SLOTS)},
+    }
+    rules = {
+        "success": "REIN_PRO is the total success chance per attempt.",
+        "shares": "REIN_DOUBLE_PRO and REIN_TRIPLE_PRO are shares of success. Mysterious adds +2 on success * double share and the rest of success adds +1. Blessed adds +3 on success * triple share, +2 on success * double share, and the rest of success adds +1.",
+        "failure": "Failure chance = 100% - success. A failed attempt destroys the item in this calculator.",
+        "down_columns": "REIN_DOWN_PRO and REIN_DOUBLE_DOWN_PRO stay raw. They are not used as destroy rates; for Wrath of the Dead +9 -> +10 the destroy chance is 55% (100% - 45%).",
+        "stones": STONE_RULES,
+        "stone_use": "One selected stone per attempt.",
+        "cost": "VIS cost per attempt = the next step REIN_PRICE_VALUE from cItemPriceTable for the item's price_index. Other materials and cReinTable step items are not priced.",
+        "cap": "Bonus level gains stop at +15; from +13 a +3 success reaches +15.",
+        "exclusive": "Fixed options use CHECK_FIX_ABILITY=1. Each select group has its own random sub-select pool; random weights sum to 1,000,000 per pool. Duplicate options are not allowed on one item (user rule). Fixed-option slot usage is not claimed.",
     }
 
     full = {
@@ -1087,9 +1772,17 @@ def build_payload(raw: bytes) -> tuple[dict, dict, dict, dict]:
             "rate_scale": RATE_SCALE,
             "rate_pct_note": "Percent display uses units / 10,000 (1,000,000 units = 100%); the scale is inferred from table values and raw units are kept.",
             "stat_order": STAT_ORDER,
+            "exclusive_option_types": {str(k): v for k, v in EXCLUSIVE_OPTION_TYPES.items()},
+            "stones": STONE_RULES,
         },
+        "rules": rules,
         "ladders": ladders,
         "pro_rates": pro_rates,
+        "price_tables": price_tables,
+        "exclusive_ladders": {str(k): v["values"] for k, v in sorted(exclusive_ladders_raw.items())},
+        "exclusive_options": list(exclusive_option_by_index.values()),
+        "exclusive_selects": exclusive_selects,
+        "exclusive_gear": {str(row["item_id"]): row for row in exclusive_gear_rows},
         "upgrades": upgrades,
         "gaps": gaps,
         "validation": {
@@ -1172,6 +1865,8 @@ def build_payload(raw: bytes) -> tuple[dict, dict, dict, dict]:
                 "equip_type": link["equip_type"],
                 "set_index": link["set_index"],
                 "pro_index": link["pro_index"],
+                "price_index": link["price_index"],
+                "exclusive_option_count": link["exclusive_option_count"],
                 "exclusive_select_index": link["exclusive_select_index"],
             })
     csv_data = {"steps": step_csv, "pro": pro_csv, "upgrades": upgrade_csv, "links": link_csv}
@@ -1218,7 +1913,7 @@ def main() -> int:
     ], csv_data["upgrades"])
     write_csv(out / "k85_equipment_links.csv", [
         "rein_index", "item_id", "item_name", "category", "equip_type", "set_index",
-        "pro_index", "exclusive_select_index",
+        "pro_index", "price_index", "exclusive_option_count", "exclusive_select_index",
     ], csv_data["links"])
 
     print(json.dumps(full["counts"], indent=2))

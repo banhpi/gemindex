@@ -8,6 +8,7 @@ const vm = require("vm");
 
 const ROOT = path.join(__dirname, "..");
 const APP_JS = path.join(ROOT, "static", "js", "app.js");
+const SEARCH_JS = path.join(ROOT, "static", "js", "search.js");
 const gem = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "gem_loot_finder.json"), "utf8"));
 const mm = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "monster_map_complete.json"), "utf8"));
 const regions = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "map_spawn_regions.json"), "utf8"));
@@ -74,6 +75,7 @@ const sandbox = {
 };
 vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(APP_JS, "utf8"), sandbox, { filename: "static/js/app.js" });
+vm.runInContext(fs.readFileSync(SEARCH_JS, "utf8"), sandbox, { filename: "static/js/search.js" });
 
 function run(code) { return vm.runInContext(code, sandbox); }
 function plain(html) {

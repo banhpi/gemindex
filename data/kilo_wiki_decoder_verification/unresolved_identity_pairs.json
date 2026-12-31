@@ -1,0 +1,57 @@
+{
+  "task": "K64",
+  "description": "Inventory of unresolved drop-relationship / identity pairs.",
+  "canonical_data_modified": false,
+  "built_at": "2026-12-22T01:33:26.504376+00:00",
+  "counts": {
+    "csv_pairs_monster_not_in_gem_entities": 1331,
+    "csv_pairs_monster_ambiguous_string_key": 5898,
+    "wiki_unambiguous_pairs_item_not_in_glf": 86
+  },
+  "charlottes_ambush_case": {
+    "item_id": 4010150004,
+    "item_name": "Charlotte's Ambush",
+    "csv_rows": [
+      {
+        "monster_id": 10433,
+        "monster_name": "Puppy Panzer",
+        "level": "88",
+        "grade": "Normal",
+        "rate_raw": "0.00004",
+        "rate_fraction": 4e-05
+      },
+      {
+        "monster_id": 10483,
+        "monster_name": "Twins Head",
+        "level": "95",
+        "grade": "Normal",
+        "rate_raw": "0.00004",
+        "rate_fraction": 4e-05
+      }
+    ],
+    "glf_rows": [
+      {
+        "monster_id": 10433,
+        "monster_name": "Puppy Panzer",
+        "level": 88,
+        "rate": 4e-05,
+        "source_verified": true,
+        "total_sources": 2
+      },
+      {
+        "monster_id": 10483,
+        "monster_name": "Twins Head",
+        "level": 95,
+        "rate": 4e-05,
+        "source_verified": true,
+        "total_sources": 2
+      }
+    ],
+    "note": "Task-reported wiki rate 0.0004% per monster implies a 10x difference vs the CSV/glf rate (0.00004 = 4e-05 vs 0.0004% = 4e-06). Wiki-side monster IDs are unknown and wiki rates are not present in the cached wiki pages (the relevant map has no cached data), so the 10x difference is UNRESOLVED and is NOT assumed to be regional. No wiki->native promotion performed."
+  },
+  "notes": [
+    "No wiki->native promotion performed.",
+    "No IDs fabricated or inferred.",
+    "The 10x rate difference for Charlotte's Ambush is UNRESOLVED; not assumed regional."
+  ]
+}

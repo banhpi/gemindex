@@ -124,6 +124,7 @@ def build_payload(out_dir: Path) -> dict:
         "counts": full["counts"],
         "stat_fields": full["stat_fields"],
         "notes": full["notes"],
+        "skill_upgrade_costs": full.get("skill_upgrade_costs") or [],
         "heroes": heroes,
         "skills": skills,
     }

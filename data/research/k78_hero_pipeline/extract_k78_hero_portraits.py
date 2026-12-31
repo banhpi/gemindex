@@ -5,7 +5,7 @@ The PatchTable UI image catalog maps each hero image key (for example
 UI_IMAGE_PC_IRAWAN_01) to a portrait texture name (IMG_Portrait_PC_Irawan_01).
 The installed client stores those 512x512 Texture2D objects in DownloadDatas
 bundles.  This script scans the bundles listed in bundle_scan.json read-only
-with UnityPy, matches the textures to the 149 K78 roster codes, and writes PNG
+with UnityPy, matches the textures to the 149 K78 roster codes, and writes WebP
 files plus a provenance manifest.  When a roster code has no match, a fallback
 pass also checks local bundle files that bundle_scan.json skipped (files outside
 the scan size window and local bundle files missing from the scan file).  It
@@ -35,6 +35,7 @@ MIN_BUNDLE_BYTES = 200_000
 MAX_BUNDLE_BYTES = 10_000_000
 PORTRAIT_PREFIX = "IMG_Portrait_PC_"
 EXPECTED_HERO_COUNT = 149
+WEBP_QUALITY = 82
 
 
 def norm(value: str) -> str:
@@ -290,7 +291,7 @@ def run(input_path: Path, patch_path: Path, scan_path: Path, out_dir: Path, mani
             continue
         sprite, ui_key = assigned
         meta = found[sprite]
-        target = out_dir / f"{sprite}.png"
+        target = out_dir / f"{sprite}.webp"
         bundle_path = meta["source_container"]
         extracted = False
         env = UnityPy.load(bundle_path)
@@ -303,7 +304,7 @@ def run(input_path: Path, patch_path: Path, scan_path: Path, out_dir: Path, mani
             image = data.image.convert("RGBA")
             if image.size != (meta.get("width"), meta.get("height")):
                 raise RuntimeError(f"portrait size mismatch for {sprite}: {image.size}")
-            image.save(target, format="PNG", optimize=True)
+            image.save(target, format="WEBP", quality=WEBP_QUALITY, method=4, alpha_quality=100)
             extracted = True
             break
         if not extracted or not target.is_file():

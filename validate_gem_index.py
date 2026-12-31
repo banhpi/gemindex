@@ -488,7 +488,7 @@ def build_inventory(data: dict[str, Any], entities: dict[str, Any], guide: dict[
             "limitations": [
                 f"{k85_counts.get('cReinTable_ladders', 0)} ladders x 15 steps = {k85_counts.get('cReinTable_rows', 0)} rows; {k85_counts.get('linked_ladders', 0)} linked to K82 rows, {k85_counts.get('unattached_ladders', 0)} unattached",
                 f"{k85_counts.get('cUpgradeTable_rows', 0)} cUpgradeTable rows are artifact upgrade recipes, not regular gear enhancement steps",
-                f"{k85_counts.get('missing_ability_indexes', 0)} cReinAbilityTable ability indexes are missing from the local table; {k85_counts.get('k82_rows_with_exclusive_select_index', 0)} K82 rows have exclusive_select_index (exclusive option tables not decoded)",
+                f"{k85_counts.get('missing_ability_indexes', 0)} cReinAbilityTable ability indexes are missing from the local table; {k85_counts.get('k82_rows_with_exclusive_select_index', 0)} K82 rows link to {k85_counts.get('k82_exclusive_selects_linked', 0)} exclusive selects ({k85_counts.get('cExclusiveOptionTable_rows', 0)} options, fixed-option slot use not claimed)",
                 f"{k85_counts.get('cUpgrade_item_ids_missing_item_table', 0)} upgrade item IDs have no cItemBasicTable row; rate percent = raw units / 10,000 is INFERRED (raw units kept)",
             ],
         },

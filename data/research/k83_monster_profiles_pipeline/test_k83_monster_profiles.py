@@ -195,7 +195,7 @@ class K83MonsterProfilesPipelineTests(unittest.TestCase):
         self.assertEqual(counts["dataset_monsters_missing_profile"], 99)
         self.assertEqual(counts["native_rows_not_in_dataset"], 94)
         self.assertEqual(counts["dataset_level_mismatches"], 0)
-        self.assertEqual(counts["dataset_grade_mismatches"], 320)
+        self.assertEqual(counts["dataset_grade_mismatches"], 0)
         self.assertEqual(self.monsters["counts"]["description_status"], {
             "linked_lore_description": 20,
             "missing_text": 92,

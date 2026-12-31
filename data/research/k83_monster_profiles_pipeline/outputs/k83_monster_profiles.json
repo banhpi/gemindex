@@ -200,59 +200,8 @@
       210054
     ],
     "dataset_level_mismatches": 0,
-    "dataset_grade_mismatches": 320,
-    "dataset_grade_mismatch_sample": [
-      {
-        "monster_index": 10005,
-        "dataset_grade": "Normal",
-        "native_grade": "Elite"
-      },
-      {
-        "monster_index": 10012,
-        "dataset_grade": "Normal",
-        "native_grade": "Elite"
-      },
-      {
-        "monster_index": 10013,
-        "dataset_grade": "Normal",
-        "native_grade": "Elite"
-      },
-      {
-        "monster_index": 10014,
-        "dataset_grade": "Normal",
-        "native_grade": "Elite"
-      },
-      {
-        "monster_index": 10015,
-        "dataset_grade": "Normal",
-        "native_grade": "Elite"
-      },
-      {
-        "monster_index": 10017,
-        "dataset_grade": "Normal",
-        "native_grade": "Elite"
-      },
-      {
-        "monster_index": 10020,
-        "dataset_grade": "Normal",
-        "native_grade": "Elite"
-      },
-      {
-        "monster_index": 10021,
-        "dataset_grade": "Normal",
-        "native_grade": "Elite"
-      },
-      {
-        "monster_index": 10027,
-        "dataset_grade": "Normal",
-        "native_grade": "Elite"
-      },
-      {
-        "monster_index": 10029,
-        "dataset_grade": "Normal",
-        "native_grade": "Elite"
-      }
-    ]
+    "dataset_grade_mismatches": 0,
+    "dataset_grade_mismatch_sample": []
   },
   "description_links": {
     "pairs": [

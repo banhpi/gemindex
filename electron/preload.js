@@ -3,7 +3,7 @@
 // Node APIs are exposed. The safe bridge below powers the update button.
 const { contextBridge, ipcRenderer } = require('electron');
 
-let version = '1.0.0';
+let version = '1.1.0';
 try {
   version = ipcRenderer.sendSync('app:version') || version;
 } catch (_e) {

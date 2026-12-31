@@ -35,12 +35,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from sync_app_version import read_source_version
+
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_DEFAULT = ROOT / "data" / "reports" / "K27_RELEASE_MANIFEST.json"
 STAGE_DEFAULT = ROOT / "dist" / "stage"
 
-# Application version convention — read from package.json if present, else default.
-APP_VERSION_DEFAULT = "1.0.0"
+# Application version convention — package.json is the single version source.
 
 # ---------------------------------------------------------------------------
 # File manifest rules (Phase 2)
@@ -55,22 +56,33 @@ INCLUDE_GLOBS = [
     "electron/preload.js",
     "electron/python.js",
     "electron/backend.js",
+    "electron/update.js",
     # Static UI
     "static/index.html",
+    "static/css/reference.css",
     "static/css/styles.css",
+    "static/css/touch.css",
+    "static/js/reference.js",
+    "static/js/update-core.js",
     "static/js/app.js",
+    "static/js/search.js",
     "static/banner.png",
     "static/favicon.ico",
-    "static/img/hub_heroes.png",
-    "static/img/hub_items.png",
-    "static/img/hub_monsters.png",
-    "static/img/hub_maps.png",
+    "static/img/hub_heroes.webp",
+    "static/img/hub_items.webp",
+    "static/img/hub_monsters.webp",
+    "static/img/hub_maps.webp",
     "static/data/character_assets_preview.json",
-    # K78 hero web export (served at /data/k78_heroes.json by server.py)
+    # K78 hero web exports (served at /data/k78_heroes.json and /data/k78_exp_table.json)
     "data/research/k78_hero_pipeline/web/k78_heroes_web.json",
+    "data/research/k78_hero_pipeline/web/k78_exp_table_web.json",
+    "data/research/k90_status_reference_pipeline/web/k90_reference_web.json",
+    # K91 hero costumes web export (served at /data/k91_hero_costumes.json)
+    "data/research/k91_hero_costumes_pipeline/web/k91_hero_costumes_web.json",
     # Image assets referenced by app.js
     "static/images/maps/**",
     "static/images/characters/**",
+    "static/images/costumes/**",
     # Icon fallbacks referenced by app.js
     "boss_icons/**",
     "loot_icons/items/**",
@@ -131,6 +143,12 @@ EXCLUDE_PATTERNS = [
     "venv/",
     "__pycache__/",
     ".pytest_cache/",
+    # Dev-only map research samples (kept in the repo, never staged)
+    "static/images/maps/_sample_candidates.png",
+    "static/images/maps/_samples/**",
+    # Standalone PatchTable content updater is not shipped with this release
+    "updater/**",
+    "start_updater.bat",
     # Build output
     "dist/",
     # OS junk
@@ -144,14 +162,10 @@ EXCLUDE_PATTERNS = [
 
 
 def _load_app_version() -> str:
-    pkg = ROOT / "package.json"
-    if pkg.exists():
-        try:
-            data = json.loads(pkg.read_text(encoding="utf-8"))
-            return str(data.get("version", APP_VERSION_DEFAULT))
-        except (json.JSONDecodeError, OSError):
-            pass
-    return APP_VERSION_DEFAULT
+    try:
+        return read_source_version(ROOT)
+    except ValueError as exc:
+        raise RuntimeError(f"Cannot load app version: {exc}") from exc
 
 
 def _sha256_file(path: Path) -> str:

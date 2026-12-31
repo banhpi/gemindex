@@ -127,7 +127,7 @@
     "cItemSetEffectTable": {
       "boundary_only": "K81 decodes set effects; K82 uses its committed output.",
       "k81_source_file": "data/research/k81_equipment_sets_pipeline/outputs/k81_equipment_sets.json",
-      "k81_source_sha256": "7e1e31611bafdb2106cd2da5d3c550a0cc8a252bd952b39041453edfc43a081b",
+      "k81_source_sha256": "07e43bb55b6b048654510787fcd21a0d10523a6ace6dcdfbf955e1a9af461d4b",
       "k81_patchtable_sha256": "d37ebf8a3c9af1bc25e901eea70602a86b3f521faea891382b236ebed37a3959"
     }
   },

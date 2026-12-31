@@ -85,10 +85,13 @@ def stance_role_ratings(stance: dict) -> dict | None:
 
 
 def build_payload(input_path: Path, preview_path: Path, portraits_path: Path = DEFAULT_PORTRAITS,
-                  stance_icon_dir: Path = DEFAULT_STANCE_ICONS) -> dict:
+                  stance_icon_dir: Path = DEFAULT_STANCE_ICONS,
+                  allow_content_drift: bool = False) -> dict:
     source = json.loads(input_path.read_text(encoding="utf-8"))
     heroes = source.get("heroes") or []
-    if len(heroes) != EXPECTED_HERO_COUNT:
+    if not heroes:
+        raise ValueError("No K78 heroes found")
+    if not allow_content_drift and len(heroes) != EXPECTED_HERO_COUNT:
         raise ValueError(f"Expected {EXPECTED_HERO_COUNT} K78 heroes, found {len(heroes)}")
 
     preview = json.loads(preview_path.read_text(encoding="utf-8"))
@@ -110,7 +113,7 @@ def build_payload(input_path: Path, preview_path: Path, portraits_path: Path = D
 
     stance_icon_by_code = {}
     if stance_icon_dir and stance_icon_dir.is_dir():
-        for icon_file in sorted(stance_icon_dir.glob("SPR_Icon_Stance_*.png")):
+        for icon_file in sorted(stance_icon_dir.glob("SPR_Icon_Stance_*.webp")):
             code = icon_file.stem[len("SPR_Icon_Stance_"):].lower()
             stance_icon_by_code[code] = icon_file
     else:
@@ -322,7 +325,9 @@ def build_payload(input_path: Path, preview_path: Path, portraits_path: Path = D
             }
         )
 
-    if len(groups) != REQUIRED_GROUPS:
+    if not groups:
+        raise ValueError("No hero variant groups found")
+    if not allow_content_drift and len(groups) != REQUIRED_GROUPS:
         raise ValueError(f"Expected {REQUIRED_GROUPS} variant groups, found {len(groups)}")
 
     return {
@@ -352,9 +357,17 @@ def main() -> int:
     parser.add_argument("--portraits", type=Path, default=DEFAULT_PORTRAITS)
     parser.add_argument("--stance-icons", type=Path, default=DEFAULT_STANCE_ICONS)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument(
+        "--allow-content-drift",
+        action="store_true",
+        help="Accept added or removed heroes and variant groups from a newer PatchTable (updater builds)",
+    )
     args = parser.parse_args()
 
-    payload = build_payload(args.input, args.preview, args.portraits, args.stance_icons)
+    payload = build_payload(
+        args.input, args.preview, args.portraits, args.stance_icons,
+        allow_content_drift=args.allow_content_drift,
+    )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(
         json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n",

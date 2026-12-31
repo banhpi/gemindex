@@ -6,7 +6,7 @@
    ========================================================================= */
 "use strict";
 
-const DB = { items: [], monsters: [], characters: [], maps: [], monster_codex: [], stats: {}, monsterMap: null, heroDataMode: "preview", crafting: null, gameSets: null, equipmentBaseStats: null, monsterProfiles: null, heroDetails: null, enhancement: null, farmFinder: null, fieldBosses: null, craftedItems: null, collections: null };
+const DB = { items: [], monsters: [], characters: [], maps: [], monster_codex: [], stats: {}, monsterMap: null, heroDataMode: "preview", crafting: null, gameSets: null, equipmentBaseStats: null, monsterProfiles: null, heroDetails: null, heroCostumes: null, heroExpTable: null, enhancement: null, farmFinder: null, fieldBosses: null, craftedItems: null, collections: null, reference: null };
 const byId = { item: new Map(), monster: new Map(), map: new Map() };
 const monsterByName = new Map(); // name -> first monster (drop sources reference by name)
 const monstersByName = new Map(); // name -> [monster, ...] for accurate per-item drop rates
@@ -15,18 +15,24 @@ const MERGED_MONSTER_BY_ID = new Map(); // representative monster ID -> merged M
 const owned = new Set();
 const collectionOwned = new Set();
 const collectionBookmarks = new Set();
+const collectionHeroGrow = new Map(); // "connect_index:grow_type" -> entered combined total
+let collectionWriteQueue = Promise.resolve(); // serializes collection state writes in click order
 let currentSection = "home";     // home | characters | items | monsters | maps
 let characterSubView = "characters"; // characters | collection (inside Heroes)
 let heroCollectionTab = "hero";  // hero | pets (inside the Heroes Collection Book)
 let petGradeFilter = "all";      // all | 1..5 | event
 let itemSubView = "items";       // items | collection | crafting | sets | enhance (inside Item Collection)
+let k85EnhanceTab = "ladders"; // ladders | exclusive | upgrades (inside Enhancement)
 let itemCollectionTab = "attack"; // attack | defense | etc | event
 let itemCollectionStatus = "active"; // active | expired
 let itemCollectionCraftable = false;
 let collectionBookmarksOnly = false;
+let collectionHideCompleted = false;
 let monsterSubView = "monsters"; // monsters | collection | farm | bosses (inside Monsters)
 let monsterCollectionAreaFilter = ""; // map.area inside Monster Collection Book; empty = first area
-let farmLevel = 80;              // Farm finder level input; level window is ±5
+let farmLevel = 80;              // Farm finder level input
+let farmWindowRadius = 5;        // Farm finder level window radius preset (3, 5 or 10)
+let farmMode = "exp";            // Farm finder ranking mode: exp | item
 let farmMapFilter = null;        // { id, worldKey, name } set by "Farm here" on a map
 let craftMode = "recipes";       // recipes | items (inside Crafting)
 let toastTimer = null;
@@ -35,8 +41,13 @@ let lastFocused = null;          // element that had focus before modal opened
 let searchDebounceTimer = null;  // debounce timer for search input
 let monsterRegion = null;        // selected monster region group; null = region index
 let monsterShowAll = false;      // true = all monsters flat list (secondary choice)
+let itemPageLimit = 120;          // Items list paging: rows shown before "Show more"
+let itemPageSig = "";             // Query/filter signature that resets item paging
+const ITEM_PAGE_SIZE = 120;
 let ICON_AVAILABILITY = null;    // {items:Set, monsters:Set} from icon_availability.json
-let heroCompare = { a: null, b: null, mode: "base", picking: false, picked: [] }; // compared hero ids, Base/Max toggle, and compare-mode card selection
+let heroCompare = { a: null, b: null, mode: "base", picking: false, picked: [], level: 80 }; // compared hero ids, Base/Max/Level mode, level input, and compare-mode card selection
+let heroExpCalc = { from: 1, to: 80 }; // Character EXP calculator input levels
+let referenceState = { tab: "status", filter: "all", query: "" }; // K90 reference modal state
 
 // monster_map_complete.json lookups (built at boot, never mutates source files)
 const MONSTER_MAP_LOOKUP = {};   // monster_id -> { verified_locations[], drops[], level, is_target, ... }
@@ -54,9 +65,11 @@ const MAP_PVP_TAGS = { schema: "", maps: {}, pk_types: {} };
 const filters = {
   search: "", f1: "", f2: "", f3: "", sort: "name",
   showZero: false, showCodex: true, verifiedSpawnsOnly: false, droppableOnly: false,
+  itemSetOnly: false, itemCraftableOnly: false, itemEnhanceableOnly: false,
   mapLevelMin: "", mapLevelMax: "", hasBoss: false,
 };
-const RARITY_RANK = { Normal: 1, Magic: 2, Rare: 3, Epic: 4, Legendary: 5, Mythic: 6 };
+const RARITY_ORDER = ["Normal", "Magic", "Rare", "Epic", "Legendary", "Mythic", "Elder", "Unique", "Primal"];
+const RARITY_RANK = { Normal: 1, Magic: 2, Rare: 3, Epic: 4, Legendary: 5, Mythic: 6, Elder: 7, Unique: 8, Primal: 9 };
 
 // ---------------------------------------------------------------------------
 // K32: Search benchmark + pre-computed indexes + filter cache
@@ -104,8 +117,10 @@ function _cacheKey() {
     s: filters.search, f1: filters.f1, f2: filters.f2, f3: filters.f3,
     sort: filters.sort, section: currentSection, subView: itemSubView, monsterSubView, craftMode, farmLevel,
     farmMap: farmMapFilter ? farmMapFilter.id : null,
+    farmMode, farmWindowRadius,
     showZero: filters.showZero, showCodex: filters.showCodex,
     verifiedSpawnsOnly: filters.verifiedSpawnsOnly, droppableOnly: filters.droppableOnly,
+    itemSetOnly: filters.itemSetOnly, itemCraftableOnly: filters.itemCraftableOnly, itemEnhanceableOnly: filters.itemEnhanceableOnly,
     mapLevelMin: filters.mapLevelMin, mapLevelMax: filters.mapLevelMax, hasBoss: filters.hasBoss,
   });
 }
@@ -176,14 +191,69 @@ const SECTIONS = {
   characters: "Hero Collection",
   items: "Item Collection",
   monsters: "Monster Collection",
-  maps: "World & Maps",
+  maps: "Maps",
+};
+const APP_DOCUMENT_TITLE = (typeof document !== "undefined" && document.title) || "GEM Index by BanhPi";
+// One label source for sub-view tabs and section headings. The button text in
+// static/index.html must match these labels; a test guards against drift.
+const SUBVIEW_LABELS = {
+  characters: { characters: "Heroes", collection: "Collections" },
+  items: { items: "Items", collection: "Collections", crafting: "Crafting", sets: "Equipment Sets" },
+  monsters: { monsters: "Monsters", collection: "Collections", bosses: "Field Bosses" },
 };
 
-// English display-name overrides for maps whose localized name is missing or
-// untranslated in the source data. Kept out of the canonical JSON files.
+// English display-name overrides where the local English fields still hold Korean
+// text (or are missing). Kept out of the canonical JSON files.
 const MAP_NAME_OVERRIDES = {
   WORLD_COLONYWAR_01: "Colony War",
+  WORLD_KATOVICBATTLE2_01: "Oschu Faction War",
 };
+const MAP_AREA_OVERRIDES = {
+  WORLD_KATOVICBATTLE2_01: "Katovic Snowfield",
+};
+const MONSTER_NAME_OVERRIDES = {
+  310001: "Knight Commander Hadeon",
+  310002: "Demon of Destruction",
+};
+
+// English display name for a monster id when local data only has Korean text.
+function monsterDisplayName(id, fallback) {
+  const override = MONSTER_NAME_OVERRIDES[Number(id)];
+  return override || fallback || `Monster ${id}`;
+}
+
+// Apply the English overrides to loaded DB maps and monsters before name indexes
+// and dedupe views are built. Source JSON files stay untouched.
+function applyDisplayNameOverrides() {
+  DB.maps.forEach((x) => {
+    if (!x || !x.world_key) return;
+    const mapOverride = MAP_NAME_OVERRIDES[x.world_key];
+    if (mapOverride) { x.name = mapOverride; x.name_en = mapOverride; }
+    const areaOverride = MAP_AREA_OVERRIDES[x.world_key];
+    if (areaOverride) { x.area = areaOverride; x.area_en = areaOverride; x.region = areaOverride; }
+  });
+  DB.monsters.forEach((x) => {
+    if (!x) return;
+    const override = MONSTER_NAME_OVERRIDES[Number(x.id)];
+    if (override) { x.name = override; x.name_en = override; }
+  });
+}
+
+// Location rows copied from monster_map_complete may carry Korean map names for
+// the overridden world keys; rewrite those labels for display.
+function normalizeLocationNames(list) {
+  return (Array.isArray(list) ? list : []).map((loc) => {
+    if (!loc) return loc;
+    const wk = loc.world_key || loc.worldKey || "";
+    const nameOverride = MAP_NAME_OVERRIDES[wk];
+    const areaOverride = MAP_AREA_OVERRIDES[wk];
+    if (!nameOverride && !areaOverride) return loc;
+    const out = Object.assign({}, loc);
+    if (nameOverride) { out.region_name = nameOverride; out.map_name_en = nameOverride; out.mapName = nameOverride; }
+    if (areaOverride) out.area_name_en = areaOverride;
+    return out;
+  });
+}
 
 // --- Unreleased content (Lv.80+ future content) tagging -----------------------
 // Current game level cap is Lv.80 for normal content. Current Field Bosses
@@ -224,7 +294,7 @@ function iconAvailable(kind, id) {
 }
 function iconInner(kind, id, lazy) {
   if (!iconAvailable(kind, id)) return '<span class="icon-ph" aria-hidden="true"></span>';
-  const src = kind === "monster" ? `/boss_icons/${id}.png` : `/loot_icons/items/${id}.png`;
+  const src = kind === "monster" ? `/boss_icons/${id}.webp` : `/loot_icons/items/${id}.webp`;
   const ph = kind === "monster" ? "☠" : "◈";
   return `<img src="${src}" alt=""${lazy ? ' loading="lazy"' : ""} onerror="window.__ph(this,'${ph}')">`;
 }
@@ -286,6 +356,93 @@ function gameSetForItem(itemId) {
   return null;
 }
 
+const GAME_SET_WISHLIST_BASE = 1000000000000; // Reserved favorite ID range for equipment sets (above item IDs).
+
+function gameSetWishlistStoredId(setIndex) {
+  const id = Number(setIndex);
+  if (!Number.isFinite(id) || id <= 0) return null;
+  const stored = GAME_SET_WISHLIST_BASE + Math.trunc(id);
+  return Number.isSafeInteger(stored) ? stored : null;
+}
+
+function gameSetWishlistSetIndex(storedId) {
+  const id = Number(storedId);
+  if (!Number.isSafeInteger(id) || id <= GAME_SET_WISHLIST_BASE) return null;
+  return id - GAME_SET_WISHLIST_BASE;
+}
+
+function gameSetIsWishlisted(s) {
+  const stored = s ? gameSetWishlistStoredId(s.set_index) : null;
+  return stored != null && owned.has(stored);
+}
+
+function wishlistButtonView(isSet, wished) {
+  const prefix = isSet ? "gset-" : "";
+  return {
+    act: wished ? `${prefix}unown` : `${prefix}own`,
+    cls: `btn ${wished ? "danger" : "primary"} sm${isSet ? " gset-wish-btn" : ""}`,
+    text: wished ? "− Remove from wishlist" : "★ Add to wishlist",
+  };
+}
+
+function gameSetWishlistButton(s) {
+  const wished = gameSetIsWishlisted(s);
+  const btn = wishlistButtonView(true, wished);
+  return `<button type="button" class="${btn.cls}" data-act="${btn.act}" data-id="${esc(s.set_index)}" aria-pressed="${wished ? "true" : "false"}">${btn.text}</button>`;
+}
+
+function gameSetRarity(s) {
+  if (!s) return "";
+  if (s.rarity) return s.rarity;
+  const grades = (s.pieces || []).map((p) => p && p.rarity).filter(Boolean);
+  if (!grades.length) return "";
+  return grades.sort((a, b) => (RARITY_RANK[b] || 0) - (RARITY_RANK[a] || 0))[0];
+}
+
+function gameSetRarityKey(s) {
+  const rarity = gameSetRarity(s);
+  return RARITY_ORDER.includes(rarity) ? rarity : "Normal";
+}
+
+function gameSetGradeBadge(s) {
+  const rarity = gameSetRarity(s);
+  if (!rarity) return "";
+  return `<span class="badge rarity gset-grade-badge r-${esc(gameSetRarityKey(s))}" title="Gear grade of the pieces in this set">${esc(rarity)}</span>`;
+}
+
+function itemSetIdSet() {
+  const out = new Set();
+  for (const s of gameSetList()) {
+    for (const piece of s.pieces || []) {
+      for (const id of piece.item_ids || []) out.add(String(id));
+    }
+  }
+  return out;
+}
+
+function itemCraftableIdSet() {
+  const out = new Set();
+  const recipes = (DB.crafting && Array.isArray(DB.crafting.recipes)) ? DB.crafting.recipes : [];
+  for (const r of recipes) {
+    for (const o of r.outputs || []) {
+      if (o && o.item_id != null) out.add(String(o.item_id));
+    }
+  }
+  return out;
+}
+
+function itemEnhanceableIdSet() {
+  const out = new Set();
+  const data = DB.enhancement;
+  if (!data) return out;
+  for (const id of Object.keys(data.item_to_ladder || {})) out.add(String(id));
+  for (const up of data.upgrades || []) {
+    if (up && up.base && up.base.id != null) out.add(String(up.base.id));
+    if (up && up.result && up.result.id != null) out.add(String(up.result.id));
+  }
+  return out;
+}
+
 function gameSetBonusLine(bonus) {
   if (!bonus) return "";
   if (bonus.label) return bonus.label;
@@ -298,7 +455,9 @@ function gameSetSearchText(s) {
     String(s.set_index),
     s.label || "",
     s.label_basis || "",
+    s.rarity || "",
     ...(s.piece_names || (s.pieces || []).map((p) => p.name)),
+    ...(s.pieces || []).map((p) => p.rarity || ""),
     ...(s.pieces || []).flatMap((p) => (p.item_ids || []).map(String)),
     ...(s.pieces || []).flatMap((p) => equipmentBaseStatsSearchParts(p)),
     ...(s.bonuses || []).map(gameSetBonusLine),
@@ -318,7 +477,9 @@ function gameSetBadge(itemId) {
   const gs = gameSetForItem(itemId);
   if (!gs) return "";
   const derived = gs.official_name ? "" : " (derived)";
-  return `<span class="badge gset-badge" title="Set ${esc(gs.set_index)} · ${esc(gs.official_name ? "official name" : "derived label; no official set-name field")}">${esc(gs.label)}${derived} · ${esc(gs.piece_count)}pc</span>`;
+  const rarity = gameSetRarity(gs);
+  const tip = `Set ${gs.set_index} · ${gs.official_name ? "official name" : "derived label; no official set-name field"}${rarity ? ` · ${rarity} gear` : ""}`;
+  return `<span class="badge gset-badge r-${esc(gameSetRarityKey(gs))}" title="${esc(tip)}">${esc(gs.label)}${derived} · ${esc(gs.piece_count)}pc</span>`;
 }
 
 function gameSetSectionHtml(itemId) {
@@ -328,8 +489,8 @@ function gameSetSectionHtml(itemId) {
     `<div class="gset-bonus-row"><span class="gset-bonus-tier">${esc(bonus.prefix || `${bonus.set_key} Set -`)}</span> <span>${esc((bonus.effects || []).map((e) => e.display_text || e.hud_text || "").join(" · "))}</span></div>`
   ).join("");
   return `<div class="section-title">Equipment set</div>
-    <div class="gset-inline" data-act="gset" data-id="${esc(gs.set_index)}" role="button" tabindex="0" aria-label="Open set ${esc(gs.set_index)} ${esc(gs.label)}">
-      <div class="gset-inline-head"><span class="d-name">Set ${esc(gs.set_index)} · ${esc(gs.label)} ${gameSetDerivedBadge(gs)}</span><span class="badge">${esc(gs.piece_count)} piece${gs.piece_count === 1 ? "" : "s"}</span></div>
+    <div class="gset-inline r-${esc(gameSetRarityKey(gs))}" data-act="gset" data-id="${esc(gs.set_index)}" role="button" tabindex="0" aria-label="Open set ${esc(gs.set_index)} ${esc(gs.label)}">
+      <div class="gset-inline-head"><span class="d-name">Set ${esc(gs.set_index)} · ${esc(gs.label)} ${gameSetGradeBadge(gs)} ${gameSetDerivedBadge(gs)}</span><span class="badge">${esc(gs.piece_count)} piece${gs.piece_count === 1 ? "" : "s"}</span></div>
       <div class="gset-inline-bonuses">${rows}</div>
     </div>`;
 }
@@ -493,6 +654,81 @@ function k84LevelByNumber(detail, level) {
   return detail.levels.find((lv) => Number(lv.level) === Number(level)) || null;
 }
 
+function k84SkillUpgradeCostMap() {
+  const rows = DB.heroDetails && Array.isArray(DB.heroDetails.skill_upgrade_costs)
+    ? DB.heroDetails.skill_upgrade_costs
+    : [];
+  const map = {};
+  for (const row of rows) {
+    const level = Number(row && row.level);
+    if (Number.isInteger(level) && level >= 1) map[level] = row;
+  }
+  return map;
+}
+
+function k84SkillPiecesAtLevel(level, costMap) {
+  const map = costMap || k84SkillUpgradeCostMap();
+  const row = map[Number(level)];
+  const pieces = row ? Number(row.hero_pieces) : NaN;
+  return Number.isFinite(pieces) && pieces >= 0 ? pieces : null;
+}
+
+function k84SkillPiecesToMax(detail, costMap) {
+  const map = costMap || k84SkillUpgradeCostMap();
+  const levels = detail && Array.isArray(detail.levels) ? detail.levels : [];
+  if (!Object.keys(map).length || levels.length < 2) return null;
+  const levelNums = levels.map((lv) => Number(lv.level)).filter((n) => Number.isFinite(n));
+  if (levelNums.length < 2) return null;
+  const firstLevel = Math.min(...levelNums);
+  const maxLevel = Math.max(...levelNums);
+  const steps = [];
+  let pieces = 0;
+  for (let level = firstLevel + 1; level <= maxLevel; level += 1) {
+    const cost = k84SkillPiecesAtLevel(level, map);
+    if (cost === null) return null;
+    steps.push({ level, pieces: cost });
+    pieces += cost;
+  }
+  const paid = steps.filter((step) => step.pieces > 0);
+  return {
+    maxLevel,
+    pieces,
+    firstPaidLevel: paid.length ? paid[0].level : null,
+    steps,
+  };
+}
+
+function k84SkillPiecesBreakdown(summary) {
+  if (!summary || !Array.isArray(summary.steps)) return "";
+  const paid = summary.steps.filter((step) => step.pieces > 0);
+  if (!paid.length) return "";
+  return `Lv ${paid[0].level}–${summary.maxLevel}: ${paid.map((step) => step.pieces).join("+")}`;
+}
+
+function k84HeroSkillPiecesSummary(stances) {
+  const costMap = k84SkillUpgradeCostMap();
+  if (!Object.keys(costMap).length) return null;
+  const seen = new Set();
+  let pieces = 0;
+  let skills = 0;
+  let skipped = 0;
+  for (const stance of stances || []) {
+    for (const skill of stance.skills || []) {
+      const index = skill && skill.index;
+      if (index === null || index === undefined || seen.has(String(index))) continue;
+      seen.add(String(index));
+      const summary = k84SkillPiecesToMax(k84SkillEntry(skill), costMap);
+      if (!summary) {
+        skipped += 1;
+      } else {
+        pieces += summary.pieces;
+        skills += 1;
+      }
+    }
+  }
+  return { pieces, skills, skipped };
+}
+
 function k84FactDeltaHtml(label, baseLevel, baseVal, curVal) {
   if (curVal === baseVal || curVal === null || curVal === undefined || baseVal === null || baseVal === undefined) return "";
   const curN = Number(curVal);
@@ -527,6 +763,8 @@ function k84LevelSliderHtml(detail, skillIndex) {
   const first = levels[0];
   const last = levels[levels.length - 1];
   const firstAbilities = first.abilities || [];
+  const costMap = k84SkillUpgradeCostMap();
+  const piecesSummary = k84SkillPiecesToMax(detail, costMap);
   const panes = levels.map((lv, idx) => {
     const values = (lv.abilities || []).map((a) => {
       const slot = a[0];
@@ -535,19 +773,25 @@ function k84LevelSliderHtml(detail, skillIndex) {
       const delta = idx === 0 || String(code || "").toUpperCase() === "NONE" ? "" : k84AbilityDeltaHtml(a, firstAbilities, first.level, lv.level);
       return `<div class="k84-level-ability"><span class="k84-level-slot">S${esc(slot)}</span> ${esc(code || "—")} <span class="k84-level-vals">${esc(vals)}</span>${delta}</div>`;
     }).join("");
+    const pieces = k84SkillPiecesAtLevel(lv.level, costMap);
+    const piecesTitle = pieces === null ? "" : (piecesSummary && piecesSummary.firstPaidLevel != null
+      ? `Hero pieces for this skill at Lv ${lv.level}; costs start at Lv ${piecesSummary.firstPaidLevel} in local cSkillUpgradeTable`
+      : `No hero pieces are needed at Lv ${lv.level} in local cSkillUpgradeTable`);
+    const piecesFact = pieces === null ? "" : `\n        <span data-k84-level-pieces="${pieces}" title="${esc(piecesTitle)}">Hero pieces <b>${esc(fmtGrouped(pieces))}</b></span>`;
     return `<div class="k84-level-pane" data-k84-level-pane="${esc(lv.level)}"${idx === 0 ? "" : " hidden"}>
       <div class="k84-level-facts">
         <span>Level <b>${esc(lv.level)}</b></span>
         <span title="Character level needed to unlock this skill level">Gate Lv <b>${esc(lv.req)}</b>${k84FactDeltaHtml("Gate Lv", first.level, first.req, lv.req)}</span>
         <span title="Skill points spent at this level">SP cost <b>${esc(lv.sp)}</b>${k84FactDeltaHtml("SP cost", first.level, first.sp, lv.sp)}</span>
         <span>Range <b>${esc(lv.range)}</b>${k84FactDeltaHtml("Range", first.level, first.range, lv.range)}</span>
-        <span>Targets <b>${esc(lv.targets)}</b>${k84FactDeltaHtml("Targets", first.level, first.targets, lv.targets)}</span>
+        <span>Targets <b>${esc(lv.targets)}</b>${k84FactDeltaHtml("Targets", first.level, first.targets, lv.targets)}</span>${piecesFact}
       </div>
       <div class="k84-level-abilities">${values || '<span class="k84-level-vals">—</span>'}</div>
     </div>`;
   }).join("");
   const skillAttr = skillIndex !== null && skillIndex !== undefined ? ` data-skill-index="${esc(skillIndex)}"` : "";
-  const firstAria = `Level ${first.level}, gate level ${first.req}, SP cost ${first.sp}, range ${first.range}, targets ${first.targets}`;
+  const firstPieces = k84SkillPiecesAtLevel(first.level, costMap);
+  const firstAria = `Level ${first.level}, gate level ${first.req}, SP cost ${first.sp}, range ${first.range}, targets ${first.targets}${firstPieces === null ? "" : `, hero pieces ${firstPieces}`}`;
   return `<div class="k84-levels k84-level-slider" data-k84-slider${skillAttr}>
     <div class="k84-slider-head">
       <span class="k84-slider-label" title="Move the slider to recalculate the readable values and level costs from local skill level rows">Skill level growth</span>
@@ -557,6 +801,100 @@ function k84LevelSliderHtml(detail, skillIndex) {
     <div class="k84-range-scale" aria-hidden="true"><span>Lv ${esc(first.level)}</span><span>Lv ${esc(last.level)}</span></div>
     <div class="k84-level-panel">${panes}</div>
   </div>`;
+}
+
+function k91HeroCostumesFor(code) {
+  const data = DB.heroCostumes;
+  if (!data || !data.heroes) return null;
+  const entry = data.heroes[String(code || "")];
+  return entry && Array.isArray(entry.costumes) && entry.costumes.length ? entry : null;
+}
+
+function k91CurrencyFor(data, cost) {
+  if (!cost) return null;
+  const currencies = (data && data.currencies) || {};
+  const cur = currencies[String(cost.currency_item_id)] || {};
+  return {
+    item_id: cost.currency_item_id,
+    name: cur.name || cost.currency_name || "Costume Ticket",
+    name_local: cur.name_local || "",
+    name_missing_en: Boolean(cur.name_missing_en),
+    icon: cur.icon || cost.currency_icon || "",
+  };
+}
+
+function k91CostHtml(data, costume) {
+  if (costume.cost) {
+    const cur = k91CurrencyFor(data, costume.cost);
+    const title = `${collNum(costume.cost.amount)} ${cur.name}${cur.name_missing_en && cur.name_local ? ` (${cur.name_local})` : ""}`;
+    const icon = cur.icon
+      ? `<img class="k91-cost-icon" src="${esc(cur.icon)}" alt="" loading="lazy">`
+      : '<span class="k91-cost-icon k91-cost-icon--fallback" aria-hidden="true">🎟</span>';
+    return `<span class="k91-cost" title="${esc(title)}" aria-label="${esc(title)}">${icon}<span class="k91-cost-amount">${esc(collNum(costume.cost.amount))}</span><span class="k91-cost-label">${esc(cur.name)}</span></span>`;
+  }
+  if (costume.default) {
+    const label = costume.kind === "weapon" ? "Default weapon · not sold" : "Default outfit · not sold";
+    return `<span class="k91-cost k91-cost--default">${label}</span>`;
+  }
+  return '<span class="k91-cost k91-cost--missing">No shop price in local tables</span>';
+}
+
+function k91CostumeCardHtml(data, costume) {
+  const missingBadge = costume.name_missing_en ? '<span class="k91-badge k91-badge--warn">No English name</span>' : "";
+  const local = costume.name_missing_en && costume.name_local && costume.name_local !== costume.name
+    ? `<div class="k91-costume-local">${esc(costume.name_local)}</div>` : "";
+  const weapon = costume.kind === "weapon";
+  return `<article class="k91-costume-card${weapon ? " k91-costume-card--weapon" : ""}" data-costume-index="${esc(costume.index)}" data-costume-kind="${esc(weapon ? "weapon" : "outfit")}">
+    <div class="k91-costume-img${weapon ? " k91-costume-img--weapon" : ""}">
+      <img src="${esc(costume.image)}" alt="${esc(costume.name)}" loading="lazy" onerror="this.style.visibility='hidden'">
+      ${weapon ? '<span class="k91-badge k91-badge--weapon">Weapon</span>' : ""}
+      ${costume.default ? '<span class="k91-badge k91-badge--default">Default</span>' : ""}
+    </div>
+    <div class="k91-costume-body">
+      <div class="k91-costume-title"><h4>${esc(costume.name)}</h4>${missingBadge}</div>
+      ${local}
+      <div class="k91-costume-meta"><span>#${esc(costume.index)}</span>${costume.code && costume.code !== costume.name ? `<span>${esc(costume.code)}</span>` : ""}</div>
+      <div class="k91-costume-costline">${k91CostHtml(data, costume)}</div>
+    </div>
+  </article>`;
+}
+
+function k91CostumesPanelHtml(entry) {
+  const data = DB.heroCostumes || {};
+  const costumes = entry.costumes || [];
+  const outfits = costumes.filter((c) => c.kind !== "weapon");
+  const weapons = costumes.filter((c) => c.kind === "weapon");
+  const paid = costumes.filter((c) => c.purchase_able).length;
+  const currencyIds = [];
+  for (const c of costumes) {
+    if (!c.cost) continue;
+    const id = String(c.cost.currency_item_id);
+    if (!currencyIds.includes(id)) currencyIds.push(id);
+  }
+  const legend = currencyIds.map((id) => {
+    const cur = k91CurrencyFor(data, { currency_item_id: Number(id) });
+    const localNote = cur.name_missing_en && cur.name_local ? ` <span class="k91-legend-local">(${esc(cur.name_local)})</span>` : "";
+    const icon = cur.icon ? `<img class="k91-legend-icon" src="${esc(cur.icon)}" alt="" loading="lazy">` : "";
+    return `<span class="k91-legend-item" title="${esc(cur.name)}">${icon}<span>${esc(cur.name)}</span>${localNote}</span>`;
+  }).join("");
+  const gridHtml = (list) => `<div class="k91-costume-grid">${list.map((costume) => k91CostumeCardHtml(data, costume)).join("")}</div>`;
+  const outfitSection = outfits.length
+    ? `<section class="k91-costume-group" aria-label="Hero outfits"><h4 class="k91-costume-group-head">Outfits <span class="k91-costume-group-count">${outfits.length}</span></h4>${gridHtml(outfits)}</section>`
+    : "";
+  const weaponSection = weapons.length
+    ? `<section class="k91-costume-group" aria-label="Hero weapon costumes"><h4 class="k91-costume-group-head">Weapon costumes <span class="k91-costume-group-count">${weapons.length}</span></h4>${gridHtml(weapons)}</section>`
+    : "";
+  const countParts = [`${costumes.length} costume${costumes.length === 1 ? "" : "s"}`];
+  if (outfits.length) countParts.push(`${outfits.length} outfit${outfits.length === 1 ? "" : "s"}`);
+  if (weapons.length) countParts.push(`${weapons.length} weapon${weapons.length === 1 ? "" : "s"}`);
+  countParts.push(`${paid} sold in the Dress Room`);
+  return `<div class="k78-main-head">
+      <h3 class="k78-section-heading">Costumes</h3>
+      <span class="k78-main-meta">${esc(countParts.join(" · "))}</span>
+    </div>
+    ${legend ? `<div class="k91-currency-legend" aria-label="Costume cost currencies"><span class="k91-legend-title">Cost currencies</span>${legend}</div>` : ""}
+    ${outfitSection}${weaponSection}
+    <div class="k91-costume-note">Costumes and images come from local <code>cCostumeBasicTable</code> (outfits and weapon costumes; pose packages are excluded). Prices come from <code>cShopBasicTable</code> (<code>SHOP_TYPE 3</code> / <code>CATEGORY 105</code>) matched by costume index through the local item-costume link table. Basic outfits and default weapons are not sold. Costs are raw local table values in the ticket currency shown on each card; no sale discount is active in this PatchTable.</div>`;
 }
 
 function k84DefaultTab(heroDetail) {
@@ -601,7 +939,7 @@ function k84OverviewHtml(active, heroDetail, stances) {
   return `<div class="k84-overview-grid">
     <section class="k84-overview-card">
       <div class="k84-card-head"><h4>Base stats snapshot</h4><span class="badge">${tiers ? `Tier 1${tiers > 1 ? ` of ${tiers}` : ""}` : "No local stats"}</span></div>
-      ${firstTier && statTiles ? `<div class="k84-mini-stats">${statTiles}</div><div class="k84-card-note">Lv 1 table values for tier 1.${tiers > 1 ? " Tier 2 base stats and growth are in Stats &amp; growth." : ""}</div>` : '<div class="k84-missing-line">No cCharacterLevelTable stats exist for this hero in local data.</div>'}
+      ${firstTier && statTiles ? `<div class="k84-mini-stats">${statTiles}</div><div class="k84-card-note">Lv 1 table values for tier 1.${tiers > 1 ? " Tier 2 base stats and growth are in Stats &amp; growth." : ""}</div>` : '<div class="k84-missing-line">No base stats are available for this hero.</div><details class="profile-source"><summary>Data note</summary>No row for this hero in the local cCharacterLevelTable table.</details>'}
       <button type="button" class="btn sm ghost k84-tab-link" data-act="hero-tab" data-tab="stats">Open Stats &amp; growth →</button>
     </section>
     <section class="k84-overview-card">
@@ -611,7 +949,7 @@ function k84OverviewHtml(active, heroDetail, stances) {
         <div class="k84-mini-stat"><span>Passive skills</span><b>${esc(passiveCount)}</b></div>
         <div class="k84-mini-stat"><span>Readable skills</span><b>${esc(readableCount)}</b></div>
       </div>
-      <div class="k84-card-note">Readable text uses raw local ability values (Lv 1 by default; move a skill's level slider to recalculate it and the level costs). Time converts ms → seconds only when the template says “seconds”.</div>
+      <div class="k84-card-note">Readable text uses raw local ability values (Lv 1 by default; move a skill's level slider to recalculate it, the level costs and hero pieces). Time converts ms → seconds only when the template says “seconds”.</div>
       <button type="button" class="btn sm ghost k84-tab-link" data-act="hero-tab" data-tab="stances">Open Stances &amp; skills →</button>
     </section>
     <section class="k84-overview-card">
@@ -620,17 +958,222 @@ function k84OverviewHtml(active, heroDetail, stances) {
       <div class="k84-kv"><span>Awakening group</span><b>${heroDetail && heroDetail.awakening_group != null ? esc(heroDetail.awakening_group) : "—"}</b></div>
       <div class="k84-kv"><span>Profile unlock</span><b>${active.create_level != null ? `Lv ${esc(active.create_level)}` : "—"}</b></div>
       <div class="k84-kv"><span>Roster</span><b>${esc(rosterBadgeText(active) || "Hidden / no roster row")}</b></div>
-      <div class="k84-card-note">${heroDetail ? "Progression rows come from local K78/K84 tables." : "No progression rows exist for this hero code; no values were copied from another hero."}</div>
+      <div class="k84-card-note">${heroDetail ? "Progression rows come from the local progression tables." : "No progression rows are available for this hero; no values were copied from another hero."}</div>
     </section>
   </div>`;
 }
 
+function k84HeroLevelRange(heroDetail) {
+  if (!heroDetail || !Array.isArray(heroDetail.tiers) || !heroDetail.tiers.length) return null;
+  const tiers = [...heroDetail.tiers].sort((a, b) => Number(a.tier) - Number(b.tier));
+  const promoByTier = {};
+  for (const p of heroDetail.promotion || []) promoByTier[String(p.tier)] = p;
+  let maxLevel = 0;
+  const ranges = tiers.map((tier, idx) => {
+    const promo = promoByTier[String(tier.tier)] || {};
+    const ml = k84CompareNum(promo.max_level);
+    const num = ml !== null && ml >= 1 ? Math.floor(ml) : null;
+    if (num !== null && num > maxLevel) maxLevel = num;
+    return { tier, tierNo: idx + 1, maxLevel: num };
+  });
+  if (!maxLevel) return null;
+  return { min: 1, maxLevel, tiers: ranges };
+}
+
+function k84HeroStatsAtLevel(heroDetail, level) {
+  const range = k84HeroLevelRange(heroDetail);
+  if (!range) return null;
+  const requested = k84CompareNum(level);
+  const lvl = Math.max(1, Math.min(range.maxLevel, requested === null ? range.maxLevel : Math.round(requested)));
+  let selected = range.tiers[range.tiers.length - 1];
+  for (const item of range.tiers) {
+    if (item.maxLevel !== null && lvl <= item.maxLevel) { selected = item; break; }
+  }
+  if (!selected || !selected.tier) return null;
+  const stats = {};
+  for (const f of k84StatFields()) {
+    const base = k84CompareNum(selected.tier.stats ? selected.tier.stats[f.key] : null);
+    if (base === null) { stats[f.key] = null; continue; }
+    const growthRaw = k84CompareNum(selected.tier.growth ? selected.tier.growth[f.key] : null);
+    const growth = growthRaw === null ? 0 : growthRaw;
+    stats[f.key] = base + growth * (lvl - 1);
+  }
+  return {
+    stats,
+    level: lvl,
+    maxLevel: range.maxLevel,
+    tier: selected.tier.tier,
+    tierNo: selected.tierNo,
+    tierMaxLevel: selected.maxLevel,
+    baseStats: selected.tier.stats || {},
+    growth: selected.tier.growth || {},
+  };
+}
+
+function k84HeroLevelResultHtml(heroDetail, level) {
+  const cur = k84HeroStatsAtLevel(heroDetail, level);
+  if (!cur) return '<div class="k84-missing-line">No promotion max level is available for this hero, so level stats cannot be shown.</div>';
+  const tiles = k84StatFields().map((f) => {
+    const base = k84CompareNum(cur.baseStats[f.key]);
+    const growthRaw = k84CompareNum(cur.growth[f.key]);
+    const growth = growthRaw === null ? 0 : growthRaw;
+    const tip = base === null
+      ? `${f.label || f.key}: no local value`
+      : `${f.label || f.key}: ${fmtGrouped(base)} base + ${fmtGrouped(growth)} × ${cur.level - 1} levels`;
+    return `<div class="k84-stat-card" title="${esc(tip)}">
+      <div class="k84-stat-label">${esc(f.label || f.key)}</div>
+      <div class="k84-stat-value">${fmtGrouped(cur.stats[f.key])}</div>
+      <div class="k84-stat-growth">Lv ${esc(cur.level)}</div>
+    </div>`;
+  }).join("");
+  const tierMax = cur.tierMaxLevel != null ? ` · tier max Lv ${esc(cur.tierMaxLevel)}` : "";
+  return `<div class="k84-level-basis">Lv ${esc(cur.level)} · Tier ${esc(cur.tierNo)}${tierMax}</div>
+    <div class="k84-stat-grid">${tiles}</div>
+    <div class="k84-card-note">Tier ${esc(cur.tierNo)} base + growth × ${esc(cur.level - 1)} levels. Awakening bonus is not included.</div>`;
+}
+
+function k84HeroLevelCalcHtml(active, heroDetail) {
+  const range = k84HeroLevelRange(heroDetail);
+  if (!range) return "";
+  const code = active && active.code ? active.code : "";
+  const level = range.maxLevel;
+  return `<section class="k84-tier-card k84-level-calc" data-k84-level-calc data-hero-code="${esc(code)}">
+    <div class="k84-card-head"><h4>Stats at level</h4><span class="badge">No awakening</span></div>
+    <div class="k84-level-controls">
+      <label for="k84-level-input">Level</label>
+      <input id="k84-level-input" class="input k84-level-input" type="number" min="1" max="${esc(range.maxLevel)}" step="1" value="${esc(level)}" inputmode="numeric" data-k84-level-input="${esc(code)}">
+      <span class="k84-level-max">of ${esc(range.maxLevel)}</span>
+    </div>
+    <div data-k84-level-result>${k84HeroLevelResultHtml(heroDetail, level)}</div>
+    <div class="k84-card-note">Tier switches at the previous promotion max level. Lv 1 base stats and growth come from local cCharacterLevelTable rows. Calculated from local rows; the exact in-game formula is not verified.</div>
+  </section>`;
+}
+
+function updateK84HeroLevelCalc(input) {
+  if (!input) return;
+  const wrap = input.closest ? input.closest("[data-k84-level-calc]") : null;
+  const code = input.getAttribute ? input.getAttribute("data-k84-level-input") : null;
+  const detail = DB.heroDetails && DB.heroDetails.heroes && code != null ? DB.heroDetails.heroes[String(code)] : null;
+  if (!wrap || !detail) return;
+  const range = k84HeroLevelRange(detail);
+  if (!range) return;
+  const target = wrap.querySelector("[data-k84-level-result]");
+  const rawText = String(input.value == null ? "" : input.value).trim();
+  const raw = parseInt(rawText, 10);
+  if (!rawText || !Number.isFinite(raw)) {
+    if (target) target.innerHTML = `<div class="k84-missing-line">Enter a level from ${esc(range.min)} to ${esc(range.maxLevel)}.</div>`;
+    return;
+  }
+  const level = Math.max(range.min, Math.min(range.maxLevel, raw));
+  if (String(input.value) !== String(level)) input.value = String(level);
+  if (target) target.innerHTML = k84HeroLevelResultHtml(detail, level);
+}
+
+function k78ExpRows() {
+  const data = DB.heroExpTable;
+  if (Array.isArray(data)) return data;
+  return data && Array.isArray(data.rows) ? data.rows : [];
+}
+
+function k78ExpRange() {
+  const levels = k78ExpRows().map((r) => Number(r.level)).filter((n) => Number.isFinite(n));
+  if (!levels.length) return null;
+  return { min: Math.min(...levels), max: Math.max(...levels) };
+}
+
+function k78ExpAtLevel(rows, level) {
+  if (level <= 1) return 0;
+  const row = rows.find((r) => Number(r.level) === level - 1);
+  return row ? Number(row.character_exp) : NaN;
+}
+
+function k78ExpBetween(fromRaw, toRaw) {
+  const rows = k78ExpRows();
+  const range = k78ExpRange();
+  if (!range || !rows.length) return { ok: false, reason: "Character EXP table is not loaded." };
+  const parse = (v) => {
+    if (v === null || v === undefined || v === "") return null;
+    const n = parseInt(v, 10);
+    return Number.isFinite(n) ? n : null;
+  };
+  const rawFrom = parse(fromRaw);
+  const rawTo = parse(toRaw);
+  if (rawFrom === null || rawTo === null) return { ok: false, range, reason: "Enter a current level and a target level." };
+  const from = Math.max(range.min, Math.min(range.max, rawFrom));
+  const to = Math.max(range.min, Math.min(range.max, rawTo));
+  if (to <= from) return { ok: false, from, to, range, reason: "Target level must be higher than current level." };
+  const fromTotal = k78ExpAtLevel(rows, from);
+  const toTotal = k78ExpAtLevel(rows, to);
+  if (!Number.isFinite(fromTotal) || !Number.isFinite(toTotal)) {
+    return { ok: false, from, to, range, reason: "Local table rows are incomplete for these levels." };
+  }
+  return { ok: true, from, to, range, fromTotal, toTotal, required: toTotal - fromTotal };
+}
+
+function k78ExpResultHtml() {
+  const res = k78ExpBetween(heroExpCalc.from, heroExpCalc.to);
+  if (!res.ok) return `<div class="k84-missing-line">${esc(res.reason)}</div>`;
+  return `<div class="k78-exp-answer"><span>Character EXP needed</span><b>${fmtGrouped(res.required)}</b></div>
+    <div class="k84-card-note">Lv ${esc(res.from)} → Lv ${esc(res.to)} · cumulative total ${fmtGrouped(res.fromTotal)} → ${fmtGrouped(res.toTotal)}.</div>`;
+}
+
+function k78ExpCalculatorHtml() {
+  const range = k78ExpRange();
+  if (!range) return "";
+  const from = Math.max(range.min, Math.min(range.max, Number(heroExpCalc.from) || range.min));
+  const to = Math.max(range.min, Math.min(range.max, Number(heroExpCalc.to) || range.max));
+  return `<section class="k84-tier-card k78-exp-calc" data-k78-exp-calc>
+    <div class="k84-card-head"><h4>Character EXP calculator</h4><span class="badge">Lv ${esc(range.min)}–${esc(range.max)}</span></div>
+    <div class="k78-exp-controls">
+      <label>Current level<input class="input k84-level-input" type="number" min="${esc(range.min)}" max="${esc(range.max)}" step="1" value="${esc(from)}" data-k78-exp-input="from" inputmode="numeric"></label>
+      <label>Target level<input class="input k84-level-input" type="number" min="${esc(range.min)}" max="${esc(range.max)}" step="1" value="${esc(to)}" data-k78-exp-input="to" inputmode="numeric"></label>
+    </div>
+    <div data-k78-exp-result>${k78ExpResultHtml()}</div>
+    <div class="k84-card-note">Uses cumulative thresholds from the local cCharacterExpTable. Reaching target level T uses the row for level T − 1. Calculated from local rows; the exact in-game formula is not verified.</div>
+  </section>`;
+}
+
+function updateK78ExpCalculator(input) {
+  const wrap = input && input.closest ? input.closest("[data-k78-exp-calc]") : null;
+  if (!wrap) return;
+  const range = k78ExpRange();
+  if (!range) return;
+  const fromEl = wrap.querySelector('[data-k78-exp-input="from"]');
+  const toEl = wrap.querySelector('[data-k78-exp-input="to"]');
+  const parse = (el, fallback) => {
+    if (!el) return fallback;
+    const raw = String(el.value == null ? "" : el.value).trim();
+    if (!raw) return null;
+    const n = parseInt(raw, 10);
+    return Number.isFinite(n) ? n : null;
+  };
+  const sync = (el, parsed) => {
+    if (parsed === null) return null;
+    const clamped = Math.max(range.min, Math.min(range.max, parsed));
+    if (el && String(el.value) !== String(clamped)) el.value = String(clamped);
+    return clamped;
+  };
+  const fromRaw = parse(fromEl, heroExpCalc.from);
+  const toRaw = parse(toEl, heroExpCalc.to);
+  const nextFrom = sync(fromEl, fromRaw);
+  const nextTo = sync(toEl, toRaw);
+  if (nextFrom !== null) heroExpCalc.from = nextFrom;
+  if (nextTo !== null) heroExpCalc.to = nextTo;
+  const out = wrap.querySelector("[data-k78-exp-result]");
+  if (!out) return;
+  if (fromRaw === null || toRaw === null) {
+    out.innerHTML = '<div class="k84-missing-line">Enter a current level and a target level.</div>';
+    return;
+  }
+  out.innerHTML = k78ExpResultHtml();
+}
+
 function k84StatsHtml(active, heroDetail) {
   if (!DB.heroDetails) {
-    return `<div class="k84-missing-box"><strong>Hero details export not loaded.</strong> Run <code>data/research/k84_hero_details_pipeline/build_k84_hero_details.py</code> and <code>build_k84_web.py</code>; base stats and readable skills stay unavailable until then.</div>`;
+    return `<div class="k84-missing-box"><strong>Hero details export not loaded.</strong> Base stats and readable skills stay unavailable until the export is built.<details class="profile-source"><summary>Data note</summary>Run <code>data/research/k84_hero_details_pipeline/build_k84_hero_details.py</code> and <code>build_k84_web.py</code>.</details></div>${k78ExpCalculatorHtml()}`;
   }
   if (!heroDetail || !Array.isArray(heroDetail.tiers) || !heroDetail.tiers.length) {
-    return `<div class="k84-missing-box"><strong>Base stats and growth unavailable.</strong> No <code>cCharacterLevelTable</code> row exists for hero code <code>${esc(active.code)}</code>${active.character_index != null ? ` (character index ${esc(active.character_index)})` : ""} in local data. Missing does not prove the game has none; no values were copied from another hero.</div>`;
+    return `<div class="k84-missing-box"><strong>Base stats and growth unavailable.</strong> Local data has no stat rows for hero code <code>${esc(active.code)}</code>. No values were copied from another hero.<details class="profile-source"><summary>Data note</summary>No row for hero code <code>${esc(active.code)}</code>${active.character_index != null ? ` (character index ${esc(active.character_index)})` : ""} in the local <code>cCharacterLevelTable</code> table. A missing row does not prove the game has none.</details></div>${k78ExpCalculatorHtml()}`;
   }
   const fields = k84StatFields();
   const promoByTier = {};
@@ -674,18 +1217,20 @@ function k84StatsHtml(active, heroDetail) {
   }).join("");
   const awakenHtml = awakening.length
     ? `<details class="k84-details"><summary>Awakening bonuses — ${awakening.length} levels (group ${esc(heroDetail.awakening_group ?? "—")})</summary><div class="k84-awaken-list">${awakeningRows}</div></details>`
-    : '<div class="k84-card-note">No awakening add-stat rows in local data for this hero.</div>';
-  return `<div class="k84-stats-head"><div><h3 class="k78-section-heading">Base stats &amp; growth</h3><div class="k78-main-meta">cCharacterLevelTable tier rows · raw values · growth = LEVELUP_* per level</div></div><button type="button" class="btn sm ghost" data-act="hero-tab" data-tab="stances">Stances &amp; skills →</button></div>
+    : '<div class="k84-card-note">No awakening bonus rows are available for this hero.</div>';
+  return `<div class="k84-stats-head"><div><h3 class="k78-section-heading">Base stats &amp; growth</h3><div class="k78-main-meta">Per-tier base stats and growth for each level. Table source is in the note below.</div></div><button type="button" class="btn sm ghost" data-act="hero-tab" data-tab="stances">Stances &amp; skills →</button></div>
+    ${k84HeroLevelCalcHtml(active, heroDetail)}
+    ${k78ExpCalculatorHtml()}
     ${tierCards}
     <section class="k84-tier-card">
       <div class="k84-card-head"><h4>Promotion</h4><span class="badge">${(heroDetail.promotion || []).length} row${(heroDetail.promotion || []).length === 1 ? "" : "s"}</span></div>
-      <div class="k84-promo-list">${promoRows || '<div class="k84-card-note">No cCharacterPromotionTable rows for this hero type.</div>'}</div>
+      <div class="k84-promo-list">${promoRows || '<div class="k84-card-note">No promotion rows are available for this hero.</div>'}</div>
     </section>
     <section class="k84-tier-card">
       <div class="k84-card-head"><h4>Awakening add stats</h4><span class="badge">Group ${esc(heroDetail.awakening_group ?? "—")}</span></div>
       ${awakenHtml}
     </section>
-    <div class="k78-source-note">Base stats, growth, promotion and awakening rows come from local K78 progression tables joined by CHARACTER_INDEX / CHARACTER_TYPE / group. Missing values mean no local row exists; they are not invented zeros. <button type="button" class="k85-linklike" data-act="hero-tab" data-tab="stances">Show stances &amp; skills</button>.</div>`;
+    <details class="profile-source"><summary>Data note</summary>Base stats, growth, promotion and awakening rows come from local K78 progression tables joined by CHARACTER_INDEX / CHARACTER_TYPE / group. Missing values mean no local row exists; they are not invented zeros.</details>`;
 }
 
 /* ---------------- K84 hero comparison (Base / Max toggle) ---------------- */
@@ -1001,24 +1546,60 @@ function k84HeroMaxStats(heroDetail) {
   };
 }
 
-function k84CompareStatsHtml(heroDetail, mode) {
+function k84CompareModeValue(mode) {
+  const value = String(mode || "").toLowerCase();
+  return value === "max" || value === "level" ? value : "base";
+}
+
+function k84CompareLevelValue(raw) {
+  if (raw === null || raw === undefined || String(raw).trim() === "") return 80;
+  const n = Number(raw);
+  return Number.isFinite(n) ? Math.max(1, Math.min(80, Math.round(n))) : 80;
+}
+
+function k84CompareStatsHtml(heroDetail, mode, level) {
+  const resolvedMode = k84CompareModeValue(mode);
   if (!DB.heroDetails) {
     return '<div class="k84-missing-box"><strong>Hero details export not loaded.</strong> Stats are unavailable until the K84 builders run.</div>';
   }
   const base = k84HeroBaseStats(heroDetail);
   if (!base) {
-    return '<div class="k84-missing-box"><strong>No local cCharacterLevelTable stats.</strong> No values were copied from another hero.</div>';
+    return '<div class="k84-missing-box"><strong>No base stats are available for this hero.</strong> No values were copied from another hero.<details class="profile-source"><summary>Data note</summary>No row for this hero in the local cCharacterLevelTable table.</details></div>';
   }
-  const current = mode === "max" ? k84HeroMaxStats(heroDetail) : base;
+  if (resolvedMode === "level") {
+    const cur = k84HeroStatsAtLevel(heroDetail, level);
+    if (!cur) {
+      return '<div class="k84-missing-box"><strong>Level calculation unavailable.</strong> No promotion max level is available for this hero.</div>';
+    }
+    const tiles = k84StatFields().map((f) => {
+      const val = cur.stats ? cur.stats[f.key] : null;
+      const baseVal = cur.baseStats ? cur.baseStats[f.key] : null;
+      const growthRaw = k84CompareNum(cur.growth ? cur.growth[f.key] : null);
+      const grow = growthRaw === null ? 0 : growthRaw;
+      const levels = cur.level - 1;
+      const diff = val !== null && baseVal !== null ? val - baseVal : null;
+      const sub = diff !== null ? `${diff > 0 ? "+" : ""}${fmtGrouped(diff)} vs base` : "Level";
+      const title = `${f.label || f.key}: ${fmtGrouped(baseVal)} base + ${fmtGrouped(grow)} × ${levels} levels`;
+      return `<div class="k84-compare-stat" title="${esc(title)}">
+        <span class="k84-compare-stat-label">${esc(f.label || f.key)}</span>
+        <b class="k84-compare-stat-value">${fmtGrouped(val)}</b>
+        <span class="k84-compare-stat-sub">${esc(sub)}</span>
+      </div>`;
+    }).join("");
+    return `<div class="k84-compare-basis">Level ${esc(cur.level)} · Tier ${esc(cur.tierNo)}</div>
+      <div class="k84-compare-stat-grid">${tiles}</div>
+      <div class="k84-compare-formula">Tier ${esc(cur.tierNo)} base + growth × ${esc(cur.level - 1)} levels (no awakening). Calculated from local K84 rows; exact game formula not verified.</div>`;
+  }
+  const current = resolvedMode === "max" ? k84HeroMaxStats(heroDetail) : base;
   if (!current) {
-    return '<div class="k84-missing-box"><strong>Max-level calculation unavailable.</strong> No local promotion max-level row exists for this hero.</div>';
+    return '<div class="k84-missing-box"><strong>Max-level calculation unavailable.</strong> No promotion max level is available for this hero.</div>';
   }
   const tiles = k84StatFields().map((f) => {
     const val = current.stats ? current.stats[f.key] : null;
     const baseVal = base.stats ? base.stats[f.key] : null;
     let sub = "Lv 1 base";
     let title = `${f.label || f.key}: Lv 1 base value from cCharacterLevelTable tier ${Number(current.tier) + 1}`;
-    if (mode === "max") {
+    if (resolvedMode === "max") {
       const growthRaw = k84CompareNum(current.growth ? current.growth[f.key] : null);
       const grow = growthRaw === null ? 0 : growthRaw;
       const awRaw = k84CompareNum(current.awakeningStats ? current.awakeningStats[f.key] : null);
@@ -1039,10 +1620,10 @@ function k84CompareStatsHtml(heroDetail, mode) {
     </div>`;
   }).join("");
   const tierNo = Number(current.tier) + 1;
-  const basis = mode === "max"
+  const basis = resolvedMode === "max"
     ? `Max Lv ${esc(current.maxLevel)} · Tier ${esc(tierNo)} advanced`
     : `Base · Lv 1 · Tier ${esc(tierNo)}`;
-  const formula = mode === "max"
+  const formula = resolvedMode === "max"
     ? `Tier ${esc(tierNo)} base + growth × ${esc(current.maxLevel - 1)} levels${current.awakeningLevel != null ? ` + awakening Lv ${esc(current.awakeningLevel)} bonus` : ""}.`
     : "Lv 1 table values from cCharacterLevelTable.";
   return `<div class="k84-compare-basis">${basis}</div>
@@ -1055,8 +1636,10 @@ function k84CompareCardHtml(hero, mode, side) {
   const cat = heroCategory(hero);
   const roster = rosterBadgeText(hero);
   const role = [hero.job, hero.attack].filter(Boolean).join(" · ");
-  const modeLabel = mode === "max" ? "Max" : "Base";
-  return `<article class="k84-compare-card" data-compare-hero="${esc(hero.code)}" data-compare-mode="${esc(modeLabel.toLowerCase())}">
+  const resolvedMode = k84CompareModeValue(mode);
+  const level = k84CompareLevelValue(heroCompare.level);
+  const modeLabel = resolvedMode === "max" ? "Max" : (resolvedMode === "level" ? "Level" : "Base");
+  return `<article class="k84-compare-card" data-compare-hero="${esc(hero.code)}" data-compare-mode="${esc(resolvedMode)}">
     <div class="k84-compare-card-head">
       <div class="k84-compare-portrait">${characterPortraitHtml(hero)}</div>
       <div class="k84-compare-identity">
@@ -1070,13 +1653,13 @@ function k84CompareCardHtml(hero, mode, side) {
         <div class="k84-compare-role">${role ? esc(role) : "Profile data missing"}</div>
       </div>
     </div>
-    ${k84CompareStatsHtml(detail, mode)}
+    ${k84CompareStatsHtml(detail, resolvedMode, level)}
   </article>`;
 }
 
 function k84CompareGridHtml() {
   const sel = k84CompareEnsureSelection();
-  const mode = heroCompare.mode === "max" ? "max" : "base";
+  const mode = k84CompareModeValue(heroCompare.mode);
   if (!sel.a && !sel.b) return '<div class="k84-missing-box">No heroes are loaded.</div>';
   return [sel.a, sel.b].map((hero, idx) => {
     const side = idx === 0 ? "A" : "B";
@@ -1087,26 +1670,34 @@ function k84CompareGridHtml() {
 }
 
 function k84CompareModeButtonsHtml() {
-  const mode = heroCompare.mode === "max" ? "max" : "base";
-  return [["base", "Base"], ["max", "Max"]].map(([id, label]) => `<button type="button" class="k84-compare-mode-btn${mode === id ? " active" : ""}" data-act="hero-compare-mode" data-mode="${id}" aria-pressed="${mode === id ? "true" : "false"}" title="${id === "max" ? "Max level with advancement, growth and awakening" : "Lv 1 base stats"}">${label}</button>`).join("");
+  const mode = k84CompareModeValue(heroCompare.mode);
+  const modes = [
+    ["base", "Base", "Lv 1 base stats"],
+    ["max", "Max", "Max level with advancement, growth and awakening"],
+    ["level", "Level", "Calculated stats at a chosen level 1–80 (no awakening)"],
+  ];
+  return modes.map(([id, label, title]) => `<button type="button" class="k84-compare-mode-btn${mode === id ? " active" : ""}" data-act="hero-compare-mode" data-mode="${id}" aria-pressed="${mode === id ? "true" : "false"}" title="${title}">${label}</button>`).join("");
 }
 
 function k84CompareNoteHtml() {
-  return "<strong>Base</strong> shows Lv 1 tier 1 base stats. <strong>Max</strong> includes tier 2 advancement, level growth to the promotion max level, and the highest awakening stat row. Awakening rows are treated as stored level totals and are not summed. Max is calculated from local K84 rows; the game's exact formula is not verified.";
+  return "<strong>Base</strong> shows Lv 1 tier 1 base stats. <strong>Max</strong> includes tier 2 advancement, level growth to the promotion max level, and the highest awakening stat row. Awakening rows are treated as stored level totals and are not summed. <strong>Level</strong> shows calculated Lv 1–80 stats at the chosen level with no awakening. All levels use local K84 rows; the game's exact formula is not verified.";
 }
 
 function openHeroCompare() {
   const sel = k84CompareEnsureSelection();
+  const mode = k84CompareModeValue(heroCompare.mode);
+  const level = k84CompareLevelValue(heroCompare.level);
   const html = `
     <button class="btn sm modal-close" data-close aria-label="Close hero comparison">×</button>
     <div class="k84-compare-modal">
       <div class="k84-compare-head">
         <div>
           <h2 class="k78-hero-name k84-compare-title">Hero comparison</h2>
-          <div class="k78-main-meta">Local K84 stats · Base / Max toggle</div>
+          <div class="k78-main-meta">Base / Max / Level modes</div>
         </div>
         <div class="k84-compare-actions">
           <div class="k84-compare-mode" role="group" aria-label="Stat level" data-k84-compare-mode-group>${k84CompareModeButtonsHtml()}</div>
+          <label class="k84-compare-level" data-k84-compare-level-wrap${mode === "level" ? "" : " hidden"}>Level<input class="input k84-level-input" type="number" min="1" max="80" step="1" value="${level}" data-k84-compare-level-input inputmode="numeric" aria-label="Comparison level"></label>
           <button type="button" class="btn sm ghost k84-compare-swap" data-act="hero-compare-swap" title="Swap Hero A and Hero B">Swap A/B</button>
         </div>
       </div>
@@ -1143,8 +1734,15 @@ function refreshHeroCompareModal() {
   if (!panel) return;
   const grid = panel.querySelector("[data-k84-compare-grid]");
   if (!grid) return;
+  const mode = k84CompareModeValue(heroCompare.mode);
+  const level = k84CompareLevelValue(heroCompare.level);
   grid.innerHTML = k84CompareGridHtml();
-  const mode = heroCompare.mode === "max" ? "max" : "base";
+  const note = panel.querySelector("[data-k84-compare-note]");
+  if (note) note.innerHTML = k84CompareNoteHtml();
+  const levelWrap = panel.querySelector("[data-k84-compare-level-wrap]");
+  if (levelWrap) levelWrap.hidden = mode !== "level";
+  const levelInput = panel.querySelector("[data-k84-compare-level-input]");
+  if (levelInput && String(levelInput.value) !== String(level)) levelInput.value = String(level);
   panel.querySelectorAll('[data-act="hero-compare-mode"]').forEach((btn) => {
     const on = btn.getAttribute("data-mode") === mode;
     btn.classList.toggle("active", on);
@@ -1153,8 +1751,19 @@ function refreshHeroCompareModal() {
   syncHeroCompareInputs();
 }
 
+function updateHeroCompareLevel(input) {
+  if (!input) return;
+  const level = k84CompareLevelValue(input.value);
+  heroCompare.level = level;
+  if (String(input.value) !== String(level)) input.value = String(level);
+  const panel = document.getElementById("modal-panel");
+  const grid = panel && panel.querySelector ? panel.querySelector("[data-k84-compare-grid]") : null;
+  if (grid) grid.innerHTML = k84CompareGridHtml();
+}
+
 function setHeroCompareMode(mode) {
-  heroCompare.mode = String(mode || "").toLowerCase() === "max" ? "max" : "base";
+  heroCompare.mode = k84CompareModeValue(mode);
+  heroCompare.level = k84CompareLevelValue(heroCompare.level);
   refreshHeroCompareModal();
 }
 
@@ -1194,23 +1803,93 @@ function k85RateStep(proIndex, stepNo) {
 function k85PctText(pct) {
   const n = Number(pct);
   if (!Number.isFinite(n)) return "—";
+  if (n > 0 && n < 0.005) return "<0.01%";
+  if (n < 0 && n > -0.005) return ">-0.01%";
   return `${Number(n.toFixed(2))}%`;
+}
+
+function k85PctHtml(pct) {
+  return esc(k85PctText(pct));
+}
+
+const K85_STONE_MODES = [
+  { key: "shiny", label: "Shiny", bonus: 1 },
+  { key: "mysterious", label: "Mysterious", bonus: 2 },
+  { key: "blessed", label: "Blessed", bonus: 3 },
+];
+
+function k85Stone(key) {
+  return K85_STONE_MODES.find((s) => s.key === key) || K85_STONE_MODES[0];
+}
+
+function k85VisSteps(priceIndex) {
+  const data = k85Data();
+  const row = data && priceIndex ? (data.price_tables || {})[String(priceIndex)] : null;
+  return row && Array.isArray(row.vis_steps) && row.vis_steps.length >= 15
+    ? row.vis_steps.map(Number)
+    : null;
+}
+
+function k85VisStepPrice(priceIndex, stepNo) {
+  const steps = k85VisSteps(priceIndex);
+  const n = Number(stepNo);
+  if (!steps || !Number.isFinite(n) || n < 1 || n > 15) return null;
+  const value = Number(steps[n - 1]);
+  return Number.isFinite(value) ? value : null;
+}
+
+function k85VisRangeText(priceIndex) {
+  const steps = k85VisSteps(priceIndex);
+  if (!steps) return "—";
+  return `${fmtGrouped(steps[0])} → ${fmtGrouped(steps[steps.length - 1])} VIS`;
+}
+
+function k85NumText(value, digits = 2) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return "—";
+  return n.toLocaleString("en-US", { maximumFractionDigits: digits, minimumFractionDigits: 0 });
+}
+
+function k85AttemptOutcomes(rate, stoneKey) {
+  if (!rate) return null;
+  const success = Math.max(0, Math.min(1, Number(rate.successPct) / 100));
+  const doubleShare = Math.max(0, Math.min(1, Number(rate.doublePct) / 100));
+  const tripleShare = Math.max(0, Math.min(1, Number(rate.triplePct) / 100));
+  const stone = k85Stone(stoneKey);
+  let plus3 = 0;
+  let plus2 = 0;
+  if (stone.bonus >= 3) plus3 = success * tripleShare;
+  if (stone.bonus >= 2) plus2 = success * doubleShare;
+  const plus1 = Math.max(0, success - plus2 - plus3);
+  const destroy = Math.max(0, 1 - plus1 - plus2 - plus3);
+  const round6 = (v) => Math.round(v * 1e6) / 1e6;
+  return {
+    stone: stone.key,
+    successPct: round6(success * 100),
+    plus1Pct: round6(plus1 * 100),
+    plus2Pct: round6(plus2 * 100),
+    plus3Pct: round6(plus3 * 100),
+    destroyPct: round6(destroy * 100),
+  };
 }
 
 function k85RateSummaryHtml(rate) {
   if (!rate) return "";
+  const shiny = k85AttemptOutcomes(rate, "shiny");
+  const mysterious = k85AttemptOutcomes(rate, "mysterious");
+  const blessed = k85AttemptOutcomes(rate, "blessed");
+  const destroyCls = shiny.destroyPct > 0 ? "k85-rate--down" : "k85-rate--safe";
   const parts = [
-    `<span class="k85-rate k85-rate--success" title="REIN_PRO ${fmtGrouped(rate.successUnits)} rate units">Success <b>${k85PctText(rate.successPct)}</b></span>`,
-    `<span class="k85-rate" title="REIN_DOUBLE_PRO ${fmtGrouped(rate.doubleUnits)} rate units">×2 <b>${k85PctText(rate.doublePct)}</b></span>`,
-    `<span class="k85-rate" title="REIN_TRIPLE_PRO ${fmtGrouped(rate.tripleUnits)} rate units">×3 <b>${k85PctText(rate.triplePct)}</b></span>`,
+    `<span class="k85-rate k85-rate--success" title="REIN_PRO ${fmtGrouped(rate.successUnits)} rate units">Success <b>${k85PctHtml(rate.successPct)}</b></span>`,
+    `<span class="k85-rate k85-rate--shiny" title="Shiny stone: success adds +1 level">Shiny +1 <b>${k85PctHtml(shiny.plus1Pct)}</b></span>`,
+    `<span class="k85-rate k85-rate--mysterious" title="Mysterious stone: REIN_DOUBLE_PRO ${fmtGrouped(rate.doubleUnits)} units is the share of success that adds +2; the rest of success adds +1">Mysterious +2 <b>${k85PctHtml(mysterious.plus2Pct)}</b> · +1 <b>${k85PctHtml(mysterious.plus1Pct)}</b></span>`,
+    `<span class="k85-rate k85-rate--blessed" title="Blessed stone: REIN_TRIPLE_PRO ${fmtGrouped(rate.tripleUnits)} units is the share of success that adds +3, REIN_DOUBLE_PRO adds +2, and the rest adds +1">Blessed +3 <b>${k85PctHtml(blessed.plus3Pct)}</b> · +2 <b>${k85PctHtml(blessed.plus2Pct)}</b> · +1 <b>${k85PctHtml(blessed.plus1Pct)}</b></span>`,
+    `<span class="k85-rate ${destroyCls}" title="Failure = 100% - REIN_PRO. The raw REIN_DOWN_PRO / REIN_DOUBLE_DOWN_PRO columns are not used as destroy rates.">Destroy <b>${k85PctHtml(shiny.destroyPct)}</b></span>`,
   ];
-  if (Number(rate.downUnits) > 0 || Number(rate.doubleDownUnits) > 0) {
-    parts.push(`<span class="k85-rate k85-rate--down" title="REIN_DOWN_PRO ${fmtGrouped(rate.downUnits)} · REIN_DOUBLE_DOWN_PRO ${fmtGrouped(rate.doubleDownUnits)} rate units; failure destroys the item">Destroy <b>${k85PctText(rate.downPct)}</b>${Number(rate.doubleDownUnits) > 0 ? ` · ×2 destroy <b>${k85PctText(rate.doubleDownPct)}</b>` : ""}</span>`);
-  }
   return `<div class="k85-rates">${parts.join("")}</div>`;
 }
 
-function k85StepCardHtml(step, proIndex) {
+function k85StepCardHtml(step, proIndex, priceIndex) {
   if (!step) return "";
   const main = step.main || {};
   const mainText = main.resolved
@@ -1228,17 +1907,23 @@ function k85StepCardHtml(step, proIndex) {
     return `<span class="k85-output">${esc(name)} <b>${count}</b></span>`;
   }).join("");
   const rate = k85RateStep(proIndex, step.step);
-  const hasDestroyRate = rate ? (Number(rate.downUnits) > 0 || Number(rate.doubleDownUnits) > 0) : false;
-  const safetyHtml = rate
-    ? (hasDestroyRate
-      ? '<div class="k85-step-risk">Failure destroys the item.</div>'
-      : '<div class="k85-step-safe">Safe step: no destroy rate in this rate set.</div>')
-    : "";
+  const outcomes = rate ? k85AttemptOutcomes(rate, "shiny") : null;
+  let safetyHtml = "";
+  if (outcomes) {
+    safetyHtml = outcomes.destroyPct > 0
+      ? `<div class="k85-step-risk">Failure destroys the item (${k85PctHtml(outcomes.destroyPct)}).</div>`
+      : '<div class="k85-step-safe">Guaranteed success on this step.</div>';
+  }
+  const vis = priceIndex ? k85VisStepPrice(priceIndex, step.step) : null;
+  const costHtml = vis != null
+    ? `<div class="k85-step-cost">Cost: <b>${fmtGrouped(vis)} VIS</b> + 1 stone</div>`
+    : (priceIndex ? `<div class="k85-step-cost k85-muted">VIS step price not found for price index ${esc(priceIndex)}.</div>` : "");
   return `<div class="k85-step-card">
       <div class="k85-step-head"><span class="k85-step-no">+${esc(step.step)}</span>${bonusHtml ? `<span class="k85-step-bonus">${bonusHtml}</span>` : ""}</div>
       <div class="k85-step-main">${mainText}</div>
-      ${outputsHtml ? `<div class="k85-step-outputs">${outputsHtml}</div>` : '<div class="k85-step-outputs k85-muted">No output item</div>'}
+      ${outputsHtml ? `<div class="k85-step-outputs">${outputsHtml}</div>` : '<div class="k85-step-outputs k85-muted">No step item row</div>'}
       ${rate ? k85RateSummaryHtml(rate) : ""}
+      ${costHtml}
       ${safetyHtml}
     </div>`;
 }
@@ -1248,56 +1933,90 @@ function k85BasePanelHtml(ladder) {
   return `<div class="k85-step-card k85-step-card--base">
       <div class="k85-step-head"><span class="k85-step-no">Base</span><span class="badge">No enhancement</span></div>
       <div class="k85-step-main">Base item · ${label} gain starts at +1.</div>
-      <div class="k85-step-outputs k85-muted">Move the slider from +1 to +15 to see stat gains, materials and rates.</div>
+      <div class="k85-step-outputs k85-muted">Move the slider from +1 to +15 to see stat gains, step items and rates.</div>
     </div>`;
 }
 
-function k85StepPanelHtml(ladder, proIndex, stepNo) {
+function k85StepPanelHtml(ladder, proIndex, stepNo, priceIndex) {
   if (!ladder || !Array.isArray(ladder.steps) || !ladder.steps.length) return "";
   const n = Number(stepNo);
   if (!n || n <= 0) return k85BasePanelHtml(ladder);
   const row = ladder.steps.find((s) => Number(s.step) === n) || ladder.steps[n - 1];
-  return row ? k85StepCardHtml(row, proIndex) : k85BasePanelHtml(ladder);
+  return row ? k85StepCardHtml(row, proIndex, priceIndex) : k85BasePanelHtml(ladder);
+}
+
+function k85LadderPriceIndex(ladder) {
+  const direct = (ladder && Array.isArray(ladder.price_indexes)) ? ladder.price_indexes : [];
+  const prices = direct.length
+    ? direct
+    : [...new Set((ladder && ladder.attached_items || []).map((a) => Number(a.price_index) || 0).filter(Boolean))];
+  return prices.length === 1 ? Number(prices[0]) : 0;
 }
 
 function k85SafeUpTo(proIndex, maxStep) {
-  const limit = Math.min(5, Math.max(0, Number(maxStep) || 0));
-  if (!Number(proIndex)) return limit;
+  const max = Math.max(0, Math.floor(Number(maxStep) || 0));
+  if (!Number(proIndex)) return Math.min(5, max);
   const data = k85Data();
   const rates = data ? (data.pro_rates || {})[String(proIndex)] : null;
-  if (!rates || !Array.isArray(rates.steps)) return limit;
-  for (let n = 1; n <= limit; n++) {
+  if (!rates || !Array.isArray(rates.steps)) return Math.min(5, max);
+  let safe = 0;
+  for (let n = 1; n <= max; n++) {
     const rate = k85RateStep(proIndex, n);
-    if (rate && (Number(rate.downUnits) > 0 || Number(rate.doubleDownUnits) > 0)) return n - 1;
+    if (!rate || Number(rate.successPct) < 100) break;
+    safe = n;
   }
-  return limit;
+  return safe;
 }
 
-function k85SliderHtml(ladder, proIndex, selectedStep) {
+function k85SliderHtml(ladder, proIndex, selectedStep, priceIndex) {
   if (!ladder || !Array.isArray(ladder.steps) || !ladder.steps.length) return "";
   const maxStep = ladder.steps.reduce((m, s) => Math.max(m, Number(s.step) || 0), 0);
   const raw = selectedStep === null || selectedStep === undefined ? 1 : Number(selectedStep);
   const initial = Number.isFinite(raw) ? Math.min(maxStep, Math.max(0, raw)) : 1;
   const initialText = initial <= 0 ? "Base" : `+${initial}`;
   const safeLimit = Math.min(5, maxStep);
+  const ladderRates = Array.isArray(ladder.pro_indexes) ? ladder.pro_indexes : [];
+  const rateSetKnown = Boolean(proIndex && k85RateStep(proIndex, 1));
   const safeUntil = k85SafeUpTo(proIndex, maxStep);
-  const safeScaleText = safeUntil >= safeLimit
-    ? `+1 to +${safeLimit} safe`
-    : (safeUntil > 0 ? `+1 to +${safeUntil} safe` : "Destroy odds from +1");
-  const safeNote = safeUntil >= safeLimit
-    ? `Enhancement is safe up to +${safeLimit}. At +${safeLimit + 1} and above, a failed enhancement can destroy the item.`
-    : (safeUntil > 0
-      ? `Enhancement is safe up to +${safeUntil}. At +${safeUntil + 1} and above, a failed enhancement can destroy the item.`
-      : "This rate set has destroy odds from +1. A failed enhancement can destroy the item at any step.");
-  return `<div class="k85-slider" data-k85-slider data-rein="${esc(ladder.index)}" data-rate="${esc(proIndex || 0)}">
+  const allSafe = rateSetKnown && safeUntil >= maxStep;
+  let safeScaleText;
+  let safeNote;
+  if (!proIndex) {
+    if (ladderRates.length > 1) {
+      safeScaleText = "Item-specific rates";
+      safeNote = `Rate set depends on the item (rate sets ${ladderRates.join(" / ")}). Open an item to see its exact rates and failure chance.`;
+    } else {
+      safeScaleText = `+1 to +${safeLimit} guaranteed`;
+      safeNote = `No rate set is linked to this ladder. Standard rule: +1 to +${safeLimit} are guaranteed; at +${safeLimit + 1} and above, a failed attempt destroys the item.`;
+    }
+  } else if (allSafe) {
+    safeScaleText = "100% success all steps";
+    safeNote = `All ${maxStep} enhancement steps in rate set ${proIndex} have 100% success. There is no failure or destroy chance in this rate set.`;
+  } else if (safeUntil >= safeLimit) {
+    safeScaleText = `+1 to +${safeLimit} guaranteed`;
+    safeNote = `Enhancement is guaranteed up to +${safeLimit}. At +${safeLimit + 1} and above, a failed attempt destroys the item.`;
+  } else if (safeUntil > 0) {
+    safeScaleText = `+1 to +${safeUntil} guaranteed`;
+    safeNote = `This rate set has a failure chance from +${safeUntil + 1}. A failed attempt destroys the item at any step.`;
+  } else {
+    safeScaleText = "Failure from +1";
+    safeNote = `Local rate set ${proIndex} has a failure chance from +1. This differs from the general +1 to +5 guaranteed rule. A failed attempt destroys the item at any step.`;
+  }
+  const price = Number(priceIndex) || 0;
+  const ladderPrices = Array.isArray(ladder.price_indexes) ? ladder.price_indexes : [];
+  const priceNote = !price && ladderPrices.length > 1
+    ? `VIS price depends on the item (price indexes ${ladderPrices.join(" / ")}). Open an item for its exact step cost.`
+    : "";
+  return `<div class="k85-slider" data-k85-slider data-rein="${esc(ladder.index)}" data-rate="${esc(proIndex || 0)}" data-price="${esc(price)}">
     <div class="k85-slider-head">
       <span class="k85-slider-label">Enhancement level</span>
       <b class="k85-slider-value" data-k85-value>${esc(initialText)}</b>
     </div>
     <input class="k85-range" type="range" min="0" max="${esc(maxStep)}" step="1" value="${esc(initial)}" data-act="k85-slider" aria-label="Enhancement level from base to +${esc(maxStep)}" aria-valuetext="${esc(initialText)}">
     <div class="k85-range-scale" aria-hidden="true"><span>Base</span><span>${esc(safeScaleText)}</span><span>+${esc(maxStep)}</span></div>
-    <div class="k85-step-panel" data-k85-panel>${k85StepPanelHtml(ladder, proIndex, initial)}</div>
+    <div class="k85-step-panel" data-k85-panel>${k85StepPanelHtml(ladder, proIndex, initial, price)}</div>
     <div class="k85-slider-note">${esc(safeNote)}</div>
+    ${priceNote ? `<div class="k85-slider-note">${esc(priceNote)}</div>` : ""}
   </div>`;
 }
 
@@ -1310,7 +2029,7 @@ function toggleK85Ladder(act) {
   if (open && !box.innerHTML.trim()) {
     const data = k85Data();
     const ladder = data ? (data.ladders || {})[String(act.getAttribute("data-rein"))] : null;
-    box.innerHTML = k85SliderHtml(ladder, Number(act.getAttribute("data-rate")) || 0, 1);
+    box.innerHTML = k85SliderHtml(ladder, Number(act.getAttribute("data-rate")) || 0, 1, k85LadderPriceIndex(ladder));
   }
   box.hidden = !open;
   act.setAttribute("aria-expanded", String(open));
@@ -1394,7 +2113,7 @@ function k85UpgradeCard(up) {
       <div class="k85-flow-line"><span class="k85-flow-label">Cost</span><span>${fmtGrouped(up.price ? up.price.value : 0)} ${esc(up.price ? up.price.enum : "")}</span></div>
     </div>
     <div class="k85-materials"><div class="k85-subhead">Materials</div>${materials || '<div class="k85-muted">No material rows.</div>'}</div>
-    <details class="k85-raw-details"><summary>Local row details</summary>
+    <details class="k85-raw-details"><summary>Data note</summary>
       <div class="k85-raw-grid">
         <span>UPGRADE_INDEX <b>${esc(up.index)}</b></span>
         <span>RESULT_INDEX <b>${esc(result.id)}</b></span>
@@ -1422,21 +2141,110 @@ function itemEnhancementSectionHtml(itemId, itemType) {
     return `<div class="section-title">Enhancement</div><div class="k85-missing-note">No cReinTable enhancement ladder is linked to this item (K82 rein_index is 0 or no row exists).</div>`;
   }
   const proIndex = Number(link.pro_index) || 0;
+  const priceIndex = Number(link.price_index) || 0;
   const mainLabel = ladder.main_label || ladder.main_enum || "Main stat";
   const values = ladder.main_values || [];
   const rateSets = ladder.pro_indexes || [];
   return `<div class="k85-section-head">
       <div class="section-title">Enhancement (+1 to +15)</div>
-      <button type="button" class="btn sm ghost k85-all-ladders-btn" data-act="goto-enhance">All ladders →</button>
+      <button type="button" class="btn sm ghost k85-all-ladders-btn" data-act="goto-enhance" data-tab="ladders">All ladders →</button>
     </div>
     <div class="k85-item-summary">
       <div class="k85-item-summary-card"><span>Main stat</span><b>${esc(mainLabel)} ${values.length ? `+${fmtGrouped(values[0])} → +${fmtGrouped(values[values.length - 1])}` : "—"}</b></div>
       <div class="k85-item-summary-card"><span>Ladder</span><b>${esc(ladder.index)} · 15 steps</b></div>
       <div class="k85-item-summary-card"><span>Rate set</span><b>${esc(proIndex || "—")}${rateSets.length > 1 ? " (item-specific)" : ""}</b></div>
+      <div class="k85-item-summary-card"><span>VIS per step</span><b>${priceIndex ? esc(k85VisRangeText(priceIndex)) : "Not linked"}</b></div>
     </div>
-    <div class="k85-item-note">Values are raw cReinAbilityTable numbers. Rates show raw units as percent (1,000,000 units = 100%, scale inferred). <button type="button" class="k85-linklike" data-act="goto-enhance">Browse all ladders and artifact upgrades</button>.</div>
-    ${k85SliderHtml(ladder, proIndex, 1)}
+    <div class="k85-item-note">Values are raw cReinAbilityTable numbers. REIN_PRO is success; failure (100% - success) destroys the item. One selected stone and the step VIS price are counted per attempt. <button type="button" class="k85-linklike" data-act="goto-enhance">Browse all ladders and exclusive options</button>.</div>
+    ${k85SliderHtml(ladder, proIndex, 1, priceIndex)}
+    ${itemExclusiveSectionHtml(itemId)}
     <div class="k85-note">Artifact upgrade recipes from cUpgradeTable are listed separately in the Enhancement view; they are not regular equipment enhancement steps.</div>`;
+}
+
+function k85ExclusiveNoteText() {
+  return "Fixed options are the CHECK_FIX_ABILITY=1 rows for this gear select. Random pools show the stored sub-select weights. Only options linked to a select pool are listed (394 of 399 option rows; 5 unreferenced rows are not shown). The tables do not state whether a fixed option uses an option slot; no slot total is calculated. An item cannot hold duplicate options.";
+}
+
+function k85ExclusiveValues(ladderIndex) {
+  const data = k85Data();
+  const values = data && (data.exclusive_ladders || {})[String(ladderIndex)];
+  return Array.isArray(values) && values.length ? values.map(Number) : null;
+}
+
+function k85ExclusiveRangeText(opt) {
+  const values = k85ExclusiveValues(opt.ladder_index);
+  if (!values) return "No value ladder";
+  return `${fmtGrouped(values[0])} → ${fmtGrouped(values[values.length - 1])}`;
+}
+
+function k85ExclusiveTitle(opt) {
+  const values = k85ExclusiveValues(opt.ladder_index);
+  return `Option ${opt.index} · ${opt.type_name} · Ladder ${opt.ladder_index}${values ? ` · steps 0-15: ${values.join(", ")}` : ""}`;
+}
+
+function k85ExclusiveFixedHtml(opt) {
+  return `<span class="k85-excl-fixed-chip" title="${esc(k85ExclusiveTitle(opt))}"><span class="k85-excl-fixed-tag">Fixed</span>${esc(opt.label)} <span class="k85-excl-type">${esc(opt.type_name)}</span> <b>${esc(k85ExclusiveRangeText(opt))}</b></span>`;
+}
+
+function k85ExclusiveRowHtml(opt) {
+  return `<div class="k85-excl-row" title="${esc(k85ExclusiveTitle(opt))}"><span class="k85-excl-pct">${k85PctHtml(opt.pro_pct)}</span><span class="k85-excl-name">${esc(opt.label)} <span class="k85-excl-type">${esc(opt.type_name)}</span></span><span class="k85-excl-range">${esc(k85ExclusiveRangeText(opt))}</span></div>`;
+}
+
+function k85ExclusiveGroupHtml(group, select) {
+  const fixed = group.fixed_options || [];
+  const rand = group.random_pool || [];
+  const head = `<div class="k85-excl-group-head"><b>Group ${esc(group.group)}</b><span>${k85PctHtml(group.pro_pct)} group weight</span></div>`;
+  const fixedHtml = fixed.length
+    ? `<div class="k85-excl-fixed">${fixed.map(k85ExclusiveFixedHtml).join("")}</div>`
+    : '<div class="k85-excl-nofixed">No fixed option in this group.</div>';
+  const randomHtml = rand.length
+    ? `<details class="k85-excl-random"><summary>Random pool · ${rand.length} option${rand.length === 1 ? "" : "s"}${group.random_pro_total === 1000000 ? " · weights sum to 100%" : ""}</summary><div class="k85-excl-pool">${rand.map(k85ExclusiveRowHtml).join("")}</div></details>`
+    : "";
+  return `<div class="k85-excl-group">${head}${fixedHtml}${randomHtml}</div>`;
+}
+
+function k85ExclusiveGroupsHtml(select) {
+  return (select.groups || []).map((g) => k85ExclusiveGroupHtml(g, select)).join("");
+}
+
+function k85ExclusiveSelectDetailsHtml(select) {
+  const gear = select.gear || [];
+  const gearHtml = gear.map((g) => {
+    const name = g.name || `Item ${g.item_id}`;
+    const linked = byId.item && byId.item.has(Number(g.item_id));
+    const tag = linked
+      ? `<button type="button" class="k85-linklike" data-act="item" data-id="${esc(g.item_id)}">${esc(name)}</button>`
+      : `<span>${esc(name)}</span>`;
+    return `<span class="k85-excl-gear-item">${tag} <span class="k85-excl-slots">K82 option slots: ${esc(g.exclusive_option_count)}</span></span>`;
+  }).join("");
+  const summary = `<summary><b>Select ${esc(select.select_index)}</b><span class="k85-excl-summary-gear">${esc(gear.map((g) => g.name || `Item ${g.item_id}`).join(" · "))}</span><span class="badge">${gear.length} gear row${gear.length === 1 ? "" : "s"}</span></summary>`;
+  return `<details class="k85-excl-select">${summary}<div class="k85-excl-body"><div class="k85-excl-gear">${gearHtml}</div><div class="k85-excl-groups">${k85ExclusiveGroupsHtml(select)}</div></div></details>`;
+}
+
+function k85ExclusiveOptionsPanelHtml() {
+  const data = k85Data();
+  if (!data || !data.exclusive_selects) return "";
+  const selects = Object.values(data.exclusive_selects).sort((a, b) => Number(a.select_index) - Number(b.select_index));
+  if (!selects.length) return "";
+  const gearCount = Object.keys(data.exclusive_gear || {}).length;
+  return `<div class="k85-group-head k85-excl-head"><div><h3>Exclusive options</h3><p class="muted">Fixed options and random pools by gear select from local tables. Open a select to see its fixed picks, pool weights and value ranges.</p></div><span class="badge">${selects.length} selects · ${gearCount} gear rows</span></div>
+    <section class="card k85-excl-panel" aria-label="Exclusive options">
+      <div class="k85-excl-note">${esc(k85ExclusiveNoteText())}</div>
+      ${selects.map(k85ExclusiveSelectDetailsHtml).join("")}
+    </section>`;
+}
+
+function itemExclusiveSectionHtml(itemId) {
+  const data = k85Data();
+  if (!data) return "";
+  const gear = (data.exclusive_gear || {})[String(itemId)];
+  if (!gear || !gear.select_index) return "";
+  const select = (data.exclusive_selects || {})[String(gear.select_index)];
+  if (!select) return "";
+  return `<div class="k85-section-head"><div class="section-title">Exclusive options</div><button type="button" class="btn sm ghost k85-all-ladders-btn" data-act="goto-enhance" data-tab="exclusive">All exclusive options →</button></div>
+    <div class="k85-item-note">Gear select ${esc(gear.select_index)} · K82 option slots ${esc(gear.exclusive_option_count)}.</div>
+    <div class="k85-excl-note">${esc(k85ExclusiveNoteText())}</div>
+    <div class="k85-excl-groups">${k85ExclusiveGroupsHtml(select)}</div>`;
 }
 
 function enhanceEntries() {
@@ -1475,19 +2283,57 @@ function enhanceEntryCard(entry) {
   return entry.kind === "ladder" ? k85LadderCard(entry.ladder) : k85UpgradeCard(entry.upgrade);
 }
 
+const K85_ENHANCE_TAB_LABELS = {
+  ladders: "Enhancement ladders",
+  exclusive: "Exclusive options",
+  upgrades: "Upgrade recipes",
+};
+const K85_ENHANCE_TABS = Object.keys(K85_ENHANCE_TAB_LABELS);
+
+function k85EnhanceTabsHtml(activeTab) {
+  return `<div class="k85-tabs" role="group" aria-label="Enhancement sections">${K85_ENHANCE_TABS.map((key) => `<button type="button" class="k85-tab${activeTab === key ? " is-active" : ""}" data-act="k85-tab" data-tab="${key}" aria-pressed="${activeTab === key ? "true" : "false"}">${K85_ENHANCE_TAB_LABELS[key]}</button>`).join("")}</div>`;
+}
+
 function enhanceGridHtml(list) {
   const ladders = list.filter((e) => e.kind === "ladder");
   const upgrades = list.filter((e) => e.kind === "upgrade");
-  const parts = [];
+  const activeTab = K85_ENHANCE_TABS.includes(k85EnhanceTab) ? k85EnhanceTab : "ladders";
+  const missingMsg = '<div class="k85-calc-empty">K85 enhancement export is not loaded. Run the K85 pipeline builders.</div>';
+  const exclHtml = k85Data() ? k85ExclusiveOptionsPanelHtml() : missingMsg;
+  const ladderParts = [];
   if (ladders.length) {
-    parts.push(`<div class="k85-group-head"><div><h3>Enhancement ladders (+1 to +15)</h3><p class="muted">cReinTable main stat gain, bonus abilities, output materials and rate rows from local PatchTable data.</p></div><span class="badge">${ladders.length} ladder${ladders.length === 1 ? "" : "s"}</span></div>`);
-    parts.push(...ladders.map(enhanceEntryCard));
+    ladderParts.push(`<div class="k85-group-head"><div><h3>Enhancement ladders (+1 to +15)</h3><p class="muted">cReinTable main stat gain, bonus abilities, output materials and rate rows from local PatchTable data.</p></div><span class="badge">${ladders.length} ladder${ladders.length === 1 ? "" : "s"}</span></div>`);
+    ladderParts.push(...ladders.map(enhanceEntryCard));
+  } else {
+    ladderParts.push('<div class="k85-panel-empty">No enhancement ladders match the current search or filters.</div>');
   }
+  const upgradeParts = [];
   if (upgrades.length) {
-    parts.push(`<div class="k85-group-head"><div><h3>Artifact upgrade recipes</h3><p class="muted">cUpgradeTable rows: base artifact at +15 + materials + currency → result item. Not regular gear enhancement steps.</p></div><span class="badge">${upgrades.length} recipe${upgrades.length === 1 ? "" : "s"}</span></div>`);
-    parts.push(...upgrades.map(enhanceEntryCard));
+    upgradeParts.push(`<div class="k85-group-head"><div><h3>Artifact upgrade recipes</h3><p class="muted">cUpgradeTable rows: base artifact at +15 + materials + currency → result item. Not regular gear enhancement steps.</p></div><span class="badge">${upgrades.length} recipe${upgrades.length === 1 ? "" : "s"}</span></div>`);
+    upgradeParts.push(...upgrades.map(enhanceEntryCard));
+  } else {
+    upgradeParts.push('<div class="k85-panel-empty">No artifact upgrade recipes match the current search or filters.</div>');
   }
-  return parts.join("");
+  const panel = (key, label, html) => `<section class="k85-tab-panel" data-k85-tab-panel="${key}" aria-label="${label}"${activeTab === key ? "" : " hidden"}>${html}</section>`;
+  return `${k85EnhanceTabsHtml(activeTab)}
+    ${panel("ladders", "Enhancement ladders", ladderParts.join(""))}
+    ${panel("exclusive", "Exclusive options", exclHtml)}
+    ${panel("upgrades", "Upgrade recipes", upgradeParts.join(""))}`;
+}
+
+function setK85EnhanceTab(tab) {
+  if (!K85_ENHANCE_TABS.includes(tab)) return false;
+  k85EnhanceTab = tab;
+  if (typeof document === "undefined" || !document.querySelectorAll) return true;
+  document.querySelectorAll("[data-act='k85-tab']").forEach((btn) => {
+    const on = btn.getAttribute("data-tab") === tab;
+    if (btn.classList) btn.classList.toggle("is-active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  document.querySelectorAll("[data-k85-tab-panel]").forEach((section) => {
+    section.hidden = section.getAttribute("data-k85-tab-panel") !== tab;
+  });
+  return true;
 }
 
 /* ---------------- K83 monster profiles + item descriptions ---------------- */
@@ -1528,9 +2374,8 @@ function monsterDescriptionHtml(profile) {
   if (profile && profile.description) {
     return `<div class="m-desc">${esc(profile.description).replace(/\n/g, "<br>")}</div>`;
   }
-  const note = (profile && profile.description_note)
-    || "No separate description in local monster data.";
-  return `<div class="m-desc m-desc--missing">${esc(note)}</div>`;
+  const note = (profile && profile.description_note) || "";
+  return `<div class="m-desc m-desc--missing">No description is available for this monster.</div>${note ? `<details class="profile-source"><summary>Data note</summary>${esc(note)}</details>` : ""}`;
 }
 
 function monsterProfileCardHtml(id, m) {
@@ -1540,8 +2385,8 @@ function monsterProfileCardHtml(id, m) {
     const level = m && m.level != null ? esc(m.level) : "—";
     const grade = m && m.grade ? esc(m.grade) : "—";
     const note = active
-      ? "No local cMonsterBasicTable row exists for this monster ID in PatchTable_latest.bin; stats and description are unavailable."
-      : "Monster profile export is not loaded; stats and description are unavailable.";
+      ? "No profile data is available for this monster. Stats and description are unavailable."
+      : "Monster profile export is not loaded. Stats and description are unavailable.";
     return `<div class="m-head monster-card-head">
       <div class="m-thumb">${iconInner("monster", id, false)}</div>
       <div class="monster-card-identity">
@@ -1554,7 +2399,7 @@ function monsterProfileCardHtml(id, m) {
         <div class="m-title">${esc(m.name)}</div>
         <div class="m-sub">Level ${level} · Grade ${grade}${m.zero_loot ? ' · <span style="color:var(--err)">no recorded loot</span>' : ""}</div>
         <div class="m-desc m-desc--missing">${esc(note)}</div>
-        <details class="profile-source"><summary>Local data source</summary><div>Stats: not available in local cMonsterBasicTable row.</div></details>
+        <details class="profile-source"><summary>Data note</summary><div>${active ? "No row for this monster ID in the local cMonsterBasicTable table (PatchTable_latest.bin). Stats are not available." : "Monster profile export is not loaded."}</div></details>
       </div>
     </div>`;
   }
@@ -1606,14 +2451,14 @@ function monsterProfileCardHtml(id, m) {
     <div class="monster-info-grid">${infoHtml}</div>
     ${immunityBlockHtml(s.mez_immunity)}
     ${caveat}
-    <details class="profile-source"><summary>Local data source</summary><div>${esc(source)}</div></details>`;
+    <details class="profile-source"><summary>Data note</summary><div>${esc(source)}</div></details>`;
 }
 
 function itemDescriptionSectionHtml(id) {
   if (!DB.monsterProfiles) return "";
   const p = itemProfileFor(id);
   if (!p) {
-    return `<div class="section-title">Description</div><div class="item-desc item-desc--missing">No local item profile row exists for this item ID.</div>`;
+    return `<div class="section-title">Description</div><div class="item-desc item-desc--missing">No description is available for this item.</div><details class="profile-source"><summary>Data note</summary>No local item profile row exists for this item ID.</details>`;
   }
   if (p.description) {
     const placeholders = (p.placeholder_tokens || []).length
@@ -1621,7 +2466,7 @@ function itemDescriptionSectionHtml(id) {
       : "";
     return `<div class="section-title">Description</div><div class="item-desc">${esc(p.description).replace(/\n/g, "<br>")}${placeholders}</div>`;
   }
-  return `<div class="section-title">Description</div><div class="item-desc item-desc--missing">${esc(p.description_note || "No description in local data.")}</div>`;
+  return `<div class="section-title">Description</div><div class="item-desc item-desc--missing">No description is available for this item.</div><details class="profile-source"><summary>Data note</summary>${esc(p.description_note || "No description in local data.")}</details>`;
 }
 
 function itemDropHighlights(item) {
@@ -1660,6 +2505,17 @@ function applyCollectionState(s) {
   ((s && s.collection_owned) || []).forEach((key) => collectionOwned.add(String(key)));
   collectionBookmarks.clear();
   ((s && s.collection_bookmarks) || []).forEach((key) => collectionBookmarks.add(String(key)));
+  collectionHeroGrow.clear();
+  ((s && s.collection_hero_grow) || []).forEach((entry) => {
+    const match = /^((?:\d+)|(?:h:\d+)):([012]):(\d+)$/.exec(String(entry));
+    if (match && Number(match[3]) > 0) collectionHeroGrow.set(`${match[1]}:${match[2]}`, Number(match[3]));
+  });
+}
+
+function queueCollectionWrite(task) {
+  const next = collectionWriteQueue.then(task, task);
+  collectionWriteQueue = next.catch(() => {});
+  return next;
 }
 
 async function refreshState() {
@@ -1701,6 +2557,9 @@ function bindStatic() {
   const zt = $("#zero-loot-toggle"); if (zt) zt.addEventListener("change", () => { filters.showZero = zt.checked; render(); refreshFilterUi(); });
   const ct = $("#codex-toggle"); if (ct) ct.addEventListener("change", () => { filters.showCodex = ct.checked; render(); refreshFilterUi(); });
   const dt = $("#droppable-toggle"); if (dt) dt.addEventListener("change", () => { filters.droppableOnly = dt.checked; render(); refreshFilterUi(); });
+  const stf = $("#set-filter-toggle"); if (stf) stf.addEventListener("change", () => { filters.itemSetOnly = stf.checked; render(); refreshFilterUi(); });
+  const ctf = $("#craftable-filter-toggle"); if (ctf) ctf.addEventListener("change", () => { filters.itemCraftableOnly = ctf.checked; render(); refreshFilterUi(); });
+  const etf = $("#enhance-filter-toggle"); if (etf) etf.addEventListener("change", () => { filters.itemEnhanceableOnly = etf.checked; render(); refreshFilterUi(); });
   const vst = $("#verified-spawns-toggle");
   if (vst) vst.addEventListener("change", () => {
     filters.verifiedSpawnsOnly = vst.checked;
@@ -1779,8 +2638,9 @@ function resetFilters() {
   filters.search = ""; filters.f1 = ""; filters.f2 = ""; filters.f3 = "";
   filters.sort = "name";
   filters.showZero = false; filters.verifiedSpawnsOnly = false; filters.droppableOnly = false;
+  filters.itemSetOnly = false; filters.itemCraftableOnly = false; filters.itemEnhanceableOnly = false;
   filters.mapLevelMin = ""; filters.mapLevelMax = ""; filters.hasBoss = false;
-  farmMapFilter = null;
+  farmMapFilter = null; farmMode = "exp"; farmWindowRadius = 5;
   const bar = document.getElementById("collection-toolbar");
   if (bar) bar.classList.remove("filters-open");
   const filterToggle = document.getElementById("filter-toggle");
@@ -1790,6 +2650,9 @@ function resetFilters() {
   const zt = $("#zero-loot-toggle"); if (zt) zt.checked = false;
   const ct = $("#codex-toggle"); if (ct) ct.checked = true; filters.showCodex = true;
   const dt = $("#droppable-toggle"); if (dt) dt.checked = false;
+  const stf = $("#set-filter-toggle"); if (stf) stf.checked = false;
+  const ctf = $("#craftable-filter-toggle"); if (ctf) ctf.checked = false;
+  const etf = $("#enhance-filter-toggle"); if (etf) etf.checked = false;
   const vst = $("#verified-spawns-toggle"); if (vst) vst.checked = false;
   const mlMin = $("#map-level-min"); if (mlMin) mlMin.value = "";
   const mlMax = $("#map-level-max"); if (mlMax) mlMax.value = "";
@@ -1798,7 +2661,8 @@ function resetFilters() {
 }
 
 // Navigate between Home and the four collection sections. One tap anywhere.
-function navigate(section) {
+// Optional setup() runs after filter reset and before the single toolbar/render pass.
+function navigate(section, setup) {
   if (!(section in SECTIONS)) section = "home";
   currentSection = section;
   if (section !== "characters") {
@@ -1807,20 +2671,20 @@ function navigate(section) {
   }
   if (section !== "home") {
     characterSubView = "characters"; heroCollectionTab = "hero"; petGradeFilter = "all";
-    itemSubView = "items"; monsterSubView = "monsters"; craftMode = "recipes";
+    itemSubView = "items"; monsterSubView = "monsters"; craftMode = "recipes"; k85EnhanceTab = "ladders";
     itemCollectionTab = "attack"; itemCollectionStatus = "active"; itemCollectionCraftable = false;
-    collectionBookmarksOnly = false;
+    collectionBookmarksOnly = false; collectionHideCompleted = false;
     monsterCollectionAreaFilter = "";
   }
   monsterRegion = null;
   monsterShowAll = false;
   clearTopSearch();
   resetFilters();
+  if (typeof setup === "function") setup();
   const app = $("#app"); if (app) app.classList.toggle("app--home", section === "home");
   $("#home-hub").hidden = section !== "home";
   $("#section-view").hidden = section === "home";
   const homeBtn = $("#home-btn"); if (homeBtn) homeBtn.hidden = section === "home";
-  const title = $("#top-title"); if (title) title.textContent = SECTIONS[section];
   document.querySelectorAll(".top-pill").forEach((p) => {
     const isActive = p.dataset.section === section;
     p.classList.toggle("active", isActive);
@@ -1829,11 +2693,62 @@ function navigate(section) {
   configureToolbar(section);
   syncHeroCompareUi();
   render();
+  const sectionView = $("#section-view"); if (sectionView) sectionView.scrollTop = 0;
+}
+
+// Move keyboard focus from a hidden Home tool button to the opened section heading.
+function focusSectionHeading() {
+  if (typeof document === "undefined" || typeof document.getElementById !== "function") return;
+  const heading = document.getElementById("section-title");
+  if (!heading || typeof heading.focus !== "function") return;
+  if (typeof heading.hasAttribute === "function" && !heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+  try { heading.focus({ preventScroll: true }); } catch (e) { heading.focus(); }
+}
+
+// Tools modal: one entry point for the Collection Books, Pet Collection and Game Reference.
+function toolsModalHtml() {
+  return `<button class="btn sm modal-close" data-close aria-label="Close">×</button>
+    <div class="m-title">Tools</div>
+    <div class="m-sub">Open a Collection Book, Pet Collection or Game Reference.</div>
+    <div class="tools-modal-grid">
+      <button type="button" class="home-tool-btn" data-act="home-tool" data-tool="hero-collections" title="Open Hero Collections"><span class="home-tool-icon" aria-hidden="true">♙</span><span class="home-tool-text"><b>Hero Collections</b><small>Hero groups and hero growth</small></span></button>
+      <button type="button" class="home-tool-btn" data-act="home-tool" data-tool="pet-collections" title="Open Pet Collection"><span class="home-tool-icon" aria-hidden="true">🐾</span><span class="home-tool-text"><b>Pet Collection</b><small>Pets by grade and collection tiers</small></span></button>
+      <button type="button" class="home-tool-btn" data-act="home-tool" data-tool="item-collections" title="Open Item Collections"><span class="home-tool-icon" aria-hidden="true">◈</span><span class="home-tool-text"><b>Item Collections</b><small>Item and outfit collection sets</small></span></button>
+      <button type="button" class="home-tool-btn" data-act="home-tool" data-tool="monster-collections" title="Open Monster Collections"><span class="home-tool-icon" aria-hidden="true">☠</span><span class="home-tool-text"><b>Monster Collections</b><small>Monster piece collections by region</small></span></button>
+      <button type="button" class="home-tool-btn" data-act="home-tool" data-tool="reference" title="Open Game Reference"><span class="home-tool-icon" aria-hidden="true">?</span><span class="home-tool-text"><b>Game Reference</b><small>Status effects, traits and damage types</small></span></button>
+    </div>`;
+}
+
+function openToolsModal() {
+  closeShellPanels();
+  openModal(toolsModalHtml(), "modal-panel--tools");
+}
+
+// Open a tool from the Tools modal. The five top tabs stay unchanged.
+function openHomeTool(tool) {
+  closeShellPanels();
+  const modal = document.getElementById("modal");
+  if (modal && !modal.hidden) closeModal();
+  if (tool === "reference") { openReference(); return; }
+  if (tool === "hero-collections") {
+    navigate("characters", () => { characterSubView = "collection"; heroCollectionTab = "hero"; });
+  } else if (tool === "pet-collections") {
+    navigate("characters", () => { characterSubView = "collection"; heroCollectionTab = "pets"; petGradeFilter = "all"; });
+  } else if (tool === "item-collections") {
+    navigate("items", () => { itemSubView = "collection"; });
+  } else if (tool === "monster-collections") {
+    navigate("monsters", () => { monsterSubView = "collection"; });
+  } else {
+    return;
+  }
+  if (typeof window !== "undefined" && typeof window.scrollTo === "function") window.scrollTo(0, 0);
+  focusSectionHeading();
 }
 
 async function boot() {
   bindStatic();
   initShellControls();
+  initVersionDisplay();
   initUpdateUi();
   try {
     const data = await fetch("/data/gem_loot_finder.json").then((r) => {
@@ -1927,6 +2842,24 @@ async function boot() {
         if (heroDetails && heroDetails.heroes && heroDetails.skills) DB.heroDetails = heroDetails;
       }
     } catch (e) { /* K84 hero details export unavailable */ }
+    // K91 hero costumes: clothing outfits, local images and costume-ticket costs.
+    // Best-effort; the hero modal omits the Costumes tab when this export is missing.
+    try {
+      const heroCostumesRes = await fetch("/data/k91_hero_costumes.json");
+      if (heroCostumesRes.ok) {
+        const heroCostumes = await heroCostumesRes.json();
+        if (heroCostumes && heroCostumes.heroes) DB.heroCostumes = heroCostumes;
+      }
+    } catch (e) { /* K91 hero costumes export unavailable */ }
+    // K78 character EXP table: global level thresholds shown by the EXP calculator.
+    // Best-effort; the calculator is hidden when this export is missing.
+    try {
+      const expRes = await fetch("/data/k78_exp_table.json");
+      if (expRes.ok) {
+        const expTable = await expRes.json();
+        if (expTable && Array.isArray(expTable.rows) && expTable.rows.length) DB.heroExpTable = expTable;
+      }
+    } catch (e) { /* K78 EXP table export unavailable */ }
     // K85 enhancement: ladders, rate sets, item links and artifact upgrade
     // recipes. Best-effort; item modals and the Enhancement tab show gap notes
     // when this export is missing.
@@ -1937,19 +2870,10 @@ async function boot() {
         if (enhancement && enhancement.ladders) DB.enhancement = enhancement;
       }
     } catch (e) { /* K85 enhancement export unavailable */ }
-    // K87 farm finder, K88 Field Bosses and K89 crafted-item pages: best-effort
-    // local web exports. Missing exports leave the related views and links empty
-    // without breaking the rest of the index.
-    try {
-      const farmRes = await fetch("/data/k87_farm_finder.json");
-      if (farmRes.ok) {
-        const farmFinder = await farmRes.json();
-        if (farmFinder && Array.isArray(farmFinder.rows)) {
-          DB.farmFinder = farmFinder;
-          if (typeof applyRionFarmFinderOverlay === "function") applyRionFarmFinderOverlay();
-        }
-      }
-    } catch (e) { /* K87 farm finder export unavailable */ }
+    // K87 Farm finder UI is removed; farm data is not fetched at boot.
+    // K88 Field Bosses and K89 crafted-item pages: best-effort local web exports.
+    // Missing exports leave the related views and links empty without breaking
+    // the rest of the index.
     try {
       const bossRes = await fetch("/data/k88_field_bosses.json");
       if (bossRes.ok) {
@@ -1974,6 +2898,15 @@ async function boot() {
         if (collData && collData.heroes && collData.items && collData.pets && collData.monsters) DB.collections = collData;
       }
     } catch (e) { /* Collection Book data unavailable */ }
+    // K90 local reference: hero-skill status effects, Family Attribute traits,
+    // crowd-control immunity bits and damage-type labels. Best-effort.
+    try {
+      const refRes = await fetch("/data/k90_reference.json");
+      if (refRes.ok) {
+        const refData = await refRes.json();
+        if (refData && Array.isArray(refData.status_effects) && Array.isArray(refData.family_traits) && Array.isArray(refData.damage_types)) DB.reference = refData;
+      }
+    } catch (e) { /* K90 reference export unavailable */ }
     DB.items.forEach((x) => byId.item.set(x.id, x));
     DB.monsters.forEach((x) => byId.monster.set(x.id, x));
     DB.maps.forEach((x) => byId.map.set(x.id, x));
@@ -1984,6 +2917,7 @@ async function boot() {
     DB.items.forEach((x) => { if (x.name == null) x.name = x.name_en || ""; });
     DB.monsters.forEach((x) => { if (x.name == null) x.name = x.name_en || ""; });
     DB.maps.forEach((x) => { if (x.name == null) x.name = x.name_en || ""; if (x.area == null) x.area = x.area_en || ""; });
+    applyDisplayNameOverrides();
     DB.monsters.forEach((x) => { if (x.name && !monsterByName.has(x.name)) monsterByName.set(x.name, x); });
     // Index monsters by name (plural) so an item's "Dropped by" can pick the
     // best rate across duplicate-named mobs, then build the deduped+merged
@@ -2049,8 +2983,8 @@ async function boot() {
         const flatMaps = mm.maps || {};
         Object.entries(flatMonsters).forEach(([idStr, m]) => {
           MONSTER_MAP_LOOKUP[Number(idStr)] = {
-            verified_locations: m.verified_locations || [],
-            inferred_locations: m.inferred_locations || [],
+            verified_locations: normalizeLocationNames(m.verified_locations || []),
+            inferred_locations: normalizeLocationNames(m.inferred_locations || []),
             drops: m.drops || [],
             level: m.level,
             is_target: m.is_target,
@@ -2060,12 +2994,14 @@ async function boot() {
         Object.values(flatMaps).forEach((map) => {
           if (!map.world_key) return;
           const monsterIds = (map.monster_ids || []).map(Number);
+          const englishMapName = MAP_NAME_OVERRIDES[map.world_key] || map.map_name_en || "";
+          const englishAreaName = MAP_AREA_OVERRIDES[map.world_key] || map.area_name_en || "";
           const meta = {
             world_key: map.world_key,
             no_monsters: map.no_monsters === true,
             classification: map.classification || "",
-            map_name_en: map.map_name_en || "",
-            area_name_en: map.area_name_en || "",
+            map_name_en: englishMapName,
+            area_name_en: englishAreaName,
             spawn_list_table: map.spawn_list_table || "",
             string_key: map.string_key || "",
             monster_ids: monsterIds,
@@ -2075,7 +3011,7 @@ async function boot() {
             thumbnail_world_key: map.thumbnail_world_key || "",
             is_weekly_dungeon: map.is_weekly_dungeon === true,
             hidden_test: map.hidden_test === true,
-            display_name: map.display_name || "",
+            display_name: MAP_NAME_OVERRIDES[map.world_key] || map.display_name || "",
             base_monster_ids: (map.base_monster_ids || []).map(Number),
             verified_monster_ids: (map.verified_monster_ids || []).map(Number),
             patch_inferred_monster_ids: (map.patch_inferred_monster_ids || []).map(Number),
@@ -2097,7 +3033,7 @@ async function boot() {
               if (!existing.inferred_locations) existing.inferred_locations = [];
               existing.inferred_locations.push({
                 world_key: map.world_key,
-                region_name: map.map_name_en || "",
+                region_name: englishMapName,
                 spawn_table: map.spawn_list_table || "",
                 zone_name: zone.zone_name || "",
                 division_index: zone.division_index,
@@ -2115,7 +3051,7 @@ async function boot() {
         // Detect duplicate map names (flat maps section) for variant labels in the UI.
         const mapNameCounts = {};
         Object.values(flatMaps).forEach((map) => {
-          const n = map.map_name_en || "";
+          const n = MAP_NAME_OVERRIDES[map.world_key] || map.map_name_en || "";
           mapNameCounts[n] = (mapNameCounts[n] || 0) + 1;
         });
         window.__DUPLICATE_MAP_NAMES = new Set(Object.entries(mapNameCounts).filter(([, c]) => c > 1).map(([n]) => n));
@@ -2236,13 +3172,13 @@ function renderHome() {
 
   // Hub banner art — specified extracted hub art paths, each falling back to an
   // existing extracted sprite, then an emoji placeholder.
-  const heroPrimary = "/static/img/hub_heroes.png";
-  const heroFallback = (DB.characters[0] && DB.characters[0].icon) || "/static/images/characters/adelina-01.png";
-  const itemPrimary = "/static/img/hub_items.png";
-  const itemFallback = "/loot_icons/items/4070710002.png";
-  const monsterPrimary = "/static/img/hub_monsters.png";
-  const monsterFallback = "/boss_icons/10115.png";
-  const mapPrimary = "/static/img/hub_maps.png";
+  const heroPrimary = "/static/img/hub_heroes.webp";
+  const heroFallback = (DB.characters[0] && DB.characters[0].icon) || "/static/images/characters/adelina-01.webp";
+  const itemPrimary = "/static/img/hub_items.webp";
+  const itemFallback = "/loot_icons/items/4070710002.webp";
+  const monsterPrimary = "/static/img/hub_monsters.webp";
+  const monsterFallback = "/boss_icons/10115.webp";
+  const mapPrimary = "/static/img/hub_maps.webp";
   const mapFallback = "/static/images/maps/map_image_auchcity_01.webp";
 
   $("#hub-grid").innerHTML = `
@@ -2279,13 +3215,13 @@ function renderHome() {
         <span class="home-card-arrow">→ Open</span>
       </div>
     </div>
-    <div class="home-card" data-act="section" data-section="maps" role="button" tabindex="0" aria-label="Open World and Maps">
+    <div class="home-card" data-act="section" data-section="maps" role="button" tabindex="0" aria-label="Open Maps">
       <div class="home-card-art">
         ${hubImg(mapPrimary, mapFallback, "🗺️")}
         <span class="home-card-count">${mapCount} maps</span>
       </div>
       <div class="home-card-cap">
-        <h3 class="home-card-title">World &amp; Maps</h3>
+        <h3 class="home-card-title">Maps</h3>
         <p class="home-card-sub">Regions · spawn points · drops</p>
         <span class="home-card-arrow">→ Open</span>
       </div>
@@ -2335,6 +3271,9 @@ function refreshFilterUi() {
     { wrap: "zero-loot-wrap", input: "zero-loot-toggle", key: "zero-loot", on: (el) => el.checked, text: "Show 0-drop mobs" },
     { wrap: "codex-wrap", input: "codex-toggle", key: "codex", on: (el) => !el.checked, text: "Codex pieces hidden" },
     { wrap: "droppable-wrap", input: "droppable-toggle", key: "droppable", on: (el) => el.checked, text: "Droppable only" },
+    { wrap: "set-filter-wrap", input: "set-filter-toggle", key: "item-set", on: (el) => el.checked, text: "In an equipment set" },
+    { wrap: "craftable-filter-wrap", input: "craftable-filter-toggle", key: "item-craftable", on: (el) => el.checked, text: "Craftable only" },
+    { wrap: "enhance-filter-wrap", input: "enhance-filter-toggle", key: "item-enhanceable", on: (el) => el.checked, text: "Enhanceable only" },
     { wrap: "verified-spawns-wrap", input: "verified-spawns-toggle", key: "verified", on: (el) => el.checked, text: "Verified Spawns Only" },
     { wrap: "map-boss-wrap", input: "map-boss-toggle", key: "map-boss", on: (el) => el.checked, text: "Has field boss" },
   ];
@@ -2395,6 +3334,16 @@ function clearFilterChip(key) {
     filters.droppableOnly = false;
     const el = document.getElementById("droppable-toggle");
     if (el) el.checked = false;
+  } else if (key === "item-set" || key === "item-craftable" || key === "item-enhanceable") {
+    const map = {
+      "item-set": ["itemSetOnly", "set-filter-toggle"],
+      "item-craftable": ["itemCraftableOnly", "craftable-filter-toggle"],
+      "item-enhanceable": ["itemEnhanceableOnly", "enhance-filter-toggle"],
+    };
+    const [flag, id] = map[key];
+    filters[flag] = false;
+    const el = document.getElementById(id);
+    if (el) el.checked = false;
   } else if (key === "verified") {
     filters.verifiedSpawnsOnly = false;
     const el = document.getElementById("verified-spawns-toggle");
@@ -2415,16 +3364,22 @@ function clearFilterChip(key) {
 
 function configureToolbar(section) {
   const f1 = $("#f1"), f2 = $("#f2"), f3 = $("#f3");
+  const searchEl = $("#search");
+  if (searchEl) searchEl.placeholder = "Filter this collection...";
   [f1, f2, f3].forEach((s) => (s.hidden = true));
   const zw = $("#zero-loot-wrap"); if (zw) zw.hidden = !(section === "monsters" && monsterSubView === "monsters");
-  const cw = $("#codex-wrap"); if (cw) cw.hidden = section !== "items" || itemSubView !== "items";
-  const dw = $("#droppable-wrap"); if (dw) dw.hidden = section !== "items" || itemSubView !== "items";
+  const itemMain = section === "items" && itemSubView === "items";
+  const cw = $("#codex-wrap"); if (cw) cw.hidden = !itemMain;
+  const dw = $("#droppable-wrap"); if (dw) dw.hidden = !itemMain;
+  const sw = $("#set-filter-wrap"); if (sw) sw.hidden = !(itemMain && gameSetList().length > 0);
+  const cfw = $("#craftable-filter-wrap"); if (cfw) cfw.hidden = !(itemMain && DB.crafting && Array.isArray(DB.crafting.recipes) && DB.crafting.recipes.length > 0);
+  const efw = $("#enhance-filter-wrap"); if (efw) efw.hidden = !(itemMain && DB.enhancement);
   const vsw = $("#verified-spawns-wrap");
   if (vsw) vsw.hidden = !((section === "monsters" && monsterSubView === "monsters") || section === "maps");
   const mlw = $("#map-level-wrap"); if (mlw) mlw.hidden = true;
   const mbw = $("#map-boss-wrap"); if (mbw) mbw.hidden = true;
   if (isCollectionView()) {
-    const searchEl = $("#search"); if (searchEl) searchEl.placeholder = collectionSearchPlaceholder();
+    if (searchEl) searchEl.placeholder = collectionSearchPlaceholder();
     setSelect("fSort", [["name", "Sort: Name"]], "name");
     const sortSel = $("#fSort"); if (sortSel) sortSel.hidden = true;
     refreshFilterUi();
@@ -2433,7 +3388,7 @@ function configureToolbar(section) {
   if (section === "items" && itemSubView === "items") {
     const types = [...new Set(DB.items.map((x) => x.type))].filter(Boolean).sort();
     const cats = [...new Set(DB.items.map((x) => x.category))].filter(Boolean).sort();
-    const rars = ["Normal", "Magic", "Rare", "Epic", "Legendary", "Mythic"].filter((r) => DB.items.some((x) => x.rarity === r));
+    const rars = RARITY_ORDER.filter((r) => DB.items.some((x) => x.rarity === r));
     setSelect("f1", [["", "All types"], ...types.map((t) => [t, t])], ""); f1.hidden = false;
     setSelect("f2", [["", "All categories"], ...cats.map((c) => [c, c])], ""); f2.hidden = false;
     setSelect("f3", [["", "All rarities"], ...rars.map((r) => [r, r])], ""); f3.hidden = false;
@@ -2453,8 +3408,12 @@ function configureToolbar(section) {
     const craftSort = ["name", "sequence", "cost"].includes(filters.sort) ? filters.sort : "name";
     setSelect("fSort", [["name", "Sort: Output name"], ["sequence", "Sort: Craft order"], ["cost", "Sort: Cost"]], craftSort);
   } else if (section === "items" && itemSubView === "sets") {
-    const setSort = ["name", "pieces", "index"].includes(filters.sort) ? filters.sort : "name";
-    setSelect("fSort", [["name", "Sort: Name"], ["pieces", "Sort: Piece count"], ["index", "Sort: Set index"]], setSort);
+    const setGrades = RARITY_ORDER.filter((r) => gameSetList().some((s) => gameSetRarity(s) === r));
+    const setGrade = setGrades.includes(filters.f3) ? filters.f3 : "";
+    if (filters.f3 !== setGrade) filters.f3 = setGrade;
+    setSelect("f3", [["", "All grades"], ...setGrades.map((r) => [r, r])], setGrade); f3.hidden = false;
+    const setSort = ["name", "rarity", "pieces", "index"].includes(filters.sort) ? filters.sort : "name";
+    setSelect("fSort", [["name", "Sort: Name"], ["rarity", "Sort: Grade"], ["pieces", "Sort: Piece count"], ["index", "Sort: Set index"]], setSort);
   } else if (section === "items" && itemSubView === "enhance") {
     const entries = enhanceEntries();
     const hasUpgrades = entries.some((e) => e.kind === "upgrade");
@@ -2462,8 +3421,13 @@ function configureToolbar(section) {
     const enhanceSort = ["name", "items", "index"].includes(filters.sort) ? filters.sort : "name";
     setSelect("fSort", [["name", "Sort: Name"], ["items", "Sort: Most linked gear"], ["index", "Sort: Ladder / recipe index"]], enhanceSort);
   } else if (section === "monsters" && monsterSubView === "farm") {
-    const farmSort = ["ratio", "exp", "hp", "level", "name"].includes(filters.sort) ? filters.sort : "ratio";
-    setSelect("fSort", [["ratio", "Sort: EXP ÷ HP"], ["exp", "Sort: EXP"], ["hp", "Sort: HP"], ["level", "Sort: Level"], ["name", "Sort: Name"]], farmSort);
+    const farmOptions = farmMode === "item"
+      ? [["drop", "Sort: Best drop rate"], ["ratio", "Sort: EXP ÷ HP"], ["exp", "Sort: EXP"], ["hp", "Sort: HP"], ["level", "Sort: Level"], ["name", "Sort: Name"]]
+      : [["ratio", "Sort: EXP ÷ HP"], ["exp", "Sort: EXP"], ["hp", "Sort: HP"], ["level", "Sort: Level"], ["name", "Sort: Name"]];
+    const allowedFarmSort = farmOptions.map((o) => o[0]);
+    const farmSort = allowedFarmSort.includes(filters.sort) ? filters.sort : allowedFarmSort[0];
+    setSelect("fSort", farmOptions, farmSort);
+    if (searchEl) searchEl.placeholder = farmMode === "item" ? "Search item drops..." : "Search farms or drops";
   } else if (section === "monsters" && monsterSubView === "bosses") {
     const bossSort = ["level", "name", "hp", "exp"].includes(filters.sort) ? filters.sort : "level";
     setSelect("fSort", [["level", "Sort: Level"], ["name", "Sort: Name"], ["hp", "Sort: HP"], ["exp", "Sort: EXP"]], bossSort);
@@ -2756,7 +3720,8 @@ function currentList() {
   if (currentSection === "monsters" && monsterSubView === "farm") {
     let list = farmFilteredRows();
     const fs = filters.sort;
-    if (fs === "exp") list = [...list].sort((a, b) => b.exp - a.exp || a.name.localeCompare(b.name));
+    if (fs === "drop") list = [...list].sort((a, b) => farmBestDropRate(b, filters.search) - farmBestDropRate(a, filters.search) || (b.drop_count || 0) - (a.drop_count || 0) || a.name.localeCompare(b.name));
+    else if (fs === "exp") list = [...list].sort((a, b) => b.exp - a.exp || a.name.localeCompare(b.name));
     else if (fs === "hp") list = [...list].sort((a, b) => b.max_hp - a.max_hp || a.name.localeCompare(b.name));
     else if (fs === "level") list = [...list].sort((a, b) => a.level - b.level || b.exp_per_hp - a.exp_per_hp);
     else if (fs === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
@@ -2783,6 +3748,7 @@ function currentList() {
   if (currentSection === "items") {
     if (itemSubView === "sets") {
       list = gameSetList();
+      if (filters.f3) list = list.filter((x) => gameSetRarity(x) === filters.f3);
     } else if (itemSubView === "crafting") {
       list = craftMode === "items" ? craftedOnlyItems() : ((DB.crafting && DB.crafting.recipes) || []);
     } else if (itemSubView === "enhance") {
@@ -2798,6 +3764,9 @@ function currentList() {
       if (filters.f2) list = list.filter((x) => x.category === filters.f2);
       if (filters.f3) list = list.filter((x) => x.rarity === filters.f3);
       if (filters.droppableOnly) list = list.filter((x) => (x.drops_from || []).length > 0);
+      if (filters.itemSetOnly) { const ids = itemSetIdSet(); list = list.filter((x) => ids.has(String(x.id))); }
+      if (filters.itemCraftableOnly) { const ids = itemCraftableIdSet(); list = list.filter((x) => ids.has(String(x.id))); }
+      if (filters.itemEnhanceableOnly) { const ids = itemEnhanceableIdSet(); list = list.filter((x) => ids.has(String(x.id))); }
       if (!filters.showCodex) list = list.filter((x) => !x.is_codex_piece && x.category !== "Monster Piece");
     } else if (itemSubView === "crafting") {
       if (craftMode !== "items" && filters.f1) list = list.filter((x) => x.main_type === filters.f1);
@@ -2860,7 +3829,8 @@ function currentList() {
     else if (s === "drops") list = [...list].sort((a, b) => (b.drops_from || []).length - (a.drops_from || []).length);
     else list = [...list].sort((a, b) => a.name.localeCompare(b.name));
   } else if (currentSection === "items" && itemSubView === "sets") {
-    if (s === "pieces") list = [...list].sort((a, b) => (b.piece_count || 0) - (a.piece_count || 0) || String(a.label || "").localeCompare(String(b.label || "")));
+    if (s === "rarity") list = [...list].sort((a, b) => (RARITY_RANK[gameSetRarity(b)] || 0) - (RARITY_RANK[gameSetRarity(a)] || 0) || String(a.label || "").localeCompare(String(b.label || "")));
+    else if (s === "pieces") list = [...list].sort((a, b) => (b.piece_count || 0) - (a.piece_count || 0) || String(a.label || "").localeCompare(String(b.label || "")));
     else if (s === "index") list = [...list].sort((a, b) => Number(a.set_index) - Number(b.set_index));
     else list = [...list].sort((a, b) => String(a.label || "").localeCompare(String(b.label || "")));
   } else if (currentSection === "items" && itemSubView === "crafting" && craftMode === "items") {
@@ -2903,6 +3873,27 @@ function currentList() {
   return list;
 }
 
+function sectionViewTitle() {
+  if (isCollectionView()) return collectionBookTitle();
+  if (currentSection === "items" && itemSubView === "enhance") return "Enhancement";
+  if (currentSection === "monsters" && monsterSubView === "farm") return "Farm finder";
+  const sub = currentSection === "items" ? itemSubView
+    : currentSection === "monsters" ? monsterSubView
+      : currentSection === "characters" ? characterSubView : null;
+  const labels = SUBVIEW_LABELS[currentSection] || {};
+  if (sub && labels[sub]) return labels[sub];
+  return SECTIONS[currentSection];
+}
+
+// Keep the page heading and the window title in sync with the active view.
+function syncViewTitles() {
+  const heading = $("#section-title");
+  if (heading) heading.textContent = sectionViewTitle();
+  if (typeof document !== "undefined") {
+    document.title = isPetCollectionView() ? `Pet Collection · ${APP_DOCUMENT_TITLE}` : APP_DOCUMENT_TITLE;
+  }
+}
+
 function subFor(section, n, list) {
   if (isCollectionView()) return collectionSubText();
   if (section === "items") {
@@ -2918,6 +3909,12 @@ function subFor(section, n, list) {
   }
   if (section === "monsters" && monsterSubView === "farm") {
     const w = farmWindow(farmLevel);
+    if (farmMode === "item") {
+      const q = filters.search.trim();
+      const dropPart = q ? ` matching “${q}”` : " with drops";
+      const where = farmMapFilter ? ` on ${farmMapFilter.name} · all levels` : ` in Lv ${w.min}–${w.max} · ±${w.radius}`;
+      return `${n} Normal monster${n === 1 ? "" : "s"}${dropPart}${where} · ranked by best drop rate`;
+    }
     if (farmMapFilter) return `${n} Normal monster${n === 1 ? "" : "s"} on ${farmMapFilter.name} · all levels · ranked by EXP ÷ HP`;
     return `${n} Normal monster${n === 1 ? "" : "s"} in Lv ${w.min}–${w.max} · ranked by EXP ÷ HP`;
   }
@@ -2944,7 +3941,47 @@ function emptyState(tab) {
   return `<div class="empty-state" style="grid-column:1/-1"><div class="big">🔍</div><div>No results match your filters.</div></div>`;
 }
 
+// Quick category chips on the Items list. They set the same type/category filters
+// as the Filter selects, so the two controls always agree.
+const ITEM_QUICK_CHIPS = [
+  { label: "All", f1: "", f2: "" },
+  { label: "Equipment", f1: "Equipment", f2: "" },
+  { label: "Weapons", f1: "Equipment", f2: "Weapon" },
+  { label: "Armor", f1: "Equipment", f2: "Armor" },
+  { label: "Materials", f1: "Etc", f2: "Material" },
+  { label: "Consumables", f1: "Consumable", f2: "" },
+];
+function itemQuickChipActive(chip) {
+  const f1 = String(filters.f1 || "");
+  const f2 = String(filters.f2 || "");
+  if (!chip.f1 && !chip.f2) return !f1 && !f2;
+  return f1 === chip.f1 && f2 === chip.f2;
+}
+function itemQuickChipsHtml() {
+  return ITEM_QUICK_CHIPS.map((chip) => {
+    const active = itemQuickChipActive(chip);
+    return `<button type="button" class="item-cat-chip${active ? " active" : ""}" data-act="item-cat" data-f1="${esc(chip.f1)}" data-f2="${esc(chip.f2)}" aria-pressed="${active}">${esc(chip.label)}</button>`;
+  }).join("");
+}
+
+function itemsListHtml(list) {
+  const chips = `<div class="item-cat-chips" role="group" aria-label="Quick item categories">${itemQuickChipsHtml()}</div>`;
+  if (!list.length) return chips + emptyState("items");
+  // Large list paging: render a first page of rows and let the user load more.
+  const searchEl = document.getElementById("search");
+  const sig = JSON.stringify(filters) + "|" + (searchEl && searchEl.value ? searchEl.value : "");
+  if (sig !== itemPageSig) { itemPageSig = sig; itemPageLimit = ITEM_PAGE_SIZE; }
+  const shown = list.slice(0, itemPageLimit);
+  const remaining = list.length - shown.length;
+  let html = chips + shown.map(itemRow).join("");
+  if (remaining > 0) {
+    html += `<div class="list-more"><span>Showing ${shown.length} of ${list.length} items</span><button type="button" class="btn sm ghost" data-act="items-show-more">Show more items (${remaining} remaining)</button></div>`;
+  }
+  return html;
+}
+
 function render() {
+  syncViewTitles();
   if (currentSection === "home") {
     renderHome();
     return;
@@ -2959,7 +3996,9 @@ function render() {
   const sortSel = document.getElementById("fSort");
   if (sortSel) sortSel.hidden = monsterRegionIndex || collView;
   const displayList = monsterBrowse && monsterRegion ? list.filter((m) => monsterInRegion(m, monsterRegion)) : list;
-  grid.classList.remove("grid--characters", "grid--regions", "grid--rows", "grid--monster-regions", "coll-grid");
+  grid.classList.remove("grid--characters", "grid--regions", "grid--rows", "grid--monster-regions", "grid--farm", "grid--bosses", "coll-grid");
+  grid.classList.toggle("grid--farm", currentSection === "monsters" && monsterSubView === "farm");
+  grid.classList.toggle("grid--bosses", currentSection === "monsters" && monsterSubView === "bosses");
   grid.classList.toggle("grid--characters", currentSection === "characters" && !collView);
   grid.classList.toggle("grid--regions", currentSection === "maps");
   grid.classList.toggle("grid--rows", (currentSection === "items" && itemSubView === "items")
@@ -2985,7 +4024,6 @@ function render() {
         b.classList.toggle("active", b.dataset.sub === itemSubView));
     }
   }
-  const title = $("#section-title"); if (title) title.textContent = collView ? collectionBookTitle() : SECTIONS[currentSection];
   const sub = $("#section-sub"); if (sub) sub.textContent = subFor(currentSection, displayList.length, displayList);
   if (collView) {
     grid.classList.add("coll-grid");
@@ -3004,10 +4042,18 @@ function render() {
     grid.innerHTML = craftedItemsBarHtml() + (list.length ? list.map(craftMode === "items" ? craftedItemCard : craftCard).join("") : emptyState("crafting"));
     return;
   }
+  if (currentSection === "items" && itemSubView === "enhance") {
+    if (!k85Data() && !list.length) {
+      grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="big">⚒</div><div>Enhancement export not loaded. Run the K85 pipeline builders.</div></div>';
+      return;
+    }
+    grid.innerHTML = enhanceGridHtml(list);
+    return;
+  }
   const isGameSetsView = currentSection === "items" && itemSubView === "sets";
   if (!list.length) {
-    if (currentSection === "items" && itemSubView === "enhance" && !k85Data()) {
-      grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="big">⚒</div><div>Enhancement export not loaded. Run the K85 pipeline builders.</div></div>';
+    if (currentSection === "items" && itemSubView === "items") {
+      grid.innerHTML = itemsListHtml([]);
       return;
     }
     grid.innerHTML = (isGameSetsView && !gameSetList().length) ? emptyState("sets") : emptyState(currentSection);
@@ -3037,15 +4083,11 @@ function render() {
     return;
   }
   if (currentSection === "items" && itemSubView === "items") {
-    grid.innerHTML = list.map(itemRow).join("");
+    grid.innerHTML = itemsListHtml(list);
     return;
   }
   if (currentSection === "maps") {
     grid.innerHTML = groupMapsByArea(list).map(mapRegionCard).join("");
-    return;
-  }
-  if (currentSection === "items" && itemSubView === "enhance") {
-    grid.innerHTML = enhanceGridHtml(list);
     return;
   }
   const cardFn = (currentSection === "items" && itemSubView === "sets")
@@ -3057,6 +4099,11 @@ function render() {
 }
 
 /* ---------------- Compact collection rows (default browse) ---------------- */
+function futureRowBadgeHtml(reason) {
+  const title = `Future Update (Lv.80+ content — ${reason})`;
+  return `<span class="c-status c-status--future" title="${esc(title)}" aria-label="Future update (Lv.80+ content)">Future</span>`;
+}
+
 function itemRow(it) {
   const drops = (it.drops_from || []).length;
   const unreleased = isUnreleasedItem(it);
@@ -3069,7 +4116,7 @@ function itemRow(it) {
       <div class="c-row-meta">${it.rarity ? `<span class="c-row-rarity r-${esc(it.rarity)}">${esc(it.rarity)}</span>` : ""}${meta ? `<span>${meta}</span>` : ""}</div>
     </div>
     <div class="c-row-side">
-      ${unreleased ? '<span class="c-status c-status--future" title="Future Update (Lv.80+ content — all drop sources are above the current Lv.80 cap)">Future update</span>' : ""}
+      ${unreleased ? futureRowBadgeHtml("all drop sources are above the current Lv.80 cap") : ""}
       <span class="c-row-count">${drops} drop${drops === 1 ? "" : "s"}</span>
     </div>
   </div>`;
@@ -3094,7 +4141,7 @@ function monsterRow(m) {
   const info = monsterRegionInfo(m);
   const drops = (m.drops || []).length;
   let status;
-  if (isUnreleasedMonster(m)) status = '<span class="c-status c-status--future" title="Future Update (Lv.80+ content — not available at the current Lv.80 cap)">Future update</span>';
+  if (isUnreleasedMonster(m)) status = futureRowBadgeHtml("not available at the current Lv.80 cap");
   else if (info.hasVerified) status = '<span class="c-status c-status--verified" title="Verified map or spawn data">Verified</span>';
   else if (info.hasInferred) status = '<span class="c-status c-status--inferred" title="Patch table join; medium/low confidence">Inferred</span>';
   else status = '<span class="c-status c-status--unresolved" title="No verified or inferred map location">Unresolved</span>';
@@ -3255,20 +4302,24 @@ function gameSetCard(s) {
   ].join("");
   const names = (s.pieces || []).map((p) => p.name);
   const preview = names.slice(0, 2).join(" · ") + (names.length > 2 ? ` · +${names.length - 2} more` : "");
-  return `<div class="card gset-card" data-act="gset" data-id="${esc(s.set_index)}" role="button" tabindex="0" aria-label="Open set ${esc(s.set_index)} ${esc(s.label)}">
-    <div class="gset-card-head">
-      <div class="card-name">${esc(s.label)}</div>
-      <span class="badge gset-code">Set ${esc(s.set_index)}</span>
+  return `<div class="card gset-card r-${esc(gameSetRarityKey(s))}">
+    <div class="gset-card-open" data-act="gset" data-id="${esc(s.set_index)}" role="button" tabindex="0" aria-label="Open set ${esc(s.set_index)} ${esc(s.label)}">
+      <div class="gset-card-head">
+        <div class="card-name">${esc(s.label)}</div>
+        <span class="badge gset-code">Set ${esc(s.set_index)}</span>
+      </div>
+      <div class="card-tags">
+        ${gameSetGradeBadge(s)}
+        <span class="badge">${esc(s.piece_count)} piece${s.piece_count === 1 ? "" : "s"}</span>
+        <span class="badge">${esc(s.equip_row_count)} item rows</span>
+        ${gameSetDerivedBadge(s)}
+        ${tierBadges}
+        ${anomalyBadges}
+      </div>
+      <div class="gset-card-bonuses">${bonuses || '<div class="gset-card-empty">No bonus rows in cItemSetEffectTable.</div>'}</div>
+      <div class="gset-card-members">${esc(preview)}</div>
     </div>
-    <div class="card-tags">
-      <span class="badge">${esc(s.piece_count)} piece${s.piece_count === 1 ? "" : "s"}</span>
-      <span class="badge">${esc(s.equip_row_count)} item rows</span>
-      ${gameSetDerivedBadge(s)}
-      ${tierBadges}
-      ${anomalyBadges}
-    </div>
-    <div class="gset-card-bonuses">${bonuses || '<div class="gset-card-empty">No bonus rows in cItemSetEffectTable.</div>'}</div>
-    <div class="gset-card-members">${esc(preview)}</div>
+    ${gameSetWishlistButton(s)}
   </div>`;
 }
 
@@ -3437,12 +4488,48 @@ function openCraft(craftIndex) {
 }
 
 /* ---------------- K87 farm finder helpers ---------------- */
+const FARM_WINDOW_RADII = [3, 5, 10];
 function farmData() {
   return DB.farmFinder && Array.isArray(DB.farmFinder.rows) ? DB.farmFinder : null;
 }
 function farmWindow(level) {
   const center = Math.min(200, Math.max(1, parseInt(level, 10) || 80));
-  return { center, min: Math.max(1, center - 5), max: center + 5, radius: 5 };
+  const parsedRadius = parseInt(farmWindowRadius, 10);
+  const r = FARM_WINDOW_RADII.includes(parsedRadius) ? parsedRadius : 5;
+  return { center, min: Math.max(1, center - r), max: center + r, radius: r };
+}
+function farmDropMatches(drop, q) {
+  const needle = String(q || "").trim().toLowerCase();
+  if (!needle) return true;
+  return [drop && drop.id, drop && drop.name]
+    .some((v) => String(v == null ? "" : v).toLowerCase().includes(needle));
+}
+function farmMatchingDrops(row, q) {
+  return (row && row.drops ? row.drops : []).filter((d) => farmDropMatches(d, q));
+}
+function farmBestDrop(row, q) {
+  const drops = farmMatchingDrops(row, q);
+  let best = null;
+  for (const d of drops) {
+    const rate = Number(d.rate);
+    if (!Number.isFinite(rate)) continue;
+    if (!best || rate > Number(best.rate)) best = d;
+  }
+  return best || drops[0] || null;
+}
+function farmBestDropRate(row, q) {
+  const best = farmBestDrop(row, q);
+  const rate = best ? Number(best.rate) : NaN;
+  return Number.isFinite(rate) ? rate : -1;
+}
+function farmRateLabel(rate) {
+  const n = Number(rate);
+  return Number.isFinite(n) ? fmtPct(n) : "rate n/a";
+}
+function farmTopSpawnMap(row) {
+  const maps = (row && row.maps ? row.maps : []).filter((m) => Number.isFinite(Number(m.spawn_points)));
+  if (!maps.length) return null;
+  return [...maps].sort((a, b) => Number(b.spawn_points) - Number(a.spawn_points) || String(a.map_name || "").localeCompare(String(b.map_name || "")))[0];
 }
 function farmRows() {
   const data = farmData();
@@ -3464,9 +4551,15 @@ function farmMapFilterMatches(row) {
 function farmFilteredRows() {
   const w = farmWindow(farmLevel);
   const fq = filters.search.trim().toLowerCase();
-  return farmRows().filter((r) => farmMapFilterMatches(r)
-    && (farmMapFilter || (r.level >= w.min && r.level <= w.max))
-    && (!fq || farmSearchText(r).includes(fq)));
+  return farmRows().filter((r) => {
+    if (!farmMapFilterMatches(r)) return false;
+    if (!farmMapFilter && (r.level < w.min || r.level > w.max)) return false;
+    if (farmMode === "item") {
+      if (!(r.drops || []).length) return false;
+      return !fq || (r.drops || []).some((d) => farmDropMatches(d, fq));
+    }
+    return !fq || farmSearchText(r).includes(fq);
+  });
 }
 function farmSearchText(row) {
   const parts = [
@@ -3487,38 +4580,80 @@ function farmControlsHtml() {
   const windowHtml = farmMapFilter
     ? '<div class="k87-window-box">Map view <b>All levels</b><small>Level window paused for this map</small></div>'
     : `<div class="k87-window-box">Level window <b>Lv ${w.min}–${w.max}</b><small>±${w.radius} around Lv ${w.center}</small></div>`;
-  const countLabel = farmMapFilter
-    ? `${inWindow.length} monster${inWindow.length === 1 ? "" : "s"} on this map`
-    : `${inWindow.length} monster${inWindow.length === 1 ? "" : "s"} in window`;
+  const countLabel = farmMode === "item"
+    ? `${inWindow.length} monster${inWindow.length === 1 ? "" : "s"} with drops${farmMapFilter ? " on this map" : " in window"}`
+    : (farmMapFilter
+      ? `${inWindow.length} monster${inWindow.length === 1 ? "" : "s"} on this map`
+      : `${inWindow.length} monster${inWindow.length === 1 ? "" : "s"} in window`);
   const mapFilterHtml = farmMapFilter
     ? `<div class="k87-map-filter" role="status"><span><b>Map filter:</b> ${esc(farmMapFilter.name)} · all levels shown</span><button type="button" class="btn sm ghost" data-act="clear-farm-map">Clear map filter</button></div>`
     : "";
+  const modeHtml = `<div class="k87-mode" role="group" aria-label="Farm ranking mode">
+      <button type="button" class="k87-mode-btn${farmMode === "exp" ? " active" : ""}" data-act="farm-mode" data-mode="exp" aria-pressed="${farmMode === "exp"}">EXP farming</button>
+      <button type="button" class="k87-mode-btn${farmMode === "item" ? " active" : ""}" data-act="farm-mode" data-mode="item" aria-pressed="${farmMode === "item"}">Item drops</button>
+    </div>`;
+  const presetHtml = farmMapFilter ? "" : `<div class="k87-presets" role="group" aria-label="Level window size">
+      ${FARM_WINDOW_RADII.map((r) => `<button type="button" class="k87-preset${w.radius === r ? " active" : ""}" data-act="farm-window-radius" data-radius="${r}" aria-pressed="${w.radius === r}" title="Show monsters within ${r} levels of your level">±${r}</button>`).join("")}
+    </div>`;
+  const rankingNote = farmMode === "item"
+    ? "<b>Ranking:</b> monsters with recorded drops only, sorted by best recorded drop rate. Rates come from local drop tables. Spawn density, respawn speed and travel time are not included."
+    : "<b>Ranking:</b> base EXP ÷ max HP only. Spawn density, respawn speed, travel time and EXP buffs are not included.";
   return `<div class="k87-head">
     <div class="k87-head-top">
       <label class="k87-level-field" for="farm-level">Your level
         <input id="farm-level" class="input k87-level-input" type="number" min="1" max="200" step="1" value="${esc(farmLevel)}" inputmode="numeric" />
       </label>
       ${windowHtml}
+      ${presetHtml}
       <div class="k87-head-count">${countLabel}</div>
     </div>
+    <div class="k87-mode-row">${modeHtml}</div>
     ${mapFilterHtml}
-    <div class="k87-ranking-note"><b>Ranking:</b> base EXP ÷ max HP only. Spawn density, respawn speed, travel time and EXP buffs are not included.</div>
+    <div class="k87-ranking-note">${rankingNote}</div>
     <div class="k87-coverage-note">${esc(coverage)}</div>
   </div>`;
 }
 function farmCard(row) {
-  const maps = (row.maps || []).map((m) => {
+  const q = filters.search.trim().toLowerCase();
+  const topMap = farmTopSpawnMap(row);
+  const sortedMaps = [...(row.maps || [])].sort((a, b) => Number(b.spawn_points || 0) - Number(a.spawn_points || 0) || String(a.map_name || "").localeCompare(String(b.map_name || "")));
+  const maps = sortedMaps.map((m) => {
     const text = `${esc(m.map_name)} <span class="k87-pt">· ${esc(m.spawn_points)} pt${m.spawn_points === 1 ? "" : "s"}</span>`;
     return m.app_map_id
       ? `<button type="button" class="k87-chip k87-chip--link" data-act="map" data-id="${esc(m.app_map_id)}" title="Open map and native spawn table">${text}</button>`
       : `<span class="k87-chip">${text}</span>`;
   }).join("");
   const extraMaps = (row.maps || []).length > 3 ? `<span class="k87-more">+${row.maps.length - 3} more map${row.maps.length - 3 === 1 ? "" : "s"}</span>` : "";
-  const drops = (row.drops || []).slice(0, 4).map((d) =>
-    `<button type="button" class="k87-chip k87-chip--drop" data-act="item" data-id="${esc(d.id)}" title="Open item details">${esc(d.name)}</button>`
-  ).join("");
-  const extraDrops = (row.drop_count || 0) > 4 ? `<span class="k87-more">+${row.drop_count - 4} more drop${row.drop_count - 4 === 1 ? "" : "s"}</span>` : "";
+  let dropList = (row.drops || []).slice();
+  if (farmMode === "item") {
+    if (q) dropList = dropList.filter((d) => farmDropMatches(d, q));
+    dropList.sort((a, b) => Number(b.rate || 0) - Number(a.rate || 0) || String(a.name || "").localeCompare(String(b.name || "")));
+  }
+  const drops = dropList.slice(0, 4).map((d) => {
+    const rateText = farmMode === "item" ? farmRateLabel(d.rate) : "";
+    const label = farmMode === "item" && rateText
+      ? `${esc(d.name)} <span class="k87-drop-rate">${esc(rateText)}</span>`
+      : esc(d.name);
+    const title = farmMode === "item" && rateText ? `Open item details · ${rateText} drop rate` : "Open item details";
+    return `<button type="button" class="k87-chip k87-chip--drop" data-act="item" data-id="${esc(d.id)}" title="${esc(title)}">${label}</button>`;
+  }).join("");
+  const shownDropTotal = farmMode === "item" ? dropList.length : (row.drop_count || 0);
+  const extraDrops = shownDropTotal > 4 ? `<span class="k87-more">+${shownDropTotal - 4} more drop${shownDropTotal - 4 === 1 ? "" : "s"}</span>` : "";
   const ratio = Number(row.exp_per_hp || 0);
+  const bestDrop = farmMode === "item" ? farmBestDrop(row, q) : null;
+  const dropRate = bestDrop ? farmRateLabel(bestDrop.rate) : "—";
+  const ratioTitle = farmMode === "item"
+    ? (bestDrop ? `Best recorded drop rate: ${bestDrop.name} · ${dropRate}` : "No recorded drop rate")
+    : `Base EXP ÷ max HP = ${row.exp} ÷ ${row.max_hp}`;
+  const ratioBox = farmMode === "item"
+    ? `<div class="k87-ratio k87-ratio--drop" title="${esc(ratioTitle)}"><b>${esc(dropRate)}</b><small>Best drop</small></div>`
+    : `<div class="k87-ratio" title="${esc(ratioTitle)}"><b>${ratio.toFixed(4)}</b><small>EXP ÷ HP</small></div>`;
+  const mapLabel = topMap
+    ? `Map &amp; spawn points · top listed: ${esc(topMap.map_name)} (${esc(topMap.spawn_points)} pt${topMap.spawn_points === 1 ? "" : "s"})`
+    : "Map &amp; spawn points";
+  const topMapBtn = topMap && topMap.app_map_id
+    ? `<button type="button" class="btn sm ghost k87-open-map" data-act="map" data-id="${esc(topMap.app_map_id)}" title="Open ${esc(topMap.map_name)} in Maps">Open map →</button>`
+    : "";
   return `<div class="card k87-farm-card g-normal" data-act="monster" data-id="${row.id}" role="button" tabindex="0" aria-label="Open ${esc(row.name)}">
     <div class="card-top">
       ${thumbMonster(row.id)}
@@ -3530,15 +4665,15 @@ function farmCard(row) {
           ${row.future ? '<span class="badge unreleased">Future Update (Lv.80+)</span>' : ""}
         </div>
       </div>
-      <div class="k87-ratio" title="Base EXP ÷ max HP = ${esc(row.exp)} ÷ ${esc(row.max_hp)}"><b>${ratio.toFixed(4)}</b><small>EXP ÷ HP</small></div>
+      ${ratioBox}
     </div>
     <div class="k87-stat-line">
       <span><b>EXP</b> ${k83Number(row.exp)}</span>
       <span><b>HP</b> ${k83Number(row.max_hp)}</span>
       <span><b>Drops</b> ${esc(row.drop_count || 0)}</span>
     </div>
-    <div class="k87-row-label">Map &amp; spawn points</div>
-    <div class="k87-chip-row">${maps || '<span class="k87-missing">No native spawn map row in local data.</span>'}${extraMaps}</div>
+    <div class="k87-row-label">${mapLabel}</div>
+    <div class="k87-chip-row">${maps || '<span class="k87-missing">No native spawn map row in local data.</span>'}${extraMaps}${topMapBtn}</div>
     <div class="k87-row-label">Drops</div>
     <div class="k87-chip-row">${drops || '<span class="k87-missing">No recorded drops in local data.</span>'}${extraDrops}</div>
   </div>`;
@@ -3549,7 +4684,9 @@ function farmViewHtml(list) {
   }
   const empty = farmMapFilter
     ? "No ranked Normal monsters on this map match your current filters."
-    : "No ranked Normal monsters in this level window match your filters.";
+    : (farmMode === "item"
+      ? "No ranked Normal monsters with matching drops in this level window."
+      : "No ranked Normal monsters in this level window match your filters.");
   return farmControlsHtml() + (list.length ? list.map(farmCard).join("") : `<div class="empty-state" style="grid-column:1/-1"><div class="big">🔍</div><div>${empty}</div></div>`);
 }
 function showFarmForMap(mapId) {
@@ -3747,7 +4884,7 @@ function equipmentGapNoteHtml(id) {
   const candText = cands.length
     ? ` Possible local rows (different ID; stats not copied): ${cands.map((c) => `${esc(c.item_id)} (${esc(c.name || "no name")})`).join(", ")}.`
     : "";
-  return `<div class="k89-gap-note"><span class="badge base-stat-warning">K89 gap audit</span> No cItemBasicTable or cItemEquipTable row exists for this ID in local PatchTable data (${k89Counts().gapItems}-item gap list).${candText}</div>`;
+  return `<div class="k89-gap-note"><span class="badge base-stat-warning">Base stats missing</span> This item has no base stats in local data.<details class="profile-source"><summary>Data note</summary>It is in the ${k89Counts().gapItems}-item gap list.${candText}</details></div>`;
 }
 function craftedItemsBarHtml() {
   const recipes = (DB.crafting && DB.crafting.recipes) || [];
@@ -3771,7 +4908,7 @@ function craftedItemCard(it) {
   const statsLines = it.base_stat_lines || (it.base_stats && it.base_stats.lines) || [];
   const statsLine = statsLines.length
     ? `<div class="card-base-stat" title="Base stats from PatchTable cItemEquipTable (K82 exact item ID)">${esc(statsLines[0])}${statsLines.length > 1 ? ` <span class="base-stat-extra">+${statsLines.length - 1} stat${statsLines.length - 1 === 1 ? "" : "s"}</span>` : ""}</div>`
-    : '<div class="card-base-stat k89-base-missing">No cItemEquipTable row in local data</div>';
+    : '<div class="card-base-stat k89-base-missing" title="No cItemEquipTable row in local data">Base stats unavailable</div>';
   const variant = it.bound_type === "BOUND" ? "Bound" : "Unbound";
   const variantSlug = it.bound_type === "BOUND" ? "bound" : "unbound";
   const prodCount = (it.produced_by || []).length;
@@ -3805,7 +4942,7 @@ function openCraftedItem(id) {
   const statsLines = it.base_stat_lines || (it.base_stats && it.base_stats.lines) || [];
   const baseHtml = baseRow
     ? equipmentBaseStatsHtml(it.id)
-    : (statsLines.length ? equipmentBaseStatsLinesHtml(statsLines) : `<div class="item-desc item-desc--missing">No cItemEquipTable row exists for this item ID in local data, so base stats are unavailable.${equipmentGapData(it.id) ? ` This ID is in the K89 ${k89GapCount()}-item equipment gap audit.` : ""}</div>`);
+    : (statsLines.length ? equipmentBaseStatsLinesHtml(statsLines) : `<div class="item-desc item-desc--missing">Base stats are unavailable for this item.<details class="profile-source"><summary>Data note</summary>No cItemEquipTable row exists for this item ID in local data.${equipmentGapData(it.id) ? ` This ID is in the ${k89GapCount()}-item equipment gap list.` : ""}</details></div>`);
   const gapNote = baseRow ? "" : equipmentGapNoteHtml(it.id);
   const rels = craftedItemRecipes(it.id);
   const variant = it.bound_type === "BOUND" ? "Bound" : "Unbound";
@@ -3879,11 +5016,13 @@ function mapMetaFor(map) {
 }
 
 function mapDisplayName(map) {
+  const s = mapMetaFor(map);
+  const override = MAP_NAME_OVERRIDES[map.world_key] || MAP_NAME_OVERRIDES[s.effective.world_key];
+  if (override) return override;
   const native = NATIVE_MAP_SPAWNS[map.world_key];
   const label = native && native.label && native.label.display_name;
   if (label) return label;
-  const s = mapMetaFor(map);
-  return s.effective.display_name || MAP_NAME_OVERRIDES[map.world_key] || map.name_en || map.name || "Map";
+  return s.effective.display_name || map.name_en || map.name || "Map";
 }
 
 function mapGemFor(map) {
@@ -3923,6 +5062,10 @@ function mapPvpTagBadge(map) {
 }
 
 function mapAreaName(map) {
+  const wk = map && map.world_key;
+  const s = mapMetaFor(map);
+  const override = MAP_AREA_OVERRIDES[wk] || MAP_AREA_OVERRIDES[s.effective.world_key];
+  if (override) return override;
   return (map.area_en || map.area || map.region || "Other areas").trim() || "Other areas";
 }
 /* Maps category shown on the Maps hub. Weekly dungeon halls move out of the
@@ -3984,6 +5127,7 @@ function mapVariantLabel(map) {
 
 function mapCard(m) {
   const s = mapStats(m);
+  const fieldBossTag = mapFieldBossTagHtml(m);
   const pvpBadge = mapPvpTagBadge(m);
   const name = mapDisplayName(m);
   const weeklyDay = s.weekly ? weeklyDungeonForWorld(s.worldKey) : null;
@@ -4043,13 +5187,14 @@ function mapCard(m) {
     : "";
   const variant = s.weekly ? "" : mapVariantLabel(m);
   const hidden = isHiddenTestMap(m);
-  return `<div class="card map-card${weeklyToday ? " map-weekly-today" : ""}" data-act="map" data-id="${m.id}"${weeklyDay ? ` data-weekly-card="${esc(weeklyCardKey)}"` : ""}>
+  return `<div class="card map-card${weeklyToday ? " map-weekly-today" : ""}${fieldBossTag ? " map-has-field-boss" : ""}" data-act="map" data-id="${m.id}"${weeklyDay ? ` data-weekly-card="${esc(weeklyCardKey)}"` : ""}>
     ${artBlock}
     <div class="card-name" title="${esc(name)}">${esc(name)}</div>
     <div class="map-meta">${metaLine}</div>
     ${allowedHeroesLine}
     ${rosterLine}
     <div class="card-tags">
+      ${fieldBossTag}
       ${pvpBadge}
       ${badge}
       ${weeklyCardBadge(m)}
@@ -4132,6 +5277,7 @@ function mapRegionCard(group) {
         <span><b>${summary.itemCount}</b> drop${summary.itemCount === 1 ? "" : "s"}</span>
       </div>
       ${regionPvpSummaryHtml(group.maps)}
+      ${regionFieldBossSummaryHtml(group.maps)}
       <div class="region-progress" title="Maps with spawn or safe-zone data: ${summary.pct}%"><div class="region-progress-fill" style="width:${summary.pct}%"></div></div>
       <div class="region-card-foot"><span>${isHeroTrials ? "Open category" : "Open region"}</span><span>${summary.pct}% mapped</span></div>
     </div>
@@ -4203,20 +5349,24 @@ function isCollectionView() {
     || (currentSection === "monsters" && monsterSubView === "collection");
 }
 
+function isPetCollectionView() {
+  return currentSection === "characters" && characterSubView === "collection" && heroCollectionTab === "pets";
+}
+
 function collectionBookTitle() {
-  if (currentSection === "characters") return "Hero Collection Book";
-  if (currentSection === "items") return "Item Collection Book";
-  return "Monster Collection Book";
+  if (currentSection === "characters") return isPetCollectionView() ? "Pet Collection" : "Hero Collections";
+  if (currentSection === "items") return "Item Collections";
+  return "Monster Collections";
 }
 
 function collectionSearchPlaceholder() {
-  if (currentSection === "characters") return heroCollectionTab === "pets" ? "Search pets, bonuses or sources..." : "Search hero groups, heroes or bonuses...";
+  if (currentSection === "characters") return isPetCollectionView() ? "Search pets, bonuses or sources..." : "Search hero groups, heroes or bonuses...";
   if (currentSection === "items") return "Search item collections, items or sources...";
   return "Search regions, monsters or pieces...";
 }
 
 function collMissingHtml() {
-  return '<div class="coll-view"><div class="coll-empty"><div class="big">📖</div><div>Collection Book data is not loaded. Run <code>tools/build_collection_data.py</code> and reload.</div></div></div>';
+  return '<div class="coll-view"><div class="coll-empty"><div class="big">📖</div><div>Collection data is not loaded. Run <code>tools/build_collection_data.py</code> and reload.</div></div></div>';
 }
 
 function collPct(done, total) {
@@ -4249,6 +5399,267 @@ function collToggleToolButton(act, on, text, extraAttrs) {
   return `<button type="button" class="coll-tool-btn${on ? " is-on" : ""}" data-act="${act}" aria-pressed="${on}"${extraAttrs || ""}>${text}</button>`;
 }
 
+function collHideCompletedButton() {
+  return collToggleToolButton("coll-hide-completed", collectionHideCompleted, "Hide completed", ' title="Hide collection groups that are fully checked"');
+}
+
+function collResetButton() {
+  return '<button type="button" class="coll-tool-btn coll-tool-btn--danger" data-act="coll-reset-progress" title="Uncheck all collection progress and clear saved hero growth totals. Bookmarks and wishlist stay.">Reset progress</button>';
+}
+
+function collStatTotalButton() {
+  return '<button type="button" class="coll-tool-btn coll-tool-btn--primary" data-act="coll-stat-total" title="Show totals from your checked collection bonuses">My Stat Total</button>';
+}
+
+function collStatDisplayText(label, ability, percent, value) {
+  const amount = Math.abs(Number(value));
+  const number = amount.toLocaleString("en-US");
+  if (ability === "COOL_TIME_IN") {
+    return `${label} ${Number(value) >= 0 ? "-" : "+"}${number}`;
+  }
+  return `${label} ${Number(value) >= 0 ? "+" : "-"}${number}${percent ? "%" : ""}`;
+}
+
+function collTodayDateString() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function collStatAsOfDate(value) {
+  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : collTodayDateString();
+}
+
+// Item groups with dates count only inside their start/end window. Compare calendar days.
+function itemGroupActiveOn(g, today) {
+  const day = today || collTodayDateString();
+  const start = String((g && g.date_start) || "").slice(0, 10);
+  const end = String((g && g.date_end) || "").slice(0, 10);
+  return (!start || start <= day) && (!end || day <= end);
+}
+
+// Sum collection bonuses from checked entries only. See the modal rules for limits.
+function collectionStatTotals(today) {
+  const asOf = collStatAsOfDate(today);
+  const totals = new Map();
+  const summary = {
+    bonusCount: 0,
+    heroes: { checked: 0, total: 0, tiers: 0 },
+    items: { counted: 0, active: 0, total: 0 },
+    monsters: { levelsChecked: 0, levelsTotal: 0, tiers: 0 },
+    pets: { checked: 0, total: 0, tiers: 0 },
+  };
+  const addBonus = (bonus) => {
+    if (!bonus || typeof bonus !== "object") return;
+    const abilityType = Number(bonus.ability_type);
+    const value = Number(bonus.value);
+    if (!Number.isFinite(abilityType) || !abilityType || !Number.isFinite(value) || value === 0) return;
+    let row = totals.get(abilityType);
+    if (!row) {
+      row = {
+        ability_type: abilityType,
+        ability: bonus.ability || "",
+        label: bonus.label || bonus.ability || "Type " + abilityType,
+        percent: Boolean(bonus.percent),
+        value: 0,
+        count: 0,
+      };
+      totals.set(abilityType, row);
+    }
+    row.value += value;
+    row.count += 1;
+    summary.bonusCount += 1;
+  };
+
+  // Items: count only checked groups inside their date window at the local date.
+  const itemGroups = (DB.collections && DB.collections.items && DB.collections.items.groups) || [];
+  summary.items.total = itemGroups.length;
+  for (const g of itemGroups) {
+    if (!itemGroupActiveOn(g, asOf)) continue;
+    summary.items.active += 1;
+    if (!itemGroupComplete(g)) continue;
+    summary.items.counted += 1;
+    for (const bonus of g.bonuses || []) addBonus(bonus);
+  }
+
+  // Monsters: a region tier counts when checked levels reach its level value.
+  const monsterGroups = (DB.collections && DB.collections.monsters && DB.collections.monsters.groups) || [];
+  for (const g of monsterGroups) {
+    let doneLevels = 0;
+    for (const m of g.monsters || []) {
+      for (const level of m.levels || []) {
+        summary.monsters.levelsTotal += 1;
+        if (collectionOwned.has(monsterOwnedKey(g, m, level.level))) doneLevels += 1;
+      }
+    }
+    summary.monsters.levelsChecked += doneLevels;
+    for (const tier of g.bonus_tiers || []) {
+      if (Number(tier.level_value) > doneLevels) continue;
+      summary.monsters.tiers += 1;
+      for (const bonus of tier.bonuses || []) addBonus(bonus);
+    }
+  }
+
+  // Pets: a grade tier counts when checked collectible pets of that grade reach it.
+  const petRoot = (DB.collections && DB.collections.pets) || {};
+  const collectiblePets = (petRoot.pets || []).filter((p) => p.collectible);
+  summary.pets.total = collectiblePets.length;
+  summary.pets.checked = collectiblePets.filter((p) => collectionOwned.has(petOwnedKey(p))).length;
+  for (const grade of petRoot.tiers || []) {
+    const gradePets = collectiblePets.filter((p) => Number(p.grade) === Number(grade.grade));
+    const owned = gradePets.filter((p) => collectionOwned.has(petOwnedKey(p))).length;
+    for (const tier of grade.tiers || []) {
+      if (Number(tier.threshold) > owned) continue;
+      summary.pets.tiers += 1;
+      for (const bonus of tier.bonuses || []) addBonus(bonus);
+    }
+  }
+
+  // Heroes: growth tiers unlock from entered combined totals. Level also starts
+  // at 1 level per checked hero, so owned heroes always count as a lower bound.
+  const heroGroups = (DB.collections && DB.collections.heroes && DB.collections.heroes.groups) || [];
+  for (const g of heroGroups) {
+    const heroes = g.heroes || [];
+    const checked = heroes.filter((h) => collectionOwned.has(heroOwnedKey(g, h))).length;
+    summary.heroes.total += Number(g.hero_count) || heroes.length;
+    summary.heroes.checked += checked;
+    const types = (g.growth && g.growth.types) || [];
+    for (const type of types) {
+      const total = heroGrowTotal(g, type.grow_type);
+      for (const row of type.rows || []) {
+        if (Number(row.value) > total) continue;
+        summary.heroes.tiers += 1;
+        for (const bonus of row.bonuses || []) addBonus(bonus);
+      }
+    }
+  }
+
+  const stats = [...totals.values()]
+    .filter((row) => row.value !== 0)
+    .sort((a, b) => a.ability_type - b.ability_type)
+    .map((row) => ({
+      ...row,
+      display_text: collStatDisplayText(row.label, row.ability, row.percent, row.value),
+    }));
+  const labelCounts = new Map();
+  for (const row of stats) {
+    const key = `${row.label}|${row.percent ? "percent" : "flat"}`;
+    labelCounts.set(key, (labelCounts.get(key) || 0) + 1);
+  }
+  for (const row of stats) {
+    row.duplicate_label = labelCounts.get(`${row.label}|${row.percent ? "percent" : "flat"}`) > 1;
+  }
+  return { stats, summary, today: asOf };
+}
+
+function collectionStatTotalHtml(today) {
+  const totals = collectionStatTotals(today);
+  const s = totals.summary;
+  const statCards = totals.stats.length
+    ? totals.stats.map((row) => {
+        const countText = `${collNum(row.count)} bonus${row.count === 1 ? "" : "es"}`;
+        const sub = row.duplicate_label && row.ability ? `${countText} · ${row.ability}` : countText;
+        return `<div class="coll-stat-total-item"><div class="v">${esc(row.display_text)}</div><div class="k">${esc(sub)}</div></div>`;
+      }).join("")
+    : "";
+  const statsBlock = totals.stats.length
+    ? `<div class="coll-stat-total-grid">${statCards}</div>`
+    : '<div class="coll-empty coll-stat-total-empty"><div class="big">∑</div><div>No collection rewards are unlocked yet. Check items, monsters, pets or heroes in Collections to see totals.</div></div>';
+  const sources = [
+    {
+      label: "Items",
+      value: `Groups counted: ${collNum(s.items.counted)} of ${collNum(s.items.active)} active`,
+      note: `Checked groups whose date window includes ${totals.today}.`,
+    },
+    {
+      label: "Monsters",
+      value: `Tiers: ${collNum(s.monsters.tiers)} · Levels checked: ${collNum(s.monsters.levelsChecked)} / ${collNum(s.monsters.levelsTotal)}`,
+      note: "Checked levels in each region.",
+    },
+    {
+      label: "Pets",
+      value: `Tiers: ${collNum(s.pets.tiers)} · Collectible pets checked: ${collNum(s.pets.checked)} / ${collNum(s.pets.total)}`,
+      note: "Checked collectible pets in each grade.",
+    },
+    {
+      label: "Heroes",
+      value: `Growth tiers reached: ${collNum(s.heroes.tiers)} · Heroes checked: ${collNum(s.heroes.checked)} / ${collNum(s.heroes.total)}`,
+      note: "A group counts only when every hero in it is checked; its Level, Skill Level and Costume totals then add up from the hero fields you enter (each checked hero adds 1 level).",
+    },
+  ].map((x) => `<div class="coll-stat-total-source"><div class="k">${esc(x.label)}</div><div class="v">${esc(x.value)}</div><div class="note">${esc(x.note)}</div></div>`).join("");
+  const countLine = `${collNum(s.bonusCount)} bonus${s.bonusCount === 1 ? "" : "es"} counted across ${collNum(totals.stats.length)} stat${totals.stats.length === 1 ? "" : "s"}.`;
+  return `<button class="btn sm modal-close" data-close aria-label="Close">×</button>
+    <div class="m-title">My Stat Total</div>
+    <div class="m-sub">${esc(countLine)}</div>
+    <div class="section-title">Earned bonuses</div>
+    ${statsBlock}
+    <div class="section-title">What counts</div>
+    <div class="coll-stat-total-breakdown">${sources}</div>
+    <div class="section-title">Sum rule and limits</div>
+    <ul class="coll-stat-total-rules">
+      <li><strong>Count once:</strong> each earned reward counts one time.</li>
+      <li><strong>Items:</strong> a group counts when every item row in it is checked and its date window includes today. Expired limited-term groups do not count.</li>
+      <li><strong>Monsters:</strong> a region tier counts when the checked levels in that region reach the tier level.</li>
+      <li><strong>Pets:</strong> a grade tier counts when checked collectible pets of that grade reach the tier number. Event pets do not count.</li>
+      <li><strong>Heroes:</strong> a collection group counts only when every hero in it is checked. Its Level, Skill Level and Costume fields then unlock and their tiers use the totals you enter for each hero (each checked hero adds 1 level by default).</li>
+      <li><strong>Adding:</strong> values add by ability type. Flat and percent bonuses stay separate. Bonuses from different tabs can add to the same stat.</li>
+      <li><strong>Limits:</strong> this uses the checked boxes and entered hero growth totals in this tracker. It does not read your game save. It does not apply in-game caps, rounding or hidden formulas. It is not verified in game. Item date windows use your local calendar date; server reset times are not checked.</li>
+    </ul>
+    <div class="m-actions"><button class="btn sm" type="button" data-close>Close</button></div>`;
+}
+
+function openCollectionStatTotal(today) {
+  if (!DB.collections) return;
+  openModal(collectionStatTotalHtml(today), "modal-panel--stat-total");
+}
+
+function heroGroupComplete(g) {
+  return Boolean(g && g.hero_count > 0 && (g.heroes || []).length && g.heroes.every((h) => collectionOwned.has(heroOwnedKey(g, h))));
+}
+
+function heroGroupByConnect(groupKey) {
+  return (((DB.collections && DB.collections.heroes) || {}).groups || [])
+    .find((g) => String(g.connect_index) === String(groupKey)) || null;
+}
+
+function heroGroupByHeroIndex(heroKey) {
+  return (((DB.collections && DB.collections.heroes) || {}).groups || [])
+    .find((g) => (g.heroes || []).some((h) => String(h.hero_index) === String(heroKey))) || null;
+}
+
+function itemGroupComplete(g) {
+  return Boolean(g && g.row_count > 0 && (g.rows || []).length && g.rows.every((r) => collectionOwned.has(itemOwnedKey(g, r))));
+}
+
+function monsterGroupComplete(g) {
+  const monsters = g && g.monsters ? g.monsters : [];
+  return monsters.length > 0 && monsters.every((m) => (m.levels || []).length > 0 && m.levels.every((l) => collectionOwned.has(monsterOwnedKey(g, m, l.level))));
+}
+
+function resetCollectionProgress() {
+  if (!collectionOwned.size && !collectionHeroGrow.size) {
+    showToast("No collection progress to reset.", "warn");
+    return Promise.resolve(false);
+  }
+  const ok = (typeof window !== "undefined" && typeof window.confirm === "function")
+    ? window.confirm("Reset all collection progress and hero growth totals? Bookmarks and wishlist stay.")
+    : true;
+  if (!ok) return Promise.resolve(false);
+  return queueCollectionWrite(async () => {
+    try {
+      const s = await api("/api/state/collection/reset", { method: "POST" });
+      applyCollectionState(s);
+      _clearFilterCache();
+      render();
+      refreshFilterUi();
+      showToast("Collection progress reset.");
+      return true;
+    } catch (e) {
+      showToast("Could not reset progress: " + (e && e.message ? e.message : "request failed"), "err");
+      return false;
+    }
+  });
+}
+
 function collMonsterButton(monsterId, name) {
   const id = Number(monsterId);
   if (byId.monster && (byId.monster.has(id) || byId.monster.has(monsterId))) {
@@ -4276,6 +5687,9 @@ function collRecipeButton(recipeIndex) {
   return `<button type="button" class="coll-inline-link" data-act="craft" data-id="${esc(recipeIndex)}">Recipe ${esc(recipeIndex)}</button>`;
 }
 
+/* ---------------- K90 status effect, trait and damage-type reference ---------------- */
+// Reference modal code lives in static/js/reference.js (loaded before this file).
+
 /* ---------------- Collection Book top-level views ---------------- */
 function collectionViewHtml() {
   if (!DB.collections) return collMissingHtml();
@@ -4287,7 +5701,7 @@ function collectionViewHtml() {
     const pets = DB.collections.pets.pets || [];
     const collectible = pets.filter((p) => p.collectible);
     const ownedPets = collectible.filter((p) => collectionOwned.has(`p:${p.pet_index}`)).length;
-    const tabs = `<div class="coll-tabs" role="tablist" aria-label="Hero Collection Book tabs">
+    const tabs = `<div class="coll-tabs" role="tablist" aria-label="Hero and Pet Collection tabs">
       <button type="button" class="coll-tab${heroCollectionTab === "hero" ? " active" : ""}" data-act="coll-hero-tab" data-tab="hero" role="tab" aria-selected="${heroCollectionTab === "hero"}">Hero Collection <span class="coll-tab-count">${ownedHeroes}/${totalHeroes}</span></button>
       <button type="button" class="coll-tab${heroCollectionTab === "pets" ? " active" : ""}" data-act="coll-hero-tab" data-tab="pets" role="tab" aria-selected="${heroCollectionTab === "pets"}">Pet Collection <span class="coll-tab-count">${ownedPets}/${collectible.length}</span></button>
     </div>`;
@@ -4307,7 +5721,7 @@ function petOwnedKey(pet) { return `p:${pet.pet_index}`; }
 function petBookmarkKey(pet) { return `pet:${pet.pet_index}`; }
 
 function collectionSubText() {
-  if (!DB.collections) return "Collection Book data not loaded";
+  if (!DB.collections) return "Collection data not loaded";
   if (currentSection === "characters") {
     if (heroCollectionTab === "pets") {
       const pets = DB.collections.pets.pets || [];
@@ -4336,17 +5750,318 @@ function collEmptyHtml(message, extraHtml) {
 }
 
 /* ---------------- Hero Collection tab ---------------- */
+// Per-hero growth fields. Group totals add up from the heroes you own.
+const COLL_HERO_GROW_FIELDS = [
+  { growType: 0, label: "Level", aria: "level", min: 1, max: 80 },
+  { growType: 1, label: "Skill level", aria: "skill level", min: 0, max: 40 },
+  { growType: 2, label: "Costumes", aria: "costumes owned", min: 0, max: 2 },
+];
+
+function heroGrowStateKey(group, growType) {
+  const groupKey = group && group.connect_index != null ? group.connect_index : "";
+  return `${groupKey}:${Number(growType)}`;
+}
+
+// Old saved combined totals (connect_index:grow_type) remain as a fallback when
+// no individual hero values exist yet for the group.
+function heroGrowEnteredValue(group, growType) {
+  const value = Number(collectionHeroGrow.get(heroGrowStateKey(group, growType)));
+  return Number.isFinite(value) && value > 0 ? Math.trunc(value) : 0;
+}
+
+function heroGrowHeroKey(hero, growType) {
+  return `h:${hero && hero.hero_index != null ? hero.hero_index : ""}:${Number(growType)}`;
+}
+
+function heroGrowHeroValue(hero, growType) {
+  const value = Number(collectionHeroGrow.get(heroGrowHeroKey(hero, growType)));
+  return Number.isFinite(value) && value > 0 ? Math.trunc(value) : 0;
+}
+
+function collHeroGrowField(growType) {
+  return COLL_HERO_GROW_FIELDS.find((f) => f.growType === Number(growType)) || COLL_HERO_GROW_FIELDS[0];
+}
+
+function collHeroGrowSliderText(field, value) {
+  return `${field.label} ${collNum(value)}`;
+}
+
+// Per-hero slider max from the local growth tiers: the top tier is a group total,
+// so divide it by the number of heroes in that group. Constants are the fallback.
+let collHeroGrowMaxCache = { groups: null, max: {} };
+function collHeroGrowDataMax(field) {
+  const groups = (DB.collections && DB.collections.heroes && DB.collections.heroes.groups) || [];
+  if (collHeroGrowMaxCache.groups !== groups) {
+    const max = {};
+    for (const f of COLL_HERO_GROW_FIELDS) max[f.growType] = f.max;
+    for (const g of groups) {
+      const heroCount = Math.max(1, (g.heroes || []).length || Number(g.hero_count) || 1);
+      for (const type of (g.growth && g.growth.types) || []) {
+        const growType = Number(type.grow_type);
+        const top = Math.max(0, ...((type.rows || []).map((r) => Number(r.value) || 0)));
+        if (!Number.isFinite(top) || top <= 0) continue;
+        max[growType] = Math.max(max[growType] || 0, Math.ceil(top / heroCount));
+      }
+    }
+    collHeroGrowMaxCache = { groups, max };
+  }
+  return collHeroGrowMaxCache.max[field.growType] || field.max;
+}
+
+// Saved values above the base range keep a larger ceiling while the page is open.
+const collHeroGrowCeilings = new Map();
+function collHeroGrowLimits(hero, field) {
+  const baseMax = collHeroGrowDataMax(field);
+  const saved = hero ? heroGrowHeroValue(hero, field.growType) : 0;
+  const key = hero ? heroGrowHeroKey(hero, field.growType) : "";
+  if (key && saved > baseMax) {
+    collHeroGrowCeilings.set(key, Math.max(collHeroGrowCeilings.get(key) || 0, saved));
+  }
+  const ceiling = key && saved > 0 ? Math.max(saved, collHeroGrowCeilings.get(key) || 0) : 0;
+  const max = Math.max(baseMax, ceiling);
+  const value = saved > 0 ? Math.min(saved, max) : field.min;
+  return { saved, value, max };
+}
+
+function collHeroGrowFieldHtml(hero, field, allDone, lockedNote) {
+  const limits = collHeroGrowLimits(hero, field);
+  const value = limits.value;
+  const max = limits.max;
+  const locked = allDone ? "" : " disabled";
+  const title = allDone ? `${field.label} from ${collNum(field.min)} to ${collNum(max)}` : lockedNote;
+  return `<label class="coll-hero-grow-field">
+    <span class="coll-hero-grow-head"><span class="coll-hero-grow-name">${esc(field.label)}</span><b class="coll-hero-grow-value" data-coll-grow-value>${esc(collNum(value))}</b></span>
+    <input class="coll-hero-grow-range" type="range" min="${field.min}" max="${max}" step="1" value="${value}" data-act="coll-hero-grow-hero" data-hero="${esc(hero.hero_index)}" data-grow-type="${field.growType}" aria-label="${esc(hero.name)} ${esc(field.aria)}" aria-valuetext="${esc(collHeroGrowSliderText(field, value))}" title="${esc(title)}"${locked}>
+    <span class="coll-hero-grow-scale" aria-hidden="true"><span>${esc(collNum(field.min))}</span><span>${esc(collNum(max))}</span></span>
+  </label>`;
+}
+
+function heroHasGrowValues(group, growType) {
+  return ((group && group.heroes) || []).some((h) => heroGrowHeroValue(h, growType) > 0);
+}
+
+function heroGroupCheckedCount(group) {
+  return ((group && group.heroes) || []).filter((h) => collectionOwned.has(heroOwnedKey(group, h))).length;
+}
+
+// Growth fields unlock only when every hero in the collection is checked.
+// After unlock, owned heroes add their own values; a hero with no level entered counts as level 1.
+function heroGrowHeroTotal(group, growType) {
+  if (!heroGroupComplete(group)) return 0;
+  let total = 0;
+  for (const h of (group && group.heroes) || []) {
+    if (!collectionOwned.has(heroOwnedKey(group, h))) continue;
+    const value = heroGrowHeroValue(h, growType);
+    total += Number(growType) === 0 ? Math.max(1, value) : value;
+  }
+  return total;
+}
+
+function heroGrowTotal(group, growType) {
+  if (!heroGroupComplete(group)) return 0;
+  const fromHeroes = heroGrowHeroTotal(group, growType);
+  if (heroHasGrowValues(group, growType)) return fromHeroes;
+  const legacy = heroGrowEnteredValue(group, growType);
+  return legacy > 0 ? Math.max(legacy, fromHeroes) : fromHeroes;
+}
+
+function heroGrowLegacyOnly(group, growType) {
+  return heroGroupComplete(group) && !heroHasGrowValues(group, growType) && heroGrowEnteredValue(group, growType) > 0;
+}
+
+function collAggregateBonuses(bonuses) {
+  const totals = new Map();
+  for (const bonus of bonuses || []) {
+    if (!bonus || typeof bonus !== "object") continue;
+    const abilityType = Number(bonus.ability_type);
+    const value = Number(bonus.value);
+    if (!Number.isFinite(abilityType) || !abilityType || !Number.isFinite(value) || value === 0) continue;
+    let row = totals.get(abilityType);
+    if (!row) {
+      row = {
+        ability_type: abilityType,
+        ability: bonus.ability || "",
+        label: bonus.label || bonus.ability || "Type " + abilityType,
+        percent: Boolean(bonus.percent),
+        value: 0,
+      };
+      totals.set(abilityType, row);
+    }
+    row.value += value;
+  }
+  return [...totals.values()].map((row) => ({
+    ...row,
+    display_text: collStatDisplayText(row.label, row.ability, row.percent, row.value),
+  }));
+}
+
+function heroGrowthInfo(group) {
+  const types = (group && group.growth && group.growth.types) || [];
+  const checked = heroGroupCheckedCount(group);
+  const bonuses = [];
+  let tiersReached = 0;
+  let tiersTotal = 0;
+  const parts = types.map((type) => {
+    const rows = (type.rows || []).slice().sort((a, b) => Number(a.value) - Number(b.value));
+    const growType = Number(type.grow_type);
+    const total = heroGrowTotal(group, growType);
+    const min = growType === 0 ? checked : 0;
+    const reached = rows.filter((row) => Number(row.value) <= total);
+    const next = rows.find((row) => Number(row.value) > total) || null;
+    const top = rows.length ? Number(rows[rows.length - 1].value) : 0;
+    tiersReached += reached.length;
+    tiersTotal += rows.length;
+    for (const row of reached) for (const bonus of row.bonuses || []) bonuses.push(bonus);
+    return {
+      type, growType, rows, total, min, top, reached, next,
+      reachedCount: reached.length,
+      entered: heroGroupComplete(group) ? heroGrowEnteredValue(group, growType) : 0,
+      label: type.label || ({ 0: "Level", 1: "Skill Level", 2: "Costume" }[growType] || "Tier"),
+    };
+  });
+  return { parts, tiersReached, tiersTotal, bonuses: collAggregateBonuses(bonuses) };
+}
+
+function heroGrowStepLabel(growType, value) {
+  const number = collNum(value);
+  if (Number(growType) === 1) return `Skill ${number}`;
+  if (Number(growType) === 2) return `Costume ${number}`;
+  return `Level ${number}`;
+}
+
+function heroGrowthPanelHtml(group, part) {
+  const rowsHtml = part.rows.map((row) => {
+    const isReached = Number(row.value) <= part.total;
+    const isNext = part.next === row;
+    return `<div class="coll-growth-row${isReached ? " is-reached" : ""}${isNext ? " is-next" : ""}">
+      <span class="coll-growth-step">${isReached ? "✓ " : ""}${esc(heroGrowStepLabel(part.growType, row.value))}</span>
+      <span class="coll-growth-bonuses">${collBonusChips(row.bonuses)}</span>
+    </div>`;
+  }).join("");
+  const nextHtml = part.next
+    ? `<div class="coll-growth-next"><span class="coll-growth-next-label">Next at ${esc(collNum(part.next.value))}:</span>${collBonusChips(part.next.bonuses)}<span class="coll-muted">${esc(collNum(part.next.value - part.total))} to go</span></div>`
+    : (part.rows.length ? `<div class="coll-growth-next coll-growth-all-done">All ${part.rows.length} tiers reached ✓</div>` : "");
+  const legacyOnly = heroGrowLegacyOnly(group, part.growType);
+  const totalNote = legacyOnly ? "saved combined total" : "from hero values";
+  const legacyClear = legacyOnly
+    ? `<button type="button" class="coll-growth-clear" data-act="coll-hero-grow-clear" data-key="${esc(heroGrowStateKey(group, part.growType))}" title="Clear saved combined total" aria-label="Clear saved combined ${esc(part.label)} total">×</button>`
+    : "";
+  return `<div class="coll-growth-panel${part.reachedCount ? " has-progress" : ""}${part.rows.length && !part.next ? " is-complete" : ""}" data-grow-type="${part.growType}">
+    <div class="coll-growth-panel-head">
+      <span class="coll-growth-name">${esc(part.label)}</span>
+      <span class="coll-growth-count">${part.reachedCount}/${part.rows.length} tiers</span>
+    </div>
+    <div class="coll-growth-total"><span>Hero total</span><b>${esc(collNum(part.total))}</b><small>${esc(totalNote)}</small>${legacyClear}</div>
+    ${nextHtml}
+    ${part.rows.length ? `<details class="coll-growth-details"><summary>${esc(part.label)} tier list (${part.rows.length})</summary><div class="coll-growth-rows">${rowsHtml}</div></details>` : ""}
+  </div>`;
+}
+
+function setHeroGrowValue(key, rawValue, minValue) {
+  const keyText = String(key || "");
+  if (!/^\d+:[012]$/.test(keyText)) return Promise.resolve(false);
+  const parsed = Number(String(rawValue == null ? "" : rawValue).replace(/,/g, "").trim());
+  const suppliedMin = Math.max(0, Math.trunc(Number(minValue) || 0));
+  return queueCollectionWrite(async () => {
+    const [groupKey, growType] = keyText.split(":");
+    const group = heroGroupByConnect(groupKey);
+    if (group && !heroGroupComplete(group)) {
+      showToast("Check all heroes in this collection to unlock growth fields.", "warn");
+      return false;
+    }
+    let min = suppliedMin;
+    if (growType === "0" && group) min = Math.max(min, heroGroupCheckedCount(group));
+    const value = Number.isFinite(parsed) ? Math.max(min, Math.min(99999, Math.trunc(parsed))) : min;
+    try {
+      const s = await api("/api/state/collection/hero-grow", { method: "POST", body: { key: keyText, value } });
+      applyCollectionState(s);
+      render();
+      showToast(value > 0 ? "Hero growth total saved" : "Hero growth total cleared");
+      return true;
+    } catch (e) {
+      render();
+      showToast("Error: " + e.message, "err");
+      return false;
+    }
+  });
+}
+
+function setHeroHeroGrowValue(heroIndex, growType, rawValue) {
+  const heroKey = String(heroIndex == null ? "" : heroIndex).trim();
+  const type = Number(growType);
+  if (!/^\d+$/.test(heroKey) || ![0, 1, 2].includes(type)) return Promise.resolve(false);
+  const field = collHeroGrowField(type);
+  const parsed = Number(String(rawValue == null ? "" : rawValue).replace(/,/g, "").trim());
+  const key = `h:${heroKey}:${type}`;
+  const group = heroGroupByHeroIndex(heroKey);
+  const hero = group ? (group.heroes || []).find((h) => String(h.hero_index) === heroKey) : null;
+  const max = collHeroGrowLimits(hero, field).max;
+  const value = Number.isFinite(parsed) ? Math.max(0, Math.min(max, Math.trunc(parsed))) : 0;
+  if (group && !heroGroupComplete(group)) {
+    showToast("Check all heroes in this collection to unlock growth fields.", "warn");
+    return Promise.resolve(false);
+  }
+  return queueCollectionWrite(async () => {
+    try {
+      const s = await api("/api/state/collection/hero-grow", { method: "POST", body: { key, value } });
+      applyCollectionState(s);
+      const focusToken = collectionFocusToken(typeof document !== "undefined" ? document.activeElement : null);
+      render();
+      restoreCollectionFocus(focusToken);
+      showToast(value > 0 ? `Hero ${field.label.toLowerCase()} saved` : `Hero ${field.label.toLowerCase()} cleared`);
+      return true;
+    } catch (e) {
+      const focusToken = collectionFocusToken(typeof document !== "undefined" ? document.activeElement : null);
+      render();
+      restoreCollectionFocus(focusToken);
+      showToast("Error: " + e.message, "err");
+      return false;
+    }
+  });
+}
+
+function handleHeroGrowChange(input) {
+  if (!input || typeof input.getAttribute !== "function") return;
+  if (input.getAttribute("data-act") === "coll-hero-grow-hero") {
+    return setHeroHeroGrowValue(input.getAttribute("data-hero"), input.getAttribute("data-grow-type"), input.value);
+  }
+  const groupKey = input.getAttribute("data-group");
+  const growType = input.getAttribute("data-grow-type");
+  const minValue = Number(input.getAttribute("data-min")) || 0;
+  return setHeroGrowValue(`${groupKey}:${growType}`, input.value, minValue);
+}
+
+// Live readout while a growth slider is dragged; the change event saves the value.
+function updateCollHeroGrowSlider(input) {
+  if (!input || typeof input.closest !== "function") return;
+  const wrap = input.closest(".coll-hero-grow-field");
+  if (!wrap) return;
+  const field = collHeroGrowField(input.getAttribute ? input.getAttribute("data-grow-type") : "");
+  const raw = Number(input.value);
+  const attrMax = Number(input.getAttribute ? input.getAttribute("max") : NaN);
+  const max = Number.isFinite(attrMax) && attrMax > 0 ? attrMax : collHeroGrowDataMax(field);
+  const value = Number.isFinite(raw) ? Math.max(field.min, Math.min(max, Math.trunc(raw))) : field.min;
+  const valueEl = typeof wrap.querySelector === "function" ? wrap.querySelector("[data-coll-grow-value]") : null;
+  if (valueEl) valueEl.textContent = collNum(value);
+  if (input.setAttribute) input.setAttribute("aria-valuetext", collHeroGrowSliderText(field, value));
+}
+
 function renderHeroGroupsView() {
   const groups = (DB.collections.heroes && DB.collections.heroes.groups) || [];
   const totalHeroes = groups.reduce((n, g) => n + g.hero_count, 0);
   const ownedHeroes = groups.reduce((n, g) => n + g.heroes.filter((h) => collectionOwned.has(heroOwnedKey(g, h))).length, 0);
-  const completeGroups = groups.filter((g) => g.hero_count > 0 && g.heroes.every((h) => collectionOwned.has(heroOwnedKey(g, h)))).length;
+  const completeGroups = groups.filter(heroGroupComplete).length;
   const bookmarked = groups.filter((g) => collectionBookmarks.has(heroBookmarkKey(g))).length;
-  const q = (filters.search || "").trim().toLowerCase();
+    const q = (filters.search || "").trim().toLowerCase();
   const list = groups.filter((g) => {
     if (collectionBookmarksOnly && !collectionBookmarks.has(heroBookmarkKey(g))) return false;
+    if (collectionHideCompleted && heroGroupComplete(g)) return false;
     if (!q) return true;
-    const hay = [g.name, g.story, ...g.heroes.map((h) => `${h.name} ${h.code} ${h.source_label}`), ...(g.growth && g.growth.effect ? g.growth.effect.map((b) => b.display_text) : [])].join(" ").toLowerCase();
+    const growHay = ((g.growth && g.growth.types) || []).flatMap((t) => [
+      t.label,
+      ...(t.rows || []).flatMap((r) => [String(r.value), ...(r.bonuses || []).map((b) => b.display_text || b.label)]),
+    ]);
+    const hay = [g.name, g.story, ...g.heroes.map((h) => `${h.name} ${h.code} ${h.source_label}`), ...growHay].join(" ").toLowerCase();
     return hay.includes(q);
   });
   const summary = `<div class="coll-summary">
@@ -4356,15 +6071,22 @@ function renderHeroGroupsView() {
       <div class="coll-stat"><div class="v">${bookmarked}</div><div class="k">Bookmarked groups</div></div>
     </div>
     ${collProgressHtml(ownedHeroes, totalHeroes)}
-    <div class="coll-summary-note">Each hero counts once; a group completes when all its heroes are checked. Collection bonuses sum the native Level and Skill Level growth rows (raw values).</div>
+    <div class="coll-summary-note">Each hero counts once. A collection unlocks Level, Skill level and Costumes when all its heroes are checked.</div>
   </div>`;
-  const toolbar = `<div class="coll-tools-row"><div class="coll-tools">${collToggleToolButton("coll-bookmarks-only", collectionBookmarksOnly, "★ Bookmarked only")}</div></div>`;
+  const toolbar = `<div class="coll-tools-row"><div class="coll-tools">${collStatTotalButton()}${collToggleToolButton("coll-bookmarks-only", collectionBookmarksOnly, "★ Bookmarked only")}${collHideCompletedButton()}${collResetButton()}</div></div>`;
   const cards = list.map((g) => {
     const done = g.heroes.filter((h) => collectionOwned.has(heroOwnedKey(g, h))).length;
-    const allDone = g.hero_count > 0 && done === g.hero_count;
+    const allDone = heroGroupComplete(g);
     const mark = collectionBookmarks.has(heroBookmarkKey(g));
-    const growth = g.growth || { types: [], effect: [] };
-    const growthRows = growth.types.map((t) => `<div class="coll-growth-type"><div class="coll-growth-label">${esc(t.label)}</div>${t.rows.map((r) => `<div class="coll-growth-row"><span class="coll-growth-step">${t.grow_type === 0 ? "Lv" : "Tier"} ${esc(r.value)}</span><span class="coll-growth-bonuses">${collBonusChips(r.bonuses)}</span></div>`).join("")}</div>`).join("");
+    const growth = heroGrowthInfo(g);
+    const growthBonus = growth.bonuses.length
+      ? collBonusChips(growth.bonuses)
+      : '<span class="coll-muted">No growth tiers reached yet.</span>';
+    const growthPanels = growth.parts.map((part) => heroGrowthPanelHtml(g, part)).join("");
+    const lockedNote = `Check all ${g.hero_count} heroes in this collection to unlock Level, Skill level and Costumes.`;
+    const growthBlock = allDone
+      ? (growthPanels ? `<div class="coll-growth coll-growth-tracker" aria-label="Growth tier totals for ${esc(g.name)}">${growthPanels}</div>` : '<div class="coll-note">No growth tiers in the local table.</div>')
+      : `<div class="coll-growth coll-growth-tracker"><div class="coll-growth-locked">${esc(lockedNote)} Each checked hero adds 1 level after unlock.</div></div>`;
     return `<article class="coll-card coll-hero-card${allDone ? " is-complete" : ""}${mark ? " is-bookmarked" : ""}">
       <div class="coll-card-head">
         <div class="coll-card-title-row"><h3>${esc(g.name)}</h3>${collStarButton(heroBookmarkKey(g), "Bookmark " + g.name)}</div>
@@ -4372,24 +6094,36 @@ function renderHeroGroupsView() {
         ${collProgressHtml(done, g.hero_count)}
       </div>
       ${g.story ? `<p class="coll-story">${esc(g.story)}</p>` : ""}
-      <div class="coll-effect-row"><span class="coll-effect-label">Collection bonus</span><span class="coll-bonus-wrap">${collBonusChips(growth.effect)}</span></div>
+      <div class="coll-effect-row"><span class="coll-effect-label">Growth bonus</span><span class="coll-bonus-wrap">${growthBonus}</span></div>
       <div class="coll-hero-list">${g.heroes.map((h) => {
         const key = heroOwnedKey(g, h);
         const checked = collectionOwned.has(key);
         const portrait = h.portrait || h.icon || "";
+        const costumes = heroGrowHeroValue(h, 2);
+        const costumeBadge = allDone && checked && costumes > 0 ? `<span class="coll-badge coll-badge--costume" title="Costumes owned for ${esc(h.name)}">Costume ×${costumes}</span>` : "";
         return `<div class="coll-hero-row${checked ? " is-owned" : ""}">
-          <div class="coll-avatar"><span class="coll-avatar-fallback" aria-hidden="true">♙</span>${portrait ? `<img src="${esc(portrait)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}</div>
-          <div class="coll-hero-info">
-            <div class="coll-hero-name-line">${collHeroButton(h)}${h.code ? `<span class="coll-code">${esc(h.code)}</span>` : ""}</div>
-            <div class="coll-meta"><span class="coll-source-tag">${esc(h.source_label)}</span></div>
+          <div class="coll-hero-main">
+            <div class="coll-avatar"><span class="coll-avatar-fallback" aria-hidden="true">♙</span>${portrait ? `<img src="${esc(portrait)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}</div>
+            <div class="coll-hero-info">
+              <div class="coll-hero-name-line">${collHeroButton(h)}${h.code ? `<span class="coll-code">${esc(h.code)}</span>` : ""}${costumeBadge}</div>
+              <div class="coll-meta"><span class="coll-source-tag">${esc(h.source_label)}</span></div>
+            </div>
+            ${collCheckButton(key, checked, `${checked ? "Unmark" : "Mark"} ${h.name} as collected`, "coll-check--compact")}
           </div>
-          ${collCheckButton(key, checked, `${checked ? "Unmark" : "Mark"} ${h.name} as collected`, "coll-check--compact")}
+          <div class="coll-hero-grow-row${allDone ? "" : " is-locked"}">
+            ${allDone ? "" : `<div class="coll-hero-grow-lock"><span aria-hidden="true">🔒</span> ${esc(lockedNote)}</div>`}
+            ${COLL_HERO_GROW_FIELDS.map((field) => collHeroGrowFieldHtml(h, field, allDone, lockedNote)).join("")}
+          </div>
         </div>`;
       }).join("")}</div>
-      ${growthRows ? `<details class="coll-details"><summary>Growth tiers (${growth.types.reduce((n, t) => n + t.rows.length, 0)})</summary><div class="coll-growth">${growthRows}</div>${growth.effect_note ? `<div class="coll-note">${esc(growth.effect_note)}</div>` : ""}</details>` : ""}
+      <div class="coll-growth-head"><span class="coll-growth-heading">Growth tiers</span><span class="coll-growth-count">${allDone ? `${growth.tiersReached}/${growth.tiersTotal} reached` : "Unlocks when the collection is complete"}</span></div>
+      ${growthBlock}
     </article>`;
   }).join("");
-  return `${summary}${toolbar}${list.length ? `<div class="coll-hero-grid">${cards}</div>` : collEmptyHtml(collectionBookmarksOnly ? "No bookmarked hero collection groups match." : "No hero collection groups match your search.")}`;
+  const emptyHeroMsg = collectionBookmarksOnly
+    ? "No bookmarked hero collection groups match."
+    : (collectionHideCompleted ? "No incomplete hero collection groups match. Turn off Hide completed to see complete groups." : "No hero collection groups match your search.");
+  return `${summary}${toolbar}${list.length ? `<div class="coll-hero-grid">${cards}</div>` : collEmptyHtml(emptyHeroMsg)}`;
 }
 
 /* ---------------- Pet Collection tab ---------------- */
@@ -4471,9 +6205,9 @@ function renderPetCollectionView() {
       <div class="coll-stat"><div class="v">5</div><div class="k">Grade collections</div></div>
       <div class="coll-stat"><div class="v">${bookmarked}</div><div class="k">Bookmarked pets</div></div>
     </div>
-    <div class="coll-summary-note">${esc(data.summary ? `${data.summary.pets_collectible} collectible pets + ${data.summary.pets_event} event pet` : "")} · Each checked pet counts toward its grade collection tiers. Select any pet for its bonuses and egg/ticket sources.</div>
+    <div class="coll-summary-note">${esc(data.summary ? `${data.summary.pets_collectible} collectible pets + ${data.summary.pets_event} event pet` : "")} · Each checked pet counts toward its grade tier. Select a pet for bonuses and sources.</div>
   </div>`;
-  const controls = `<div class="coll-tools-row"><div class="coll-pills" role="group" aria-label="Filter pets by grade">${gradeButtons}</div><div class="coll-tools">${collToggleToolButton("coll-bookmarks-only", collectionBookmarksOnly, "★ Bookmarked only")}</div></div>`;
+  const controls = `<div class="coll-tools-row"><div class="coll-pills" role="group" aria-label="Filter pets by grade">${gradeButtons}</div><div class="coll-tools">${collStatTotalButton()}${collToggleToolButton("coll-bookmarks-only", collectionBookmarksOnly, "★ Bookmarked only")}${collResetButton()}</div></div>`;
   const tiles = list.map((p) => {
     const checked = collectionOwned.has(petOwnedKey(p));
     const allEffects = petBonusGroups(p.skills).flatMap((s) => s.effects);
@@ -4524,12 +6258,13 @@ function renderItemCollectionView() {
     if (g.tab !== itemCollectionTab) return false;
     if (itemCollectionCraftable && !g.craftable_count) return false;
     if (collectionBookmarksOnly && !collectionBookmarks.has(itemBookmarkKey(g))) return false;
+    if (collectionHideCompleted && itemGroupComplete(g)) return false;
     if (q && !itemGroupSearchText(g).includes(q)) return false;
     return true;
   });
   const totalRows = list.reduce((n, g) => n + g.row_count, 0);
   const checkedRows = list.reduce((n, g) => n + g.rows.filter((r) => collectionOwned.has(itemOwnedKey(g, r))).length, 0);
-  const completed = list.filter((g) => g.row_count > 0 && g.rows.every((r) => collectionOwned.has(itemOwnedKey(g, r)))).length;
+  const completed = list.filter(itemGroupComplete).length;
   const bookmarked = groups.filter((g) => collectionBookmarks.has(itemBookmarkKey(g))).length;
   const summary = `<div class="coll-summary">
     <div class="coll-summary-grid">
@@ -4544,7 +6279,7 @@ function renderItemCollectionView() {
     <button type="button" class="coll-seg-btn${status === "active" ? " active" : ""}" data-act="coll-item-status" data-status="active" aria-pressed="${status === "active"}">Active <span class="coll-pill-count">${activeCount}</span></button>
     <button type="button" class="coll-seg-btn${status === "expired" ? " active" : ""}" data-act="coll-item-status" data-status="expired" aria-pressed="${status === "expired"}">Expired <span class="coll-pill-count">${expiredCount}</span></button>
   </div>`;
-  const controls = `<div class="coll-tools-row"><div class="coll-tabs coll-tabs--sub" role="tablist" aria-label="Item collection categories">${tabs}</div><div class="coll-tools">${statusButtons}${collToggleToolButton("coll-item-craftable", itemCollectionCraftable, "Craftable only")}${collToggleToolButton("coll-bookmarks-only", collectionBookmarksOnly, "★ Bookmarked only")}</div></div>`;
+  const controls = `<div class="coll-tools-row"><div class="coll-tabs coll-tabs--sub" role="tablist" aria-label="Item collection categories">${tabs}</div><div class="coll-tools">${collStatTotalButton()}${statusButtons}${collToggleToolButton("coll-item-craftable", itemCollectionCraftable, "Craftable only")}${collToggleToolButton("coll-bookmarks-only", collectionBookmarksOnly, "★ Bookmarked only")}${collHideCompletedButton()}${collResetButton()}</div></div>`;
   const cards = list.map((g) => {
     const done = g.rows.filter((r) => collectionOwned.has(itemOwnedKey(g, r))).length;
     const allDone = g.row_count > 0 && done === g.row_count;
@@ -4591,7 +6326,9 @@ function renderItemCollectionView() {
       <div class="coll-item-rows">${rowsHtml}</div>
     </article>`;
   }).join("");
-  const emptyMessage = collectionBookmarksOnly ? "No bookmarked item collections match these filters." : (itemCollectionCraftable ? "No craftable item collections match these filters." : "No item collections match these filters.");
+  const emptyMessage = collectionBookmarksOnly
+    ? "No bookmarked item collections match these filters."
+    : (collectionHideCompleted ? "No incomplete item collections match these filters. Turn off Hide completed to see complete groups." : (itemCollectionCraftable ? "No craftable item collections match these filters." : "No item collections match these filters."));
   return `${summary}${controls}${list.length ? `<div class="coll-item-grid">${cards}</div>` : collEmptyHtml(emptyMessage)}`;
 }
 
@@ -4655,6 +6392,100 @@ function selectMonsterArea(value) {
   if (typeof btn.scrollIntoView === "function") btn.scrollIntoView({ block: "nearest", inline: "nearest" });
 }
 
+function monsterCollectionNode(groupIndex, monsterIndex) {
+  const groups = (DB.collections && DB.collections.monsters && DB.collections.monsters.groups) || [];
+  const g = groups.find((group) => Number(group.collection_index) === Number(groupIndex));
+  const m = g && (g.monsters || []).find((monster) => Number(monster.monster_index) === Number(monsterIndex));
+  return { g, m };
+}
+
+function monsterLevelNumbers(monster) {
+  return ((monster && monster.levels) || []).map((level) => Number(level.level)).filter((level) => Number.isFinite(level));
+}
+
+function monsterCheckedLevels(g, m) {
+  return new Set(monsterLevelNumbers(m).filter((level) => collectionOwned.has(monsterOwnedKey(g, m, level))));
+}
+
+// Keep focus on the collection control the user is using after a re-render.
+function collectionFocusToken(el) {
+  if (!el || typeof el.getAttribute !== "function") return null;
+  const act = el.getAttribute("data-act");
+  if (act === "coll-hero-grow-hero") {
+    return {
+      selector: `[data-act="coll-hero-grow-hero"][data-hero="${el.getAttribute("data-hero") || ""}"][data-grow-type="${el.getAttribute("data-grow-type") || ""}"]`,
+      start: typeof el.selectionStart === "number" ? el.selectionStart : null,
+      end: typeof el.selectionEnd === "number" ? el.selectionEnd : null,
+    };
+  }
+  const key = el.getAttribute("data-key");
+  if (act === "coll-toggle" && key) {
+    return { selector: `[data-act="coll-toggle"][data-key="${key}"]` };
+  }
+  return null;
+}
+
+function restoreCollectionFocus(token) {
+  if (!token || !token.selector || typeof document === "undefined" || typeof document.querySelector !== "function") return;
+  const el = document.querySelector(token.selector);
+  if (!el || typeof el.focus !== "function") return;
+  el.focus();
+  if (token.start != null && typeof el.setSelectionRange === "function") {
+    try { el.setSelectionRange(token.start, token.end == null ? token.start : token.end); }
+    catch (e) { /* some input types do not allow selection range */ }
+  }
+}
+
+async function toggleCollectionKeys(keys, toastMessage) {
+  const wanted = (keys || []).filter(Boolean);
+  if (!wanted.length) return false;
+  let state = null;
+  try {
+    for (const key of wanted) {
+      state = await api("/api/state/collection/toggle", { method: "POST", body: { list: "owned", key } });
+      if (state) applyCollectionState(state);
+    }
+    if (state) applyCollectionState(state);
+    const focusToken = collectionFocusToken(typeof document !== "undefined" ? document.activeElement : null);
+    render();
+    restoreCollectionFocus(focusToken);
+    if (toastMessage) showToast(toastMessage);
+    return true;
+  } catch (e) {
+    if (state) applyCollectionState(state);
+    const focusToken = collectionFocusToken(typeof document !== "undefined" ? document.activeElement : null);
+    render();
+    restoreCollectionFocus(focusToken);
+    showToast("Error: " + e.message, "err");
+    return false;
+  }
+}
+
+function setMonsterLevelPrefix(g, m, level) {
+  const levelNumber = Number(level);
+  const levels = monsterLevelNumbers(m);
+  if (!g || !m || !levels.includes(levelNumber)) return Promise.resolve(false);
+  return queueCollectionWrite(() => {
+    const current = monsterCheckedLevels(g, m);
+    const target = new Set(levels.filter((lv) => lv <= levelNumber));
+    const isExact = target.size === current.size && [...target].every((lv) => current.has(lv));
+    if (isExact) target.delete(levelNumber);
+    const keys = levels.filter((lv) => current.has(lv) !== target.has(lv)).map((lv) => monsterOwnedKey(g, m, lv));
+    return toggleCollectionKeys(keys, isExact ? `Level ${levelNumber} unchecked` : `Levels 1–${levelNumber} marked`);
+  });
+}
+
+function setMonsterAllLevels(g, m) {
+  const levels = monsterLevelNumbers(m);
+  if (!g || !m || !levels.length) return Promise.resolve(false);
+  return queueCollectionWrite(() => {
+    const current = monsterCheckedLevels(g, m);
+    const allDone = levels.every((lv) => current.has(lv));
+    const keys = levels.filter((lv) => current.has(lv) === allDone).map((lv) => monsterOwnedKey(g, m, lv));
+    return toggleCollectionKeys(keys, allDone ? `${m.monster_name}: all levels cleared` : `${m.monster_name}: all levels marked`);
+  });
+}
+
 function renderMonsterCollectionView() {
   const data = DB.collections.monsters;
   const groups = data.groups || [];
@@ -4668,10 +6499,11 @@ function renderMonsterCollectionView() {
   const areaGroups = selectedArea ? (allGrouped.byArea.get(selectedArea) || []) : [];
   const matchesFilters = (g) => {
     if (collectionBookmarksOnly && !collectionBookmarks.has(monsterBookmarkKey(g))) return false;
+    if (collectionHideCompleted && monsterGroupComplete(g)) return false;
     return !q || monsterGroupSearchText(g).includes(q);
   };
   const list = areaGroups.filter(matchesFilters);
-  const otherAreas = (q || collectionBookmarksOnly)
+  const otherAreas = (q || collectionBookmarksOnly || collectionHideCompleted)
     ? areaKeys.filter((a) => a !== selectedArea).map((a) => ({ key: a, count: (allGrouped.byArea.get(a) || []).filter(matchesFilters).length })).filter((a) => a.count > 0)
     : [];
   const regionTabs = areaOptions
@@ -4683,9 +6515,9 @@ function renderMonsterCollectionView() {
       <div class="coll-stat"><div class="v">${bookmarked}</div><div class="k">Bookmarked regions</div></div>
     </div>
     ${collProgressHtml(stats.levelsDone, stats.levelsTotal)}
-    <div class="coll-summary-note">Pick one area to keep the codex small. Top progress counts all regions; each card shows its own monsters maxed and levels checked. Shard costs use the raw native item values (${collNum(1)} to ${collNum(10000)}).</div>
+    <div class="coll-summary-note">Pick one area to keep the codex small. Click a level to mark levels 1 through it; click Done to fill all levels, then click again to clear. Top progress counts all regions.</div>
   </div>`;
-  const controls = `<div class="coll-tools-row"><div class="coll-tabs coll-tabs--sub coll-region-tabs" role="group" aria-label="Monster codex areas">${regionTabs}</div><div class="coll-tools">${collToggleToolButton("coll-bookmarks-only", collectionBookmarksOnly, "★ Bookmarked only")}<span class="coll-muted coll-result-count">${list.length}/${areaGroups.length} regions shown</span></div></div>`;
+  const controls = `<div class="coll-tools-row"><div class="coll-tabs coll-tabs--sub coll-region-tabs" role="group" aria-label="Monster codex areas">${regionTabs}</div><div class="coll-tools">${collStatTotalButton()}${collToggleToolButton("coll-bookmarks-only", collectionBookmarksOnly, "★ Bookmarked only")}${collHideCompletedButton()}${collResetButton()}<span class="coll-muted coll-result-count">${list.length}/${areaGroups.length} regions shown</span></div></div>`;
   const renderCard = (g) => {
     const gDoneLevels = g.monsters.reduce((n, m) => n + m.levels.filter((l) => collectionOwned.has(monsterOwnedKey(g, m, l.level))).length, 0);
     const gMaxed = g.monsters.filter((m) => m.levels.length > 0 && m.levels.every((l) => collectionOwned.has(monsterOwnedKey(g, m, l.level)))).length;
@@ -4694,6 +6526,7 @@ function renderMonsterCollectionView() {
     const tiersHtml = (g.bonus_tiers || []).map((t) => `<div class="coll-bonus-tier"><span class="coll-tier-th">Lv ${esc(t.level_value)}</span><span class="coll-tier-bonuses">${collBonusChips(t.bonuses)}</span></div>`).join("");
     const monstersHtml = g.monsters.map((m) => {
       const done = m.levels.filter((l) => collectionOwned.has(monsterOwnedKey(g, m, l.level))).length;
+      const allDone = m.levels.length > 0 && done === m.levels.length;
       const hasMonsterDb = byId.monster && byId.monster.has(Number(m.monster_index));
       const monsterName = hasMonsterDb
         ? `<button type="button" class="coll-inline-link coll-monster-name" data-act="monster" data-id="${esc(m.monster_index)}" data-merged="0">${esc(m.monster_name)}</button>`
@@ -4701,13 +6534,13 @@ function renderMonsterCollectionView() {
       const levelButtons = m.levels.map((l) => {
         const key = monsterOwnedKey(g, m, l.level);
         const on = collectionOwned.has(key);
-        return `<button type="button" class="coll-lvl${on ? " is-on" : ""}" data-act="coll-toggle" data-list="owned" data-key="${esc(key)}" aria-pressed="${on}" title="Level ${l.level} · ${collNum(l.item_value)} ${esc(m.piece_name)} · ${on ? "Collected" : "Not collected"}" aria-label="Level ${l.level}, cost ${collNum(l.item_value)} ${esc(m.piece_name)}, ${on ? "collected" : "not collected"}"><span class="coll-lvl-no">Lv ${l.level}</span><span class="coll-lvl-cost">${collNum(l.item_value)}</span><span class="coll-lvl-mark" aria-hidden="true">${on ? "✓" : "○"}</span></button>`;
+        return `<button type="button" class="coll-lvl${on ? " is-on" : ""}" data-act="coll-monster-level" data-group="${esc(g.collection_index)}" data-monster="${esc(m.monster_index)}" data-level="${esc(l.level)}" data-key="${esc(key)}" aria-pressed="${on}" title="Level ${l.level} · ${collNum(l.item_value)} ${esc(m.piece_name)} · Click to mark levels 1–${l.level}" aria-label="Level ${l.level}, cost ${collNum(l.item_value)} ${esc(m.piece_name)}, ${on ? "collected" : "not collected"}; click to mark levels 1 to ${l.level}"><span class="coll-lvl-no">Lv ${l.level}</span><span class="coll-lvl-cost">${collNum(l.item_value)}</span><span class="coll-lvl-mark" aria-hidden="true">${on ? "✓" : "○"}</span></button>`;
       }).join("");
-      return `<div class="coll-monster-row${done === m.levels.length && m.levels.length ? " is-complete" : ""}">
+      return `<div class="coll-monster-row${allDone ? " is-complete" : ""}">
         <div class="coll-monster-main">
           <div class="coll-monster-thumb">${m.icon ? `<img src="${esc(m.icon)}" alt="" loading="lazy" onerror="this.style.display='none'"><span class="coll-thumb-fallback" aria-hidden="true">☠</span>` : '<span class="coll-thumb-fallback" aria-hidden="true">☠</span>'}</div>
           <div class="coll-monster-info">
-            <div class="coll-monster-name-line">${monsterName}<span class="coll-monster-progress">${done}/${m.levels.length}</span></div>
+            <div class="coll-monster-name-line">${monsterName}<span class="coll-monster-progress">${done}/${m.levels.length}</span><button type="button" class="coll-done-btn${allDone ? " is-on" : ""}" data-act="coll-monster-done" data-group="${esc(g.collection_index)}" data-monster="${esc(m.monster_index)}" aria-pressed="${allDone}" title="${allDone ? "Clear all levels" : "Mark all levels done"}" aria-label="${allDone ? `Clear all levels for ${esc(m.monster_name)}` : `Mark all levels for ${esc(m.monster_name)} done`}"><span class="coll-done-mark" aria-hidden="true">${allDone ? "✓" : "○"}</span> Done</button></div>
             <div class="coll-meta"><span class="coll-source-label">Piece:</span> ${collItemButton(m.piece_item_id, m.piece_name)}<span class="coll-source-id">#${esc(m.piece_item_id)}</span></div>
           </div>
         </div>
@@ -4729,7 +6562,9 @@ function renderMonsterCollectionView() {
     const otherAreasHtml = otherAreas.length
       ? `<div class="coll-muted">${collectionBookmarksOnly ? "Bookmarked regions" : "Search matches"} in other areas:</div><div class="coll-pills">${otherAreas.map((a) => `<button type="button" class="coll-pill" data-act="coll-monster-area" data-area="${esc(a.key)}">${esc(a.key)} <span class="coll-pill-count">${a.count}</span></button>`).join("")}</div>`
       : "";
-    const emptyMsg = collectionBookmarksOnly ? `No bookmarked monster regions in ${selectedArea}.` : `No monster regions match your search in ${selectedArea}.`;
+    const emptyMsg = collectionBookmarksOnly
+      ? `No bookmarked monster regions in ${selectedArea}.`
+      : (collectionHideCompleted ? `No incomplete monster regions in ${selectedArea}. Turn off Hide completed to see complete regions.` : `No monster regions match your search in ${selectedArea}.`);
     return `${summary}${controls}${collEmptyHtml(emptyMsg, otherAreasHtml)}`;
   }
   const areaStats = monsterCollectionStats(areaGroups);
@@ -4799,21 +6634,27 @@ function openPetDetail(petIndex) {
   openModal(html, "modal-panel--pet");
 }
 
-async function toggleCollection(listName, key, reopenPetAttr) {
-  if (!key || (listName !== "owned" && listName !== "bookmarks")) return;
-  const target = listName === "owned" ? collectionOwned : collectionBookmarks;
-  const was = target.has(key);
-  try {
-    const s = await api("/api/state/collection/toggle", { method: "POST", body: { list: listName, key } });
-    collectionOwned.clear();
-    (s.collection_owned || []).forEach((k) => collectionOwned.add(String(k)));
-    collectionBookmarks.clear();
-    (s.collection_bookmarks || []).forEach((k) => collectionBookmarks.add(String(k)));
-    render();
-    const reopen = reopenPetAttr != null && reopenPetAttr !== "" ? parseInt(reopenPetAttr, 10) : null;
-    if (reopen != null && !Number.isNaN(reopen) && !$("#modal").hidden) openPetDetail(reopen);
-    showToast(listName === "owned" ? (was ? "Unmarked as collected" : "Marked as collected") : (was ? "Bookmark removed" : "Bookmark added"));
-  } catch (e) { showToast("Error: " + e.message, "err"); }
+function toggleCollection(listName, key, reopenPetAttr) {
+  if (!key || (listName !== "owned" && listName !== "bookmarks")) return Promise.resolve(false);
+  return queueCollectionWrite(async () => {
+    const target = listName === "owned" ? collectionOwned : collectionBookmarks;
+    const was = target.has(key);
+    try {
+      const s = await api("/api/state/collection/toggle", { method: "POST", body: { list: listName, key } });
+      applyCollectionState(s);
+      const modalOpen = typeof document !== "undefined" && $("#modal") && !$("#modal").hidden;
+      const focusToken = modalOpen ? null : collectionFocusToken(document.activeElement);
+      render();
+      restoreCollectionFocus(focusToken);
+      const reopen = reopenPetAttr != null && reopenPetAttr !== "" ? parseInt(reopenPetAttr, 10) : null;
+      if (reopen != null && !Number.isNaN(reopen) && !$("#modal").hidden) openPetDetail(reopen);
+      showToast(listName === "owned" ? (was ? "Unmarked as collected" : "Marked as collected") : (was ? "Bookmark removed" : "Bookmark added"));
+      return true;
+    } catch (e) {
+      showToast("Error: " + e.message, "err");
+      return false;
+    }
+  });
 }
 
 /* ---------------- Modal ---------------- */
@@ -4873,11 +6714,14 @@ function openItem(id) {
     : "";
   const baseStatsRow = equipmentBaseStatsRow(id);
   const baseStatsEmptyText = it.type === "Equipment"
-    ? "No matching cItemEquipTable row in local data for this item."
-    : "No base stats in the local dataset for this item.";
+    ? "Base stats are unavailable for this item."
+    : "Base stats are not available for this item.";
+  const baseStatsDataNote = it.type === "Equipment"
+    ? '<details class="profile-source"><summary>Data note</summary>No matching cItemEquipTable row in local data for this item ID.</details>'
+    : "";
   const baseStatsSectionHtml = baseStatsRow
     ? equipmentBaseStatsHtml(id)
-    : (statBoxes ? `<div class="stat-grid">${statBoxes}</div>` : `<div style="color:var(--muted);font-size:13px">${baseStatsEmptyText}</div>`) + equipmentGapNoteHtml(it.type === "Equipment" ? id : null);
+    : (statBoxes ? `<div class="stat-grid">${statBoxes}</div>` : `<div style="color:var(--muted);font-size:13px">${baseStatsEmptyText}</div>${baseStatsDataNote}`) + equipmentGapNoteHtml(it.type === "Equipment" ? id : null);
   const sb = it.set_bonuses;
   const bonuses = sb && (sb["2piece"] || sb["4piece"] || sb["6piece"])
     ? ["2piece", "4piece", "6piece"]
@@ -4912,16 +6756,11 @@ function openItem(id) {
   const drops = uniqueSrcs.flatMap((e) => {
     const ms = monstersForDropSource(e);
     if (ms.length === 0) {
-      const p = e.rate != null ? fmtPct(e.rate) : null;
-      const prov = dropRateProvenance(e.rate, e.native);
-      const provBadge = p ? `<span class="badge ${provenanceBadgeClass(prov.label)}" title="${prov.label}">${prov.display}</span>` : `<span class="badge prov-unresolved" title="Unresolved">Rate unavailable</span>`;
-      return `<div class="drop-row"><div class="d-name">${esc(e.name)}</div><span class="drop-pct ${p ? "" : "none"}">${p || "rate n/a"}</span>${provBadge}</div>`;
+      return `<div class="drop-row"><div class="d-name">${esc(e.name)}</div>${dropRateBadgeHtml(e.rate, e.native)}</div>`;
     }
     return ms.map((m) => {
-      const p = e.rate != null ? fmtPct(e.rate) : null;
       const isNativeDrop = e.native || (m && isNativeDropSource(m.drop_source));
-      const prov = dropRateProvenance(e.rate, isNativeDrop);
-      const provBadge = p ? `<span class="badge ${provenanceBadgeClass(prov.label)}" title="${prov.label}">${prov.display}</span>` : `<span class="badge prov-unresolved" title="Unresolved">Rate unavailable</span>`;
+      const provBadge = dropRateBadgeHtml(e.rate, isNativeDrop);
       const lv = e.level != null ? e.level : m.level;
       const gr = m.grade || e.grade;
       const nativeLocs = nativeMapsForMonster(m.id);
@@ -4965,7 +6804,6 @@ function openItem(id) {
             <div style="font-size:11px;color:var(--muted)">Lv ${esc(lv)} · ${esc(gr)}</div>
             ${mapHintHtml}
           </div>
-          <span class="drop-pct ${p ? "" : "none"}">${p || "rate n/a"}</span>
           ${provBadge}
         </div>`;
     });
@@ -5051,23 +6889,55 @@ function mapArtError(img) {
   }
 }
 
-function buildNativeSpawnOverlay(worldKey) {
+function buildNativeSpawnOverlay(worldKey, mapId) {
   const native = NATIVE_MAP_SPAWNS[worldKey] || null;
   const art = ZONE_ART[worldKey] || null;
   const hasArt = !!(native && native.zone_art && native.zone_art.available && art && art.file);
   if (!native || !hasArt) return { html: "", count: 0, divisions: 0, visibleRegions: 0 };
   const regions = (native.regions || []).filter((r) => r.visible_on_land && r.path);
+  const bossByMonsterId = new Map();
+  fieldBossMarkerEntries(worldKey, mapId).forEach(({ boss }) => {
+    bossByMonsterId.set(String(boss.id), boss);
+  });
   const paths = regions.map((r) => {
     const ids = (r.monster_ids || []).join(",");
     const names = (r.monster_names || []).slice(0, 5).join(", ");
     const more = (r.monster_names || []).length > 5 ? ` +${r.monster_names.length - 5} more` : "";
     const label = `Spawn region div ${r.division_index}`;
     const title = `Spawn region (division ${r.division_index}) · ${r.point_count} point${r.point_count === 1 ? "" : "s"} · ${names}${more}`;
-    return `<path class="spawn-region" d="${esc(r.path)}" data-act="highlight-map-marker" data-division="${r.division_index}" data-monster-ids="${esc(ids)}" data-label="${esc(label)}" tabindex="0" role="button" aria-label="${esc(title)}"><title>${esc(title)}</title></path>`;
+    const boss = (r.monster_ids || []).map((id) => bossByMonsterId.get(String(id))).find(Boolean) || null;
+    const bossAttrs = boss ? ` data-boss-id="${esc(boss.id)}"` : "";
+    const cls = `spawn-region${boss ? " spawn-region--fieldboss" : ""}`;
+    return `<path class="${cls}" d="${esc(r.path)}" data-act="highlight-map-marker" data-division="${r.division_index}" data-monster-ids="${esc(ids)}" data-label="${esc(label)}"${bossAttrs} tabindex="0" role="button" aria-label="${esc(title)}"><title>${esc(title)}</title></path>`;
   }).join("");
   const maskUrl = String(art.file).replace(/'/g, "%27");
   const html = `<div class="map-region-layer" style="-webkit-mask-image:url('${maskUrl}');mask-image:url('${maskUrl}')"><svg class="map-region-svg" viewBox="0 0 512 512" preserveAspectRatio="xMidYMid meet" aria-label="Native spawn regions">${paths}</svg></div>`;
   return { html, count: native.spawn_point_rows, divisions: native.division_count, visibleRegions: regions.length };
+}
+
+/* Buttons for the monsters in the selected spawn region. Tapping one opens the
+   same monster details modal as a Field boss icon marker. */
+function mapRegionMonstersHtml(rawIds) {
+  const ids = [...new Set((Array.isArray(rawIds) ? rawIds : String(rawIds || "").split(","))
+    .map((x) => String(x).trim()).filter(Boolean))];
+  if (!ids.length) return "";
+  const buttons = ids.map((id) => {
+    const m = byId.monster.get(Number(id)) || byId.monster.get(id);
+    const p = m ? null : monsterProfileFor(id);
+    const name = (m && m.name) || (p && (p.name_en || p.name)) || monsterDisplayName(id);
+    const level = m && m.level != null ? m.level : (p && p.level != null ? p.level : null);
+    const grade = m && m.grade ? m.grade : (p && p.grade ? p.grade : "");
+    const meta = [
+      level != null ? `Lv ${level}` : "",
+      grade ? monsterGradeLabel(grade) : "",
+    ].filter(Boolean).join(" · ");
+    return `<button type="button" class="map-region-monster-btn" data-act="monster" data-id="${esc(id)}" title="Open ${esc(name)} stats and details">
+        <span class="map-region-monster-icon">${iconInner("monster", id, false)}</span>
+        <span class="map-region-monster-info"><b>${esc(name)}</b>${meta ? `<small>${esc(meta)}</small>` : ""}</span>
+      </button>`;
+  }).join("");
+  const title = ids.length === 1 ? "Monster in this area" : `Monsters in this area (${ids.length})`;
+  return `<div class="map-region-monsters-head" role="heading" aria-level="3">${title} <span>Tap for stats</span></div><div class="map-region-monsters-list">${buttons}</div>`;
 }
 
 function highlightMapMonsterIds(rawIds, label) {
@@ -5075,26 +6945,50 @@ function highlightMapMonsterIds(rawIds, label) {
     .map((x) => String(x).trim()).filter(Boolean));
   if (!ids.size) { clearMapHighlight(); return; }
   const regions = Array.from(document.querySelectorAll("#map-spawn-overlay .spawn-region"));
+  const bossMarkers = Array.from(document.querySelectorAll("#map-spawn-overlay .map-loc-marker--fieldboss"));
+  const bossMarkerHits = bossMarkers.filter((marker) => ids.has(String(marker.getAttribute("data-boss-id") || "")));
   const anyHit = regions.some((region) => String(region.getAttribute("data-monster-ids") || "")
     .split(",").filter(Boolean).some((id) => ids.has(id)));
   const cards = Array.from(document.querySelectorAll("#modal .k50-monster-card"));
   const anyCard = cards.some((card) => ids.has(String(card.getAttribute("data-monster-id") || "")));
-  if (!regions.length && !anyCard) { clearMapHighlight(); return; }
+  if (!regions.length && !anyCard && !bossMarkerHits.length) { clearMapHighlight(); return; }
   const sharedIds = new Set();
+  let bossHighlight = bossMarkerHits.length > 0;
+  // Field boss spawns highlight the monster icon, not a green region.
+  bossMarkers.forEach((marker) => {
+    const hit = ids.has(String(marker.getAttribute("data-boss-id") || ""));
+    marker.classList.toggle("is-boss-highlighted", hit);
+  });
   if (anyHit) {
     regions.forEach((region) => {
       const regionIds = String(region.getAttribute("data-monster-ids") || "").split(",").filter(Boolean);
       const hit = regionIds.some((id) => ids.has(id));
-      region.classList.toggle("is-highlighted", hit);
+      const bossRegion = region.getAttribute("data-boss-id") != null;
+      if (bossRegion) {
+        region.classList.remove("is-highlighted");
+        region.classList.toggle("is-boss-highlighted", hit);
+      } else {
+        region.classList.remove("is-boss-highlighted");
+        region.classList.toggle("is-highlighted", hit);
+      }
       region.classList.toggle("is-dimmed", !hit);
-      if (hit) regionIds.forEach((rid) => { if (!ids.has(rid)) sharedIds.add(rid); });
+      if (hit) {
+        if (bossRegion) bossHighlight = true;
+        regionIds.forEach((rid) => { if (!ids.has(rid)) sharedIds.add(rid); });
+      }
     });
   } else {
-    regions.forEach((region) => region.classList.remove("is-highlighted", "is-dimmed"));
+    regions.forEach((region) => region.classList.remove("is-highlighted", "is-boss-highlighted", "is-dimmed"));
   }
   const status = $("#map-highlight-status");
+  const clearBtn = $("#map-clear-highlight");
+  const legend = $("#map-spawn-legend");
+  if (legend && legend.classList) legend.classList.toggle("is-boss-highlighted", bossHighlight);
   if (status) {
-    const suffix = (regions.length && !anyHit) ? " · no visible spawn region on map art" : "";
+    if (status.classList) status.classList.toggle("is-boss-highlighted", bossHighlight);
+    const suffix = bossHighlight
+      ? (anyHit ? "" : " · spawn point off visible map art")
+      : ((regions.length && !anyHit) ? " · no visible spawn region on map art" : "");
     const sharedNames = Array.from(sharedIds).map((rid) => {
       const m = byId.monster.get(Number(rid)) || byId.monster.get(rid);
       return m && m.name ? m.name : "";
@@ -5102,7 +6996,20 @@ function highlightMapMonsterIds(rawIds, label) {
     const shared = sharedNames.length
       ? ` · shared with ${sharedNames.slice(0, 3).join(", ")}${sharedNames.length > 3 ? ` +${sharedNames.length - 3} more` : ""}`
       : "";
-    status.textContent = `Highlighted: ${label || "spawn region"}${suffix}${shared}`;
+    let bossName = "";
+    if (bossHighlight) {
+      const bossId = String((bossMarkerHits[0] && bossMarkerHits[0].getAttribute("data-boss-id")) || "");
+      const boss = bossList().find((b) => String(b.id) === bossId);
+      if (boss) bossName = `${boss.name} · Lv ${boss.level ?? "—"}`;
+    }
+    status.textContent = bossHighlight
+      ? `Field boss: ${bossName || label || "spawn region"}${suffix}${shared}`
+      : `Highlighted: ${label || "spawn region"}${suffix}${shared}`;
+  }
+  const regionMonsters = $("#map-region-monsters");
+  if (regionMonsters) {
+    regionMonsters.innerHTML = mapRegionMonstersHtml(Array.from(ids));
+    regionMonsters.hidden = false;
   }
   const hiddenHit = cards.some((card) => ids.has(String(card.getAttribute("data-monster-id") || "")) && card.hidden);
   if (hiddenHit) setMapShowAll("monsters", true, null);
@@ -5110,8 +7017,10 @@ function highlightMapMonsterIds(rawIds, label) {
     const hit = ids.has(String(card.getAttribute("data-monster-id") || ""));
     card.classList.toggle("is-map-highlighted", hit);
   });
-  const clearBtn = $("#map-clear-highlight");
-  if (clearBtn) clearBtn.hidden = false;
+  if (clearBtn) {
+    clearBtn.hidden = false;
+    if (clearBtn.classList) clearBtn.classList.toggle("is-boss-highlighted", bossHighlight);
+  }
 }
 
 function highlightMapMonster(id) {
@@ -5127,16 +7036,32 @@ function highlightMapMonster(id) {
 }
 
 function clearMapHighlight() {
+  const regionMonsters = $("#map-region-monsters");
+  if (regionMonsters) {
+    regionMonsters.hidden = true;
+    regionMonsters.innerHTML = "";
+  }
   const status = $("#map-highlight-status");
-  if (status) status.textContent = "All monsters";
+  if (status) {
+    status.textContent = "All monsters";
+    if (status.classList) status.classList.remove("is-boss-highlighted");
+  }
+  const legend = $("#map-spawn-legend");
+  if (legend && legend.classList) legend.classList.remove("is-boss-highlighted");
   document.querySelectorAll("#map-spawn-overlay .spawn-region").forEach((region) => {
-    region.classList.remove("is-highlighted", "is-dimmed");
+    region.classList.remove("is-highlighted", "is-boss-highlighted", "is-dimmed");
+  });
+  document.querySelectorAll("#map-spawn-overlay .map-loc-marker--fieldboss").forEach((marker) => {
+    marker.classList.remove("is-boss-highlighted");
   });
   document.querySelectorAll("#modal .k50-monster-card").forEach((card) => {
     card.classList.remove("is-map-highlighted");
   });
   const clearBtn = $("#map-clear-highlight");
-  if (clearBtn) clearBtn.hidden = true;
+  if (clearBtn) {
+    clearBtn.hidden = true;
+    if (clearBtn.classList) clearBtn.classList.remove("is-boss-highlighted");
+  }
 }
 
 /* Scroll the map modal panel to a given offset, honoring reduced-motion. */
@@ -5170,17 +7095,13 @@ function mapScrollOffset(panel) {
   return (bar && bar.offsetHeight ? bar.offsetHeight : 0) + 8;
 }
 
-/* After a monster highlight button, bring the map preview into view on mobile.
-   Desktop keeps the preview sticky beside the list, so no scroll is needed. */
+/* After a monster or spawn-region highlight, bring the map preview and its
+   monster list into view. On desktop the preview is sticky, but it can be
+   taller than the visible modal once the region monster list appears. */
 function revealMapPreview() {
   const panel = document.getElementById("modal-panel");
   const preview = panel && typeof panel.querySelector === "function" ? panel.querySelector(".map-preview-panel") : null;
   if (!panel || !preview || typeof panel.getBoundingClientRect !== "function" || typeof preview.getBoundingClientRect !== "function") return;
-  let sticky = false;
-  if (typeof window !== "undefined" && typeof window.getComputedStyle === "function") {
-    try { sticky = window.getComputedStyle(preview).position === "sticky"; } catch (e) { sticky = false; }
-  }
-  if (sticky) return;
   const mr = panel.getBoundingClientRect();
   const pr = preview.getBoundingClientRect();
   const bar = typeof panel.querySelector === "function" ? panel.querySelector(".map-jump-bar") : null;
@@ -5314,12 +7235,42 @@ function mapMarkerPlacement(px, py, placed) {
   return { x: ex, y: ey, drawX: px, drawY: py, moved: false };
 }
 
-/* Draw exits and zone points on the 512x512 zone map image. Exit markers open
-   the linked map; zone point markers show their name and fee. */
-function mapMarkerOverlayHtml(worldKey) {
+/* Field boss markers use the same icon the game shows on its minimap:
+   the SPR_Icon_FieldBoss sprite from ATLAS_Content_MapMark (local client
+   bundle). The image is 60x60 RGBA, cropped from that atlas. */
+const FIELD_BOSS_MARKER_SRC = "static/images/maps/marker_field_boss.webp";
+
+/* Shared Field boss -> map join used by the map boss list and map markers.
+   app_map_id is authoritative when present; otherwise match world_key. */
+function bossEntriesForMap(worldKey, mapId) {
+  const wk = worldKey || "";
+  const id = mapId != null ? String(mapId) : "";
+  const out = [];
+  if (!wk && !id) return out;
+  for (const boss of bossList()) {
+    for (const entry of boss.maps || []) {
+      const match = id && entry && entry.app_map_id
+        ? String(entry.app_map_id) === id
+        : Boolean(wk && entry && entry.world_key === wk);
+      if (match) out.push({ boss, entry });
+    }
+  }
+  return out.sort((a, b) => (a.boss.level || 0) - (b.boss.level || 0) || String(a.boss.name || "").localeCompare(String(b.boss.name || "")));
+}
+
+/* Field boss map entries and their native spawn points for one world. */
+function fieldBossMarkerEntries(worldKey, mapId) {
+  return bossEntriesForMap(worldKey, mapId);
+}
+
+/* Draw exits, zone points and Field boss spawn points on the 512x512 zone map
+   image. Exit markers open the linked map; zone point markers show their name
+   and fee; Field boss markers use the minimap monster icon and open the boss. */
+function mapMarkerOverlayHtml(worldKey, mapId) {
   const info = worldKey ? MAP_LOCATIONS[worldKey] : null;
   const exits = info && Array.isArray(info.exits) ? info.exits : [];
   const waypoints = info && Array.isArray(info.waypoints) ? info.waypoints : [];
+  const bossEntries = fieldBossMarkerEntries(worldKey, mapId);
   const hasPixel = (item) => item
     && Number.isFinite(Number(item.map_px)) && Number.isFinite(Number(item.map_py));
   const clamp = (v) => Math.min(508, Math.max(4, v));
@@ -5332,6 +7283,7 @@ function mapMarkerOverlayHtml(worldKey) {
   const links = [];
   const exitMarkers = [];
   const waypointMarkers = [];
+  const fieldBossMarkers = [];
   const linkFor = (trueX, trueY, place) => {
     if (!place.moved) return;
     links.push(`<line x1="${trueX.toFixed(2)}" y1="${trueY.toFixed(2)}" x2="${place.drawX.toFixed(2)}" y2="${place.drawY.toFixed(2)}"/><circle cx="${trueX.toFixed(2)}" cy="${trueY.toFixed(2)}" r="3"/>`);
@@ -5369,15 +7321,35 @@ function mapMarkerOverlayHtml(worldKey) {
     const tip = `Zone point: ${wp.name_en} · ${mapWaypointFeeText(wp.price)}`;
     waypointMarkers.push(`<button type="button" class="map-loc-marker map-loc-marker--waypoint" style="${styleFor(px, py)}" data-map-px="${esc(wp.map_px)}" data-map-py="${esc(wp.map_py)}" data-tip="${esc(tip)}" aria-label="${esc(tip)}" aria-expanded="false" data-act="map-waypoint" data-wp="${wpIndex}">${mapLocIconSvg("waypoint")}</button>`);
   });
-  if (!exitMarkers.length && !waypointMarkers.length) return { html: "", count: 0, exitCount: 0, waypointCount: 0, movedCount: 0 };
+  bossEntries.forEach(({ boss, entry }) => {
+    const points = entry && Array.isArray(entry.spawn_points) ? entry.spawn_points : [];
+    points.forEach((pt, ptIndex) => {
+      if (!pt || !Number.isFinite(Number(pt.px)) || !Number.isFinite(Number(pt.py))) return;
+      const trueX = clamp(Number(pt.px));
+      const trueY = clamp(Number(pt.py));
+      const place = mapMarkerPlacement(trueX, trueY, placed);
+      placed.push({ x: place.x, y: place.y });
+      linkFor(trueX, trueY, place);
+      const px = place.drawX;
+      const py = place.drawY;
+      const offLand = pt.on_land === false;
+      const divText = pt.division_index != null ? ` · div ${pt.division_index}` : "";
+      const tip = `Field boss: ${boss.name} · Lv ${boss.level ?? "—"}${divText}${offLand ? " · projected position off visible map art" : ""}`;
+      fieldBossMarkers.push(`<button type="button" class="map-loc-marker map-loc-marker--fieldboss${offLand ? " map-loc-marker--offland" : ""}" style="${styleFor(px, py)}" data-map-px="${esc(pt.px)}" data-map-py="${esc(pt.py)}" data-tip="${esc(tip)}" aria-label="${esc(tip)}" data-act="monster" data-id="${esc(boss.id)}" data-boss-id="${esc(boss.id)}" data-spawn-index="${esc(pt.spawn_index ?? ptIndex)}"><img class="map-loc-marker-img" src="${FIELD_BOSS_MARKER_SRC}" alt="" width="60" height="60" aria-hidden="true" draggable="false"></button>`);
+    });
+  });
+  if (!exitMarkers.length && !waypointMarkers.length && !fieldBossMarkers.length) {
+    return { html: "", count: 0, exitCount: 0, waypointCount: 0, bossCount: 0, movedCount: 0 };
+  }
   const linksSvg = links.length
     ? `<svg class="map-loc-links" viewBox="0 0 512 512" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${links.join("")}</svg>`
     : "";
   return {
-    html: `<div class="map-marker-layer"><div class="map-marker-frame">${linksSvg}${waypointMarkers.join("")}${exitMarkers.join("")}</div></div>`,
-    count: exitMarkers.length + waypointMarkers.length,
+    html: `<div class="map-marker-layer"><div class="map-marker-frame">${linksSvg}${waypointMarkers.join("")}${exitMarkers.join("")}${fieldBossMarkers.join("")}</div></div>`,
+    count: exitMarkers.length + waypointMarkers.length + fieldBossMarkers.length,
     exitCount: exitMarkers.length,
     waypointCount: waypointMarkers.length,
+    bossCount: fieldBossMarkers.length,
     movedCount: links.length,
   };
 }
@@ -5386,13 +7358,17 @@ function mapMarkerLegendHtml(markers) {
   if (!markers || !markers.count) return "";
   const exitText = `Exit${markers.exitCount === 1 ? "" : "s"} (${markers.exitCount})`;
   const waypointText = `Zone point${markers.waypointCount === 1 ? "" : "s"} (${markers.waypointCount})`;
+  const bossCount = Number(markers.bossCount || 0);
+  const bossText = `Field boss${bossCount === 1 ? "" : "es"} (${bossCount})`;
   let hint = markers.exitCount
     ? "Positions from native map tables. Select an exit marker to open its map."
     : "Positions from native map tables.";
+  if (bossCount) hint += " Monster icon = Field boss spawn point.";
   if (markers.movedCount) hint += " Dashed lines mark the exact spot of a moved marker.";
   return `<div class="map-loc-legend" aria-label="Map markers">
       ${markers.exitCount ? `<span class="map-loc-legend-item"><span class="map-loc-legend-icon map-loc-legend-icon--exit">${mapLocIconSvg("exit")}</span>${exitText}</span>` : ""}
       ${markers.waypointCount ? `<span class="map-loc-legend-item"><span class="map-loc-legend-icon map-loc-legend-icon--waypoint">${mapLocIconSvg("waypoint")}</span>${waypointText}</span>` : ""}
+      ${bossCount ? `<span class="map-loc-legend-item"><span class="map-loc-legend-icon map-loc-legend-icon--fieldboss"><img src="${FIELD_BOSS_MARKER_SRC}" alt="" width="20" height="20" aria-hidden="true"></span>${bossText}</span>` : ""}
       <span class="map-loc-legend-hint" id="map-loc-hint" data-default="${esc(hint)}">${esc(hint)}</span>
     </div>`;
 }
@@ -5536,24 +7512,52 @@ function weeklyCardBadge(m) {
   return `<span class="badge weekly">Weekly Dungeon</span><span class="badge map-weekly-day-badge${isToday ? " is-today" : ""}" data-weekly-day="${esc(day.day_key || "")}" data-weekly-day-name="${esc(day.day_name || "")}" title="${esc(title)}">${esc(day.day_name || "")}${isToday ? " · Today" : ""}</span>`;
 }
 
+/* Monster Piece (codex) rows sit in the shared cDropTable day pools, but they
+   are codex entries for monsters from other regions and do not belong to the
+   Hero Trials halls. Leave them out of every hall drop list. */
+function weeklyDropIsMonsterPiece(drop) {
+  if (!drop) return false;
+  const id = Number(drop.item_id);
+  const meta = (WEEKLY_DUNGEONS.drop_items || {})[String(id)] || {};
+  if ((meta.category || "") === "Monster Piece" || meta.is_codex_piece === true) return true;
+  const existing = byId.item.get(id);
+  return !!(existing && (existing.category === "Monster Piece" || existing.is_codex_piece === true));
+}
+
+function weeklyHallDrops(day) {
+  const drops = day && Array.isArray(day.drops) ? day.drops : [];
+  return drops.filter((drop) => drop && !weeklyDropIsMonsterPiece(drop));
+}
+
+function weeklyDropName(drop) {
+  const id = Number(drop && drop.item_id);
+  const existing = byId.item.get(id);
+  const meta = (WEEKLY_DUNGEONS.drop_items || {})[String(id)] || {};
+  return (existing && (existing.name || existing.name_en)) || meta.name_en || `Item ${id}`;
+}
+
+/* Names of one hall's own drops (never shared Monster Pieces). */
+function weeklyHallDropNames(day) {
+  const drops = weeklyHallDrops(day);
+  const summary = (day && day.drop_summary) || {};
+  const special = Array.isArray(summary.special_items) ? summary.special_items.filter(Boolean) : [];
+  return special.length ? special : drops.map(weeklyDropName).filter(Boolean);
+}
+
 /* Drop pool text for one Hero Trials day card. */
 function weeklyDropPoolText(day) {
-  if (!day || !Array.isArray(day.drops) || !day.drops.length) return "";
-  const summary = day.drop_summary || {};
-  const unique = summary.unique_items != null ? summary.unique_items : day.drops.length;
-  const pieces = summary.monster_piece_items != null ? summary.monster_piece_items : 0;
-  const special = Array.isArray(summary.special_items) ? summary.special_items.filter(Boolean) : [];
-  const specialText = special.length ? ` · ${special.join(", ")}` : "";
-  const pieceText = pieces > 0
-    ? `${pieces} Monster Piece (codex) item${pieces === 1 ? "" : "s"}`
-    : "no Monster Piece (codex) drops";
-  return `${unique} items${specialText} · ${pieceText}`;
+  const drops = weeklyHallDrops(day);
+  if (!drops.length) return "";
+  const names = weeklyHallDropNames(day);
+  const unit = drops.length === 1 ? "item" : "items";
+  return `${drops.length} ${unit}${names.length ? ` · ${names.join(", ")}` : ""}`;
 }
 
 /* Apply the native cDropTable drop pool to each hall's monsters. The old CSV
    lists had equipment and Magic Mineral Ore rows that are not in cDropTable for
    the weekly drop indices; this replaces them per monster ID (same-name monsters
-   in different halls keep their own hall pool). */
+   in different halls keep their own hall pool). Shared Monster Piece (codex)
+   rows are left out so each hall shows only its own drops. */
 function applyWeeklyDungeonDrops() {
   const days = Array.isArray(WEEKLY_DUNGEONS.days) ? WEEKLY_DUNGEONS.days : [];
   const dropItems = WEEKLY_DUNGEONS.drop_items || {};
@@ -5572,7 +7576,7 @@ function applyWeeklyDungeonDrops() {
   let itemsAdded = 0;
   const usedIds = new Set();
   for (const day of days) {
-    (Array.isArray(day.drops) ? day.drops : []).forEach((drop) => usedIds.add(Number(drop.item_id)));
+    weeklyHallDrops(day).forEach((drop) => usedIds.add(Number(drop.item_id)));
   }
   for (const id of usedIds) {
     if (byId.item.has(id)) continue;
@@ -5601,7 +7605,7 @@ function applyWeeklyDungeonDrops() {
   const weeklySources = new Map();
   let monsterCount = 0;
   for (const day of days) {
-    const drops = (Array.isArray(day.drops) ? day.drops : []).filter((drop) => drop && byId.item.has(Number(drop.item_id)));
+    const drops = weeklyHallDrops(day).filter((drop) => drop && byId.item.has(Number(drop.item_id)));
     if (!drops.length) continue;
     const itemIds = drops.map((drop) => Number(drop.item_id));
     const rates = {};
@@ -5934,20 +7938,18 @@ function applyRionDungeonAudit() {
 
 /* Data-notes block for a weekly hall's native drop check. */
 function weeklyDropAuditHtml(day) {
-  if (!day || !Array.isArray(day.drops) || !day.drops.length) return "";
+  const drops = weeklyHallDrops(day);
+  if (!drops.length) return "";
   const summary = day.drop_summary || {};
   const native = NATIVE_MAP_SPAWNS[day.world_key] || null;
   const mobCount = native && Array.isArray(native.monsters) ? native.monsters.length : 0;
-  const special = Array.isArray(summary.special_items) ? summary.special_items.filter(Boolean) : [];
-  const pieces = summary.monster_piece_items != null ? Number(summary.monster_piece_items) : 0;
-  const pieceNote = pieces > 0
-    ? `${pieces} Monster Piece (codex) item${pieces === 1 ? "" : "s"} are in the shared hall pool.`
-    : "No Monster Piece (codex) items are in this hall's drop table.";
+  const dropNames = weeklyHallDropNames(day);
   const rows = summary.rows != null ? summary.rows : day.drops.length;
+  const unit = drops.length === 1 ? "drop" : "drops";
   return `<div class="map-weekly-drop-audit">
       <div class="k50-section-title">Weekly dungeon drop check</div>
-      <div class="k50-section-sub">cMonsterBasicTable Drop_Index ${esc(day.drop_index)} → cDropTable · ${esc(rows)} rows · ${esc(day.drops.length)} items · ${esc(mobCount)} monsters on this map</div>
-      <div class="map-weekly-drop-audit-body">Drops: ${esc(special.join(", "))}${special.length ? " · " : ""}${esc(pieceNote)} No equipment drops and no Magic Mineral Ore. The old CSV drop rows for these monsters are replaced by the native cDropTable pool.</div>
+      <div class="k50-section-sub">cMonsterBasicTable Drop_Index ${esc(day.drop_index)} → cDropTable · ${esc(rows)} rows · ${esc(drops.length)} hall ${unit} · ${esc(mobCount)} monsters on this map</div>
+      <div class="map-weekly-drop-audit-body">Drops: ${esc(dropNames.join(", "))}. Only hall drops are shown. No equipment drops and no Magic Mineral Ore. The old CSV drop rows for these monsters are replaced by the native cDropTable pool.</div>
     </div>`;
 }
 
@@ -6162,15 +8164,16 @@ function openMap(id, nav) {
   const native = NATIVE_MAP_SPAWNS[worldKey] || null;
   const spawnPoints = (k68 && k68.spawns) || [];
   const name = mapDisplayName(map);
+  const fieldBossTag = mapFieldBossTagHtml(map);
   const pvpBadge = mapPvpTagBadge(map);
   const region = weeklyDay ? "Hero Trials" : (map.region || map.area || map.area_en || "");
   const subRegion = weeklyDay && weeklyDay.hall_name ? `${region} · ${weeklyDay.hall_name}` : region;
   const floor = !weeklyDay && map.floor ? ` · ${esc(map.floor)}` : "";
   const artSrc = mapArtSrc(map);
-  const overlay = buildNativeSpawnOverlay(worldKey);
+  const overlay = buildNativeSpawnOverlay(worldKey, map.id);
   const locMarkers = artSrc && ZONE_ART[s.worldKey]
-    ? mapMarkerOverlayHtml(worldKey)
-    : { html: "", count: 0, exitCount: 0, waypointCount: 0, movedCount: 0 };
+    ? mapMarkerOverlayHtml(worldKey, map.id)
+    : { html: "", count: 0, exitCount: 0, waypointCount: 0, bossCount: 0, movedCount: 0 };
   const previewArt = artSrc
     ? `<div class="map-artbox map-artbox--detail${ZONE_ART[s.worldKey] ? " map-artbox--zone" : ""}"><img class="map-artimg" src="${artSrc}" alt="${esc(name)}" onerror="mapArtError(this)"><div class="map-spawn-overlay" id="map-spawn-overlay" data-world-key="${esc(worldKey)}">${overlay.html}${locMarkers.html}</div></div>`
     : `<div class="map-artbox map-artbox--detail map-artbox--empty"><span class="map-art-placeholder">Map preview unavailable${native ? " · no zone map image in local bundles" : (map.image ? ` · art: ${esc(map.image)}` : "")}</span><div class="map-spawn-overlay" id="map-spawn-overlay" data-world-key="${esc(worldKey)}">${overlay.html}</div></div>`;
@@ -6192,10 +8195,11 @@ function openMap(id, nav) {
     : "";
   const previewPanel = `<aside class="map-preview-panel">
     <div class="map-stage">${previewArt}</div>
+    <div class="map-region-monsters" id="map-region-monsters" role="region" aria-label="Monsters in this area" aria-live="polite" hidden></div>
     ${mapMarkerLegendHtml(locMarkers)}
     ${waypointCardHtml}
     <div class="map-marker-head"><span class="k50-section-title">Spawn regions</span><span id="map-highlight-status">All monsters</span></div>
-    <div class="map-spawn-legend"><span class="legend-swatch legend-swatch--normal"></span> Spawn region <span class="legend-swatch legend-swatch--highlight"></span> Highlighted <button type="button" id="map-clear-highlight" class="btn sm map-clear-highlight" data-act="clear-map-highlight" hidden>Clear highlight</button></div>
+    <div class="map-spawn-legend" id="map-spawn-legend"><span class="legend-swatch legend-swatch--normal"></span> Spawn region <span class="map-spawn-legend-normal"><span class="legend-swatch legend-swatch--highlight"></span> Highlighted</span><span class="map-spawn-legend-boss"><img src="${FIELD_BOSS_MARKER_SRC}" alt="" width="60" height="60" aria-hidden="true"> Field boss icon highlighted</span> <button type="button" id="map-clear-highlight" class="btn sm map-clear-highlight" data-act="clear-map-highlight" hidden>Clear highlight</button></div>
   </aside>`;
 
   // ---- Build data (read-only, no mutation of source files) ----
@@ -6210,9 +8214,11 @@ function openMap(id, nav) {
 
   // ---- Monster cards: native spawn regions highlight + expandable drop details ----
   // Only the first MAP_LIST_PREVIEW cards show by default; "Show all" reveals the rest.
+  const mapBossIds = new Set(mapFieldBossEntries(map).map(({ boss }) => String(boss.id)));
   const monsterCards = roster.map((entry, index) => {
     const m = entry.monster;
     const nm = entry.native || null;
+    const isMapFieldBoss = mapBossIds.has(String(m.id));
     const drops = m.drops || [];
     const zeroLoot = m.zero_loot === true;
     const hasLoot = drops.length > 0 && !zeroLoot;
@@ -6235,9 +8241,6 @@ function openMap(id, nav) {
         const it = byId.item.get(itemId);
         if (!it) return "";
         const rv = (m.drop_rates || {})[String(itemId)];
-        const prov = dropRateProvenance(rv, isNativeDropSource(m.drop_source));
-        const provCls = provenanceBadgeClass(prov.label);
-        const p = rv != null ? fmtPct(rv) : null;
         return `<div class="k50-drop-row" data-act="item" data-id="${itemId}" style="cursor:pointer">
           <div class="k50-drop-thumb">${iconInner("item", itemId, false)}</div>
           <div class="k50-drop-info">
@@ -6245,7 +8248,7 @@ function openMap(id, nav) {
             <div class="k50-drop-meta">${esc(it.type)} · ${esc(it.category)} · ID ${it.id}</div>
           </div>
           <span class="badge rarity ${esc(it.rarity)}">${esc(it.rarity)}</span>
-          <span class="badge ${provCls}" title="${prov.label}">${prov.display}</span>
+          ${dropRateBadgeHtml(rv, isNativeDropSource(m.drop_source))}
         </div>`;
       }).join("");
       dropDetails = `
@@ -6301,12 +8304,19 @@ function openMap(id, nav) {
     let actionHtml;
     if (nm) {
       const ptWord = spawnCount === 1 ? "point" : "points";
+      const highlightIcon = isMapFieldBoss
+        ? `<img class="map-highlight-btn-icon" src="${FIELD_BOSS_MARKER_SRC}" alt="" width="60" height="60" aria-hidden="true">`
+        : "◎";
+      const highlightCls = `btn sm map-highlight-btn${isMapFieldBoss ? " map-highlight-btn--fieldboss" : ""}`;
       if (!hasNativeArt) {
         actionHtml = `<span class="map-no-spawn-note">No zone map image — region highlight unavailable (${spawnCount} native ${ptWord})</span>`;
       } else if (visibleRegions > 0) {
         const offNote = nm.off_land_points > 0 ? `<span class="map-off-land-note">${nm.off_land_points} of ${spawnCount} spawn ${ptWord} outside map art</span>` : "";
         const regionTitle = `Highlight ${visibleRegions} map region${visibleRegions === 1 ? "" : "s"} drawn from ${spawnCount} native ${ptWord}`;
-        actionHtml = `<button type="button" class="btn sm map-highlight-btn" data-act="highlight-map-monster" data-id="${m.id}" title="${regionTitle}">◎ Highlight on map (${visibleRegions} region${visibleRegions === 1 ? "" : "s"})</button>${offNote}`;
+        actionHtml = `<button type="button" class="${highlightCls}" data-act="highlight-map-monster" data-id="${m.id}" title="${regionTitle}">${highlightIcon} Highlight on map (${visibleRegions} region${visibleRegions === 1 ? "" : "s"})</button>${offNote}`;
+      } else if (isMapFieldBoss) {
+        const offNote = nm.off_land_points > 0 ? `<span class="map-off-land-note">${nm.off_land_points} of ${spawnCount} spawn ${ptWord} outside map art</span>` : "";
+        actionHtml = `<button type="button" class="${highlightCls}" data-act="highlight-map-monster" data-id="${m.id}" title="Highlight the Field boss monster icon on the map">${highlightIcon} Highlight on map</button>${offNote}`;
       } else {
         actionHtml = `<span class="map-no-spawn-note">Native spawn ${ptWord} project outside visible map art — no region on map</span>`;
       }
@@ -6318,7 +8328,8 @@ function openMap(id, nav) {
     const shortNote = nm && nm.short_note ? `<div class="map-monster-audit-note">${esc(nm.short_note)}</div>` : "";
     const extraCls = index >= MAP_LIST_PREVIEW ? " map-list-extra" : "";
     const extraHidden = index >= MAP_LIST_PREVIEW ? " hidden" : "";
-    return `<div class="k50-monster-card map-roster-card g-${monsterGradeKey(m.grade)}${extraCls}" data-monster-id="${m.id}"${extraHidden}>
+    const statsButton = `<button type="button" class="btn sm map-stats-btn" data-act="monster" data-id="${m.id}" title="Open ${esc(m.name)} stats and details" aria-label="Open stats for ${esc(m.name)}">Monster stats</button>`;
+    return `<div class="k50-monster-card map-roster-card g-${monsterGradeKey(m.grade)}${isMapFieldBoss ? " map-roster-card--fieldboss" : ""}${extraCls}" data-monster-id="${m.id}"${extraHidden}>
       <button type="button" class="k50-monster-toggle" data-act="toggle-k50-monster" data-id="${m.id}" aria-expanded="false" aria-controls="k50-monster-detail-${m.id}" style="width:100%;border:none;background:inherit;padding:0;text-align:left;cursor:pointer;display:flex;align-items:center;gap:8px">
         <div class="k50-monster-thumb">${iconInner("monster", m.id, false)}</div>
         <div class="k50-monster-info" style="flex:1;min-width:0">
@@ -6328,7 +8339,7 @@ function openMap(id, nav) {
         </div>
         <span class="k50-disclosure" aria-hidden="true">▸</span>
       </button>
-      <div class="map-roster-actions">${actionHtml}</div>
+      <div class="map-roster-actions">${statsButton}${actionHtml}</div>
       ${shortNote}
       ${dropDetails}
     </div>`;
@@ -6440,17 +8451,14 @@ function openMap(id, nav) {
       if (datasetGrade && nativeGrade && monsterGradeLabel(datasetGrade) !== monsterGradeLabel(nativeGrade)) {
         flags.push("native_grade_differs");
       }
-      const weeklyPieces = weeklyDay && weeklyDay.drop_summary ? Number(weeklyDay.drop_summary.monster_piece_items) || 0 : 0;
       const noteCell = weeklyDay
-        ? esc(weeklyPieces > 0
-          ? `Native cDropTable ${weeklyDay.drop_index}: ${weeklyPieces} Monster Pieces in the shared hall pool.`
-          : `Native cDropTable ${weeklyDay.drop_index}: no Monster Pieces; Vis, Crystal and Hero Piece RandomBox only.`)
+        ? esc(`Native cDropTable ${weeklyDay.drop_index}: ${weeklyHallDropNames(weeklyDay).join(", ")} only.`)
         : ((nm.notes && nm.notes.length)
           ? nm.notes.map(esc).join("<br>")
           : (flags.map((f) => esc(flagLabel[f] || f)).join(", ") || "—"));
       const rankGrade = nativeGrade || datasetGrade;
       return `<tr>
-        <td>${esc(nm.name || `Monster ${nm.monster_id}`)}</td>
+        <td>${esc(monsterDisplayName(nm.monster_id, nm.name))}</td>
         <td>${nm.monster_id}</td>
         <td>${esc(nm.level ?? "?")}</td>
         <td>${rankGrade ? monsterGradeTagHtml(rankGrade) : "?"}</td>
@@ -6573,7 +8581,7 @@ function openMap(id, nav) {
   }
   if (roster.length > 0) dataNotesParts.push(coverageHtml);
   dataNotesParts.push(markerNote);
-  if (weeklyDay && Array.isArray(weeklyDay.drops) && weeklyDay.drops.length) dataNotesParts.push(weeklyDropAuditHtml(weeklyDay));
+  if (weeklyDay && weeklyHallDrops(weeklyDay).length) dataNotesParts.push(weeklyDropAuditHtml(weeklyDay));
   if (nativeAuditHtml) dataNotesParts.push(nativeAuditHtml);
   if (k68Html) dataNotesParts.push(k68Html);
   const dataNotesHtml = dataNotesParts.length
@@ -6607,7 +8615,7 @@ function openMap(id, nav) {
     <div class="m-head">
       <div class="m-thumb"><span style="font-size:30px">🗺️</span></div>
       <div>
-        <div class="m-title" tabindex="-1">${esc(name)}${pvpBadge ? ` ${pvpBadge}` : ""}${variant ? ` <span class="badge ${s.weekly ? "weekly" : "variant"}">${variant}</span>` : ""}${hidden ? ' <span class="badge hidden-test">Hidden test map</span>' : ""}</div>
+        <div class="m-title" tabindex="-1">${esc(name)}${fieldBossTag ? ` ${fieldBossTag}` : ""}${pvpBadge ? ` ${pvpBadge}` : ""}${variant ? ` <span class="badge ${s.weekly ? "weekly" : "variant"}">${variant}</span>` : ""}${hidden ? ' <span class="badge hidden-test">Hidden test map</span>' : ""}</div>
         <div class="m-sub">${subRegion ? esc(subRegion) : ""}${floor}</div>
       </div>
     </div>
@@ -6790,6 +8798,16 @@ function provenanceBadgeClass(label) {
   return "prov-unresolved";
 }
 
+/* One helper for the drop-rate badge on item, monster and map drop rows.
+   Missing or invalid rates always show "Rate unavailable" with the unresolved style. */
+function dropRateBadgeHtml(rate, nativeSource) {
+  const prov = dropRateProvenance(rate, nativeSource);
+  if (prov.label === PROVENANCE_LABEL.UNRESOLVED) {
+    return '<span class="badge prov-unresolved" title="Unresolved">Rate unavailable</span>';
+  }
+  return `<span class="badge ${provenanceBadgeClass(prov.label)}" title="${esc(prov.label)}">${prov.display}</span>`;
+}
+
 /* Summarize the drop rates for one obtainable item tile.
    Equal rates show one number; mixed rates show a min-max range. */
 function k50ItemRateSummary(sources) {
@@ -6824,7 +8842,7 @@ function buildMapMonsterRoster(worldKey) {
       if (!m) {
         const profile = monsterProfileFor(id);
         m = {
-          id, name: nm.name || `Monster ${id}`, level: nm.level,
+          id, name: monsterDisplayName(id, nm.name), level: nm.level,
           grade: (profile && profile.grade) || nm.native_grade || nm.grade || "Unknown",
           drops: [], drop_rates: {}, zero_loot: true, _nativeFallback: true,
         };
@@ -7024,19 +9042,36 @@ function mapFilterLevelValue(raw) {
 
 /* Field boss rows from local K88 data that belong to this map. */
 function mapFieldBossEntries(map) {
-  const out = [];
-  if (!map) return out;
-  const id = map.id != null ? String(map.id) : "";
-  const wk = map.world_key || "";
-  for (const boss of bossList()) {
-    for (const entry of boss.maps || []) {
-      const match = entry.app_map_id
-        ? (id && String(entry.app_map_id) === id)
-        : (wk && entry.world_key === wk);
-      if (match) out.push({ boss, entry });
+  if (!map) return [];
+  return bossEntriesForMap(map.world_key, map.id);
+}
+
+function mapFieldBossTagHtml(map) {
+  const entries = mapFieldBossEntries(map);
+  if (!entries.length) return "";
+  const names = [...new Set(entries.map(({ boss }) => boss && boss.name).filter(Boolean))];
+  const count = entries.length;
+  const title = count === 1
+    ? `Field boss on this map${names.length ? `: ${names.join(", ")}` : ""}`
+    : `${count} field bosses on this map${names.length ? `: ${names.join(", ")}` : ""}`;
+  return `<span class="badge map-field-boss-tag" data-field-boss="${count}" title="${esc(title)}"><img class="map-field-boss-tag-icon" src="${FIELD_BOSS_MARKER_SRC}" alt="" width="60" height="60" aria-hidden="true">Field boss${count > 1 ? ` ×${count}` : ""}</span>`;
+}
+
+function regionFieldBossSummaryHtml(maps) {
+  const bossMaps = [];
+  const names = new Set();
+  for (const map of maps || []) {
+    const entries = mapFieldBossEntries(map);
+    if (!entries.length) continue;
+    bossMaps.push(map);
+    for (const { boss } of entries) {
+      if (boss && boss.name) names.add(boss.name);
     }
   }
-  return out.sort((a, b) => (a.boss.level || 0) - (b.boss.level || 0) || String(a.boss.name || "").localeCompare(String(b.boss.name || "")));
+  if (!bossMaps.length) return "";
+  const count = bossMaps.length;
+  const title = `${count} map${count === 1 ? "" : "s"} with a field boss${names.size ? `: ${[...names].join(", ")}` : ""}`;
+  return `<div class="region-field-boss-summary"><span class="badge map-field-boss-tag" data-region-field-boss="${count}" title="${esc(title)}"><img class="map-field-boss-tag-icon" src="${FIELD_BOSS_MARKER_SRC}" alt="" width="60" height="60" aria-hidden="true">Field boss · ${count} map${count === 1 ? "" : "s"}</span></div>`;
 }
 
 function mapBossSectionHtml(entries) {
@@ -7053,6 +9088,7 @@ function mapBossSectionHtml(entries) {
         <span class="badge">Lv ${esc(boss.level ?? "—")}</span>
       </button>
       <span class="map-boss-points"><b>${pts}</b> spawn point${pts === 1 ? "" : "s"}${divs}</span>
+      <button type="button" class="btn sm map-boss-highlight-btn map-highlight-btn--fieldboss" data-act="highlight-map-monster" data-id="${esc(boss.id)}" title="Highlight ${esc(boss.name)} spawn icon on map"><img class="map-highlight-btn-icon" src="${FIELD_BOSS_MARKER_SRC}" alt="" width="60" height="60" aria-hidden="true"> Highlight spawn</button>
       <button type="button" class="btn sm ghost" data-act="monster" data-id="${esc(boss.id)}">Open boss</button>
     </div>`;
   }).join("");
@@ -7068,23 +9104,12 @@ function mapBossSectionHtml(entries) {
 function mapSummaryHtml(map, rosterCount, itemCount, rec, spawnPoints) {
   const type = mapTypeInfo(map);
   const bossCount = mapFieldBossEntries(map).length;
-  const farmLoaded = Boolean(farmData());
-  const farmCount = farmRowsForMap(map).length;
   const recText = rec
     ? (rec.text != null ? rec.text : (rec.min === rec.max ? `Lv ${rec.min}` : `Lv ${rec.min}–${rec.max}`))
     : "Not available";
   const recNote = rec
     ? "Recommended Level is based on local monster levels on this map."
     : "No local monster levels are linked to this map.";
-  const farmNote = !farmLoaded
-    ? "Farm Finder data is not loaded."
-    : farmCount
-      ? `${farmCount} ranked Normal monster${farmCount === 1 ? "" : "s"} in Farm Finder.`
-      : "No ranked Normal monsters in Farm Finder for this map.";
-  const farmCls = farmLoaded && farmCount ? "primary" : "ghost";
-  const farmTitle = farmLoaded && farmCount
-    ? "Open Farm Finder filtered to this map"
-    : "Opens Farm Finder with no ranked rows for this map";
   const pvpEntry = mapPvpEntry(map);
   const pvpTag = mapPvpTagLabel(map);
   const pvpDetail = pvpEntry
@@ -7107,9 +9132,7 @@ function mapSummaryHtml(map, rosterCount, itemCount, rec, spawnPoints) {
       <div class="map-count" title="Spawn point rows in the map data; one map region can hold several points"><b>${spawnPoints}</b><span>Spawn points</span></div>
     </div>
     <div class="map-summary-actions">
-      <button type="button" class="btn sm ${farmCls} map-farm-btn" data-act="farm-here" data-id="${esc(map.id)}" title="${esc(farmTitle)}">Farm here</button>
       <div class="map-summary-notes">
-        <span class="map-farm-note">${esc(farmNote)}</span>
         <span class="map-rec-note">${esc(recNote)}</span>
       </div>
     </div>
@@ -7345,9 +9368,7 @@ function openMonster(id, mergedView) {
   const drops = (m.drops || []).map((iid) => {
     const it = byId.item.get(iid); if (!it) return "";
     const rv = rates[String(iid)] != null ? rates[String(iid)] : null;
-    const p = rv != null ? fmtPct(rv) : null;
-    const prov = dropRateProvenance(rv, nativeDropSource);
-    const provBadge = rv != null ? `<span class="badge ${provenanceBadgeClass(prov.label)}" title="${prov.label}">${prov.display}</span>` : `<span class="badge prov-unresolved" title="Unresolved">Rate unavailable</span>`;
+    const provBadge = dropRateBadgeHtml(rv, nativeDropSource);
     const highlights = itemDropHighlights(it);
     const planningBadges = owned.has(Number(iid)) ? '<span class="badge wishlist-badge">★ Wishlist</span>' : "";
     const highlighted = highlights ? " drop-row--high-value" : "";
@@ -7358,7 +9379,6 @@ function openMonster(id, mergedView) {
         ${(highlights || planningBadges) ? `<div class="drop-context">${highlights}${planningBadges}</div>` : ""}
       </div>
       <span class="badge rarity ${esc(it.rarity)}">${esc(it.rarity)}</span>
-      <span class="drop-pct ${p ? "" : "none"}">${p || "rate n/a"}</span>
       ${provBadge}
     </div>`;
   }).join("");
@@ -7392,7 +9412,7 @@ function openMonster(id, mergedView) {
     const mapId = mapIdByName(x);
     const clickable = mapId ? ` data-act="map" data-id="${mapId}" style="cursor:pointer"` : "";
     const ambiguous = !mapId && mapIdsByName(x).length > 1;
-    const title = ambiguous ? ' title="Ambiguous map name — open World & Maps to choose the exact map"' : "";
+    const title = ambiguous ? ' title="Ambiguous map name — open Maps to choose the exact map"' : "";
     return `<span class="badge" style="margin:0 6px 4px 0"${clickable}${title}>${esc(x)}</span>`;
   }).join("");
   const verifiedMaps = (nativeMapLocs.length ? [] : (m.verified_map_locations || [])).map((loc) => {
@@ -7494,17 +9514,26 @@ function k78SkillHtml(skill, opts) {
   const idText = [skill.index, skill.code]
     .filter((x) => x !== null && x !== undefined && x !== "")
     .map((x) => esc(x)).join(" · ");
-  const meta = [
+  const detail = opts && opts.detail !== undefined ? opts.detail : k84SkillEntry(skill);
+  const metaParts = [
     ["Cooldown", fmtK78Cooldown(skill.cooldown_ms)],
     ["SP", fmtK78Number(skill.sp)],
     ["Range", fmtK78Number(skill.range)],
     ["Targets", fmtK78Number(skill.targets)],
     ["Gate Lv", fmtK78Number(skill.gate)],
-  ].map(([label, value]) => `<span class="k78-stat"><span>${label}</span><b>${value}</b></span>`).join("");
+  ].map(([label, value]) => `<span class="k78-stat"><span>${label}</span><b>${value}</b></span>`);
+  const pieceSummary = k84SkillPiecesToMax(detail);
+  if (pieceSummary) {
+    const breakdown = k84SkillPiecesBreakdown(pieceSummary);
+    const pieceTitle = pieceSummary.pieces > 0
+      ? `Hero pieces needed to max this skill from Lv 1 to Lv ${pieceSummary.maxLevel}: ${breakdown} = ${pieceSummary.pieces} hero pieces. Local cSkillUpgradeTable values.`
+      : `No hero pieces are needed to max this skill from Lv 1 to Lv ${pieceSummary.maxLevel} in the local cSkillUpgradeTable.`;
+    metaParts.push(`<span class="k78-stat k84-piece-stat" title="${esc(pieceTitle)}"><span>Hero pieces to max (from Lv 1)</span><b data-k84-pieces-to-max="${pieceSummary.pieces}">${fmtGrouped(pieceSummary.pieces)}</b></span>`);
+  }
+  const meta = metaParts.join("");
   const abilities = (skill.abilities || []).length
     ? esc((skill.abilities || []).join("; "))
     : "—";
-  const detail = opts && opts.detail !== undefined ? opts.detail : k84SkillEntry(skill);
   const firstLevel = detail && Array.isArray(detail.levels) && detail.levels.length ? detail.levels[0].level : 1;
   const readableHtml = detail && detail.readable
     ? `<div class="k84-readable-block">
@@ -7517,7 +9546,7 @@ function k78SkillHtml(skill, opts) {
         <div data-k84-unresolved>${k84UnresolvedHtml(detail.unresolved, "base")}</div>
       </div>`
     : (detail && detail.desc_missing
-      ? '<p class="k84-skill-readable k84-missing-line" data-k84-readable>No English description for this skill in local K78/K84 text data.</p>'
+      ? '<p class="k84-skill-readable k84-missing-line" data-k84-readable>No English description is available for this skill.</p><details class="profile-source"><summary>Data note</summary>No readable English text row for this skill in local K78/K84 skill data.</details>'
       : "");
   return `<article class="k78-skill-card">
     <div class="k78-skill-head">
@@ -7543,11 +9572,11 @@ function k78StanceHtml(stance) {
     : '<div class="k78-stance-glyph" aria-hidden="true">✦</div>';
   const desc = stance.desc
     ? `<p class="k78-stance-desc">${esc(stance.desc)}</p>`
-    : `<p class="k78-stance-desc k78-missing-inline">Description missing${stance.desc_key ? ` — <code>${esc(stance.desc_key)}</code> is absent from the local text data` : " — no description text in local data"}.</p>`;
+    : `<p class="k78-stance-desc k78-missing-inline">No description is available for this stance.</p><details class="profile-source"><summary>Data note</summary>${stance.desc_key ? `Text key <code>${esc(stance.desc_key)}</code> is absent from the local text data.` : "No description text row exists in local data."}</details>`;
   const flags = [];
-  if (stance.name_missing) flags.push('<span class="badge k78-missing-badge">Stance name missing</span>');
-  if (stance.icon_missing) flags.push('<span class="badge k78-missing-badge" title="No matching local stance icon PNG in static/images/characters/stances">Stance icon missing</span>');
-  if (stance.resource_missing) flags.push('<span class="badge k78-missing-badge" title="No raw cStanceResourceTable row in the local K78 data">Stance resource row missing</span>');
+  if (stance.name_missing) flags.push('<span class="badge k78-missing-badge">Name missing</span>');
+  if (stance.icon_missing) flags.push('<span class="badge k78-missing-badge" title="No matching stance icon image in static/images/characters/stances">Icon missing</span>');
+  if (stance.resource_missing) flags.push('<span class="badge k78-missing-badge" title="No raw cStanceResourceTable row in the local K78 data">Resource data missing</span>');
   const roleRows = stance.role_ratings
     ? [["ATK", stance.role_ratings.atk], ["DEF", stance.role_ratings.def], ["Range", stance.role_ratings.range], ["Support", stance.role_ratings.support], ["CC", stance.role_ratings.cc]]
       .filter(([, value]) => value != null)
@@ -7564,7 +9593,7 @@ function k78StanceHtml(stance) {
     : "";
   const skills = (stance.skills || []).length
     ? `<div class="k78-skill-list">${(stance.skills || []).map((s) => k78SkillHtml(s, { detail: k84SkillEntry(s) })).join("")}</div>`
-    : '<div class="k78-empty-note">No active skill slots in the local rows for this stance.</div>';
+    : '<div class="k78-empty-note">No active skills are listed for this stance.</div>';
   return `<article class="k78-stance-card">
     <div class="k78-stance-head">
       ${stanceIcon}
@@ -7586,6 +9615,12 @@ function k78StanceHtml(stance) {
   </article>`;
 }
 
+// aria-expanded owns the profile fold; CSS shows the toggle and hides the body only on phone portrait.
+function toggleHeroProfileMore(btn) {
+  if (!btn) return;
+  btn.setAttribute("aria-expanded", btn.getAttribute("aria-expanded") === "true" ? "false" : "true");
+}
+
 function openK78Character(character) {
   const groupKey = characterGroupKey(character);
   const variants = DB.characters
@@ -7595,6 +9630,7 @@ function openK78Character(character) {
   const stances = active.stances || [];
   const gaps = active.gaps || {};
   const heroDetail = DB.heroDetails && DB.heroDetails.heroes ? DB.heroDetails.heroes[active.code] || null : null;
+  const heroCostumes = k91HeroCostumesFor(active.code);
   const defaultHeroTab = k84DefaultTab(heroDetail);
   const activeCat = heroCategory(active);
   const catKey = esc(activeCat.key);
@@ -7632,7 +9668,7 @@ function openK78Character(character) {
   }
   const bio = active.bio
     ? `<blockquote class="k78-bio">${esc(active.bio).replace(/\n/g, "<br>")}</blockquote>`
-    : `<div class="k78-missing-box"><strong>Bio missing.</strong> No English description text${active.bio_strkey ? ` for <code>${esc(active.bio_strkey)}</code>` : ""} in the local data.</div>`;
+    : `<div class="k78-missing-box"><strong>Bio missing.</strong> No English biography text is available for this hero.${active.bio_strkey ? ` <details class="profile-source"><summary>Data note</summary>No text for key <code>${esc(active.bio_strkey)}</code> in local data.</details>` : ""}</div>`;
   const rosterLine = active.roster_number != null
     ? `${activeRoster} ${activeCat.label || "Hero"}; visible in the screenshot roster (#001–#117)`
     : `${activeCat.label || "Hero"}; hidden from the screenshot roster (no roster number in evidence)`;
@@ -7653,20 +9689,26 @@ function openK78Character(character) {
   const stanceIconGap = Number(gaps.stance_icon ?? 0);
   const stanceResourceGap = Number(gaps.stance_resource ?? 0);
   if (gaps.stances_missing) {
-    gapParts.push("no local stance or skill rows for this hero code");
+    gapParts.push("no stances or skills are available for this hero");
   } else if (stances.length) {
     if (gaps.stance_desc) gapParts.push(`${gaps.stance_desc} of ${stances.length} stance description${gaps.stance_desc === 1 ? "" : "s"} missing`);
     if (stanceIconGap) gapParts.push(`${stanceIconGap} of ${stances.length} stance icon${stanceIconGap === 1 ? "" : "s"} missing`);
-    if (stanceResourceGap) gapParts.push(`${stanceResourceGap} of ${stances.length} raw stance resource row${stanceResourceGap === 1 ? "" : "s"} missing`);
+    if (stanceResourceGap) gapParts.push(`${stanceResourceGap} of ${stances.length} resource data row${stanceResourceGap === 1 ? "" : "s"} missing`);
     if (gaps.stance_name) gapParts.push(`${gaps.stance_name} of ${stances.length} stance name${gaps.stance_name === 1 ? "" : "s"} missing`);
     if (gaps.skill_name) gapParts.push(`${gaps.skill_name} of ${gaps.slots || 0} skill name${gaps.skill_name === 1 ? "" : "s"} missing`);
   }
   const gapBanner = gapParts.length
-    ? `<div class="k78-gap-banner"><strong>Missing local data:</strong> ${esc(gapParts.join("; "))}. Missing does not prove the game has none.</div>`
+    ? `<div class="k78-gap-banner"><strong>Missing data:</strong> ${esc(gapParts.join("; "))}. Missing does not prove the game has none.</div>`
+    : "";
+  const heroPieces = k84HeroSkillPiecesSummary(stances);
+  const heroPiecesHtml = heroPieces && (heroPieces.skills || heroPieces.skipped)
+    ? `<div class="k84-card-note" data-k84-hero-pieces="${heroPieces.pieces}" title="Unique active skills only: a skill shared by two stances is counted once. Passive skills have 1 level and need 0 hero pieces. Local cSkillUpgradeTable values.">${heroPieces.skills
+      ? `Hero pieces to max all active skills (from Lv 1): <b>${esc(fmtGrouped(heroPieces.pieces))}</b> (${heroPieces.skills} unique active skill${heroPieces.skills === 1 ? "" : "s"}; passive skills need 0).`
+      : "Hero pieces to max all active skills: unavailable."}${heroPieces.skipped ? ` Not counted: ${heroPieces.skipped} active skill${heroPieces.skipped === 1 ? "" : "s"} without local level rows.` : ""}</div>`
     : "";
   const stanceHtml = stances.length
     ? stances.map(k78StanceHtml).join("")
-    : '<div class="k78-empty-note"><strong>No local stance or skill rows.</strong> No stance was invented or force-joined for this hero code.</div>';
+    : `<div class="k78-empty-note"><strong>No stances or skills are available for this hero.</strong> No stance or skill is shown for it.<details class="profile-source"><summary>Data note</summary>No stance or skill rows exist in local K78 data for hero code ${esc(active.code)}.</details></div>`;
   const hasArt = Boolean(active.portrait || active.icon);
   const artKey = active.portrait ? active.portrait_asset_key : active.asset_key;
   const artLabel = active.portrait ? "Portrait asset (512×512 local texture)" : "Preview icon asset";
@@ -7690,21 +9732,26 @@ function openK78Character(character) {
             <div class="k78-hero-lede">${esc(lede)}</div>
           </div>
         </div>
-        ${hasArt ? "" : assetHtml}
-        <div class="k78-chips">${chips}</div>
-        ${bio}
-        <dl class="k78-facts">
-          <div><dt>Roster</dt><dd>${esc(rosterLine)}</dd></div>
-          <div><dt>Collection source</dt><dd>${collections}</dd></div>
-          <div><dt>Progression</dt><dd>${esc(progressionText)}</dd></div>
-          <div><dt>Totals</dt><dd>${esc(totals)}</dd></div>
-        </dl>
-        ${hasArt ? assetHtml : ""}
+        <div class="k78-hero-more">
+          <button type="button" class="k78-hero-more-toggle" data-act="hero-profile-toggle" aria-expanded="false" aria-controls="k78-hero-more-body">Hero profile details</button>
+          <div class="k78-hero-more-body" id="k78-hero-more-body">
+            ${hasArt ? "" : assetHtml}
+            <div class="k78-chips">${chips}</div>
+            ${bio}
+            <dl class="k78-facts">
+              <div><dt>Roster</dt><dd>${esc(rosterLine)}</dd></div>
+              <div><dt>Collection source</dt><dd>${collections}</dd></div>
+              <div><dt>Progression</dt><dd>${esc(progressionText)}</dd></div>
+              <div><dt>Totals</dt><dd>${esc(totals)}</dd></div>
+            </dl>
+            ${hasArt ? assetHtml : ""}
+          </div>
+        </div>
       </aside>
       <section class="k78-hero-main">
         ${variantStrip}
         <div class="k84-tabs" role="tablist" aria-label="Hero details">
-          ${[["overview", "Overview"], ["stats", "Stats &amp; growth"], ["stances", "Stances &amp; skills"]].map(([tabId, label]) => `<button type="button" class="k84-tab${tabId === defaultHeroTab ? " active" : ""}" role="tab" data-act="hero-tab" data-tab="${tabId}" aria-selected="${tabId === defaultHeroTab ? "true" : "false"}">${label}</button>`).join("")}
+          ${[["overview", "Overview"], ["stats", "Stats &amp; growth"], ["stances", "Stances &amp; skills"], ...(heroCostumes ? [["costumes", `Costumes <span class="k84-tab-count">${heroCostumes.costumes.length}</span>`]] : [])].map(([tabId, label]) => `<button type="button" class="k84-tab${tabId === defaultHeroTab ? " active" : ""}" role="tab" data-act="hero-tab" data-tab="${tabId}" aria-selected="${tabId === defaultHeroTab ? "true" : "false"}">${label}</button>`).join("")}
         </div>
         <div class="k84-panel" data-panel="overview" role="tabpanel"${defaultHeroTab === "overview" ? "" : " hidden"}>
           ${k84OverviewHtml(active, heroDetail, stances)}
@@ -7715,16 +9762,20 @@ function openK78Character(character) {
         <div class="k84-panel" data-panel="stances" role="tabpanel"${defaultHeroTab === "stances" ? "" : " hidden"}>
           <div class="k78-main-head">
             <h3 class="k78-section-heading">Stances &amp; skills</h3>
-            <span class="k78-main-meta">Level slider · readable text · local table values</span>
+            <span class="k78-main-meta">Level slider · readable text · hero pieces</span>
           </div>
+          ${heroPiecesHtml}
           ${gapBanner}
           ${stanceHtml}
         </div>
+        ${heroCostumes ? `<div class="k84-panel" data-panel="costumes" role="tabpanel"${defaultHeroTab === "costumes" ? "" : " hidden"}>
+          ${k91CostumesPanelHtml(heroCostumes)}
+        </div>` : ""}
       </section>
       <div class="k78-source-note">
-        Skill cards show readable text for the selected skill level. Move the slider to recalculate substituted values, gate level, SP cost, range and targets from each local skill level row; cooldowns are shown in seconds.
+        Skill cards show readable text for the selected skill level. Move the slider to recalculate substituted values, gate level, SP cost, range, targets and hero pieces from each local skill level row; cooldowns are shown in seconds. Hero pieces start at skill Lv 6; the card total sums upgrade costs from Lv 1 to the skill's max level from local cSkillUpgradeTable. Passive skills have 1 level and need 0 hero pieces.
         Stats, growth, promotion and awakening rows come from local K78/K84 outputs; readable text uses Lv 1 values by default, replaces them with that level's raw local values when the slider moves, and converts ms to seconds only when the template says "seconds". No damage formula is added.
-        Hero portraits use local 512×512 <code>IMG_Portrait_PC_*</code> textures; stance icons use exact stance-code matches from local atlas exports.
+        Hero portraits use local 512×512 <code>IMG_Portrait_PC_*</code> textures; stance icons use exact stance-code matches from local atlas exports. Costume outfits, portrait images and ticket costs come from local K91 outputs when the Costumes tab is shown.
         Full skill levels remain in <code>outputs/k84_hero_details.json</code> and <code>outputs/k78_heroes.json</code>. Missing items mean absent from this local data or asset set, not proof the game has none.
         Source code: <code>${esc(active.code)}</code>.
       </div>
@@ -7801,37 +9852,81 @@ function openGameSet(id) {
   }).join("");
   const headerTitle = (DB.gameSets && DB.gameSets.labels && DB.gameSets.labels.set_title) || "Set information";
   const effectTitle = (DB.gameSets && DB.gameSets.labels && DB.gameSets.labels.set_effect_title) || "Set effect";
+  const rarity = gameSetRarity(s);
+  const gradeBadge = rarity
+    ? `<span class="badge rarity gset-modal-grade r-${esc(gameSetRarityKey(s))}" title="Gear grade of the pieces in this set">${esc(rarity)}</span> `
+    : "";
   const html = `
     <button class="btn sm modal-close" data-close aria-label="Close">×</button>
     <div class="m-head"><div>
       <div class="m-title">${esc(headerTitle)}: ${esc(s.label)} ${gameSetDerivedBadge(s)}</div>
-      <div class="m-sub">Set ${esc(s.set_index)} · ${esc(s.piece_count)} piece${s.piece_count === 1 ? "" : "s"} · ${esc(s.equip_row_count)} item row${s.equip_row_count === 1 ? "" : "s"}</div>
+      <div class="m-sub">${gradeBadge}Set ${esc(s.set_index)} · ${esc(s.piece_count)} piece${s.piece_count === 1 ? "" : "s"} · ${esc(s.equip_row_count)} item row${s.equip_row_count === 1 ? "" : "s"}</div>
     </div></div>
     <div class="gset-note">${esc(labelNote)}</div>
     <div class="section-title">Pieces (${esc(s.piece_count)}) · unique item names</div>
     <div class="set-members gset-members">${piecesHtml || '<div style="color:var(--muted);font-size:13px">No member rows in cItemEquipTable.</div>'}</div>
     <div class="section-title">${esc(effectTitle)}</div>
     ${bonusHtml || '<div style="color:var(--muted);font-size:13px">No rows in cItemSetEffectTable for this SET_INDEX.</div>'}
-    <div class="source-note">Source: <code>PatchTable_latest.bin</code> · <code>cItemEquipTable</code> SET_INDEX ${esc(s.set_index)} + <code>cItemSetEffectTable</code> SET_KEY ${esc((s.bonus_keys || []).join(" / "))}. Base stats: <code>cItemEquipTable</code> main + static minor slots (K82). Paired item IDs share a name (base + variant); if their stats differ, both variants are shown. Values are raw table values; labels and tier text use local UI strings.</div>`;
+    <div class="source-note">Source: <code>PatchTable_latest.bin</code> · <code>cItemEquipTable</code> SET_INDEX ${esc(s.set_index)} + <code>cItemSetEffectTable</code> SET_KEY ${esc((s.bonus_keys || []).join(" / "))}. Base stats: <code>cItemEquipTable</code> main + static minor slots (K82). Paired item IDs share a name (base + variant); if their stats differ, both variants are shown. Values are raw table values; labels and tier text use local UI strings.</div>
+    <div class="m-actions">${gameSetWishlistButton(s)}</div>
+  `;
   openModal(html);
 }
 
-async function toggleOwned(id) {
+function syncOpenWishlistButtons() {
+  const modal = $("#modal");
+  if (!modal || modal.hidden) return;
+  const panel = $("#modal-panel");
+  if (!panel) return;
+  const selector = '[data-act="own"], [data-act="unown"], [data-act="gset-own"], [data-act="gset-unown"]';
+  const buttons = typeof panel.querySelectorAll === "function"
+    ? [...panel.querySelectorAll(selector)]
+    : [panel.querySelector(selector)].filter(Boolean);
+  for (const btn of buttons) {
+    const act = btn.getAttribute("data-act") || "";
+    const isSet = act === "gset-own" || act === "gset-unown";
+    const rawId = Number(btn.getAttribute("data-id"));
+    const storedId = isSet ? gameSetWishlistStoredId(rawId) : rawId;
+    const wished = storedId != null && owned.has(storedId);
+    const view = wishlistButtonView(isSet, wished);
+    btn.className = view.cls;
+    btn.setAttribute("data-act", view.act);
+    btn.textContent = view.text;
+    btn.setAttribute("aria-pressed", wished ? "true" : "false");
+  }
+}
+
+function focusWishlistButtonIfGrid(storedId) {
+  const modal = $("#modal");
+  if (modal && !modal.hidden) return;
+  const grid = $("#grid");
+  if (!grid || typeof grid.querySelectorAll !== "function") return;
+  const setIndex = gameSetWishlistSetIndex(storedId);
+  const isSet = setIndex != null;
+  const selector = isSet ? '[data-act="gset-own"], [data-act="gset-unown"]' : '[data-act="own"], [data-act="unown"]';
+  const displayId = String(isSet ? setIndex : storedId);
+  const btn = [...grid.querySelectorAll(selector)].find((el) => String(el.getAttribute("data-id")) === displayId);
+  if (btn && typeof btn.focus === "function") btn.focus();
+}
+
+async function toggleWishlistValue(storedId) {
   try {
-    await api(`/api/state/owned/${id}/toggle`, { method: "POST" });
+    await api(`/api/state/owned/${storedId}/toggle`, { method: "POST" });
     await refreshState();
-    showToast(owned.has(id) ? "Added to wishlist" : "Removed from wishlist");
-    // keep the detail modal in sync if it was open for this item
-    if (!$("#modal").hidden) {
-      const btn = $("#modal-panel").querySelector('[data-act="own"], [data-act="unown"]');
-      if (btn && String(btn.getAttribute("data-id")) === String(id)) {
-        const isOwn = btn.getAttribute("data-act") === "own";
-        btn.className = isOwn ? "btn danger sm" : "btn primary sm";
-        btn.setAttribute("data-act", isOwn ? "unown" : "own");
-        btn.textContent = isOwn ? "− Remove from wishlist" : "★ Add to wishlist";
-      }
-    }
+    showToast(owned.has(storedId) ? "Added to wishlist" : "Removed from wishlist");
+    syncOpenWishlistButtons();
+    focusWishlistButtonIfGrid(storedId);
   } catch (e) { showToast("Error: " + e.message, "err"); }
+}
+
+async function toggleOwned(id) {
+  await toggleWishlistValue(Number(id));
+}
+
+async function toggleGameSetWishlist(setId) {
+  const storedId = gameSetWishlistStoredId(setId);
+  if (storedId == null) return;
+  await toggleWishlistValue(storedId);
 }
 
 function showToast(msg, type = "ok") {
@@ -7862,6 +9957,19 @@ function updateCoreApi() {
   return null;
 }
 
+function updateWebAssetPlatform() {
+  const ua = typeof navigator !== "undefined" && navigator.userAgent ? String(navigator.userAgent) : "";
+  return /Android/i.test(ua) ? "android" : "windows";
+}
+
+function updateWebAppVersion() {
+  const meta = typeof document !== "undefined" && typeof document.querySelector === "function"
+    ? document.querySelector('meta[name="app-version"]')
+    : null;
+  const text = meta && typeof meta.getAttribute === "function" ? meta.getAttribute("content") : "";
+  return String(text || "1.1.0").trim();
+}
+
 function detectUpdateRuntime() {
   const em = typeof window !== "undefined" ? window.gemminer : null;
   if (em && typeof em.checkForUpdate === "function" && typeof em.downloadUpdate === "function" && typeof em.installUpdate === "function") {
@@ -7874,7 +9982,7 @@ function detectUpdateRuntime() {
         return response;
       },
       download: async (asset) => {
-        const response = await em.downloadUpdate({ name: asset.name, downloadUrl: asset.downloadUrl, size: asset.size });
+        const response = await em.downloadUpdate({ name: asset.name, downloadUrl: asset.downloadUrl, size: asset.size, digest: asset.digest || "" });
         if (!response || !response.ok) throw new Error((response && response.error) || "Update download failed.");
         return response;
       },
@@ -7925,6 +10033,24 @@ function detectUpdateRuntime() {
       },
     };
   }
+  if (core && typeof core.fetchLatestRelease === "function" && typeof fetch === "function") {
+    const assetPlatform = updateWebAssetPlatform();
+    return {
+      platform: "web",
+      assetPlatform,
+      getVersion: updateWebAppVersion,
+      check: async () => {
+        const release = await core.fetchLatestRelease({ fetchImpl: fetch });
+        const result = core.evaluateRelease(updateWebAppVersion(), release, assetPlatform);
+        if (result && result.asset && typeof core.validateAssetUrl === "function") {
+          result.asset.downloadUrl = core.validateAssetUrl(result.asset.downloadUrl, assetPlatform);
+        }
+        result.platform = "web";
+        result.assetPlatform = assetPlatform;
+        return result;
+      },
+    };
+  }
   return null;
 }
 
@@ -7953,6 +10079,7 @@ function formatUpdateDate(value) {
 }
 
 function updatePlatformName(platform) {
+  if (platform === "web") return "Web app";
   const core = updateCoreApi();
   if (core && typeof core.platformLabel === "function") return core.platformLabel(platform);
   if (platform === "windows") return "Windows desktop";
@@ -7960,17 +10087,53 @@ function updatePlatformName(platform) {
   return "App";
 }
 
+function appVersionLabel(runtime) {
+  const clean = (value) => String(value || "").replace(/^v/i, "").trim();
+  if (runtime && typeof runtime.getVersion === "function") {
+    const runtimeVersion = clean(updateVersionText(runtime));
+    if (runtimeVersion && runtimeVersion !== "unknown" && runtimeVersion !== "0.0.0") return runtimeVersion;
+  }
+  const em = typeof window !== "undefined" ? window.gemminer : null;
+  const emVersion = clean(em && em.version);
+  if (emVersion) return emVersion;
+  const gem = typeof window !== "undefined" ? window.GemAndroid : null;
+  if (gem && typeof gem.getVersionName === "function") {
+    try {
+      const gemVersion = clean(gem.getVersionName());
+      if (gemVersion) return gemVersion;
+    } catch (e) { /* use meta fallback */ }
+  }
+  return updateWebAppVersion();
+}
+
+function updateAppVersionDisplay(version) {
+  const value = String(version || appVersionLabel()).replace(/^v/i, "").trim() || "unknown";
+  if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") return value;
+  const nodes = document.querySelectorAll("[data-app-version]");
+  for (let i = 0; nodes && i < nodes.length; i++) {
+    const node = nodes[i];
+    if (!node) continue;
+    node.textContent = value;
+    if (typeof node.setAttribute === "function") node.setAttribute("title", "App version " + value);
+  }
+  return value;
+}
+
+function initVersionDisplay(runtime) {
+  return updateAppVersionDisplay(appVersionLabel(runtime || detectUpdateRuntime()));
+}
+
 function initUpdateUi() {
   const btn = document.getElementById("update-btn");
   const runtime = detectUpdateRuntime();
   UPDATE_STATE.runtime = runtime;
+  const version = appVersionLabel(runtime);
   if (!btn) return;
   if (!runtime) {
     btn.hidden = true;
     return;
   }
   btn.hidden = false;
-  const version = updateVersionText(runtime);
   btn.title = `Check for updates (current v${version})`;
   btn.setAttribute("aria-label", `Check for updates, current version ${version}`);
   if (!UPDATE_STATE.progressHooked && typeof window !== "undefined" && window.gemminer && typeof window.gemminer.onUpdateProgress === "function") {
@@ -7992,6 +10155,10 @@ function openUpdateModal() {
   const runtime = UPDATE_STATE.runtime || detectUpdateRuntime();
   if (!runtime) return;
   UPDATE_STATE.runtime = runtime;
+  if (UPDATE_STATE.phase === "downloading") {
+    openModal(updateModalHtml(), "modal-panel--update");
+    return;
+  }
   UPDATE_STATE.currentVersion = updateVersionText(runtime);
   UPDATE_STATE.result = null;
   UPDATE_STATE.phase = "checking";
@@ -8170,7 +10337,9 @@ function updateModalHtml() {
   const result = st.result;
   const release = result && result.release;
   const asset = result && result.asset;
-  const isWindows = runtime.platform === "windows";
+  const assetPlatform = runtime.assetPlatform || runtime.platform;
+  const isWindows = assetPlatform === "windows";
+  const isWeb = runtime.platform === "web";
   let html = `<button class="btn sm modal-close" data-close aria-label="Close">×</button><div id="update-modal-body">`;
   html += `<div class="update-head"><div><h3>App Update</h3><p class="update-sub">${esc(platformName)} · current version v${esc(current)}</p></div></div>`;
 
@@ -8207,7 +10376,10 @@ function updateModalHtml() {
         } else {
           const downloaded = st.downloaded && st.downloaded.version === release.version ? st.downloaded : null;
           html += `<dl class="update-meta-grid"><dt>${isWindows ? "Installer" : "APK"}</dt><dd>${esc(asset.name)}${asset.size ? ` · ${esc(formatUpdateBytes(asset.size))}` : ""}</dd></dl>`;
-          if (downloaded) {
+          if (isWeb) {
+            html += `<div class="update-status">Download the ${isWindows ? "Windows installer" : "Android APK"} from GitHub, then run the file to update.</div>`;
+            html += `<div class="update-actions"><a class="btn sm update-download-link" href="${esc(asset.downloadUrl)}" target="_blank" rel="noopener">Download ${isWindows ? "installer" : "APK"}</a><button class="btn sm ghost" type="button" data-act="update-retry">Check again</button></div>`;
+          } else if (downloaded) {
             html += `<div class="update-status update-status--ok">Update downloaded: ${esc(downloaded.fileName || asset.name)}. Tap Install update to finish.</div>`;
             html += `<div class="update-actions"><button class="btn sm" type="button" data-act="update-install">Install update</button><button class="btn sm ghost" type="button" data-act="update-retry">Check again</button></div>`;
             if (isWindows && downloaded.path) html += `<div class="update-downloaded">Saved to ${esc(downloaded.path)}</div>`;
@@ -8232,22 +10404,38 @@ function updateModalHtml() {
 }
 
 /* ---------------- Global click and keyboard delegation ---------------- */
+function closeFavoritesForModal() {
+  closeShellPanels();
+  const favBtn = document.getElementById("top-owned");
+  if (favBtn && typeof favBtn.focus === "function") favBtn.focus();
+}
+
 function onKeydownDelegate(e) {
   if (handleHeroCompareSearchKeydown(e)) return;
   if (e.key === "Tab") {
+    const trapIn = (panel) => {
+      if (!panel || typeof panel.querySelectorAll !== "function") return false;
+      const items = [...panel.querySelectorAll("button:not([tabindex='-1']), [href], input:not([type='hidden']), select, textarea, [tabindex]:not([tabindex='-1'])")]
+        .filter((el) => !el.disabled && el.getAttribute("tabindex") !== "-1" && el.offsetParent !== null);
+      if (!items.length) return false;
+      const first = items[0], last = items[items.length - 1];
+      const active = document.activeElement;
+      const inside = typeof panel.contains === "function" && active ? panel.contains(active) : false;
+      if (e.shiftKey && (active === first || !inside)) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && (active === last || !inside)) {
+        e.preventDefault(); first.focus();
+      }
+      return true;
+    };
+    const overlay = document.getElementById("global-search-overlay");
+    if (overlay) {
+      trapIn(typeof overlay.querySelector === "function" ? overlay.querySelector(".global-search-panel") : null);
+      return;
+    }
     const modal = $("#modal");
     if (!modal || modal.hidden) return;
-    const panel = $("#modal-panel");
-    if (!panel) return;
-    const items = [...panel.querySelectorAll("button:not([tabindex='-1']), [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")]
-      .filter((el) => !el.disabled && el.getAttribute("tabindex") !== "-1" && el.offsetParent !== null);
-    if (!items.length) return;
-    const first = items[0], last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault(); last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault(); first.focus();
-    }
+    trapIn($("#modal-panel"));
     return;
   }
   if (e.key !== "Enter" && e.key !== " ") return;
@@ -8255,7 +10443,10 @@ function onKeydownDelegate(e) {
   if (!act) return;
   if (act.matches && act.matches("button, a, input, select, textarea, [contenteditable='true']")) return;
   e.preventDefault();
-  act.click();
+  if (typeof act.click === "function") act.click();
+  else if (typeof act.dispatchEvent === "function" && typeof MouseEvent === "function") {
+    act.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+  } else onClickDelegate({ target: act, preventDefault() {} });
 }
 
 function onClickDelegate(e) {
@@ -8266,6 +10457,7 @@ function onClickDelegate(e) {
   if (!act) return;
   const kind = act.getAttribute("data-act");
   if (kind === "close-global-search") { closeGlobalSearch(); return; }
+  if (kind === "open-tools") { openToolsModal(); return; }
   if (kind === "check-update") { openUpdateModal(); return; }
   if (kind === "update-download") { startUpdateDownload(); return; }
   if (kind === "update-install") { startUpdateInstall(); return; }
@@ -8273,6 +10465,7 @@ function onClickDelegate(e) {
   const id = act.getAttribute("data-id");
   if (kind === "clear-filter") clearFilterChip(act.getAttribute("data-filter"));
   else if (kind === "home") navigate("home");
+  else if (kind === "home-tool") openHomeTool(act.getAttribute("data-tool") || "");
   else if (kind === "section") navigate(act.getAttribute("data-section"));
   else if (kind === "subview") {
     const subName = act.getAttribute("data-sub");
@@ -8293,6 +10486,18 @@ function onClickDelegate(e) {
   else if (kind === "coll-hero-tab") {
     heroCollectionTab = act.getAttribute("data-tab") === "pets" ? "pets" : "hero";
     render();
+  }
+  else if (kind === "coll-stat-total") {
+    openCollectionStatTotal();
+  }
+  else if (kind === "open-reference") { openReference(act.getAttribute("data-tab") || ""); }
+  else if (kind === "reference-tab") { setReferenceTab(act.getAttribute("data-tab") || ""); }
+  else if (kind === "reference-filter") { setReferenceFilter(act.getAttribute("data-filter") || "all"); }
+  else if (kind === "reference-show-more") {
+    referenceState.limit = referenceLimit() + REFERENCE_PAGE_SIZE;
+    refreshReferenceBody();
+    const more = document.querySelector('#ref-body [data-act="reference-show-more"]');
+    if (more && more.focus) more.focus();
   }
   else if (kind === "coll-pet") {
     openPetDetail(parseInt(id, 10));
@@ -8318,11 +10523,25 @@ function onClickDelegate(e) {
     collectionBookmarksOnly = !collectionBookmarksOnly;
     render();
   }
+  else if (kind === "coll-hide-completed") {
+    collectionHideCompleted = !collectionHideCompleted;
+    render();
+  }
+  else if (kind === "coll-reset-progress") { resetCollectionProgress(); }
+  else if (kind === "coll-hero-grow-clear") { setHeroGrowValue(act.getAttribute("data-key") || "", 0, 0); }
+  else if (kind === "coll-monster-level") {
+    const target = monsterCollectionNode(act.getAttribute("data-group"), act.getAttribute("data-monster"));
+    if (target.g && target.m) setMonsterLevelPrefix(target.g, target.m, parseInt(act.getAttribute("data-level"), 10));
+  }
+  else if (kind === "coll-monster-done") {
+    const target = monsterCollectionNode(act.getAttribute("data-group"), act.getAttribute("data-monster"));
+    if (target.g && target.m) setMonsterAllLevels(target.g, target.m);
+  }
   else if (kind === "coll-toggle") {
     toggleCollection(act.getAttribute("data-list") || "owned", act.getAttribute("data-key") || "", act.getAttribute("data-reopen-pet"));
   }
   else if (kind === "item") {
-    if (act.closest && act.closest("#favorites-panel")) closeShellPanels();
+    if (act.closest && act.closest("#favorites-panel")) closeFavoritesForModal();
     openItem(parseInt(id, 10));
   }
   else if (kind === "craft") openCraft(id);
@@ -8352,16 +10571,19 @@ function onClickDelegate(e) {
   else if (kind === "hero-compare-option") chooseHeroCompareOption(act);
   else if (kind === "hero-compare-mode") setHeroCompareMode(act.getAttribute("data-mode"));
   else if (kind === "hero-compare-swap") swapHeroCompare();
+  else if (kind === "hero-profile-toggle") toggleHeroProfileMore(act);
   else if (kind === "hero-tab") switchHeroTab(act);
   else if (kind === "toggle-ladder") toggleK85Ladder(act);
+  else if (kind === "k85-tab") setK85EnhanceTab(act.getAttribute("data-tab") || "");
   else if (kind === "goto-enhance") {
     closeModal();
-    navigate("items");
-    itemSubView = "enhance";
-    resetFilters();
-    configureToolbar("items");
-    render();
+    const tab = act.getAttribute("data-tab");
+    navigate("items", () => {
+      itemSubView = "enhance";
+      k85EnhanceTab = K85_ENHANCE_TABS.includes(tab) ? tab : "ladders";
+    });
     if (typeof window !== "undefined" && typeof window.scrollTo === "function") window.scrollTo(0, 0);
+    focusSectionHeading();
   }
   else if (kind === "switch-variant") openCharacter(id);
   else if (kind === "map") {
@@ -8373,6 +10595,20 @@ function onClickDelegate(e) {
   else if (kind === "monster-region") openMonsterRegion(act.getAttribute("data-area"));
   else if (kind === "monster-regions") showMonsterRegions();
   else if (kind === "monster-all") showAllMonsters();
+  else if (kind === "items-show-more") {
+    itemPageLimit += ITEM_PAGE_SIZE;
+    render();
+    const more = document.querySelector('#grid [data-act="items-show-more"]');
+    if (more && more.focus) more.focus();
+    else focusSectionHeading();
+  }
+  else if (kind === "item-cat") {
+    filters.f1 = act.getAttribute("data-f1") || "";
+    filters.f2 = act.getAttribute("data-f2") || "";
+    const f1El = document.getElementById("f1"); if (f1El) f1El.value = filters.f1;
+    const f2El = document.getElementById("f2"); if (f2El) f2El.value = filters.f2;
+    render();
+  }
   else if (kind === "toggle-map-monster") toggleMapMonster(act);
   else if (kind === "toggle-k50-monster") toggleK50Monster(act);
   else if (kind === "highlight-map-monster") { highlightMapMonster(act.getAttribute("data-id")); revealMapPreview(); }
@@ -8385,16 +10621,36 @@ function onClickDelegate(e) {
     const regionLabel = act.getAttribute("data-label") || "";
     if (regionLabel) highlightMapMonsterIds(act.getAttribute("data-monster-ids"), regionLabel);
     else highlightMapMonster(act.getAttribute("data-monster-ids"));
+    revealMapPreview();
   }
   else if (kind === "clear-map-highlight") clearMapHighlight();
   else if (kind === "toggle-k50-item") toggleK50Item(act);
   else if (kind === "show-all-map-monsters") toggleMapShowAll("monsters", act);
   else if (kind === "show-all-map-items") toggleMapShowAll("items", act);
   else if (kind === "map-item-type") setMapItemType(act.getAttribute("data-type") || "all");
-  else if (kind === "gset") openGameSet(id);
+  else if (kind === "gset") {
+    if (act.closest && act.closest("#favorites-panel")) closeFavoritesForModal();
+    openGameSet(id);
+  }
   else if (kind === "own" || kind === "unown") toggleOwned(parseInt(id, 10));
+  else if (kind === "gset-own" || kind === "gset-unown") toggleGameSetWishlist(parseInt(id, 10));
   else if (kind === "farm-here") { showFarmForMap(id); }
   else if (kind === "clear-farm-map") { clearFarmMapFilter(); }
+  else if (kind === "farm-mode") {
+    farmMode = act.getAttribute("data-mode") === "item" ? "item" : "exp";
+    filters.sort = farmMode === "item" ? "drop" : "ratio";
+    _clearFilterCache();
+    configureToolbar("monsters");
+    render();
+    refreshFilterUi();
+  }
+  else if (kind === "farm-window-radius") {
+    const radius = parseInt(act.getAttribute("data-radius"), 10);
+    if (FARM_WINDOW_RADII.includes(radius)) farmWindowRadius = radius;
+    _clearFilterCache();
+    render();
+    refreshFilterUi();
+  }
   else if (kind === "goto") { closeModal(); navigate(id); }
 }
 
@@ -8402,10 +10658,15 @@ function onInputDelegate(e) {
   const el = e && e.target;
   if (!el || !el.getAttribute) return;
   const kind = el.getAttribute("data-act");
+  if (el.getAttribute("data-k84-level-input") != null) updateK84HeroLevelCalc(el);
+  else if (el.getAttribute("data-k78-exp-input") != null) updateK78ExpCalculator(el);
+  else if (el.getAttribute("data-k84-compare-level-input") != null) updateHeroCompareLevel(el);
   if (kind === "k85-slider") updateK85Slider(el);
   else if (kind === "k84-slider") updateK84Slider(el);
+  else if (kind === "coll-hero-grow-hero") updateCollHeroGrowSlider(el);
   else if (kind === "hero-compare-search") filterHeroCompareCombo(el, false);
   else if (kind === "map-item-search") applyMapItemFilter();
+  else if (kind === "reference-search") filterReferenceSearch(el.value);
 }
 
 function updateK85Slider(input) {
@@ -8421,7 +10682,8 @@ function updateK85Slider(input) {
   const data = k85Data();
   const ladder = data ? (data.ladders || {})[String(wrap.getAttribute("data-rein"))] : null;
   const proIndex = Number(wrap.getAttribute("data-rate")) || 0;
-  panel.innerHTML = k85StepPanelHtml(ladder, proIndex, stepNo);
+  const priceIndex = Number(wrap.getAttribute("data-price")) || 0;
+  panel.innerHTML = k85StepPanelHtml(ladder, proIndex, stepNo, priceIndex);
 }
 
 function updateK84Slider(input) {
@@ -8438,8 +10700,9 @@ function updateK84Slider(input) {
   const lv = detail ? k84LevelByNumber(detail, level) : null;
   const first = detail && Array.isArray(detail.levels) && detail.levels.length ? detail.levels[0] : null;
   if (input.setAttribute) {
+    const pieces = lv ? k84SkillPiecesAtLevel(level) : null;
     const aria = lv
-      ? `Level ${level}, gate level ${lv.req}, SP cost ${lv.sp}, range ${lv.range}, targets ${lv.targets}`
+      ? `Level ${level}, gate level ${lv.req}, SP cost ${lv.sp}, range ${lv.range}, targets ${lv.targets}${pieces === null ? "" : `, hero pieces ${pieces}`}`
       : `Level ${level}`;
     input.setAttribute("aria-valuetext", aria);
   }
@@ -8467,449 +10730,9 @@ function updateK84Slider(input) {
   if (unresolvedEl) unresolvedEl.innerHTML = k84UnresolvedHtml(lv.unresolved || [], "level");
 }
 
-/* ---------------- K74: Data Adapter Layer ---------------- */
-function adaptItem(raw) {
-  if (!raw) return null;
-  return {
-    id: raw.id != null ? raw.id : null,
-    name: raw.name_en || raw.name || "",
-    name_ko: raw.name_ko || null,
-    type: raw.type || "",
-    category: raw.category || "",
-    rarity: raw.rarity || "Normal",
-    stats: raw.stats || null,
-    set_bonuses: raw.set_bonuses || null,
-    drops_from: Array.isArray(raw.drops_from) ? raw.drops_from : [],
-    source_verified: raw.source_verified === true,
-    source_note: raw.source_note || null,
-    source_type: raw.source_type || null,
-    is_codex_piece: raw.is_codex_piece === true,
-    total_sources: raw.total_sources || 0,
-    stat_provenance: raw.stat_provenance || null,
-  };
-}
-
-function adaptMonster(raw) {
-  if (!raw) return null;
-  return {
-    id: raw.id != null ? raw.id : null,
-    name: raw.name_en || raw.name || "",
-    level: raw.level != null ? raw.level : null,
-    grade: raw.grade || "Normal",
-    model_key: raw.model_key || null,
-    drop_group_id: raw.drop_group_id || null,
-    drops: Array.isArray(raw.drops) ? raw.drops : [],
-    drop_rates: raw.drop_rates || {},
-    zero_loot: raw.zero_loot === true,
-    map_locations: Array.isArray(raw.map_locations) ? raw.map_locations : [],
-    verified_map_locations: Array.isArray(raw.verified_map_locations) ? raw.verified_map_locations : [],
-  };
-}
-
-function adaptMap(raw) {
-  if (!raw) return null;
-  return {
-    id: raw.id != null ? raw.id : null,
-    name: raw.name_en || raw.name || "",
-    name_ko: raw.name_ko || null,
-    area: raw.area_en || raw.area || "",
-    region: raw.region || "",
-    floor: raw.floor || null,
-    description: raw.description_en || null,
-    world_key: raw.world_key || null,
-    image: raw.image || null,
-    map_image: raw.map_image || null,
-    monsters: Array.isArray(raw.monsters) ? raw.monsters : [],
-    verified_monsters: Array.isArray(raw.verified_monsters) ? raw.verified_monsters : [],
-    monster_count: raw.monster_count || 0,
-    has_spawn_records: raw.has_spawn_records === true,
-    no_spawn_data: raw.no_spawn_data === true,
-  };
-}
-
-function adaptCharacter(raw) {
-  if (!raw) return null;
-  return {
-    id: raw.id != null ? raw.id : null,
-    name: raw.name || raw.name_en || "",
-    code: raw.code || null,
-    icon: raw.icon || null,
-    asset_key: raw.asset_key || null,
-    variants: Array.isArray(raw.variants) ? raw.variants : [],
-  };
-}
-
-/* ---------------- K74: Evidence Presentation System ---------------- */
-const EVIDENCE_LABELS = {
-  NATIVE_ROW_VERIFIED: "Verified",
-  MAP_VIEW_VERIFIED: "Verified (in-game)",
-  CSV_DERIVED: "CSV-derived",
-  WIKI_DERIVED: "Wiki reference",
-  EXTERNAL_CORROBORATED: "Corroborated",
-  STRUCTURAL_CANDIDATE: "Candidate",
-  UNRESOLVED: "Unresolved",
-};
-
-function evidenceBadge(type, technical) {
-  const label = EVIDENCE_LABELS[type] || type || "Unknown";
-  const cls = (type || "").toLowerCase().replace(/_/g, "-");
-  const techDetail = technical
-    ? `<details class="evidence-tech-details"><summary>Technical details</summary><code>${esc(JSON.stringify(technical))}</code></details>`
-    : "";
-  return `<span class="badge evidence-${cls}" title="${esc(label)}">${esc(label)}</span>${techDetail}`;
-}
-
-/* ---------------- K74: Search Index ---------------- */
-const SEARCH_INDEX_K74 = { items: [], monsters: [], characters: [], maps: [] };
-
-function buildSearchIndex() {
-  SEARCH_INDEX_K74.items = (DB.items || []).map((it) => ({
-    type: "item",
-    id: it.id,
-    name: (it.name || it.name_en || "").toLowerCase(),
-    category: (it.category || "").toLowerCase(),
-    rarity: (it.rarity || "").toLowerCase(),
-    ref: it,
-  }));
-  SEARCH_INDEX_K74.monsters = (DB.monsters || []).map((m) => ({
-    type: "monster",
-    id: m.id,
-    name: (m.name || m.name_en || "").toLowerCase(),
-    level: m.level,
-    grade: (m.grade || "").toLowerCase(),
-    ref: m,
-  }));
-  SEARCH_INDEX_K74.characters = (DB.characters || []).map((c) => ({
-    type: "character",
-    id: c.id,
-    name: (c.name || c.name_en || "").toLowerCase(),
-    code: (c.code || "").toLowerCase(),
-    job: (c.job || "").toLowerCase(),
-    attack: (c.attack || "").toLowerCase(),
-    ref: c,
-  }));
-  SEARCH_INDEX_K74.maps = (DB.maps || [])
-    .filter((mp) => !isHiddenTestMap(mp))
-    .map((mp) => ({
-      type: "map",
-      id: mp.id,
-      name: (mp.name || mp.name_en || "").toLowerCase(),
-      area: mapGroupName(mp).toLowerCase(),
-      ref: mp,
-    }));
-}
-
-function globalSearch(query) {
-  if (!query || !query.trim()) return { items: [], monsters: [], characters: [], maps: [], total: 0 };
-  if (SEARCH_INDEX_K74.items.length === 0 && (DB.items.length || DB.monsters.length || DB.characters.length || DB.maps.length)) {
-    buildSearchIndex();
-  }
-  const q = query.trim().toLowerCase();
-  const isNumeric = /^\d+$/.test(q);
-  const results = { items: [], monsters: [], characters: [], maps: [], total: 0 };
-  const index = SEARCH_INDEX_K74;
-
-  if (isNumeric) {
-    const numId = parseInt(q, 10);
-    results.items = index.items.filter((e) => e.id === numId || String(e.id) === q);
-    results.monsters = index.monsters.filter((e) => e.id === numId || String(e.id) === q);
-    results.characters = index.characters.filter((e) => e.id === numId || String(e.id) === q);
-    results.maps = index.maps.filter((e) => e.id === numId || String(e.id) === q);
-  } else {
-    results.items = index.items.filter((e) => e.name.includes(q) || e.category.includes(q) || e.rarity.includes(q));
-    results.monsters = index.monsters.filter((e) => e.name.includes(q) || e.grade.includes(q));
-    results.characters = index.characters.filter((e) => e.name.includes(q) || e.code.includes(q) || e.job.includes(q) || e.attack.includes(q));
-    results.maps = index.maps.filter((e) => e.name.includes(q) || e.area.includes(q));
-  }
-
-  results.total = results.items.length + results.monsters.length + results.characters.length + results.maps.length;
-  return results;
-}
-
-/* ---------------- K74: Reduced Motion CSS injection ---------------- */
-function injectReducedMotionCSS() {
-  const style = document.createElement("style");
-  style.textContent = "@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }";
-  document.head.appendChild(style);
-}
-
-/* Initialize K74 features after boot */
-const _origBoot = boot;
-// We'll hook into boot by wrapping the navigate call at end of boot
-// Instead, patch boot to call buildSearchIndex and injectReducedMotionCSS
-const _k74BootPatch = () => {
-  try { buildSearchIndex(); } catch (e) { /* ignore */ }
-  try { injectReducedMotionCSS(); } catch (e) { /* ignore */ }
-};
-// Patch: override the end of boot by monkey-patching navigate
-const _origNavigate = navigate;
-navigate = function(section) {
-  _origNavigate(section);
-  // Rebuild search index if data changed (no-op if already built)
-  if (SEARCH_INDEX_K74.items.length === 0 && DB.items.length > 0) buildSearchIndex();
-};
-
-// Build index after initial load
-setTimeout(() => { try { buildSearchIndex(); } catch (e) {} }, 0);
-injectReducedMotionCSS();
-
-/* ---------------- K86: Persistent search and Favorites ---------------- */
-let topSearchSuggestTimer = null;
-
-function hideTopSearchResults() {
-  if (topSearchSuggestTimer) { clearTimeout(topSearchSuggestTimer); topSearchSuggestTimer = null; }
-  const box = document.getElementById("top-search-results");
-  if (!box) return;
-  box.hidden = true;
-  box.innerHTML = "";
-}
-
-function clearTopSearch() {
-  const input = document.getElementById("top-search-input");
-  if (input) input.value = "";
-  hideTopSearchResults();
-}
-
-function closeShellPanels() {
-  hideTopSearchResults();
-  const favPanel = document.getElementById("favorites-panel");
-  const favBtn = document.getElementById("top-owned");
-  if (favPanel) favPanel.hidden = true;
-  if (favBtn) favBtn.setAttribute("aria-expanded", "false");
-}
-
-function renderTopSearchSuggestions(rawQuery) {
-  const box = document.getElementById("top-search-results");
-  if (!box) return;
-  const q = (rawQuery || "").trim();
-  if (!q) { hideTopSearchResults(); return; }
-  const r = globalSearch(q);
-  const groups = [
-    { key: "items", label: "Items", type: "Item", icon: "◈" },
-    { key: "monsters", label: "Monsters", type: "Monster", icon: "☠" },
-    { key: "characters", label: "Heroes", type: "Hero", icon: "♙" },
-    { key: "maps", label: "Maps", type: "Map", icon: "🗺️" },
-  ];
-  const perGroup = 3;
-  let shown = 0;
-  let html = "";
-  for (const g of groups) {
-    const list = r[g.key] || [];
-    if (!list.length) continue;
-    html += `<div class="ts-group"><div class="ts-group-title"><span>${g.icon} ${g.label}</span><span class="ts-count">${list.length}</span></div>`;
-    for (const e of list.slice(0, perGroup)) {
-      const name = e.ref.name || e.ref.name_en || e.ref.baseName || "Unknown";
-      html += `<button type="button" class="ts-row" role="option" data-ts-type="${g.key}" data-ts-id="${esc(e.id)}"><span class="ts-icon" aria-hidden="true">${g.icon}</span><span class="ts-name">${esc(name)}</span><span class="ts-meta"><span class="ts-type">${g.type}</span> ID ${esc(e.id)}</span></button>`;
-      shown++;
-    }
-    html += "</div>";
-  }
-  if (!shown) html = '<div class="ts-empty">No results found.</div>';
-  else html += `<button type="button" class="ts-all" data-ts-all="1">See all ${r.total} result${r.total === 1 ? "" : "s"} →</button>`;
-  box.innerHTML = html;
-  box.hidden = false;
-}
-
-function openTopSearchResult(type, id) {
-  if (type === "items") openItem(parseInt(id, 10));
-  else if (type === "monsters") openMonster(parseInt(id, 10));
-  else if (type === "characters") openCharacter(id);
-  else if (type === "maps") openMap(id);
-}
-
-function openGlobalSearchWithQuery(query) {
-  openGlobalSearch();
-  const input = document.getElementById("global-search-input");
-  if (input) {
-    input.value = query;
-    renderGlobalSearchResults(query);
-    input.focus();
-  }
-}
-
-function renderFavoritesPanel() {
-  const panel = document.getElementById("favorites-panel");
-  if (!panel) return;
-  const items = [...owned]
-    .map((id) => byId.item.get(Number(id)))
-    .filter(Boolean)
-    .sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
-  if (!items.length) {
-    panel.innerHTML = `<div class="fav-head"><strong>Favorites</strong><span>0 items</span></div><div class="fav-empty"><div class="fav-empty-icon" aria-hidden="true">☆</div><div><strong>No favorites yet.</strong><br>Open an item and choose <b>★ Add to wishlist</b> to save it here.</div></div>`;
-    return;
-  }
-  panel.innerHTML = `<div class="fav-head"><strong>Favorites</strong><span>${items.length} item${items.length === 1 ? "" : "s"}</span></div><div class="fav-group-title">◈ Items (${items.length})</div><div class="fav-list">${items.map((it) => `<button type="button" class="fav-row" data-act="item" data-id="${esc(it.id)}" title="Open ${esc(it.name)}"><span class="fav-thumb">${iconInner("item", it.id, true)}</span><span class="fav-info"><span class="fav-name">${esc(it.name || `Item ${it.id}`)}</span><span class="fav-meta">${esc(it.type || "")}${it.category ? ` · ${esc(it.category)}` : ""}</span></span></button>`).join("")}</div>`;
-}
-
-function initShellControls() {
-  const topInput = document.getElementById("top-search-input");
-  const results = document.getElementById("top-search-results");
-  const favBtn = document.getElementById("top-owned");
-  const favPanel = document.getElementById("favorites-panel");
-  if (topInput && results) {
-    topInput.addEventListener("input", () => {
-      if (topSearchSuggestTimer) clearTimeout(topSearchSuggestTimer);
-      const value = topInput.value;
-      topSearchSuggestTimer = setTimeout(() => {
-        topSearchSuggestTimer = null;
-        if (topInput.value !== value) return;
-        renderTopSearchSuggestions(value);
-      }, 120);
-    });
-    topInput.addEventListener("focus", () => {
-      if (topInput.value.trim()) renderTopSearchSuggestions(topInput.value);
-    });
-    topInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        const q = topInput.value.trim();
-        if (q) { hideTopSearchResults(); openGlobalSearchWithQuery(q); }
-      } else if (e.key === "Escape") {
-        hideTopSearchResults();
-      }
-    });
-    results.addEventListener("click", (e) => {
-      const allBtn = e.target.closest("[data-ts-all]");
-      if (allBtn) {
-        const q = topInput.value.trim();
-        hideTopSearchResults();
-        if (q) openGlobalSearchWithQuery(q);
-        return;
-      }
-      const row = e.target.closest(".ts-row");
-      if (!row) return;
-      const type = row.getAttribute("data-ts-type");
-      const id = row.getAttribute("data-ts-id");
-      hideTopSearchResults();
-      openTopSearchResult(type, id);
-    });
-  }
-  if (favBtn && favPanel) {
-    favBtn.addEventListener("click", () => {
-      const willOpen = favPanel.hidden;
-      closeShellPanels();
-      if (willOpen) {
-        renderFavoritesPanel();
-        favPanel.hidden = false;
-        favBtn.setAttribute("aria-expanded", "true");
-      }
-    });
-  }
-  const filterToggle = document.getElementById("filter-toggle");
-  const filterBar = document.getElementById("collection-toolbar");
-  if (filterToggle && filterBar) {
-    filterToggle.addEventListener("click", () => {
-      const willOpen = !filterBar.classList.contains("filters-open");
-      filterBar.classList.toggle("filters-open", willOpen);
-      filterToggle.setAttribute("aria-expanded", String(willOpen));
-    });
-  }
-  document.addEventListener("click", (e) => {
-    if (!e.target.closest(".top-search") && !e.target.closest(".top-end")) closeShellPanels();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape") return;
-    const favOpen = favPanel && !favPanel.hidden;
-    const resultsOpen = results && !results.hidden;
-    if (favOpen || resultsOpen) closeShellPanels();
-  });
-}
-
-/* ---------------- K74: Global Search Overlay ---------------- */
-function openGlobalSearch() {
-  const existing = document.getElementById("global-search-overlay");
-  if (existing) { existing.remove(); return; }
-  const overlay = document.createElement("div");
-  overlay.id = "global-search-overlay";
-  overlay.className = "global-search-overlay";
-  overlay.innerHTML = `
-    <div class="global-search-backdrop" data-act="close-global-search"></div>
-    <div class="global-search-panel" role="dialog" aria-modal="true" aria-label="Global search">
-      <div class="global-search-header">
-        <input id="global-search-input" class="input" type="text" placeholder="Search items, monsters, characters, maps..." autofocus />
-        <button class="btn sm" data-act="close-global-search">Close</button>
-      </div>
-      <div id="global-search-results" class="global-search-results"></div>
-    </div>`;
-  document.body.appendChild(overlay);
-  const input = document.getElementById("global-search-input");
-  let debounceTimer = null;
-  input.addEventListener("input", () => {
-    if (debounceTimer) clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(() => renderGlobalSearchResults(input.value), 150);
-  });
-  input.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { closeGlobalSearch(); }
-  });
-  renderGlobalSearchResults("");
-  input.focus();
-}
-
-function closeGlobalSearch() {
-  const overlay = document.getElementById("global-search-overlay");
-  if (overlay) overlay.remove();
-}
-
-function renderGlobalSearchResults(query) {
-  const container = document.getElementById("global-search-results");
-  if (!container) return;
-  if (!query || !query.trim()) {
-    container.innerHTML = '<div class="empty-state"><div class="big">🔍</div><div>Type to search across all collections.</div></div>';
-    return;
-  }
-  const r = globalSearch(query);
-  if (r.total === 0) {
-    container.innerHTML = '<div class="empty-state"><div class="big">🔍</div><div>No results found.</div></div>';
-    return;
-  }
-  let html = `<div class="search-result-count">${r.total} result${r.total === 1 ? "" : "s"}</div>`;
-  const sections = [
-    { key: "items", label: "Items", icon: "◈", open: (e) => openItem(e.id) },
-    { key: "monsters", label: "Monsters", icon: "☠", open: (e) => openMonster(e.id) },
-    { key: "characters", label: "Characters", icon: "♙", open: (e) => openCharacter(e.id) },
-    { key: "maps", label: "Maps", icon: "🗺️", open: (e) => openMap(e.id) },
-  ];
-  for (const sec of sections) {
-    const list = r[sec.key];
-    if (!list.length) continue;
-    html += `<div class="search-group"><div class="search-group-title">${sec.icon} ${sec.label} (${list.length})</div>`;
-    for (const e of list.slice(0, 20)) {
-      const name = e.ref.name || e.ref.name_en || e.ref.baseName || "Unknown";
-      html += `<div class="search-result-row" role="button" tabindex="0" aria-label="Open ${esc(name)}" data-gs-type="${sec.key}" data-gs-id="${e.id}">
-        <span class="search-result-icon">${sec.icon}</span>
-        <span class="search-result-name">${esc(name)}</span>
-        <span class="search-result-id">ID ${e.id}</span>
-      </div>`;
-    }
-    if (list.length > 20) html += `<div class="search-result-more">+${list.length - 20} more</div>`;
-    html += `</div>`;
-  }
-  container.innerHTML = html;
-  // Wire click handlers
-  container.querySelectorAll(".search-result-row").forEach((row) => {
-    const openResult = () => {
-      const type = row.getAttribute("data-gs-type");
-      const id = row.getAttribute("data-gs-id");
-      closeGlobalSearch();
-      if (type === "items") openItem(parseInt(id, 10));
-      else if (type === "monsters") openMonster(parseInt(id, 10));
-      else if (type === "characters") openCharacter(id);
-      else if (type === "maps") openMap(id);
-    };
-    row.addEventListener("click", openResult);
-    row.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openResult(); }
-    });
-  });
-}
-
-// Keyboard shortcut for global search
-document.addEventListener("keydown", (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.key === "k") {
-    e.preventDefault();
-    openGlobalSearch();
-  }
-});
+/* ---------------- K74 search, adapters and favorites ---------------- */
+// Search, adapters, reduced motion and favorites UI live in static/js/search.js
+// (loaded after this file).
 
 /* ---------------- K74: Angelus Ring regression fixture ---------------- */
 // Angelus Ring (Item_ID 4010840003) is used as a targeted item-detail test fixture.

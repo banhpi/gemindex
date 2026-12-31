@@ -1,0 +1,84 @@
+{
+  "task": "K64 PHASE 4",
+  "description": "Trace the origin of gem_loot_finder.json, the CSV monster-drop records, and wiki extracted records. Classify each relationship as NATIVE_VERIFIED / CROSS_REFERENCED / CSV_RECORDED / WIKI_REFERENCE / UNRESOLVED / CONFLICT. NATIVE_VERIFIED only with direct native evidence.",
+  "canonical_data_modified": false,
+  "datasets": {
+    "GEM_monster_drops(Monster drops).csv": {
+      "kind": "CSV member-pull (CP949)",
+      "role": "primary per-monster drop rows with rates",
+      "native_binary_evidence": false,
+      "provenance_note": "Declared authoritative by build_loot_finder_data.py as the single source of truth for drops, but it is a CSV member-pull, not the native cDropTable binary."
+    },
+    "data/gem_loot_finder.json": {
+      "kind": "derived working dataset",
+      "built_by": "build_loot_finder_data.py",
+      "inputs": [
+        "GEM_monster_drops(Monster drops).csv (primary drops)",
+        "GEM_Loot_Info.xlsx (item catalog / fallback name sources)",
+        "gem_entities.json (monster/map identity)",
+        "patchtable_parsed.json (config/names)",
+        "data/monster_map_exact.json (screenshot-verified map links)"
+      ],
+      "native_binary_evidence": false,
+      "provenance_note": "CSV-derived working dataset. It is NOT native Global drop data. Its stats_note states item stats/set bonuses are not present in the client bundles and that no exact native monster-to-map table was found."
+    },
+    "data/research/wiki_cache/*.json": {
+      "kind": "wiki extraction cache",
+      "source": "gemobile.wiki map pages (pl-data JSON)",
+      "fetched_by": "tools/wiki_auto_fetch.py",
+      "native_binary_evidence": false,
+      "provenance_note": "Wiki reference data, not Global native data."
+    },
+    "data/research/wiki_decoder.json": {
+      "kind": "derived decoder",
+      "built_by": "tools/build_wiki_decoder.py",
+      "inputs": [
+        "wiki_cache/*.json",
+        "gem_entities.json"
+      ],
+      "native_binary_evidence": false,
+      "provenance_note": "Derived research artifact."
+    },
+    "data/evidence_registry/evidence_registry.json": {
+      "kind": "derived evidence classification",
+      "built_by": "tools/build_evidence_registry.py",
+      "inputs": [
+        "gem_loot_finder.json",
+        "patchtable_records_full.json",
+        "monster_map_exact.json"
+      ],
+      "native_binary_evidence": false,
+      "provenance_note": "K54 evidence registry classifies gem_loot_finder-sourced records as VERIFIED relative to that working dataset, not as native binary evidence."
+    }
+  },
+  "native_evidence_check": {
+    "cdrop_table_in_patchtable_latest_bin": false,
+    "cdrop_table_payload_location": "remote Addressables asset bundle (TextAsset), not local",
+    "patchtable_records_have_drop_rows": false,
+    "local_native_drop_table_found": false,
+    "conclusion": "No direct native drop-table evidence exists locally. NATIVE_VERIFIED must therefore be 0."
+  },
+  "classification_scheme": {
+    "NATIVE_VERIFIED": "Direct native binary/table evidence (none available)",
+    "CROSS_REFERENCED": "Independent CSV and wiki sources agree on an exact pair",
+    "CSV_RECORDED": "Relationship recorded in CSV-derived working data only",
+    "WIKI_REFERENCE": "Relationship present in wiki extraction only",
+    "UNRESOLVED": "Cannot be joined/verified (missing IDs, ambiguity, symbolic placeholder)",
+    "CONFLICT": "Sources disagree (e.g., Mighty Victor L76 vs L84, multi-level CSV ID vs single entity level)"
+  },
+  "classification_notes": {
+    "csv_recorded_definition": "gem_loot_finder.json is CSV-derived; these are CSV_RECORDED, not NATIVE_VERIFIED. K46 already made this correction.",
+    "cross_referenced_definition": "Only unambiguous exact pairs present in both CSV-derived data and wiki extraction are CROSS_REFERENCED.",
+    "wiki_reference_definition": "Wiki-only pairs are WIKI_REFERENCE; they are not Global canonical drops and are not imported."
+  },
+  "counts": {
+    "native_verified": 0,
+    "cross_referenced": 400,
+    "cross_referenced_ambiguous_identity": 1578,
+    "csv_recorded": 7900,
+    "wiki_reference": 14413,
+    "unresolved": 5,
+    "conflict": 28,
+    "note": "NATIVE_VERIFIED is 0 because no local native drop-table evidence exists. UNRESOLVED counts the 5 unresolved wiki internal names (they cannot form pairs). CONFLICT counts 27 CSV/entity level mismatches plus Mighty Victor."
+  }
+}

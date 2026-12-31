@@ -107,7 +107,7 @@ class K73UIFoundationTests(unittest.TestCase):
                           f"app.js SECTIONS missing entry: {section}")
 
     def test_navigate_function_exists(self):
-        self.assertIn("function navigate(section)", self.js,
+        self.assertIn("function navigate(section, setup)", self.js,
                       "app.js missing navigate function")
 
     # -- 3. Data presentation components -------------------------------------

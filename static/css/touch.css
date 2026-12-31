@@ -1,0 +1,72 @@
+/* GEM Index stylesheet: consolidated touch rules.
+   Loaded after styles.css so the 44 px phone targets win the cascade. */
+
+/* =========================================================================
+   Consolidated touch rules (<=900 px and short landscape phones)
+   Every tap target on a phone gets a 44 px minimum height here. Component
+   layout rules stay beside their components; target sizing lives in this one
+   section so phone rules cannot drift apart.
+   ========================================================================= */
+@media (max-width: 900px) {
+  .app { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+  button:not([hidden]),
+  a.btn,
+  select:not([hidden]),
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([hidden]) {
+    min-height: 44px;
+  }
+  .btn.sm { min-height: 44px; }
+  .btn.modal-close { min-width: 44px; min-height: 44px; font-size: 20px; }
+  .home-btn { width: 44px; height: 44px; }
+  .owned-chip { min-width: 44px; padding: 0 10px; font-size: .95rem; white-space: nowrap; }
+  .update-chip { width: 44px; height: 44px; min-width: 44px; padding: 0; font-size: 1.15rem; }
+  .update-chip .update-label { display: none; }
+  .top-pill { min-width: 0; min-height: 48px; padding: 6px 2px; font-size: .8rem; border-radius: 10px; }
+  .ts-row, .ts-all { min-height: 44px; }
+  .fav-row { min-height: 48px; }
+  .zero-loot-toggle { min-height: 44px; }
+  .k87-mode-btn, .k87-preset { min-height: 44px; }
+  .k87-preset { min-width: 44px; }
+  .k84-level-input, .k87-level-input { min-height: 44px; }
+  .k84-compare-level { flex: 1 1 100%; justify-content: flex-end; }
+  .k84-compare-caret { width: 44px; height: 44px; }
+  .k84-compare-input { padding-right: 48px; }
+  .k85-linklike { min-height: 44px; display: inline-flex; align-items: center; }
+  .profile-source summary, .k84-details > summary, .k85-raw-details > summary, .k85-excl-select > summary, .k85-excl-random > summary, .k50-collapsible-section summary, details > summary { min-height: 44px; }
+  .coll-check, .coll-check--compact { min-height: 44px; }
+  .coll-inline-link.coll-hero-name { min-width: 44px; min-height: 44px; }
+  .coll-hero-grow-range { min-height: 44px; }
+  .coll-hero-grow-lock { font-size: 11px; }
+  .k84-tab-link { min-height: 44px; }
+  .coll-check--compact, .coll-check--icon { min-width: 44px; }
+  .coll-star, .coll-pet-actions .coll-star { width: 44px; height: 44px; min-width: 44px; }
+  .browse-bar .btn { min-height: 44px; }
+  .map-level-input { min-height: 44px; }
+  .map-weekly-open { min-height: 44px; }
+  .map-waypoint-card-close { min-width: 44px; min-height: 44px; }
+  .search-result-row { min-height: 44px; }
+  .drop-row[data-act], .c-row, .card[data-act], .gset-inline, .map-boss-main, .map-weekly-hero { min-height: 44px; }
+  .sub-nav { flex-wrap: wrap; overflow-x: visible; row-gap: 4px; max-width: 100%; padding: 0; align-items: center; }
+  .sub-btn { flex: 0 0 auto; min-height: 44px; padding: 8px 12px; }
+  .grid.grid--farm, .grid.grid--bosses { grid-template-columns: 1fr; }
+  .k87-chip, button.k87-chip { min-height: 44px; }
+  .k89-mode-buttons .sub-btn { flex: 1 1 0; min-height: 44px; }
+  .ref-tab, .ref-filter { min-height: 44px; }
+  .map-item-search, .map-chip, .map-show-all, .map-jump-btn, .map-stats-btn, .map-region-monster-btn { min-height: 44px; }
+  .map-farm-btn, .modal-panel--map .map-farm-btn { min-height: 44px; }
+  .map-exit-btn, .map-exit-plain, .map-back-btn, .map-waypoint-btn { min-height: 44px; }
+  /* Map markers keep the square/circular badge size, while the transparent
+     ::after box restores the 44 px minimum tap height on phones. */
+  button.map-loc-marker { min-height: 0; }
+  .map-loc-marker::after {
+    content: ""; position: absolute; left: 0; top: 50%;
+    width: 100%; height: max(100%, 44px);
+    transform: translateY(-50%); border-radius: inherit;
+  }
+}
+
+/* Short landscape phones keep compact layout but the same 44 px targets. */
+@media (max-height: 480px) and (orientation: landscape) {
+  .top-pill, .sub-btn, .map-jump-btn, .map-farm-btn, .modal-panel--map .map-farm-btn { min-height: 44px; }
+}
+

@@ -245,16 +245,70 @@ function releaseFixture(overrides = {}) {
     }
   });
 
+  await test("Electron downloadUpdate times out stalled requests and cleans partial files", async () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "gemindex-update-timeout-"));
+    const asset = {
+      name: "GEM-Index-Setup-2.0.0.exe",
+      size: 100,
+      downloadUrl: "https://github.com/banhpi/gemindex/releases/download/v2.0.0/GEM-Index-Setup-2.0.0.exe",
+    };
+    try {
+      await assert.rejects(
+        () => update.downloadUpdate(asset, {
+          destDir: tmp,
+          timeoutMs: 40,
+          fetchImpl: (_url, options) => new Promise((_resolve, reject) => {
+            options.signal.addEventListener("abort", () => {
+              const error = new Error("aborted");
+              error.name = "AbortError";
+              reject(error);
+            });
+          }),
+        }),
+        /timed out/
+      );
+      assert.deepStrictEqual(fs.readdirSync(tmp), []);
+      await assert.rejects(
+        () => update.downloadUpdate(asset, {
+          destDir: tmp,
+          timeoutMs: 40,
+          fetchImpl: async () => new Response(new ReadableStream({ start() {} }), {
+            status: 200,
+            headers: { "content-length": "100" },
+          }),
+        }),
+        /timed out/
+      );
+      assert.deepStrictEqual(fs.readdirSync(tmp), [], "timed-out download removes the partial file");
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
   await test("packaged version and artifact names are consistent", () => {
-    assert.strictEqual(PACKAGE_JSON.version, "1.0.0");
+    assert.match(PACKAGE_JSON.version, /^\d+\.\d+\.\d+$/, "package.json has a release version");
+    const [major, minor, patch] = PACKAGE_JSON.version.split(".").map(Number);
+    const expectedVersionCode = String(major * 10000 + minor * 100 + patch);
+    assert.ok(PACKAGE_JSON.scripts.predist.includes("python tools/sync_app_version.py --check"), "Windows build checks the version copies");
     assert.strictEqual(PACKAGE_JSON.build.artifactName, "GEM-Index-Setup-${version}.${ext}");
     assert.strictEqual(PACKAGE_JSON.build.asar, false, "packaged backend files must be loose so Python can read them");
     assert.ok(PACKAGE_JSON.build.files.includes("boss_icons/**/*") && PACKAGE_JSON.build.files.includes("loot_icons/**/*"));
     assert.ok(PACKAGE_JSON.build.files.includes("data/research/k84_hero_details_pipeline/web/k84_hero_details_web.json"));
     assert.ok(!PACKAGE_JSON.build.files.includes("data/**/*"), "unused research and rollback data must stay out of the installer");
-    assert.ok(MANIFEST.includes('android:versionCode="8"'));
-    assert.ok(MANIFEST.includes('android:versionName="1.0.0"'));
+    assert.ok(MANIFEST.includes('android:versionCode="' + expectedVersionCode + '"'), "Android versionCode is derived from package.json version");
+    assert.ok(MANIFEST.includes('android:versionName="' + PACKAGE_JSON.version + '"'), "Android versionName matches package.json");
     assert.ok(!MANIFEST.includes("1.0.0-beta"));
+    assert.ok(INDEX_HTML.includes('<meta name="app-version" content="' + PACKAGE_JSON.version + '" />'), "index meta version matches package.json");
+    assert.strictEqual(
+      INDEX_HTML.split("<span data-app-version>" + PACKAGE_JSON.version + "</span>").length - 1,
+      2,
+      "header and footer carry the version label"
+    );
+    assert.ok(APP_JS.includes('String(text || "' + PACKAGE_JSON.version + '")'), "web version fallback matches package.json");
+    assert.ok(PRELOAD_JS.includes("let version = '" + PACKAGE_JSON.version + "';"), "preload fallback matches package.json");
+    assert.ok(MAIN_JAVA.includes('private static final String APP_VERSION_FALLBACK = "' + PACKAGE_JSON.version + '";'), "Android version fallback matches package.json");
+    assert.ok(MAIN_JAVA.includes("return version != null ? version : APP_VERSION_FALLBACK;"));
+    assert.ok(MAIN_JAVA.includes("return APP_VERSION_FALLBACK;"));
     assert.ok(MANIFEST.includes("android.permission.INTERNET"));
     assert.ok(MANIFEST.includes("android.permission.REQUEST_INSTALL_PACKAGES"));
     assert.ok(MANIFEST.includes('android:name=".ApkProvider"'));
@@ -262,9 +316,10 @@ function releaseFixture(overrides = {}) {
     assert.ok(!CSS.includes("GEM Index Beta"));
     assert.ok(INDEX_HTML.includes('id="update-btn"'));
     assert.ok(INDEX_HTML.includes("data-act=\"check-update\""));
-    assert.ok(INDEX_HTML.includes('<script src="static/js/update-core.js"></script>'));
+    assert.ok(INDEX_HTML.includes('<script src="static/js/update-core.js?v=35"></script>'));
     assert.ok(INDEX_HTML.indexOf("update-core.js") < INDEX_HTML.indexOf("static/js/app.js"));
-    assert.ok(INDEX_HTML.includes("styles.css?v=27"));
+    assert.ok(INDEX_HTML.includes("styles.css?v=51"));
+    assert.ok(INDEX_HTML.includes('<script src="static/js/app.js?v=58"></script>'));
     assert.ok(CSS.includes(".update-chip") && CSS.includes(".modal-panel--update") && CSS.includes(".update-notes"));
   });
 
@@ -277,11 +332,22 @@ function releaseFixture(overrides = {}) {
     assert.ok(MAIN_JAVA.includes("Update file failed verification. Try again."));
     assert.ok(MAIN_JS.includes("process.env.GEM_INDEX_PORT") && MAIN_JS.includes("update.isAllowedInstallerPath"));
     assert.ok(MAIN_JAVA.includes("public String installUpdate()"));
+    assert.ok(MAIN_JAVA.includes("installIntent.resolveActivity(getPackageManager())"));
+    assert.ok(MAIN_JAVA.includes("Intent.ACTION_VIEW") && MAIN_JAVA.includes("External link launch failed"));
+    assert.ok(MAIN_JAVA.includes("AtomicBoolean") && MAIN_JAVA.includes("An update is already downloading."));
+    assert.ok(MAIN_JAVA.includes("KEY_STATE_CORRUPT_BACKUP"));
+    assert.ok(BUILD_APK.includes("remove_build_tree") && BUILD_APK.includes("onerror=_remove_readonly"));
     assert.ok(MAIN_JAVA.includes("getVersionName()"));
     assert.ok(MAIN_JAVA.includes("ApkProvider.AUTHORITY"));
     assert.ok(APK_PROVIDER.includes("application/vnd.android.package-archive"));
     assert.ok(BUILD_APK.includes('JAVA_SRC_DIR = ANDROID_DIR / "java"'));
-    assert.ok(BUILD_APK.includes('out_apk = DIST_DIR / f"GEM-Index-{version_match.group(1)}.apk"'));
+    assert.ok(BUILD_APK.includes('out_apk = DIST_DIR / f"GEM-Index-{version_name}.apk"'));
+    assert.ok(BUILD_APK.includes("check_app_version") && BUILD_APK.includes("sync_app_version"));
+    assert.ok(BUILD_APK.includes('def inject_android_bridge(index_html: str) -> str:'));
+    assert.ok(BUILD_APK.includes('static/js/app\\.js(?:\\?[^"]*)?'));
+    const appTags = INDEX_HTML.match(/<script src="static\/js\/app\.js(?:\?[^"]*)?"><\/script>/g) || [];
+    assert.equal(appTags.length, 1, "index has one versioned app.js tag for Android bridge injection");
+    assert.ok(appTags[0].includes("?v=58"));
     const bridge = BRIDGE_JS;
     assert.ok(bridge.includes("__gemAndroidUpdateRequest") && bridge.includes("__gemAndroidUpdateEvent"));
     assert.ok(MAIN_JS.includes("update:check") && MAIN_JS.includes("update:download") && MAIN_JS.includes("update:install"));
@@ -307,7 +373,7 @@ function releaseFixture(overrides = {}) {
       return { focus() {} };
     };
     const fake = {
-      version: "1.0.0",
+      version: PACKAGE_JSON.version,
       calls: [],
       checkResult: null,
       progressHandler: null,
@@ -327,16 +393,17 @@ function releaseFixture(overrides = {}) {
     };
     fake.checkResult = {
       ok: true,
-      currentVersion: "1.0.0",
+      currentVersion: PACKAGE_JSON.version,
       platform: "windows",
       updateAvailable: true,
       release: {
         version: "2.0.0", tag: "v2.0.0", name: "GEM Index 2.0.0", notes: "## What is new\n- Added the update button.",
         htmlUrl: "https://github.com/banhpi/gemindex/releases/tag/v2.0.0", publishedAt: "2026-12-26T10:00:00Z",
-        asset: { name: "GEM-Index-Setup-2.0.0.exe", size: 145000000, downloadUrl: "https://github.com/banhpi/gemindex/releases/download/v2.0.0/GEM-Index-Setup-2.0.0.exe" },
+        asset: { name: "GEM-Index-Setup-2.0.0.exe", size: 145000000, digest: EXE_DIGEST, downloadUrl: "https://github.com/banhpi/gemindex/releases/download/v2.0.0/GEM-Index-Setup-2.0.0.exe" },
       },
-      asset: { name: "GEM-Index-Setup-2.0.0.exe", size: 145000000, downloadUrl: "https://github.com/banhpi/gemindex/releases/download/v2.0.0/GEM-Index-Setup-2.0.0.exe" },
+      asset: { name: "GEM-Index-Setup-2.0.0.exe", size: 145000000, digest: EXE_DIGEST, downloadUrl: "https://github.com/banhpi/gemindex/releases/download/v2.0.0/GEM-Index-Setup-2.0.0.exe" },
     };
+    const versionNodes = [{ textContent: "", title: "", setAttribute(key, value) { if (key === "title") this.title = value; } }];
     const sandbox = {
       console,
       setTimeout: () => 0,
@@ -350,7 +417,7 @@ function releaseFixture(overrides = {}) {
         addEventListener() {},
         getElementById(id) { return elements[id] || null; },
         querySelector(sel) { return sel && sel.startsWith("#") ? (elements[sel.slice(1)] || null) : null; },
-        querySelectorAll() { return []; },
+        querySelectorAll(sel) { return sel === "[data-app-version]" ? versionNodes : []; },
         createElement() { return { style: {}, setAttribute() {}, appendChild() {}, remove() {}, click() {} }; },
       },
     };
@@ -365,9 +432,11 @@ function releaseFixture(overrides = {}) {
     assert.ok(!notesHtml.includes("GEM Index 2.0.0") && !notesHtml.includes("<script>"));
     assert.ok(notesHtml.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
 
-    run("initUpdateUi()");
+    run("initVersionDisplay(); initUpdateUi();");
     assert.strictEqual(elements["update-btn"].hidden, false);
-    assert.ok(elements["update-btn"].title.includes("1.0.0"));
+    assert.ok(elements["update-btn"].title.includes(PACKAGE_JSON.version));
+    assert.strictEqual(versionNodes[0].textContent, PACKAGE_JSON.version, "Windows runtime label shows the packaged app version");
+    assert.strictEqual(versionNodes[0].title, "App version " + PACKAGE_JSON.version);
 
     run("openUpdateModal()");
     await new Promise((resolve) => setImmediate(resolve));
@@ -384,6 +453,7 @@ function releaseFixture(overrides = {}) {
     await run("startUpdateDownload()");
     assert.strictEqual(fake.calls[0].method, "download");
     assert.strictEqual(fake.calls[0].asset.name, "GEM-Index-Setup-2.0.0.exe");
+    assert.strictEqual(fake.calls[0].asset.digest, EXE_DIGEST, "Windows runtime passes the asset digest to Electron");
     assert.strictEqual(run("UPDATE_STATE.phase"), "result");
     assert.ok(elements["modal-panel"].innerHTML.includes("Install update"));
     assert.ok(elements["modal-panel"].innerHTML.includes("Saved to C:/Users/Test/Downloads/GEM-Index-Setup-2.0.0.exe"));
@@ -407,6 +477,71 @@ function releaseFixture(overrides = {}) {
     assert.strictEqual(run("UPDATE_STATE.phase"), "error");
     assert.ok(elements["modal-panel"].innerHTML.includes("Could not reach GitHub"));
     assert.ok(elements["modal-panel"].innerHTML.includes("Try again"));
+
+    const activeAsset = { name: "GEM-Index-Setup-2.0.0.exe", size: 145000000, digest: EXE_DIGEST, downloadUrl: "https://github.com/banhpi/gemindex/releases/download/v2.0.0/GEM-Index-Setup-2.0.0.exe" };
+    const activeResult = {
+      updateAvailable: true, currentVersion: "1.0.0",
+      release: { version: "2.0.0", tag: "v2.0.0", name: "GEM Index 2.0.0", notes: "Latest build.", publishedAt: "", asset: activeAsset },
+      asset: activeAsset,
+    };
+    run(`UPDATE_STATE.result = ${JSON.stringify(activeResult)}; UPDATE_STATE.currentVersion = "1.0.0"; UPDATE_STATE.phase = "downloading"; UPDATE_STATE.progress = { received: 5, total: 10 }; UPDATE_STATE.error = ""; UPDATE_STATE.notice = "";`);
+    run("openUpdateModal()");
+    assert.strictEqual(run("UPDATE_STATE.phase"), "downloading", "reopening the modal keeps an active download");
+    assert.ok(elements["modal-panel"].innerHTML.includes("Downloading GEM-Index-Setup-2.0.0.exe"));
+  });
+
+  await test("Web runtime checks GitHub and offers a direct installer download", async () => {
+    const release = releaseFixture();
+    let fetchCalls = 0;
+    const versionNodes = [{ textContent: "", title: "", setAttribute(key, value) { if (key === "title") this.title = value; } }];
+    const sandbox = {
+      console,
+      setTimeout: () => 0,
+      clearTimeout: () => {},
+      Date,
+      navigator: { userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" },
+      fetch: async (url) => {
+        fetchCalls++;
+        assert.ok(String(url).includes("/releases/latest"));
+        return { ok: true, status: 200, json: async () => release };
+      },
+      window: { GemUpdateCore: core, scrollTo() {} },
+      document: {
+        activeElement: null,
+        body: { style: {} },
+        head: { appendChild() {} },
+        addEventListener() {},
+        getElementById() { return null; },
+        querySelector(sel) {
+          if (sel === 'meta[name="app-version"]') return { getAttribute: (k) => (k === "content" ? PACKAGE_JSON.version : "") };
+          return null;
+        },
+        querySelectorAll(sel) { return sel === "[data-app-version]" ? versionNodes : []; },
+        createElement() { return { style: {}, setAttribute() {}, appendChild() {}, remove() {}, click() {} }; },
+      },
+    };
+    vm.createContext(sandbox);
+    vm.runInContext(APP_JS, sandbox, { filename: "static/js/app.js" });
+    const run = (code) => vm.runInContext(code, sandbox);
+    assert.ok(INDEX_HTML.includes('<meta name="app-version" content="' + PACKAGE_JSON.version + '" />'), "index declares the web app version");
+    const runtime = run("detectUpdateRuntime()");
+    assert.ok(runtime, "web runtime is detected when fetch is available");
+    assert.strictEqual(runtime.platform, "web");
+    assert.strictEqual(runtime.getVersion(), PACKAGE_JSON.version);
+    run("initVersionDisplay()");
+    assert.strictEqual(versionNodes[0].textContent, PACKAGE_JSON.version, "header/footer version label shows the web app version");
+    assert.strictEqual(versionNodes[0].title, "App version " + PACKAGE_JSON.version);
+    assert.strictEqual(run('appVersionLabel({ getVersion: () => "0.0.0" })'), PACKAGE_JSON.version, "0.0.0 runtime fallback uses the meta version");
+    const result = await runtime.check();
+    assert.strictEqual(fetchCalls, 1);
+    assert.strictEqual(result.updateAvailable, true);
+    assert.strictEqual(result.asset.name, "GEM-Index-Setup-2.0.0.exe");
+    assert.ok(result.asset.downloadUrl.endsWith("GEM-Index-Setup-2.0.0.exe"));
+    run(`UPDATE_STATE.runtime = detectUpdateRuntime(); UPDATE_STATE.currentVersion = '${PACKAGE_JSON.version}'; UPDATE_STATE.release = null;`);
+    const modalHtml = run(`(() => { UPDATE_STATE.phase = 'result'; UPDATE_STATE.result = ${JSON.stringify(result)}; return updateModalHtml(); })()`);
+    assert.ok(modalHtml.includes("Web app") && modalHtml.includes("Download installer"));
+    assert.ok(modalHtml.includes('href="' + result.asset.downloadUrl + '"'));
+    assert.ok(!modalHtml.includes('data-act="update-download"'));
   });
 
   await test("Android runtime checks the repo and selects the APK asset", async () => {
@@ -420,7 +555,7 @@ function releaseFixture(overrides = {}) {
       window: {
         GemUpdateCore: core,
         GemAndroid: {
-          getVersionName: () => "1.0.0",
+          getVersionName: () => PACKAGE_JSON.version,
           installUpdate: () => JSON.stringify({ ok: false, permissionRequired: true, message: "Allow installs from GEM Index, then tap Install update again." }),
         },
         async __gemAndroidUpdateRequest(method, args, onEvent, timeoutMs) {
@@ -438,16 +573,19 @@ function releaseFixture(overrides = {}) {
         addEventListener() {},
         getElementById() { return null; },
         querySelector() { return null; },
-        querySelectorAll() { return []; },
+        querySelectorAll(sel) { return sel === "[data-app-version]" ? androidVersionNodes : []; },
         createElement() { return { style: {}, setAttribute() {}, appendChild() {}, remove() {}, click() {} }; },
       },
     };
+    const androidVersionNodes = [{ textContent: "", setAttribute() {} }];
     vm.createContext(sandbox);
     vm.runInContext(APP_JS, sandbox, { filename: "static/js/app.js" });
     const runtime = vm.runInContext("detectUpdateRuntime()", sandbox);
     assert.ok(runtime, "Android runtime is detected");
     assert.strictEqual(runtime.platform, "android");
-    assert.strictEqual(runtime.getVersion(), "1.0.0");
+    assert.strictEqual(runtime.getVersion(), PACKAGE_JSON.version);
+    vm.runInContext("initVersionDisplay()", sandbox);
+    assert.strictEqual(androidVersionNodes[0].textContent, PACKAGE_JSON.version, "Android version label shows the installed version name");
     const result = await runtime.check();
     assert.strictEqual(calls[0].method, "checkUpdate");
     assert.strictEqual(result.updateAvailable, true);

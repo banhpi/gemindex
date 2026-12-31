@@ -1,0 +1,5 @@
+# Test and packaging tools for local checks and GitHub Actions.
+-r requirements.txt
+pytest==9.2.0
+pillow==13.0.0
+httpx==0.29.0

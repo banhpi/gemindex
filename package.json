@@ -1,7 +1,7 @@
 {
   "name": "gemminer-companion",
   "productName": "GemMiner Companion",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Granado Espada M - Loot Finder & Guild Companion (local, offline desktop app)",
   "main": "electron/main.js",
   "author": "Ian",
@@ -10,7 +10,12 @@
     "prestart": "python build_app_icon.py",
     "start": "electron .",
     "backend": "node electron/backend.js",
-    "predist": "python build_app_icon.py",
+    "test": "python tools/run_tests.py",
+    "test:js": "python tools/run_tests.py --js",
+    "test:python": "python tools/run_tests.py --python",
+    "smoke:windows": "python tools/release_smoke.py windows",
+    "smoke:android": "python tools/release_smoke.py android",
+    "predist": "python tools/sync_app_version.py --check && python build_app_icon.py && python tools/prepare_windows_python.py",
     "dist": "electron-builder"
   },
   "devDependencies": {
@@ -22,13 +27,21 @@
     "productName": "GemMiner Companion",
     "artifactName": "GEM-Index-Setup-${version}.${ext}",
     "asar": false,
+    "afterPack": "tools/electron_afterpack.js",
     "electronVersion": "31.0.0",
+    "electronLanguages": [
+      "en-US"
+    ],
     "files": [
       "build/icon.ico",
       "electron/**/*",
       "static/**/*",
+      "!static/images/maps/_sample_candidates.png",
+      "!static/images/maps/_samples/**",
       "server.py",
       "requirements.txt",
+      "!updater/**",
+      "!start_updater.bat",
       "boss_icons/**/*",
       "loot_icons/**/*",
       "data/gem_loot_finder.json",
@@ -43,6 +56,7 @@
       "data/map_monster_spawn_audit.json",
       "data/monster_map_spawn_drop_verified.json",
       "data/research/k78_hero_pipeline/web/k78_heroes_web.json",
+      "data/research/k78_hero_pipeline/web/k78_exp_table_web.json",
       "data/research/k78_crafting_pipeline/web/k78_crafting_web.json",
       "data/research/k81_equipment_sets_pipeline/web/k81_equipment_sets_web.json",
       "data/research/k82_equipment_base_stats_pipeline/web/k82_equipment_base_stats_web.json",
@@ -51,14 +65,22 @@
       "data/research/k85_enhancement_pipeline/web/k85_enhancement_web.json",
       "data/research/k87_farm_finder_pipeline/web/k87_farm_finder_web.json",
       "data/research/k88_field_bosses_pipeline/web/k88_field_bosses_web.json",
-      "data/research/k89_crafted_items_pipeline/web/k89_crafted_items_web.json"
+      "data/research/k89_crafted_items_pipeline/web/k89_crafted_items_web.json",
+      "data/research/k90_status_reference_pipeline/web/k90_reference_web.json",
+      "data/research/k91_hero_costumes_pipeline/web/k91_hero_costumes_web.json"
     ],
     "directories": {
       "output": "dist"
     },
     "win": {
       "target": "nsis",
-      "icon": "build/icon.ico"
+      "icon": "build/icon.ico",
+      "extraResources": [
+        {
+          "from": "build/python-runtime",
+          "to": "python"
+        }
+      ]
     }
   }
 }

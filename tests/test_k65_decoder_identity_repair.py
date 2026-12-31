@@ -282,7 +282,7 @@ def test_canonical_datasets_unchanged():
     assert len(g["maps"]) == 63
 
     ev = load_json(ROOT / "data/evidence_registry/evidence_registry.json")
-    assert len(ev["evidence_records"]) == 10969
+    assert len(ev["evidence_records"]) == 19177
 
     d = load_json(ROOT / "data/research/wiki_decoder.json")
     assert d["summary"]["wiki_maps_with_data"] == 43

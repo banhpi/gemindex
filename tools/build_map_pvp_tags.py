@@ -114,7 +114,16 @@ def rel_str(path: Path) -> str:
     try:
         return path.resolve().relative_to(ROOT).as_posix()
     except ValueError:
-        return str(path)
+        pass
+    # Staged updater paths live outside ROOT; keep stable logical paths so
+    # staged output provenance matches a live rebuild.
+    parts = path.as_posix().split("/")
+    for index in range(len(parts) - 1, -1, -1):
+        if parts[index] == "data":
+            return "/".join(parts[index:])
+    if path.name == "PatchTable_latest.bin":
+        return path.name
+    return str(path)
 
 
 def _read_str8(data: bytes, pos: int) -> tuple[str, int]:

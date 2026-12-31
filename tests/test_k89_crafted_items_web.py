@@ -120,7 +120,8 @@ class K89CraftedItemsWebTests(unittest.TestCase):
             self.assertIn(fn, self.js)
         self.assertIn('data-act="craft-mode"', self.js)
         self.assertIn('data-act="crafted-item"', self.js)
-        self.assertIn("K89 gap audit", self.js)
+        self.assertIn("Base stats missing", self.js)
+        self.assertNotIn("K89 gap audit", self.js)
         self.assertIn("stats not copied", self.js)
         self.assertIn("Crafted-items export is not loaded", self.js)
         self.assertIn("equipmentGapNoteHtml(it.id)", self.js)
@@ -133,7 +134,7 @@ class K89CraftedItemsWebTests(unittest.TestCase):
         self.assertIn("Items · crafting · equipment · sets", self.js)
         self.assertIn('if (itemSubView === "crafting")', self.js)
         self.assertIn("crafting: null, gameSets: null", self.js)
-        self.assertIn("styles.css?v=27", self.index)
+        self.assertIn("styles.css?v=51", self.index)
 
     def test_server_route_serves_export(self):
         self.assertIn('@app.get("/data/k89_crafted_items.json")', self.server)

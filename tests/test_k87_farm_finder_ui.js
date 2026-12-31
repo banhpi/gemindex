@@ -126,11 +126,13 @@ assert(cardText.includes("3.1538") && cardText.includes("EXP ÷ HP"), "farm card
 assert(cardText.includes("EXP 82") && cardText.includes("HP 26"), "farm card shows base EXP and HP");
 assert(cardText.includes("Map & spawn points") && cardText.includes("Startonia") && cardText.includes("4 pts"), "farm card shows map and spawn points");
 assert(card.includes('data-act="map" data-id="map::WORLD_STARTONIABATTLE_01"'), "farm card map chip links to map");
+assert(card.includes('k87-open-map') && card.includes('>Open map →</button>'), "farm card offers a direct Open map button");
 assert(cardText.includes("Drops") && card.includes('data-act="item" data-id="4070710190"') && cardText.includes("Experimental Magic Belt"), "farm card shows drop chips linked to items");
 assert(cardText.includes("+2 more drops"), "farm card collapses extra drops");
 
 const noMap = run("farmCard(farmRows().find((r) => r.id === 260040))");
 assert(plain(noMap).includes("No native spawn map row in local data."), "no-map row states missing native map");
+assert(!noMap.includes("k87-open-map"), "no-map row has no Open map button");
 assert(plain(noMap).includes("3.2587"), "overall top ratio row formats ratio");
 
 assert(plain(run("farmViewHtml([])")).includes("No ranked Normal monsters in this level window match your filters."), "empty farm window message");
@@ -140,6 +142,29 @@ run("DB.farmFinder = __savedFarm;");
 
 // ---- subFor ----
 assert(run('subFor("monsters", 13, [])').includes("13 Normal monsters in Lv 1–6 · ranked by EXP ÷ HP"), "farm subFor shows window and ranking");
+
+// ---- Section heading follows the active subview ----
+assertEqual(run('sectionViewTitle()'), "Farm finder", "farm subview heading names the active view");
+run('monsterSubView = "bosses";');
+assertEqual(run('sectionViewTitle()'), "Field Bosses", "boss subview heading names the active view");
+run('currentSection = "items"; itemSubView = "enhance";');
+assertEqual(run('sectionViewTitle()'), "Enhancement", "enhance subview heading names the active view");
+run('currentSection = "items"; itemSubView = "sets";');
+assertEqual(run('sectionViewTitle()'), "Equipment Sets", "sets subview heading names the active view");
+run('currentSection = "characters"; characterSubView = "characters";');
+assertEqual(run('sectionViewTitle()'), "Heroes", "hero roster heading matches the Heroes tab");
+run('currentSection = "items"; itemSubView = "items";');
+assertEqual(run('sectionViewTitle()'), "Items", "items heading matches the Items tab");
+run('currentSection = "items"; itemSubView = "crafting";');
+assertEqual(run('sectionViewTitle()'), "Crafting", "crafting heading matches the Crafting tab");
+run('currentSection = "monsters"; monsterSubView = "monsters";');
+assertEqual(run('sectionViewTitle()'), "Monsters", "monsters heading matches the Monsters tab");
+run('currentSection = "maps";');
+assertEqual(run('sectionViewTitle()'), "Maps", "maps heading stays Maps");
+assertEqual(run('Object.keys(SUBVIEW_LABELS.items).length'), 4, "item sub-view labels live in one shared map");
+assertEqual(run('Object.keys(SUBVIEW_LABELS.monsters).length'), 3, "monster sub-view labels live in one shared map");
+assertEqual(run('Object.keys(SUBVIEW_LABELS.characters).length'), 2, "hero sub-view labels live in one shared map");
+run('currentSection = "monsters"; monsterSubView = "farm";');
 
 console.log("\nK87 farm UI tests: " + passed + " passed, " + failed + " failed");
 process.exit(failed > 0 ? 1 : 0);

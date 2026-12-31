@@ -1,0 +1,209 @@
+{
+  "schema": "k90.reference.validation.v1",
+  "all_checks_pass": true,
+  "checks": [
+    {
+      "name": "patchtable_sha256_matches_reference",
+      "ok": true,
+      "detail": {
+        "sha256": "d37ebf8a3c9af1bc25e901eea70602a86b3f521faea891382b236ebed37a3959"
+      }
+    },
+    {
+      "name": "skill_ability_table_count_716",
+      "ok": true,
+      "detail": {
+        "count": 716
+      }
+    },
+    {
+      "name": "family_ability_table_count_39",
+      "ok": true,
+      "detail": {
+        "count": 39
+      }
+    },
+    {
+      "name": "family_ability_level_table_count_195",
+      "ok": true,
+      "detail": {
+        "count": 195
+      }
+    },
+    {
+      "name": "family_traits_have_5_levels",
+      "ok": true
+    },
+    {
+      "name": "family_trait_names_and_descs_present",
+      "ok": true
+    },
+    {
+      "name": "family_trait_level_texts_rendered",
+      "ok": true
+    },
+    {
+      "name": "family_categories_complete",
+      "ok": true,
+      "detail": {
+        "counts": {
+          "attack": 14,
+          "defense": 14,
+          "utility": 11
+        }
+      }
+    },
+    {
+      "name": "family_traits_join_skill_ability_table",
+      "ok": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "name": "family_traits_14_14_11",
+      "ok": true,
+      "detail": {
+        "counts": {
+          "attack": 14,
+          "defense": 14,
+          "utility": 11
+        }
+      }
+    },
+    {
+      "name": "family_steps_1_to_7",
+      "ok": true
+    },
+    {
+      "name": "family_points_to_max_all_290",
+      "ok": true,
+      "detail": {
+        "total": 290
+      }
+    },
+    {
+      "name": "family_max_points_config_150",
+      "ok": true,
+      "detail": {
+        "max_points": 150
+      }
+    },
+    {
+      "name": "status_used_ability_refs_exist",
+      "ok": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "name": "status_missing_english_keys_5",
+      "ok": true,
+      "detail": {
+        "keys": [
+          "SKILL_HUD_BUFF_IBLK_IN",
+          "SKILL_HUD_BUFF_IBLK_IN_RATE",
+          "SKILL_HUD_DEBUFF_DMG_RATE_TICK",
+          "SKILL_HUD_DEBUFF_IBLK_DE",
+          "SKILL_HUD_DEBUFF_IBLK_DE_RATE"
+        ]
+      }
+    },
+    {
+      "name": "status_effect_count_225",
+      "ok": true,
+      "detail": {
+        "count": 225
+      }
+    },
+    {
+      "name": "status_hero_skill_rows_161",
+      "ok": true,
+      "detail": {
+        "count": 161
+      }
+    },
+    {
+      "name": "status_hero_skill_keys_95",
+      "ok": true,
+      "detail": {
+        "count": 95
+      }
+    },
+    {
+      "name": "status_by_category_114_107_4",
+      "ok": true,
+      "detail": {
+        "counts": {
+          "buff": 114,
+          "crowd_control": 4,
+          "debuff": 107
+        }
+      }
+    },
+    {
+      "name": "status_hud_keys_unique_categories",
+      "ok": true,
+      "detail": {
+        "mixed": []
+      }
+    },
+    {
+      "name": "status_ability_types_known",
+      "ok": true
+    },
+    {
+      "name": "cc_immunity_12_bits",
+      "ok": true,
+      "detail": {
+        "count": 12,
+        "all_mask": 4095
+      }
+    },
+    {
+      "name": "cc_labels_present",
+      "ok": true
+    },
+    {
+      "name": "damage_types_11_x_4_labels",
+      "ok": true,
+      "detail": {
+        "count": 11
+      }
+    },
+    {
+      "name": "damage_ability_codes_unique",
+      "ok": true,
+      "detail": {
+        "count": 44
+      }
+    },
+    {
+      "name": "attack_type_enum_rows",
+      "ok": true,
+      "detail": {
+        "counts": [
+          4,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "name": "enum_sources_used",
+      "ok": true,
+      "detail": {
+        "buff_types": {
+          "buff": 1,
+          "debuff": 3,
+          "crowd_control": 6
+        },
+        "family_categories": {
+          "attack": 0,
+          "defense": 1,
+          "utility": 2
+        }
+      }
+    }
+  ]
+}

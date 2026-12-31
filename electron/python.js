@@ -15,7 +15,44 @@ function pathExists(value) {
   }
 }
 
-function pythonCandidates(appPath, env = process.env, platform = process.platform) {
+const BUNDLED_ENV_DROP = ['PYTHONHOME', 'PYTHONPATH', 'PYTHONSTARTUP', 'PYTHONUSERBASE'];
+
+// The bundled runtime must ignore Python variables from any Python installed on
+// the host, so another install cannot change which packages it loads.
+function isolatedPythonEnv(env = process.env) {
+  const clean = {};
+  for (const [key, value] of Object.entries(env || {})) {
+    if (BUNDLED_ENV_DROP.includes(key.toUpperCase())) continue;
+    clean[key] = value;
+  }
+  clean.PYTHONNOUSERSITE = '1';
+  return clean;
+}
+
+// Packaged builds keep the runtime in resources/python; a source checkout can
+// use build/python-runtime after running the prepare script.
+function bundledRuntimeCandidates(appPath, platform = process.platform, options = {}) {
+  if (platform !== 'win32') return [];
+  const bundled = [];
+  if (options.resourcesPath) {
+    bundled.push(path.join(options.resourcesPath, 'python', 'python.exe'));
+  }
+  if (appPath && !appPath.includes('app.asar')) {
+    const local = path.join(appPath, 'build', 'python-runtime', 'python.exe');
+    if (pathExists(local)) bundled.push(local);
+  }
+  return bundled;
+}
+
+function isBundledPython(candidate, appPath, platform = process.platform, options = {}) {
+  if (!candidate || platform !== 'win32') return false;
+  const key = String(candidate).toLowerCase();
+  return bundledRuntimeCandidates(appPath, platform, options).some(
+    (value) => value.toLowerCase() === key
+  );
+}
+
+function pythonCandidates(appPath, env = process.env, platform = process.platform, options = {}) {
   const candidates = [];
   const isWindows = platform === 'win32';
   const add = (value) => {
@@ -27,6 +64,10 @@ function pythonCandidates(appPath, env = process.env, platform = process.platfor
   };
 
   add(env.PYTHON);
+
+  // Prefer the Python runtime bundled in the Windows app so it starts without
+  // a system Python.
+  for (const bundled of bundledRuntimeCandidates(appPath, platform, options)) add(bundled);
 
   // Prefer the project virtualenv only when it is present and runnable.
   let projectVenvBin = null;
@@ -87,6 +128,7 @@ function probePython(candidate, options = {}) {
     stdio: 'ignore',
     timeout: options.timeoutMs || 5000,
     windowsHide: true,
+    env: options.env || process.env,
   });
   return !result.error && result.status === 0;
 }
@@ -95,15 +137,23 @@ function findPython(appPath, options = {}) {
   const env = options.env || process.env;
   const platform = options.platform || process.platform;
   const probe = options.probe || probePython;
-  for (const candidate of pythonCandidates(appPath, env, platform)) {
-    if (probe(candidate)) return candidate;
+  const context = { resourcesPath: options.resourcesPath };
+  const candidates = pythonCandidates(appPath, env, platform, context);
+  for (const candidate of candidates) {
+    const probeEnv = isBundledPython(candidate, appPath, platform, context)
+      ? isolatedPythonEnv(env)
+      : env;
+    if (probe(candidate, { env: probeEnv })) return candidate;
   }
   return null;
 }
 
 module.exports = {
   REQUIRED_IMPORTS,
+  bundledRuntimeCandidates,
   findPython,
+  isBundledPython,
+  isolatedPythonEnv,
   pythonCandidates,
   probePython,
 };

@@ -4,7 +4,7 @@
 const { app, BrowserWindow, dialog, ipcMain, shell } = require('electron');
 const fs = require('fs');
 const path = require('path');
-const { backendArgs, startBackend, waitForServer } = require('./backend');
+const { startBackend, waitForServer, probeGemIndexServer, migrateLegacyUserState } = require('./backend');
 const update = require('./update');
 
 const PORT = Number(process.env.GEM_INDEX_PORT) || 8000;
@@ -16,7 +16,20 @@ let mainWindow = null;
 let updateDownloadBusy = false;
 
 function spawnBackend() {
-  const result = startBackend({ appPath: app.getAppPath(), port: PORT });
+  const appPath = app.getAppPath();
+  const stateOverride = String(process.env.GEM_INDEX_STATE_FILE || '').trim();
+  const stateFile = stateOverride || migrateLegacyUserState({
+    isPackaged: app.isPackaged,
+    appPath,
+    userDataDir: app.getPath('userData'),
+    log: console,
+  });
+  const result = startBackend({
+    appPath,
+    port: PORT,
+    resourcesPath: app.isPackaged ? process.resourcesPath : '',
+    env: { ...process.env, GEM_INDEX_STATE_FILE: stateFile },
+  });
   if (!result.ok) {
     backendError = result.error;
     return false;
@@ -149,32 +162,26 @@ ipcMain.handle('update:install', async (_event, filePath) => {
   }
 });
 
-async function hasGemIndexServer() {
-  try {
-    const response = await fetch(URL, { method: 'GET' });
-    if (!response.ok) return false;
-    const html = await response.text();
-    return html.includes('GEM Index');
-  } catch (_error) {
-    return false;
-  }
-}
-
 app.whenReady().then(async () => {
   // Reuse a GEM Index backend that is already running on port 8000.
-  if (!(await hasGemIndexServer())) {
+  if (!(await probeGemIndexServer(URL))) {
     const started = spawnBackend();
     // If our child fails before the port opens, abort instead of waiting 20s.
     const ready = await waitForServer(URL, started ? 20000 : 1500, {
       shouldAbort: started ? () => backendError !== null : null,
     });
-    if (!ready) {
+    const gemIndexReady = ready && (await probeGemIndexServer(URL));
+    if (!gemIndexReady) {
+      const help = app.isPackaged
+        ? 'The Python runtime bundled with the app did not start.\nReinstall the app, or install Python 3 with the packages in requirements.txt.'
+        : 'Install the Python dependencies:\n  python -m pip install -r requirements.txt\n\n' +
+          'Or run the backend manually:\n  npm run backend';
       dialog.showErrorBox(
         'GemMiner Companion',
         'Backend did not start.\n\n' +
           (backendError ? backendError + '\n\n' : '') +
-          'Install the Python dependencies:\n  python -m pip install -r requirements.txt\n\n' +
-          'Or run the backend manually:\n  npm run backend'
+          'If port ' + PORT + ' is used by another app, set GEM_INDEX_PORT to a free port.\n\n' +
+          help
       );
       app.quit();
       return;

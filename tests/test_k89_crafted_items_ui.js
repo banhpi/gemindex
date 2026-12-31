@@ -137,7 +137,7 @@ assert(cardText.includes("1 recipe") && cardText.includes("ID 4010110006"), "car
 const noStats = run("craftedItemCard(craftedItemById(4020710281))");
 const noStatsText = plain(noStats);
 assert(noStatsText.includes("Andre's Chest") && noStatsText.includes("Consumable · Random Box"), "no-stats card shows item");
-assert(noStatsText.includes("No cItemEquipTable row in local data") && noStatsText.includes("Base stats unavailable"), "no-stats card states missing K82 row");
+assert(noStats.includes("No cItemEquipTable row in local data") && noStatsText.includes("Base stats unavailable") && !noStatsText.includes("local data"), "no-stats card shows plain text with the row note in its title");
 
 const unnamed = run("craftedItemCard(craftedItemById(4020756001))");
 assert(plain(unnamed).includes("Unnamed item (ID 4020756001)") && plain(unnamed).includes("name missing"), "unnamed crafted item shown safely");
@@ -168,7 +168,7 @@ run("openCraftedItem(4020710281);");
 modal = run("__modalHtml");
 text = plain(modal);
 assert(text.includes("No cItemEquipTable row exists for this item ID in local data"), "no-stats crafted modal explains gap");
-assert(!text.includes("K89 gap audit"), "craft-only item outside the 126 equipment gap has no gap-audit note");
+assert(!text.includes("Base stats missing"), "craft-only item outside the 126 equipment gap has no gap note");
 
 // A material-use example: Talt 4070110004 is a dataset item and used by recipes.
 assert(run("craftedItemRecipes(4070110004).usedIn.length") > 0, "Talt material-use relations exist");
@@ -186,12 +186,12 @@ modal = run("__modalHtml");
 text = plain(modal);
 assert(text.includes("No cItemBasicTable row exists for this item ID"), "Glass Brooch keeps K83 missing item-table note");
 assert(text.includes("No matching cItemEquipTable row"), "Glass Brooch keeps missing base-stat fallback");
-assert(text.includes("K89 gap audit") && text.includes("126-item gap list"), "Glass Brooch item modal shows K89 gap audit note");
+assert(text.includes("Base stats missing") && text.includes("126-item gap list") && modal.includes("<summary>Data note</summary>"), "Glass Brooch item modal shows a plain gap note with its data note");
 assert(text.includes("Possible local rows (different ID; stats not copied)") && text.includes("5010910003"), "gap note lists same-name candidates without copying");
 const plainBeltNote = plain(run("equipmentGapNoteHtml(4010310031)"));
 assert(plainBeltNote.includes("4010310002") && plainBeltNote.includes("Plain Belt"), "Plain Belt gap note lists same-name local row");
 const solidNote = plain(run("equipmentGapNoteHtml(4010110030)"));
-assert(solidNote.includes("K89 gap audit") && !solidNote.includes("Possible local rows"), "no-candidate gap item shows base gap note only");
+assert(solidNote.includes("Base stats missing") && !solidNote.includes("Possible local rows"), "no-candidate gap item shows base gap note only");
 assertEqual(run("equipmentGapNoteHtml(4010110001)"), "", "item outside the gap list has no gap note");
 
 // ---- Recipe modal links to crafted-only items ----

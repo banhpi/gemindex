@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -42,6 +43,15 @@ class CollectionStateTests(unittest.TestCase):
         self.addCleanup(self.state_patch.stop)
         self.client = self.TestClient(self.server.app)
 
+    def test_state_file_env_override(self):
+        override = str(self.state_file)
+        with mock.patch.dict(os.environ, {"GEM_INDEX_STATE_FILE": override}, clear=False):
+            self.assertEqual(self.server.resolve_state_file(), self.state_file)
+        self.assertEqual(
+            self.server.resolve_state_file(root=Path(self.tmp.name), env={}),
+            Path(self.tmp.name) / "user_state.json",
+        )
+
     def test_default_state_has_collection_arrays(self):
         response = self.client.get("/api/state")
         self.assertEqual(response.status_code, 200)
@@ -50,6 +60,7 @@ class CollectionStateTests(unittest.TestCase):
         self.assertEqual(body["owned"], [])
         self.assertEqual(body["collection_owned"], [])
         self.assertEqual(body["collection_bookmarks"], [])
+        self.assertEqual(body["collection_hero_grow"], [])
 
     def test_legacy_state_file_loads_with_empty_collection_arrays(self):
         self.state_file.write_text(json.dumps({"sets": [], "owned": [4010610010]}), encoding="utf-8")
@@ -59,6 +70,59 @@ class CollectionStateTests(unittest.TestCase):
         self.assertEqual(body["owned"], [4010610010])
         self.assertEqual(body["collection_owned"], [])
         self.assertEqual(body["collection_bookmarks"], [])
+        self.assertEqual(body["collection_hero_grow"], [])
+
+    def test_hero_grow_round_trip_and_validation(self):
+        url = "/api/state/collection/hero-grow"
+        response = self.client.post(url, json={"key": "11111:0", "value": 30})
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["collection_hero_grow"], ["11111:0:30"])
+        response = self.client.post(url, json={"key": "11111:0", "value": 60})
+        self.assertEqual(response.json()["collection_hero_grow"], ["11111:0:60"])
+        response = self.client.post(url, json={"key": "11111:1", "value": 40})
+        self.assertEqual(response.json()["collection_hero_grow"], ["11111:0:60", "11111:1:40"])
+        response = self.client.post(url, json={"key": "11111:0", "value": 0})
+        self.assertEqual(response.json()["collection_hero_grow"], ["11111:1:40"])
+        for payload in (
+            {"key": "11111:3", "value": 10},
+            {"key": "11111", "value": 10},
+            {"key": "x:0", "value": 10},
+            {"key": "", "value": 10},
+            {"key": "11111:0", "value": -1},
+            {"key": "11111:0", "value": 100000},
+        ):
+            bad = self.client.post(url, json=payload)
+            self.assertEqual(bad.status_code, 400, payload)
+        self.assertEqual(self.client.get("/api/state").json()["collection_hero_grow"], ["11111:1:40"])
+        saved = json.loads(self.state_file.read_text(encoding="utf-8"))
+        self.assertEqual(saved["collection_hero_grow"], ["11111:1:40"])
+
+    def test_hero_grow_hero_keys_round_trip_and_validation(self):
+        url = "/api/state/collection/hero-grow"
+        response = self.client.post(url, json={"key": "h:1000100100:0", "value": 30})
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(response.json()["collection_hero_grow"], ["h:1000100100:0:30"])
+        response = self.client.post(url, json={"key": "h:1000100100:2", "value": 2})
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertEqual(
+            response.json()["collection_hero_grow"],
+            ["h:1000100100:0:30", "h:1000100100:2:2"],
+        )
+        for payload in (
+            {"key": "h:abc:0", "value": 10},
+            {"key": "h:1000100100:5", "value": 10},
+            {"key": "h::0", "value": 10},
+            {"key": "h:1000100100", "value": 10},
+        ):
+            bad = self.client.post(url, json=payload)
+            self.assertEqual(bad.status_code, 400, payload)
+        normalized = self.server._normalize_import_state(
+            {"sets": [], "owned": [], "collection_hero_grow": ["h:1000100100:0:30", "11111:2:4"]}
+        )
+        self.assertEqual(
+            normalized["collection_hero_grow"],
+            ["h:1000100100:0:30", "11111:2:4"],
+        )
 
     def test_toggle_owned_and_bookmarks_round_trip(self):
         for list_name, key in (
@@ -123,6 +187,7 @@ class CollectionStateTests(unittest.TestCase):
             "owned": [4010610010],
             "collection_owned": ["h:11111:1000100100", "p:3"],
             "collection_bookmarks": ["hero-group:1111", "pet:3"],
+            "collection_hero_grow": ["11111:0:30", "11111:2:4"],
         }
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
@@ -132,9 +197,11 @@ class CollectionStateTests(unittest.TestCase):
         body = response.json()
         self.assertEqual(body["collection_owned"], 2)
         self.assertEqual(body["collection_bookmarks"], 2)
+        self.assertEqual(body["collection_hero_grow"], 2)
         current = self.client.get("/api/state").json()
         self.assertEqual(current["collection_owned"], ["h:11111:1000100100", "p:3"])
         self.assertEqual(current["collection_bookmarks"], ["hero-group:1111", "pet:3"])
+        self.assertEqual(current["collection_hero_grow"], ["11111:0:30", "11111:2:4"])
         self.assertEqual(current["owned"], [4010610010])
         # Invalid key in an imported pack is rejected without changing current state.
         bad_state = {**state, "collection_owned": ["not-a-key"]}
@@ -150,12 +217,21 @@ class CollectionStateTests(unittest.TestCase):
         normalized = self.server._normalize_import_state({"sets": [], "owned": [4010610010]})
         self.assertEqual(normalized["collection_owned"], [])
         self.assertEqual(normalized["collection_bookmarks"], [])
+        self.assertEqual(normalized["collection_hero_grow"], [])
         normalized = self.server._normalize_import_state({
             "sets": [], "owned": [],
             "collection_owned": ["p:3", "p:3"],
             "collection_bookmarks": ["pet:3"],
         })
         self.assertEqual(normalized["collection_owned"], ["p:3"])
+        for bad_grow in (
+            ["not-a-key"],
+            ["11111:3:10"],
+            ["11111:0:100000"],
+            ["11111:0:30", "11111:0:40"],
+        ):
+            with self.assertRaises(ValueError):
+                self.server._normalize_import_state({"sets": [], "owned": [], "collection_hero_grow": bad_grow})
 
     def test_collection_data_route_serves_native_dataset(self):
         response = self.client.get("/data/collection_data.json")

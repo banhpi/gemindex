@@ -440,12 +440,16 @@ def build_piece_entries(equip_rows: list[dict]) -> list[dict]:
     for name, rows in grouped.items():
         rows_sorted = sorted(rows, key=lambda r: r["item_index"])
         primary = rows_sorted[0]
+        grade_value = max(row["grade_value"] for row in rows_sorted)
+        rarity = k78.GRADE_LABEL.get(grade_value, f"GRADE_{grade_value}")
         pieces.append({
             "name": name,
             "name_key": primary["name_key"],
             "primary_item_id": primary["item_index"],
             "item_ids": [row["item_index"] for row in rows_sorted],
             "category": primary["category"],
+            "rarity": rarity,
+            "grade_value": grade_value,
             "row_count": len(rows_sorted),
             "equip_row_indexes": [row["row_index"] for row in rows_sorted],
             "equip_offsets": [row["offset"] for row in rows_sorted],
@@ -527,6 +531,8 @@ def run(input_path: Path | str = DEFAULT_INPUT, out_dir: Path | str = DEFAULT_OU
                 missing_set_member_names.append(entry)
             name = f"Item {base_row['item_index']}"
         category = k78.ITEM_CATEGORY_LABELS.get(item["type2"], f"CAT_{item['type2']}")
+        grade_value = int(item["grade"])
+        rarity = k78.GRADE_LABEL.get(grade_value, f"GRADE_{grade_value}")
         if item["type1"] != 1:
             non_equipment_rows.append(base_row["row_index"])
         equip_rows.append({
@@ -537,6 +543,8 @@ def run(input_path: Path | str = DEFAULT_INPUT, out_dir: Path | str = DEFAULT_OU
             "name_key": name_key,
             "name": name,
             "category": category,
+            "rarity": rarity,
+            "grade_value": grade_value,
             "type": "Equipment",
             "equip_type": item["type1"],
         })
@@ -578,6 +586,9 @@ def run(input_path: Path | str = DEFAULT_INPUT, out_dir: Path | str = DEFAULT_OU
         pieces = build_piece_entries(member_rows)
         label_info = derive_set_label(pieces)
         piece_count = len(pieces)
+        member_grade_values = sorted({row["grade_value"] for row in member_rows})
+        grade_value = max(member_grade_values) if member_grade_values else 0
+        rarity = k78.GRADE_LABEL.get(grade_value, f"GRADE_{grade_value}") if grade_value else "Unknown"
         effect_rows = sorted(effect_by_set.get(set_index, []), key=lambda row: row["set_key"])
         bonuses = []
         for effect_row in effect_rows:
@@ -595,6 +606,9 @@ def run(input_path: Path | str = DEFAULT_INPUT, out_dir: Path | str = DEFAULT_OU
             "label_basis": label_info["label_basis"],
             "label_coverage": label_info["label_coverage"],
             "official_name": None,
+            "rarity": rarity,
+            "grade_value": grade_value,
+            "member_grade_values": member_grade_values,
             "piece_count": piece_count,
             "equip_row_count": len(member_rows),
             "bonus_keys": bonus_keys,
@@ -690,6 +704,13 @@ def run(input_path: Path | str = DEFAULT_INPUT, out_dir: Path | str = DEFAULT_OU
         "all_active_sets_have_effect_rows": all(
             effect_by_set.get(set_index) for set_index in active_set_ids
         ),
+        "all_set_members_have_grade": all(
+            row["grade_value"] >= 1 for row in equip_rows_with_set
+        ),
+        "all_set_pieces_have_rarity": all(
+            piece["rarity"] and piece["grade_value"] >= 1
+            for entry in sets for piece in entry["pieces"]
+        ),
         "dead_set_40025_matches_sample": dead_matches,
         "all_set_labels_derived": all(
             bool(entry["label"]) and entry["label_source"] in (
@@ -707,6 +728,14 @@ def run(input_path: Path | str = DEFAULT_INPUT, out_dir: Path | str = DEFAULT_OU
             "'Attack Power +7' (UI_FAMILY_ABILITY_ATK_IN / SKILL_HUD_BUFF_ATK_IN)."
         ),
         "piece_count_histogram": {str(k): v for k, v in sorted(piece_count_hist.items())},
+        "set_rarity_histogram": dict(sorted(Counter(
+            entry["rarity"] for entry in sets
+        ).items())),
+        "sets_with_mixed_member_grades": [
+            {"set_index": entry["set_index"], "label": entry["label"],
+             "member_grade_values": entry["member_grade_values"]}
+            for entry in sets if len(entry["member_grade_values"]) > 1
+        ],
         "bonus_key_histogram_all_set_effect_rows": {
             str(k): v for k, v in sorted(bonus_key_hist.items())
         },
@@ -755,6 +784,9 @@ def run(input_path: Path | str = DEFAULT_INPUT, out_dir: Path | str = DEFAULT_OU
         "active_sets": len(sets),
         "pieces_total_unique_names": sum(entry["piece_count"] for entry in sets),
         "piece_count_histogram": {str(k): v for k, v in sorted(piece_count_hist.items())},
+        "set_rarity_histogram": dict(sorted(Counter(
+            entry["rarity"] for entry in sets
+        ).items())),
         "set_effect_rows": len(set_rows_raw),
         "active_set_effect_rows": sum(
             len(effect_by_set.get(set_index, [])) for set_index in active_set_ids
@@ -804,6 +836,8 @@ def run(input_path: Path | str = DEFAULT_INPUT, out_dir: Path | str = DEFAULT_OU
             "set_index": dead["set_index"],
             "label": dead["label"],
             "label_source": dead["label_source"],
+            "rarity": dead["rarity"],
+            "grade_value": dead["grade_value"],
             "piece_count": dead["piece_count"],
             "equip_row_count": dead["equip_row_count"],
             "piece_names": [piece["name"] for piece in dead["pieces"]],
@@ -876,13 +910,15 @@ def run(input_path: Path | str = DEFAULT_INPUT, out_dir: Path | str = DEFAULT_OU
             " | ".join(bonus["label"] for bonus in entry["bonuses"]),
             ";".join(str(key) for key in entry["tiers_above_piece_count"]),
             " | ".join(piece["name"] for piece in entry["pieces"]),
+            entry["rarity"],
+            entry["grade_value"],
         ])
     _write_csv(
         out_dir / "k81_equipment_sets.csv",
         [
             "set_index", "label", "label_source", "label_basis", "label_coverage",
             "piece_count", "equip_row_count", "bonus_keys", "bonuses",
-            "tiers_above_piece_count", "members",
+            "tiers_above_piece_count", "members", "rarity", "grade_value",
         ],
         sets_csv_rows,
     )
@@ -899,12 +935,14 @@ def run(input_path: Path | str = DEFAULT_INPUT, out_dir: Path | str = DEFAULT_OU
                 piece["row_count"],
                 piece["category"],
                 piece["name_key"],
+                piece["rarity"],
+                piece["grade_value"],
             ])
     _write_csv(
         out_dir / "k81_equipment_set_pieces.csv",
         [
             "set_index", "piece_order", "name", "primary_item_id", "item_ids",
-            "row_count", "category", "name_key",
+            "row_count", "category", "name_key", "rarity", "grade_value",
         ],
         pieces_csv_rows,
     )

@@ -190,6 +190,21 @@ class BuildRegistryTests(unittest.TestCase):
 class LoadRegistryTests(unittest.TestCase):
     """Tests for registry loading."""
 
+    def test_stored_registry_matches_fresh_build(self):
+        stored_path = (
+            Path(__file__).resolve().parent.parent
+            / "data" / "evidence_registry" / "evidence_registry.json"
+        )
+        stored = load_registry(stored_path)
+        with tempfile.TemporaryDirectory() as td:
+            fresh, _ = build_registry(Path(td))
+        self.assertEqual(stored["total_evidence_records"], fresh["total_evidence_records"])
+        self.assertEqual(stored["classification_summary"], fresh["classification_summary"])
+        self.assertEqual(
+            {_record_key(r): r["relationship_classification"] for r in stored["evidence_records"]},
+            {_record_key(r): r["relationship_classification"] for r in fresh["evidence_records"]},
+        )
+
     def test_load_registry_roundtrip(self):
         with tempfile.TemporaryDirectory() as td:
             output_dir = Path(td)
@@ -430,7 +445,14 @@ class K28ReconciliationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             output_dir = Path(td)
             registry, _ = build_registry(output_dir)
-            self.assertEqual(registry["total_evidence_records"], 10969)
+            records = registry["evidence_records"]
+            self.assertEqual(registry["total_evidence_records"], 19177)
+            self.assertEqual(len(records), registry["total_evidence_records"])
+            self.assertEqual(
+                len({_record_key(r) for r in records}),
+                len(records),
+                "Reconciliation produced duplicate evidence records",
+            )
             self.assertEqual(registry["classification_summary"]["UNRESOLVED"], 0)
 
     def test_candidate_maps_preserved_as_candidate(self):

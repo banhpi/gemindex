@@ -1,0 +1,296 @@
+
+===== cDropTable  rva=0x130B290  insns=212  reads=21  fields=21 =====
+   1  wire=0x00   8B int   slot=0x248  DROP_INDEX                         long
+   2  wire=0x08   8B int   slot=0x248  SUB_KEY                            long
+   3  wire=0x10   4B int   slot=0x228  DROP_TYPE                          eDropType
+   4  wire=var    8B int   slot=0x298  DATE_START                         string
+   5  wire=var    8B int   slot=0x298  DATE_END                           string
+   6  wire=var    4B float slot=0x268  CONTRIBUTION_MIN_RANKING           float
+   7  wire=var    4B float slot=0x268  CONTRIBUTION_MAX_RANKING           float
+   8  wire=var    8B int   slot=0x248  DROP_RATE                          long
+   9  wire=var    4B int   slot=0x228  DROP_MIN_STACK_COUNT               int
+  10  wire=var    4B int   slot=0x228  DROP_MAX_STACK_COUNT               int
+  11  wire=var    4B int   slot=0x228  SHOW_ITEM_COUNT                    int
+  12  wire=var    8B int   slot=0x248  DROP_ITEM_INDEX_01                 long
+  13  wire=var    8B int   slot=0x248  DROP_ITEM_INDEX_02                 long
+  14  wire=var    8B int   slot=0x248  DROP_ITEM_INDEX_03                 long
+  15  wire=var    8B int   slot=0x248  DROP_ITEM_INDEX_04                 long
+  16  wire=var    8B int   slot=0x248  DROP_ITEM_INDEX_05                 long
+  17  wire=var    8B int   slot=0x248  DROP_ITEM_INDEX_06                 long
+  18  wire=var    8B int   slot=0x248  DROP_ITEM_INDEX_07                 long
+  19  wire=var    8B int   slot=0x248  DROP_ITEM_INDEX_08                 long
+  20  wire=var    8B int   slot=0x248  DROP_ITEM_INDEX_09                 long
+  21  wire=var    8B int   slot=0x248  DROP_ITEM_INDEX_10                 long
+
+===== cCharacterBasicTable  rva=0x12F7BE0  insns=365  reads=31  fields=34 =====
+   1  wire=0x00   8B int   slot=0x248  CHARACTER_INDEX                    long
+   2  wire=0x08   4B int   slot=0x228  CHARACTER_VIEW_TYPE                eCharacterViewType
+   3  wire=0x0C   8B int   slot=0x248  CLO_COSTUME_INDEX                  long
+   4  wire=0x14   8B int   slot=0x248  WPN_COSTUME_INDEX                  long
+   5  wire=var    8B int   slot=0x298  VC_NAME                            string
+   6  wire=var    8B int   slot=0x298  CHARACTER_CODE                     string
+   7  wire=var    8B int   slot=0x298  CHARACTER_NAME_STRKEY              string
+   8  wire=var    4B int   slot=0x228  JOB_TYPE                           eJobType
+   9  wire=var    4B int   slot=0x228  ATTACK_TYPE                        eAttackType
+  10  wire=var    4B int   slot=0x228  GENDER_TYPE                        eGenderType
+  11  wire=var    1B int   slot=0x1E8  CHARACTER_TYPE                     eNetCharacterType
+  12  wire=var    4B int   slot=0x228  CREATE_LV                          int
+  13  wire=var    8B int   slot=0x248  ACQUIRED_FAMILY_EXP                long
+  14  wire=var    8B int   slot=0x248  STANCE_INDEX01                     long
+  15  wire=var    8B int   slot=0x248  STANCE_INDEX02                     long
+  16  wire=var    4B float slot=0x268  COLLISION_HIGH                     float
+  17  wire=var    4B float slot=0x268  COLLISION_CIRCLE                   float
+  18  wire=var    8B int   slot=0x298  CHARACTER_DESC_STRKEY              string
+  19  wire=var    4B float slot=0x268  SIGHT_RANGE                        float
+  20  wire=var    4B float slot=0x268  ADD_SIGHT_RANGE                    float
+  21  wire=var    1B int   slot=0x1E8  KEY_WORD_01                        eNetKeyWord1
+  22  wire=var    1B int   slot=0x1E8  KEY_WORD_02                        eNetKeyWord2
+  23  wire=var    1B int   slot=0x1E8  KEY_WORD_03                        eNetKeyWord3
+  24  wire=var    1B int   slot=0x1E8  KEY_WORD_04                        eNetKeyWord4
+  25  wire=var    8B int   slot=0x298  REGION_KEYWORD                     string
+  26  wire=var    8B int   slot=0x298  SPECIALTY_KEYWORD                  string
+  27  wire=var    8B int   slot=0x298  JOB_KEYWORD                        string
+  28  wire=var    4B int   slot=0x228  CITY_TYPE                          int
+  29  wire=var    8B int   slot=0x248  REQUIRE_CHARACTER_PIECE_INDEX      long
+  30  wire=var    8B int   slot=0x248  REQUIRE_MASTER_CHARACTER_PIECE_INDEX long
+  31  wire=var    8B int   slot=0x248  AWAKENING_CHARACTER_PIECE_CHANGE_COUNT long
+
+===== cStringTable  rva=0x12FE340  insns=254  reads=10  fields=10 =====
+   1  wire=var    8B int   slot=0x298  STRKEY                             string
+   2  wire=var    8B int   slot=0x298  KO_KR                              string
+   3  wire=var    8B int   slot=0x298  EN_US                              string
+   4  wire=var    8B int   slot=0x298  ID_ID                              string
+   5  wire=var    8B int   slot=0x298  JA_JP                              string
+   6  wire=var    8B int   slot=0x298  ZH_TW                              string
+   7  wire=var    8B int   slot=0x298  TH_TH                              string
+   8  wire=var    8B int   slot=0x298  EN_GL                              string
+   9  wire=var    8B int   slot=0x298  ES_GL                              string
+  10  wire=var    8B int   slot=0x298  PT_GL                              string
+
+===== cMapBasicTable  rva=0x133AFC0  insns=595  reads=52  fields=55 =====
+   1  wire=0x00   8B int   slot=0x248  MAP_INDEX                          long
+   2  wire=0x08   8B int   slot=0x248  MAIN_MAP_INDEX                     long
+   3  wire=var    8B int   slot=0x298  MAP_TITLE_STRKEY                   string
+   4  wire=var    4B int   slot=0x228  CITY_TYPE                          eCityType
+   5  wire=var    8B int   slot=0x248  WORLDMAP_INDEX                     long
+   6  wire=var    8B int   slot=0x298  AREA_NAME                          string
+   7  wire=var    8B int   slot=0x298  MAP_DESC_STRKEY                    string
+   8  wire=var    8B int   slot=0x298  CITY_IMAGE_ASSETKEY                string
+   9  wire=var    8B int   slot=0x298  TAP_IMAGE_ASSETKEY                 string
+  10  wire=var    8B int   slot=0x248  MAP_SOUND_INDEX                    long
+  11  wire=var    8B int   slot=0x298  WORLD_ASSETKEY                     string
+  12  wire=var    8B int   slot=0x298  MAP_ASSETKEY                       string
+  13  wire=var    4B int   slot=0x228  SECTOR_SIZE                        int
+  14  wire=var    1B int   slot=0x1C8  CHECK_SEARCH                       bool
+  15  wire=var    1B int   slot=0x1C8  CHECK_COLLISION                    bool
+  16  wire=var    1B int   slot=0x1C8  DIE_PENALTY                        bool
+  17  wire=var    1B int   slot=0x1E8  PK_TYPE                            eNetAreaPkType
+  18  wire=var    1B int   slot=0x1E8  AREA_TYPE                          eNetAreaType
+  19  wire=var    4B int   slot=0x228  PARTY_TYPE                         ePartyType
+  20  wire=var    4B int   slot=0x228  EMERGENCE_TYPE                     eEMERGENCEType
+  21  wire=var    4B int   slot=0x228  DISPLAY_EXCEPTION                  int
+  22  wire=var    1B int   slot=0x1C8  SAVE_POSITION                      bool
+  23  wire=var    8B int   slot=0x248  SAVE_POSITION_WAYPOINT_INDEX       long
+  24  wire=var    1B int   slot=0x1C8  AFTER_ANNIHILATION_REVIVAL         bool
+  25  wire=var    8B int   slot=0x248  ORIGINAL_MAP_INDEX                 long
+  26  wire=var    4B float slot=0x268  FULL_SIZE_W                        float
+  27  wire=var    4B float slot=0x268  FULL_SIZE_H                        float
+  28  wire=var    4B float slot=0x268  OFFSET_SIZE_X                      float
+  29  wire=var    4B float slot=0x268  OFFSET_SIZE_Z                      float
+  30  wire=var    4B float slot=0x268  MAP_TOP_LEFT_X                     float
+  31  wire=var    4B float slot=0x268  MAP_TOP_LEFT_Y                     float
+  32  wire=var    4B float slot=0x268  MAP_BOTTOM_RIGHT_X                 float
+  33  wire=var    4B float slot=0x268  MAP_BOTTOM_RIGHT_Y                 float
+  34  wire=var    4B float slot=0x268  MAP_ZONE_CENTER_X                  float
+  35  wire=var    4B float slot=0x268  MAP_ZONE_CENTER_Y                  float
+  36  wire=var    4B float slot=0x268  MAP_ZONE_FULL_SIZE_X               float
+  37  wire=var    4B float slot=0x268  MAP_ZONE_FULL_SIZE_Y               float
+  38  wire=var    8B int   slot=0x298  MAP_ZONE_IMAGE_ASSETKEY            string
+  39  wire=var    8B int   slot=0x248  RESURRECT_MAP_INDEX                long
+  40  wire=var    4B float slot=0x268  RESURRECT_X                        float
+  41  wire=var    4B float slot=0x268  RESURRECT_Y                        float
+  42  wire=var    4B float slot=0x268  RESURRECT_Z                        float
+  43  wire=var    4B float slot=0x268  RANDOM_RANGE                       float
+  44  wire=var    8B int   slot=0x298  MONSTER_SPAWN_FILENAME             string
+  45  wire=var    8B int   slot=0x298  MONSTER_SPAWN_LIST_FILENAME        string
+  46  wire=var    8B int   slot=0x298  GADGET_SPAWN_FILENAME              string
+  47  wire=var    8B int   slot=0x248  DEADMAN_ITEM_INDEX                 long
+  48  wire=var    4B int   slot=0x228  NOTI_ITEM_VALUE                    int
+  49  wire=var    1B int   slot=0x1C8  CHECK_MAP_TELEPORT                 bool
+  50  wire=var    1B int   slot=0x1C8  CHECK_ABLE_PREVIOUS_AREA           bool
+  51  wire=var    1B int   slot=0x1C8  CHECK_AUTO_MAIN_QUEST              bool
+  52  wire=var    8B int   slot=0x248  MAP_DEBUFF_INDEX                   long
+
+===== cMonsterBasicTable  rva=0x1341DB0  insns=711  fields=73  (72 scalar + 1 float[]) =====
+RESOLVED (63/73/74 contradiction): authoritative wire count = 73 FIELDS.
+  - 63 = old c10 probe TRUNCATED at 567 insns (stopped at STANCE_INDEX 0x140) -- incomplete, discarded.
+  - 74 = c10b raw store count inflated by 1 miscounted LOAD (mov rax,[rbx+0x190] array reload in fill loop).
+  - 73 = 72 scalar/string/long/bool/float/byte fields + 1 array field (JOB_DAMAGE_RATE).
+NON-WIRE FIELD: RACE_TYPE (rec_off 0x48, eNetRaceType) is in JSON schema but NEVER serialized --
+  deserializer jumps 0x44 UNIT_TYPE -> 0x4C GRADE_TYPE. Server-side/default only. SKIP in codec.
+   1  wire=0x00   8B int   slot=0x248  MONSTER_INDEX                      long
+   2  wire=0x08   4B int   slot=0x228  MONSTER_LV                         int
+   3  wire=var    8B int   slot=0x298  MONSTER_CODE                       string
+   4  wire=var    8B int   slot=0x298  MONSTER_NAME_STRKEY                string
+   5  wire=var    8B int   slot=0x298  MONSTER_DESC_STRKEY                string
+   6  wire=var    4B int   slot=0x228  MONSTER_TYPE                       eMonsterType
+   7  wire=var    1B int   slot=0x1C8  MOVEMENT_LOCK                      bool
+   8  wire=var    4B int   slot=0x228  INFLUENCE_TYPE                     eNetInfluenceType
+   9  wire=var    4B int   slot=0x228  UNIT_TYPE                          eNetMonsterUnitType
+  10  wire=var    1B int   slot=0x1E8  GRADE_TYPE                         eNetMonsterGradeType
+  11  wire=var    4B int   slot=0x228  ATTACK_TYPE                        eAttackType
+  12  wire=var    1B int   slot=0x1C8  IS_SUICIDE_BOMBING                 bool
+  13  wire=var    1B int   slot=0x1C8  HP_HOLD                            bool
+  14  wire=var    1B int   slot=0x1C8  APPLY_BENEFICIAL_EFFECTS           bool
+  15  wire=var    1B int   slot=0x1C8  MOVE_DAMAGE                        bool
+  16  wire=var    1B int   slot=0x1C8  IS_TAMING_ABLE                     bool
+  17  wire=var    4B float slot=0x268  COLLISION_HIGH                     float
+  18  wire=var    4B float slot=0x268  COLLISION_CIRCLE                   float
+  19  wire=var    4B int   slot=0x228  KNOCKBACK_GETUP_TIME               int
+  20  wire=var    4B float slot=0x268  BATTLE_START_RANGE                 float
+  21  wire=var    4B float slot=0x268  SIGHT_RANGE                        float
+  22  wire=var    1B int   slot=0x1C8  IS_SUICIDE_ON_BATTLEOVER           bool
+  23  wire=var    4B int   slot=0x228  MON_STEP                           int
+  24  wire=var    4B int   slot=0x228  MEZ_IMMUNITY                       int
+  25  wire=var    4B int   slot=0x228  ATK                                int
+  26  wire=var    4B int   slot=0x228  MELEE_ATK                          int
+  27  wire=var    4B int   slot=0x228  RANGE_ATK                          int
+  28  wire=var    4B int   slot=0x228  MAGIC_ATK                          int
+  29  wire=var    4B int   slot=0x228  DEF                                int
+  30  wire=var    4B int   slot=0x228  MELEE_DEF                          int
+  31  wire=var    4B int   slot=0x228  RANGE_DEF                          int
+  32  wire=var    4B int   slot=0x228  MAGIC_DEF                          int
+  33  wire=var    4B int   slot=0x228  IDEF                               int
+  34  wire=var    4B int   slot=0x228  IDEF_DEF                           int
+  35  wire=var    4B int   slot=0x228  CRI                                int
+  36  wire=var    4B int   slot=0x228  CRI_RES                            int
+  37  wire=var    4B int   slot=0x228  CRI_ATK                            int
+  38  wire=var    4B int   slot=0x228  CRI_ATK_RES                        int
+  39  wire=var    4B int   slot=0x228  IBLK_RATE                          int
+  40  wire=var    4B int   slot=0x228  HIT                                int
+  41  wire=var    4B int   slot=0x228  EVA                                int
+  42  wire=var    8B int   slot=0x248  MHP                                long
+  43  wire=var    4B int   slot=0x228  FIRE_DEF_RES                       int
+  44  wire=var    4B int   slot=0x228  ICE_DEF_RES                        int
+  45  wire=var    4B int   slot=0x228  LIGHT_DEF_RES                      int
+  46  wire=var    4B int   slot=0x228  PSY_DEF_RES                        int
+  47  wire=var    4B int   slot=0x228  MSP                                int
+  48  wire=var    4B int   slot=0x228  HP_REGEN                           int
+  49  wire=var    4B float slot=0x268  WALK_SPEED                         float
+  50  wire=var    4B float slot=0x268  RUN_SPEED                          float
+  51  wire=var    4B float slot=0x268  ASPD                               float
+  52  wire=var    1B int   slot=0x1C8  SAFE_ZONE_ATK_TYPE                 bool
+  53  wire=var    8B int   slot=0x248  SKILL_INDEX_01                     long
+  54  wire=var    8B int   slot=0x248  SKILL_INDEX_02                     long
+  55  wire=var    8B int   slot=0x248  SKILL_INDEX_03                     long
+  56  wire=var    8B int   slot=0x248  PASSIVE_SKILL_INDEX                long
+  57  wire=var    4B int   slot=0x228  AI_COMMON_INDEX                    int
+  58  wire=var    8B int   slot=0x248  AI_BEHAVIOR_INDEX                  long
+  59  wire=var    4B int   slot=0x228  EXP                                int
+  60  wire=var    8B int   slot=0x248  DROP_INDEX                         long
+  61  wire=var    8B int   slot=0x248  CUSTOM_GROUP_DROP                  long
+  62  wire=var    1B int   slot=0x1C8  IS_MONSTER_GRADE_DROP              bool
+  63  wire=var    8B int   slot=0x248  STANCE_INDEX                       long
+  64  wire=var    8B int   slot=0x248  WPN_COSTUME_INDEX                  long
+  65  wire=var    8B int   slot=0x298  TALK_IMAGE_ASSETKEY                string
+  66  wire=var    8B int   slot=0x248  TALK_GROUP_INDEX                   long
+  67  wire=var    4B int   slot=0x228  FUNCTION_TYPE_01                   eNpcFunctionType
+  68  wire=var    8B int   slot=0x248  FUNCTION_VALUE_01                  long
+  69  wire=var    4B int   slot=0x228  FUNCTION_TYPE_02                   eNpcFunctionType
+  70  wire=var    8B int   slot=0x248  FUNCTION_VALUE_02                  long
+  71  wire=var    4B int   slot=0x228  FUNCTION_TYPE_03                   eNpcFunctionType
+  72  wire=var    8B int   slot=0x248  FUNCTION_VALUE_03                  long
+  73  wire=var    arr    float[]  JOB_DAMAGE_RATE     = [int32 count](slot 0x228) + [count x float](slot 0x268)
+      array object via helper 0x1807e7ed0 (non-vtable); rec_off 0x190.
+      fill loop: esi vs [arr+0x18](Length), movss [arr+0x20+i*4],xmm0, i++  (confirms K35)
+
+===== cStanceBasicTable  rva=0x136F520  insns=330  reads=32  fields=34 =====
+   1  wire=0x00   8B int   slot=0x248  STANCE_INDEX                       long
+   2  wire=var    8B int   slot=0x298  STANCE_CODE                        string
+   3  wire=var    8B int   slot=0x298  STANCE_NAME_STRKEY                 string
+   4  wire=var    4B float slot=0x268  HUD_INFO_Y                         float
+   5  wire=var    8B int   slot=0x298  STANCE_USE_TYPE                    string
+   6  wire=var    4B int   slot=0x228  KNOCKBACK_GETUP_TIME               int
+   7  wire=var    4B int   slot=0x228  NORMAL_FIRE_TIME_01                int
+   8  wire=var    4B int   slot=0x228  NORMAL_FIRE_TIME_02                int
+   9  wire=var    4B int   slot=0x228  NORMAL_FIRE_TIME_03                int
+  10  wire=var    4B int   slot=0x228  GET_TIER_LEVEL                     int
+  11  wire=var    8B int   slot=0x248  GET_ITEM_INDEX_01                  long
+  12  wire=var    8B int   slot=0x248  GET_ITEM_INDEX_02                  long
+  13  wire=var    4B int   slot=0x228  COOL_TIME                          int
+  14  wire=var    4B int   slot=0x228  COMBO_COUNT_01                     int
+  15  wire=var    4B int   slot=0x228  COMBO_COUNT_02                     int
+  16  wire=var    4B int   slot=0x228  COMBO_COUNT_03                     int
+  17  wire=var    8B int   slot=0x248  SKILL_INDEX                        long
+  18  wire=var    4B float slot=0x268  ATTACK_RANGE                       float
+  19  wire=var    4B float slot=0x268  ASPD                               float
+  20  wire=var    4B float slot=0x268  MSPD                               float
+  21  wire=var    8B int   slot=0x248  PASSIVE_SKILL_INDEX                long
+  22  wire=var    8B int   slot=0x248  SKILL_INDEX_01                     long
+  23  wire=var    4B int   slot=0x228  SKILL_INIT_LEVEL_01                int
+  24  wire=var    8B int   slot=0x248  SKILL_INDEX_02                     long
+  25  wire=var    4B int   slot=0x228  SKILL_INIT_LEVEL_02                int
+  26  wire=var    8B int   slot=0x248  SKILL_INDEX_03                     long
+  27  wire=var    4B int   slot=0x228  SKILL_INIT_LEVEL_03                int
+  28  wire=var    8B int   slot=0x248  SKILL_INDEX_04                     long
+  29  wire=var    4B int   slot=0x228  SKILL_INIT_LEVEL_04                int
+  30  wire=var    8B int   slot=0x248  SKILL_INDEX_05                     long
+  31  wire=var    4B int   slot=0x228  SKILL_INIT_LEVEL_05                int
+  32  wire=var    8B int   slot=0x298  STANCE_DESC_STRKEY                 string
+
+===== cSkillBasicTable  rva=0x136B9C0  insns=350  reads=26  fields=32 =====
+   1  wire=0x00   8B int   slot=0x248  SKILL_INDEX                        long
+   2  wire=var    8B int   slot=0x298  SKILL_CODE                         string
+   3  wire=var    8B int   slot=0x298  CHARACTER_CODE                     string
+   4  wire=var    8B int   slot=0x298  SKILL_NAME_STRKEY                  string
+   5  wire=var    1B int   slot=0x1E8  SKILL_ATTACK_TYPE                  eNetSkillAttackType
+   6  wire=var    1B int   slot=0x1E8  SKILL_USE_TYPE                     eNetSkillUseType
+   7  wire=var    1B int   slot=0x1E8  TARGET_OBJECT_TYPE                 eNetSkillTargetObjectType
+   8  wire=var    1B int   slot=0x1E8  SKILL_USE_TARGET_TYPE              eNetSkillUseTargetType
+   9  wire=var    1B int   slot=0x1E8  SKILL_DASH_TYPE                    eNetSkillDashType
+  10  wire=var    4B int   slot=0x228  CONDITION_OPERATOR                 eOperator
+  11  wire=var    4B int   slot=0x228  TARGET_ORDER_CONDITION_01          eSkillTargetOrderConditionType
+  12  wire=var    4B int   slot=0x228  TARGET_ORDER_VALUE_01              int
+  13  wire=var    4B int   slot=0x228  TARGET_ORDER_CONDITION_02          eSkillTargetOrderConditionType
+  14  wire=var    4B int   slot=0x228  TARGET_ORDER_VALUE_02              int
+  15  wire=var    8B int   slot=0x298  COMBO_COUNT_LIST                   string
+  16  wire=var    4B int   slot=0x228  COMBO_MAX_COUNT_DESC               int
+  17  wire=var    8B int   slot=0x298  COMBO_HIT_TYPE                     string
+  18  wire=var    8B int   slot=0x298  COMBO_FX_TYPE                      string
+  19  wire=var    4B int   slot=0x228  CASTING_CANCEL_TYPE                eSkillCastingCancelType
+  20  wire=var    4B int   slot=0x228  CASTING_TYPE                       eSkillCastingType
+  21  wire=var    4B int   slot=0x228  COOL_TIME                          int
+  22  wire=var    8B int   slot=0x298  CAST_FIRE_TIME                     string
+  23  wire=var    4B int   slot=0x228  ANI_TOTAL_TIME                     int
+  24  wire=var    4B int   slot=0x228  SKILL_HIT_TYPE                     eSkillHitType
+  25  wire=var    8B int   slot=0x298  SKILL_DESC_STRKEY                  string
+  26  wire=var    4B int   slot=0x228  SKILL_USE_UI                       eSkillUseUIType
+
+===== cEventItemTable  rva=0x1312420  insns=35  reads=3  fields=3 =====
+   1  wire=0x00   8B int   slot=0x248  EVENT_ITEM_INDEX                   long
+   2  wire=0x08   8B int   slot=0x248  ITEM_INDEX                         long
+   3  wire=0x10   4B int   slot=0x228  CONDITION_TYPE                     eTSEventItemConditionType
+
+===== cMonsterSpawnTable  rva=0x1343860  insns=83  reads=9  fields=10 =====
+   1  wire=0x00   8B int   slot=0x248  MAP_INDEX                          long
+   2  wire=0x08   8B int   slot=0x248  SPAWN_INDEX                        long
+   3  wire=0x10   8B int   slot=0x248  SPAWN_GROUP_INDEX                  long
+   4  wire=0x18   1B int   slot=0x1E8  MONSTER_GRADE                      eNetMonsterGradeType
+   5  wire=0x19   4B float slot=0x268  POS_X                              float
+   6  wire=0x1D   4B float slot=0x268  POS_Y                              float
+   7  wire=0x21   4B float slot=0x268  POS_Z                              float
+   8  wire=0x25   4B float slot=0x268  ROT_Y                              float
+   9  wire=0x29   8B int   slot=0x248  DIVISION_INDEX                     long
+
+===== cLevelDropTable  rva=0x132A8A0  insns=35  reads=3  fields=3 =====
+   1  wire=0x00   8B int   slot=0x248  LEVEL_INDEX                        long
+   2  wire=0x08   1B int   slot=0x1E8  MONSTER_GRADE_TYPE                 eNetMonsterGradeType
+   3  wire=0x09   8B int   slot=0x248  DROP_INDEX                         long
+
+===== READER VTABLE SLOT -> (SIZE, TYPE) =====
+  slot 0x1C8: [(1, 'int', 'bool')]
+  slot 0x1E8: [(1, 'int', 'eNetAreaPkType'), (1, 'int', 'eNetAreaType'), (1, 'int', 'eNetCharacterType'), (1, 'int', 'eNetKeyWord1'), (1, 'int', 'eNetKeyWord2'), (1, 'int', 'eNetKeyWord3'), (1, 'int', 'eNetKeyWord4'), (1, 'int', 'eNetMonsterGradeType'), (1, 'int', 'eNetSkillAttackType'), (1, 'int', 'eNetSkillDashType'), (1, 'int', 'eNetSkillTargetObjectType'), (1, 'int', 'eNetSkillUseTargetType'), (1, 'int', 'eNetSkillUseType')]
+  slot 0x228: [(4, 'int', 'eAttackType'), (4, 'int', 'eCharacterViewType'), (4, 'int', 'eCityType'), (4, 'int', 'eDropType'), (4, 'int', 'eEMERGENCEType'), (4, 'int', 'eGenderType'), (4, 'int', 'eJobType'), (4, 'int', 'eMonsterType'), (4, 'int', 'eNetInfluenceType'), (4, 'int', 'eNetMonsterUnitType'), (4, 'int', 'eNpcFunctionType'), (4, 'int', 'eOperator'), (4, 'int', 'ePartyType'), (4, 'int', 'eSkillCastingCancelType'), (4, 'int', 'eSkillCastingType'), (4, 'int', 'eSkillHitType'), (4, 'int', 'eSkillTargetOrderConditionType'), (4, 'int', 'eSkillUseUIType'), (4, 'int', 'eTSEventItemConditionType'), (4, 'int', 'int'), (8, 'int', 'float[]')]
+  slot 0x248: [(8, 'int', 'long')]
+  slot 0x268: [(4, 'float', 'float')]
+  slot 0x298: [(8, 'int', 'str')]

@@ -8,7 +8,8 @@ const vm = require("vm");
 
 const ROOT = path.join(__dirname, "..");
 const APP_JS = path.join(ROOT, "static", "js", "app.js");
-const CSS = fs.readFileSync(path.join(ROOT, "static", "css", "styles.css"), "utf8");
+const SEARCH_JS = path.join(ROOT, "static", "js", "search.js");
+const CSS = fs.readFileSync(path.join(ROOT, "static", "css", "styles.css"), "utf8") + "\n" + fs.readFileSync(path.join(ROOT, "static", "css", "touch.css"), "utf8");
 const INDEX_HTML = fs.readFileSync(path.join(ROOT, "static", "index.html"), "utf8");
 const gem = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "gem_loot_finder.json"), "utf8"));
 const mm = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "monster_map_complete.json"), "utf8"));
@@ -77,6 +78,7 @@ const sandbox = {
 };
 vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(APP_JS, "utf8"), sandbox, { filename: "static/js/app.js" });
+vm.runInContext(fs.readFileSync(SEARCH_JS, "utf8"), sandbox, { filename: "static/js/search.js" });
 
 function run(code) { return vm.runInContext(code, sandbox); }
 function plain(html) {
@@ -299,6 +301,43 @@ assert(questMap.html.includes("Quest required") && questButton.includes("map-exi
 assert(questButton.includes("Thueringen Lakeside"), "the quest-gated exit names its destination");
 assert(questMap.html.includes('data-tip="Exit to Thueringen Lakeside · Quest required"'), "a quest-gated exit marker shows the quest requirement in its label");
 
+// ---- 2b. Field boss minimap icon markers ----
+const FIELD_BOSS_ICON = path.join(ROOT, "static", "images", "maps", "marker_field_boss.webp");
+assert(fs.existsSync(FIELD_BOSS_ICON), "the Field boss map marker icon file exists");
+const fieldBossIconBuf = fs.readFileSync(FIELD_BOSS_ICON);
+function webpSize(buf) {
+  let offset = 12;
+  while (offset + 8 <= buf.length) {
+    const fourcc = buf.toString("ascii", offset, offset + 4);
+    const size = buf.readUInt32LE(offset + 4);
+    const dataOffset = offset + 8;
+    if (fourcc === "VP8X") return [1 + buf.readUIntLE(dataOffset + 4, 3), 1 + buf.readUIntLE(dataOffset + 7, 3)];
+    if (fourcc === "VP8 ") return [buf.readUInt16LE(dataOffset + 6) & 0x3fff, buf.readUInt16LE(dataOffset + 8) & 0x3fff];
+    if (fourcc === "VP8L") {
+      const bits = buf.readUInt32LE(dataOffset + 1);
+      return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1];
+    }
+    offset = dataOffset + size + (size & 1);
+  }
+  return [0, 0];
+}
+const fieldBossIconSize = webpSize(fieldBossIconBuf);
+assert(fieldBossIconBuf.slice(0, 4).toString("ascii") === "RIFF" && fieldBossIconBuf.slice(8, 12).toString("ascii") === "WEBP" && fieldBossIconSize[0] === 60 && fieldBossIconSize[1] === 60, "the Field boss marker icon is the 60x60 SPR_Icon_FieldBoss sprite extract");
+const hillMapDetail = openMapDetail("WORLD_REBOLDOEUXBATTLE4_01");
+assert(hillMapDetail.html.includes('class="map-loc-marker map-loc-marker--fieldboss map-loc-marker--offland"'), "the Hill Giant spawn point draws the Field boss icon with a dashed off-land style");
+assert(hillMapDetail.html.includes('src="static/images/maps/marker_field_boss.webp"') && hillMapDetail.html.includes('alt="" width="60" height="60"'), "the Field boss marker uses the minimap monster icon");
+assert(hillMapDetail.html.includes('data-act="monster" data-id="220001"'), "clicking a Field boss marker opens the boss monster");
+assert(hillMapDetail.html.includes('data-map-px="121.63"') && hillMapDetail.html.includes('data-map-py="386.01"'), "the Field boss marker keeps its true native map pixel");
+assert(hillMapDetail.html.includes('data-tip="Field boss: Hill Giant · Lv 13 · div 49 · projected position off visible map art"'), "an off-land Field boss marker says its projected position is off visible map art");
+assert(hillMapDetail.html.includes("Field boss (1)") && hillMapDetail.html.includes("map-loc-legend-icon--fieldboss") && hillMapDetail.html.includes("Monster icon = Field boss spawn point."), "the map legend explains the Field boss monster icon");
+const muertosMapDetail = openMapDetail("WORLD_LOSTOLDOSBATTLE_01");
+const muertosAt = muertosMapDetail.html.indexOf('data-tip="Field boss: Muertos Chief');
+const muertosTag = muertosAt >= 0 ? muertosMapDetail.html.slice(muertosMapDetail.html.lastIndexOf("<", muertosAt), muertosMapDetail.html.indexOf(">", muertosAt) + 1) : "";
+assert(muertosTag.startsWith("<button") && muertosTag.includes("map-loc-marker--fieldboss") && !muertosTag.includes("map-loc-marker--offland"), "an on-land Field boss spawn point draws a solid Field boss marker");
+assert(muertosMapDetail.html.includes('data-tip="Field boss: Muertos Chief · Lv 90 · div 22"'), "the Field boss marker names the boss, level and division");
+const noBossMapDetail = openMapDetail("WORLD_AUCHCITY_01");
+assert(!noBossMapDetail.html.includes("map-loc-marker--fieldboss") && !noBossMapDetail.html.includes("map-loc-legend-icon--fieldboss"), "a map without a Field boss draws no Field boss marker or legend item");
+
 // ---- 3. Clicking exits and the Back button ----
 const titleFocus = { calls: 0, focus() { titleFocus.calls++; } };
 elements["modal-panel"].querySelector = (sel) => (sel === ".m-title" ? titleFocus : null);
@@ -483,39 +522,50 @@ assert(withZoneArt.html.includes("map-marker-layer") && withZoneArt.html.include
 const MAP_WIDTHS = [170, 204, 210, 218, 250, 280, 378, 402, 516, 525];
 let markerTotal = 0;
 const spacingBad = [];
-for (const worldKey of Object.keys(maps)) {
+const markerWorldKeys = new Set(Object.keys(maps));
+for (const boss of bossPayload.bosses || []) {
+  for (const entry of boss.maps || []) if (entry.world_key) markerWorldKeys.add(entry.world_key);
+}
+const bossSpawnCount = (bossPayload.bosses || []).flatMap((boss) => boss.maps || []).reduce((sum, entry) => sum + (entry.spawn_points || []).length, 0);
+assertEqual(bossSpawnCount, 19, "K88 data carries 19 Field boss spawn points");
+for (const worldKey of markerWorldKeys) {
   const overlay = run(`mapMarkerOverlayHtml(${JSON.stringify(worldKey)})`);
   const tags = overlay.html.match(/<(?:button|span)[^>]*class="map-loc-marker[^"]*"[^>]*>/g) || [];
   markerTotal += overlay.count;
   if (overlay.count !== tags.length) spacingBad.push([worldKey, 0, "count"]);
   for (const width of MAP_WIDTHS) {
-    const size = Math.min(32, Math.max(22, 0.06 * width));
     const pts = tags.map((tag) => {
       const sm = tag.match(/left:clamp\(15px, ([\d.]+)%, calc\(100% - 15px\)\);top:clamp\(15px, ([\d.]+)%, calc\(100% - 15px\)\)/);
       if (!sm) return null;
+      const size = tag.includes("map-loc-marker--fieldboss")
+        ? Math.min(36, Math.max(24, 0.07 * width))
+        : Math.min(32, Math.max(22, 0.06 * width));
       return {
         x: Math.min(width - 15, Math.max(15, Number(sm[1]) / 100 * width)),
         y: Math.min(width - 15, Math.max(15, Number(sm[2]) / 100 * width)),
+        size,
       };
     });
     if (pts.some((p) => !p)) { spacingBad.push([worldKey, width, "style"]); continue; }
     for (let i = 0; i < pts.length; i++) {
       for (let j = i + 1; j < pts.length; j++) {
-        const gap = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y) - size;
+        const gap = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y) - (pts[i].size + pts[j].size) / 2;
         if (gap < -0.05) spacingBad.push([worldKey, width, Math.round(gap * 10) / 10]);
       }
     }
   }
 }
-assertEqual(markerTotal, allExits.length + allWaypoints.length, "every exported exit and zone point draws one marker");
+assertEqual(markerTotal, allExits.length + allWaypoints.length + bossSpawnCount, "every exported exit, zone point and Field boss spawn point draws one marker");
 assertEqual(spacingBad.length, 0, "no markers overlap on any map from a 170px to a 525px map square (" + JSON.stringify(spacingBad.slice(0, 3)) + ")");
 
 // ---- 5. Styles and asset version ----
-for (const sel of [".map-connections-body", ".map-conn-group", ".map-exit-btn", ".map-exit-plain", ".map-exit-quest", ".map-exit-gate", ".map-waypoint-list", ".map-waypoint-fee", ".map-back-row", ".map-back-btn", ".map-marker-layer", ".map-marker-frame", ".map-loc-marker", ".map-loc-marker--waypoint", ".map-loc-marker--static", ".map-loc-icon", ".map-loc-links", ".map-loc-legend", ".map-loc-legend-icon", ".map-loc-legend-hint"]) {
+for (const sel of [".map-connections-body", ".map-conn-group", ".map-exit-btn", ".map-exit-plain", ".map-exit-quest", ".map-exit-gate", ".map-waypoint-list", ".map-waypoint-fee", ".map-back-row", ".map-back-btn", ".map-marker-layer", ".map-marker-frame", ".map-loc-marker", ".map-loc-marker--waypoint", ".map-loc-marker--static", ".map-loc-marker--fieldboss", ".map-loc-marker--offland", ".map-loc-marker-img", ".map-loc-icon", ".map-loc-links", ".map-loc-legend", ".map-loc-legend-icon", ".map-loc-legend-icon--fieldboss", ".map-loc-legend-hint"]) {
   assert(CSS.includes(sel), "stylesheet has " + sel);
 }
+assert(CSS.includes("width: clamp(24px, 7%, 36px)") && CSS.includes(".map-loc-marker--fieldboss.map-loc-marker--offland { border-style: dashed; opacity: .88; }"), "Field boss markers have their own size and an off-land style");
+assert(CSS.includes("button.map-loc-marker { min-height: 0; }") && CSS.includes("width: 100%; height: max(100%, 44px);"), "touch rules keep map markers square/circular with a transparent 44px tall tap box");
 assert(CSS.includes("width: clamp(22px, 6%, 32px)") && CSS.includes("aspect-ratio: 1 / 1"), "map markers keep a readable square size on phones and desktop");
-assert(CSS.includes(".map-artbox--detail { max-height: none; }") && CSS.includes(".map-preview-panel { position: static; }"), "short landscape screens keep the map square large enough for clear markers");
+assert(CSS.includes(".map-artbox--detail { width: min(100%, clamp(170px, calc(100vh - 182px), 303px)); max-height: none; margin: 0 auto; }") && CSS.includes(".map-preview-panel { position: sticky; top: 0; }"), "short landscape screens keep a clear square map and fit the sticky preview inside the modal");
 assert(CSS.includes(".map-marker-frame {") && CSS.includes("height: 100%; aspect-ratio: 1 / 1") && CSS.includes("transform: translate(-50%, -50%)"), "the marker frame stays square and centered on the zone art");
 assert(CSS.includes(".map-loc-marker:hover, .map-loc-marker:focus, .map-loc-marker:focus-visible"), "map markers show hover and focus feedback");
 assert(CSS.includes(".map-exit-quest, .map-exit-gate {"), "gate badges share one style rule");
@@ -525,7 +575,8 @@ for (const sel of [".map-waypoint-btn", ".map-loc-marker--waypoint.is-selected",
   assert(CSS.includes(sel), "stylesheet has " + sel);
 }
 assert(CSS.includes(".map-exit-btn:hover, .map-exit-btn:focus-visible") && CSS.includes(".map-exit-btn, .map-exit-plain { flex: 1 1 100%; justify-content: space-between; }"), "exit buttons have hover/focus feedback and go full width on phones");
-assert(INDEX_HTML.includes("styles.css?v=27"), "index bumps the stylesheet cache version for the zone point card and weekly dungeon styles");
+assert(INDEX_HTML.includes("styles.css?v=51"), "index bumps the stylesheet cache version for the landscape layout fixes");
+assert(INDEX_HTML.includes("touch.css?v=40") && INDEX_HTML.includes("app.js?v=58"), "index bumps the touch stylesheet and app script versions")
 
 console.log("\nMap locations UI tests: " + passed + " passed, " + failed + " failed");
 process.exit(failed > 0 ? 1 : 0);

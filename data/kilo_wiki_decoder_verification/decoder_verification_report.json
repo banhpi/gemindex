@@ -1,0 +1,521 @@
+{
+  "task": "K64 PHASE 1",
+  "description": "Verification of the existing wiki decoder (5 checks).",
+  "canonical_data_modified": false,
+  "checks": {
+    "1_source_page_identification": {
+      "result": "PASS",
+      "pages_checked": 43,
+      "pages_with_issues": 0,
+      "details": [
+        {
+          "json_file": "al-quelt-moreza-arcade.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Al Quelt Moreza Arcade",
+          "world_key": "WORLD_ALQUELTMOREZADUNGEON2_01",
+          "slug": "al-quelt-moreza-arcade",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "al-quelt-moreza-hollow.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Al Quelt Moreza Hollow",
+          "world_key": "WORLD_ALQUELTMOREZABOSS_01",
+          "slug": "al-quelt-moreza-hollow",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "al-quelt-moreza-nartex.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Al Quelt Moreza Nartex",
+          "world_key": "WORLD_ALQUELTMOREZADUNGEON_01",
+          "slug": "al-quelt-moreza-nartex",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "al-quelt-moreza-parsonage.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Al Quelt Moreza Parsonage",
+          "world_key": "WORLD_ALQUELTMOREZADUNGEON3_01",
+          "slug": "al-quelt-moreza-parsonage",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "al-quelt-moreza.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Al Quelt Moreza",
+          "world_key": "WORLD_ALQUELTMOREZAFIELD_01",
+          "slug": "al-quelt-moreza",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "bonavista-river.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Bonavista River",
+          "world_key": "WORLD_REBOLDOEUXBATTLE2_01",
+          "slug": "bonavista-river",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "cathari-falls.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Cathari Falls",
+          "world_key": "WORLD_ALQUELTMOREZABATTLE_01",
+          "slug": "cathari-falls",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "cite-de-reboldoeux-queen-s-gate.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Cite de Reboldoeux Queen's Gate",
+          "world_key": "WORLD_REBOLDOEUXFIELD_01",
+          "slug": "cite-de-reboldoeux-queen-s-gate",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "cite-de-reboldoeux.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Cite de Reboldoeux",
+          "world_key": "WORLD_REBOLDOEUXCITY_01",
+          "slug": "cite-de-reboldoeux",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "city-of-auch.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "City of Auch",
+          "world_key": "WORLD_AUCHCITY_01",
+          "slug": "city-of-auch",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "desolate-cliff-of-porto-bello.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Desolate Cliff of Porto Bello",
+          "world_key": "WORLD_PORTOBELLOBATTLE2_01",
+          "slug": "desolate-cliff-of-porto-bello",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "dr-torsche-s-mansion-annex.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Dr. Torsche's Mansion, Annex",
+          "world_key": "WORLD_TORSCHEDUNGEON4_01",
+          "slug": "dr-torsche-s-mansion-annex",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "dr-torsche-s-mansion-grand-library.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Dr. Torsche's Mansion, Grand Library",
+          "world_key": "WORLD_TORSCHEDUNGEON2_01",
+          "slug": "dr-torsche-s-mansion-grand-library",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "dr-torsche-s-mansion-reception-hall.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Dr. Torsche's Mansion, Reception Hall",
+          "world_key": "WORLD_TORSCHEDUNGEON_01",
+          "slug": "dr-torsche-s-mansion-reception-hall",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "dr-torsche-s-mansion-savage-garden.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Dr. Torsche's Mansion, Savage Garden",
+          "world_key": "WORLD_TORSCHEFIELD_01",
+          "slug": "dr-torsche-s-mansion-savage-garden",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "dr-torsche-s-mechanical-room.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Dr. Torsche's Mechanical Room",
+          "world_key": "WORLD_TORSCHEBOSS_01",
+          "slug": "dr-torsche-s-mechanical-room",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "el-lago-de-tres-hermanas.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "El Lago de Tres Hermanas",
+          "world_key": "WORLD_AUCHBATTLE2_01",
+          "slug": "el-lago-de-tres-hermanas",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "el-tejado-verde.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "El Tejado Verde",
+          "world_key": "WORLD_AUCHBATTLE3_01",
+          "slug": "el-tejado-verde",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "ferruccio-junction.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Ferruccio Junction",
+          "world_key": "WORLD_REBOLDOEUXBATTLE4_01",
+          "slug": "ferruccio-junction",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "garden-of-kings.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Garden of Kings",
+          "world_key": "WORLD_TETRABATTLE2_01",
+          "slug": "garden-of-kings",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "jezebel-glen.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Jezebel Glen",
+          "world_key": "WORLD_COIMBRABATTLE_01",
+          "slug": "jezebel-glen",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "land-of-the-dead.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Land of the Dead",
+          "world_key": "WORLD_LOSTOLDOSBATTLE_01",
+          "slug": "land-of-the-dead",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "old-port-of-coimbra.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Old Port of Coimbra",
+          "world_key": "WORLD_COIMBRABATTLE2_01",
+          "slug": "old-port-of-coimbra",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "port-of-coimbra-nimrod-bridge.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Port of Coimbra Nimrod Bridge",
+          "world_key": "WORLD_COIMBRAFIELD_01",
+          "slug": "port-of-coimbra-nimrod-bridge",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "porto-bello-cabin.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Porto Bello Cabin",
+          "world_key": "WORLD_PORTOBELLODUNGEON2_01",
+          "slug": "porto-bello-cabin",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "porto-bello-deck.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Porto Bello Deck",
+          "world_key": "WORLD_PORTOBELLODUNGEON_01",
+          "slug": "porto-bello-deck",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "porto-bello-deserted-quay.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Porto Bello, Deserted Quay",
+          "world_key": "WORLD_PORTOBELLOBATTLE_01",
+          "slug": "porto-bello-deserted-quay",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "porto-bello-hold.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Porto Bello Hold",
+          "world_key": "WORLD_PORTOBELLODUNGEON3_01",
+          "slug": "porto-bello-hold",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "porto-bello-st-catrina-ballroom.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Porto Bello, St. Catrina Ballroom",
+          "world_key": "WORLD_PORTOBELLOBOSS_01",
+          "slug": "porto-bello-st-catrina-ballroom",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "porto-bello.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Porto Bello",
+          "world_key": "WORLD_PORTOBELLOFIELD_01",
+          "slug": "porto-bello",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "reboldoeux-quarry.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Reboldoeux Quarry",
+          "world_key": "WORLD_REBOLDOEUXBATTLE_01",
+          "slug": "reboldoeux-quarry",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "rion-plains.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Rion Plains",
+          "world_key": "WORLD_REBOLDOEUXBATTLE3_01",
+          "slug": "rion-plains",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "startonia.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Startonia",
+          "world_key": "WORLD_STARTONIABATTLE_01",
+          "slug": "startonia",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "tetra-hill.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Tetra Hill",
+          "world_key": "WORLD_TETRABATTLE_01",
+          "slug": "tetra-hill",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "tetra-ruins-catacomb.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Tetra Ruins, Catacomb",
+          "world_key": "WORLD_TETRADUNGEON2_01",
+          "slug": "tetra-ruins-catacomb",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "tetra-ruins-corridor.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Tetra Ruins, Corridor",
+          "world_key": "WORLD_TETRADUNGEON_01",
+          "slug": "tetra-ruins-corridor",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "tetra-ruins-golden-road.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Tetra Ruins, Golden Road",
+          "world_key": "WORLD_TETRADUNGEON3_01",
+          "slug": "tetra-ruins-golden-road",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "tetra-ruins-room-of-relics.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Tetra Ruins, Room of Relics",
+          "world_key": "WORLD_TETRABOSS_01",
+          "slug": "tetra-ruins-room-of-relics",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "tetra-ruins.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Tetra Ruins",
+          "world_key": "WORLD_TETRAFIELD_01",
+          "slug": "tetra-ruins",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "the-port-of-coimbra.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "The Port of Coimbra",
+          "world_key": "WORLD_COIMBRACITY_01",
+          "slug": "the-port-of-coimbra",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "thueringen-lakeside.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Thueringen Lakeside",
+          "world_key": "WORLD_AUCHFIELD_01",
+          "slug": "thueringen-lakeside",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "thueringenwald.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Thueringenwald",
+          "world_key": "WORLD_AUCHBATTLE_01",
+          "slug": "thueringenwald",
+          "issues": [],
+          "status": "PASS"
+        },
+        {
+          "json_file": "vegas-javier.json",
+          "html_exists": true,
+          "pl_data_found": true,
+          "name": "Vegas Javier",
+          "world_key": "WORLD_REBOLDOEUXBATTLE6_01",
+          "slug": "vegas-javier",
+          "issues": [],
+          "status": "PASS"
+        }
+      ]
+    },
+    "2_embedded_json_extraction": {
+      "result": "DEFECT",
+      "mc_mons_entries_seen": 272,
+      "mc_mons_name_defect_count": 272,
+      "zone_monster_entries_seen": 436,
+      "drops_entries_seen": 1733,
+      "structure_issues": [],
+      "drops_entry_tail_nonempty": 73,
+      "drops_entry_tail_samples": [
+        "Tetra Hill Zone A=0",
+        "Tetra Hill Zone A=1",
+        "Tetra Hill Zone A=2",
+        "Tetra Hill Zone A=3",
+        "Tetra Hill Zone A=4",
+        "Tetra Hill Zone A=5",
+        "Tetra Hill Zone A=6",
+        "Tetra Hill Zone A=7",
+        "Tetra Hill Zone A=8",
+        "Tetra Hill Zone A=9"
+      ],
+      "drops_entries_missing_from_cache": [],
+      "assessment": "Structure extraction is correct: internal_name (index 5 for mc.mons, index 0 for zones), item IDs, zones, levels, grades, and drop lists match the cached JSON. DEFECT: for mc.mons, the cached 'name' is the image path (mo[1]) instead of the display name (mo[0]); this affects 272/272 mc.mons entries and the decoder __global__ names. 73 drops entries have a non-empty 6th element; those are per-zone drop index strings ('Zone=int', pipe-separated), not percentages, and are not extracted by the decoder."
+    },
+    "3_internal_monster_identifier_decoding": {
+      "result": "PASS",
+      "internal_names_seen": 233,
+      "resolved_unambiguous": 81,
+      "ambiguous_internal_names": 147,
+      "unresolved_internal_names": 5,
+      "unresolved_sample": [
+        "MONSTER_NAME_243",
+        "MONSTER_NAME_836",
+        "MONSTER_NAME_837",
+        "MONSTER_NAME_838",
+        "MONSTER_NAME_839"
+      ],
+      "level_conflicts": [],
+      "mighty_victor": {
+        "internal_name": "MONSTER_NAME_244",
+        "entity_id": 250519,
+        "entity_name": "Mighty Victor",
+        "entity_level": 76,
+        "wiki_level": 84,
+        "wiki_grade": "Field Boss",
+        "issue": "level conflict: wiki/player-confirmed Global L84 vs entity L76",
+        "classification": "CONFLICT"
+      },
+      "assessment": "233 internal names observed; 81 resolve to exactly one Monster_ID; 147 are ambiguous (String_Key shared by multiple IDs); 5 have no gem_entities entry. Mighty Victor is a confirmed level CONFLICT (wiki L84 vs entity L76)."
+    },
+    "4_item_id_extraction": {
+      "result": "WARN",
+      "numeric_item_refs": 8416,
+      "symbolic_item_refs": 291,
+      "distinct_symbolic_patterns": 1,
+      "bronze_bar_symbolic": {
+        "raw_id": "ITEM_NAME_ETC_MISCELLANEOUS_ITEM_4070410008",
+        "numeric_suffix": 4070410008,
+        "in_decoder_item_id_to_zones": false,
+        "in_gem_loot_finder_items": false,
+        "issue": "symbolic placeholder prevents numeric item-ID extraction"
+      },
+      "decoder_item_id_to_zones_count": 379,
+      "assessment": "8416 numeric item references convert cleanly to int; 291 symbolic references (1 distinct patterns) are not pure integers and are excluded from numeric item-ID extraction. The Bronze Bar placeholder (4070410008 suffix) is absent from both the decoder item map and gem_loot_finder items."
+    },
+    "5_drop_rate_interpretation": {
+      "result": "PASS",
+      "mc_mons_rate_tier_strings_distinct": 19,
+      "per_item_drop_rates_in_wiki_map_pages": false,
+      "decoder_rate_fields_present": [],
+      "charlottes_ambush_in_wiki_map_pages": [],
+      "charlottes_endurance_in_wiki_map_pages": [
+        "thueringenwald.json"
+      ],
+      "glf_charlottes_ambush_entry_present": true,
+      "assessment": "Wiki map pages carry no per-item drop rates. mc.mons index-4 holds 5-value 'rate tier' strings (19 distinct) that the decoder does not extract. drops index-5 is empty for 1,660 of 1,733 entries; 73 entries carry per-zone drop index strings ('Zone=int', pipe-separated), not percentages, and are not extracted. Charlotte's Ambush does not appear in any cached wiki map page; only Charlotte's Endurance (4010150003) appears (item-level drop location, no rate). The wiki rate 0.0004% for Charlotte's Ambush is therefore not independently verifiable from the cached map pages."
+    }
+  },
+  "overall": "Decoder correctly extracts internal_names, item IDs, zones, levels, grades, and drop lists. One confirmed DEFECT: mc.mons display names are image paths (index 1 used instead of index 0). Symbolic item placeholders are excluded from numeric extraction. Wiki map pages carry no per-item drop rates. Mighty Victor is a CONFLICT (L76 vs L84)."
+}

@@ -200,59 +200,8 @@
       210054
     ],
     "dataset_level_mismatches": 0,
-    "dataset_grade_mismatches": 320,
-    "dataset_grade_mismatch_sample": [
-      {
-        "monster_index": 10005,
-        "dataset_grade": "Normal",
-        "native_grade": "Elite"
-      },
-      {
-        "monster_index": 10012,
-        "dataset_grade": "Normal",
-        "native_grade": "Elite"
-      },
-      {
-        "monster_index": 10013,
-        "dataset_grade": "Normal",
-        "native_grade": "Elite"
-      },
-      {
-        "monster_index": 10014,
-        "dataset_grade": "Normal",
-        "native_grade": "Elite"
-      },
-      {
-        "monster_index": 10015,
-        "dataset_grade": "Normal",
-        "native_grade": "Elite"
-      },
-      {
-        "monster_index": 10017,
-        "dataset_grade": "Normal",
-        "native_grade": "Elite"
-      },
-      {
-        "monster_index": 10020,
-        "dataset_grade": "Normal",
-        "native_grade": "Elite"
-      },
-      {
-        "monster_index": 10021,
-        "dataset_grade": "Normal",
-        "native_grade": "Elite"
-      },
-      {
-        "monster_index": 10027,
-        "dataset_grade": "Normal",
-        "native_grade": "Elite"
-      },
-      {
-        "monster_index": 10029,
-        "dataset_grade": "Normal",
-        "native_grade": "Elite"
-      }
-    ],
+    "dataset_grade_mismatches": 0,
+    "dataset_grade_mismatch_sample": [],
     "item_audit": {
       "dataset_items": 1105,
       "in_item_basic_table": 760,
@@ -502,60 +451,9 @@
       ]
     },
     "dataset_grade_mismatches": {
-      "count": 320,
+      "count": 0,
       "note": "Card shows native GRADE_TYPE from cMonsterBasicTable; dataset grade remains read-only source data.",
-      "sample": [
-        {
-          "monster_index": 10005,
-          "dataset_grade": "Normal",
-          "native_grade": "Elite"
-        },
-        {
-          "monster_index": 10012,
-          "dataset_grade": "Normal",
-          "native_grade": "Elite"
-        },
-        {
-          "monster_index": 10013,
-          "dataset_grade": "Normal",
-          "native_grade": "Elite"
-        },
-        {
-          "monster_index": 10014,
-          "dataset_grade": "Normal",
-          "native_grade": "Elite"
-        },
-        {
-          "monster_index": 10015,
-          "dataset_grade": "Normal",
-          "native_grade": "Elite"
-        },
-        {
-          "monster_index": 10017,
-          "dataset_grade": "Normal",
-          "native_grade": "Elite"
-        },
-        {
-          "monster_index": 10020,
-          "dataset_grade": "Normal",
-          "native_grade": "Elite"
-        },
-        {
-          "monster_index": 10021,
-          "dataset_grade": "Normal",
-          "native_grade": "Elite"
-        },
-        {
-          "monster_index": 10027,
-          "dataset_grade": "Normal",
-          "native_grade": "Elite"
-        },
-        {
-          "monster_index": 10029,
-          "dataset_grade": "Normal",
-          "native_grade": "Elite"
-        }
-      ]
+      "sample": []
     },
     "local_aggressive_type_vs_reference_wiki": {
       "note": "AGGRESSIVE_TYPE is decoded from local cAICommonTable. Third-party reference pages label Wolf and Muertos Chief as Aggressive; local rows AI_COMMON_INDEX 4 and 1 carry AGGRESSIVE_TYPE=1 (NONAGGRESSIVE). The app shows the local table value."

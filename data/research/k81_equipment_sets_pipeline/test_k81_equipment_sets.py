@@ -129,6 +129,36 @@ class K81EquipmentSetsPipelineTests(unittest.TestCase):
         self.assertEqual(wrath["primary_item_id"], 4010170006)
         self.assertEqual(wrath["category"], "Weapon")
 
+    def test_set_grade_fields_and_histogram(self):
+        expected_histogram = {
+            "Normal": 1, "Magic": 3, "Rare": 10, "Epic": 9,
+            "Legendary": 1, "Mythic": 3, "Elder": 1,
+        }
+        self.assertEqual(self.data["counts"]["set_rarity_histogram"], expected_histogram)
+        self.assertEqual(self.validation["anomalies"]["set_rarity_histogram"], expected_histogram)
+        self.assertEqual(self.validation["anomalies"]["sets_with_mixed_member_grades"], [])
+        self.assertTrue(self.validation["checks"]["all_set_members_have_grade"])
+        self.assertTrue(self.validation["checks"]["all_set_pieces_have_rarity"])
+        self.assertTrue(self.validation["all_checks_pass"])
+        for entry in self.data["sets"]:
+            self.assertEqual(entry["member_grade_values"], [entry["grade_value"]])
+            self.assertTrue(entry["rarity"])
+            for piece in entry["pieces"]:
+                self.assertEqual(piece["rarity"], entry["rarity"])
+                self.assertEqual(piece["grade_value"], entry["grade_value"])
+        dead = self.sets[40_025]
+        self.assertEqual(dead["rarity"], "Epic")
+        self.assertEqual(dead["grade_value"], 4)
+        wrath = next(piece for piece in dead["pieces"] if piece["name"] == "Wrath of the Dead")
+        self.assertEqual(wrath["rarity"], "Epic")
+        self.assertEqual(wrath["grade_value"], 4)
+        self.assertEqual(self.sets[40_001]["rarity"], "Normal")
+        self.assertEqual(self.sets[40_001]["grade_value"], 1)
+        self.assertEqual(self.sets[40_000]["rarity"], "Mythic")
+        self.assertEqual(self.sets[40_000]["grade_value"], 6)
+        self.assertEqual(self.sets[40_039]["rarity"], "Elder")
+        self.assertEqual(self.sets[40_039]["grade_value"], 7)
+
     def test_anomalies_are_explicit(self):
         anomalies = self.validation["anomalies"]
         self.assertEqual(anomalies["piece_count_histogram"], {

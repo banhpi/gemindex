@@ -200,7 +200,9 @@ class NativeMapSpawnRegionTests(unittest.TestCase):
         self.assertIn("single_point_special", hm["flags"])
         self.assertIn("quest_target", hm["flags"])
         self.assertNotIn("field_check_conflict", hm["flags"])
-        self.assertIn("native_grade_differs", hm["flags"])
+        self.assertNotIn("native_grade_differs", hm["flags"])
+        self.assertEqual(hm["grade"], "Elite")
+        self.assertEqual(hm["native_grade"], "Elite")
         q = inf["quest_link"]
         self.assertEqual(q["quest_index"], 30301016340)
         self.assertEqual(q["quest_title_en"], "Way to Purification")
@@ -370,6 +372,9 @@ class NativeMapSpawnRegionTests(unittest.TestCase):
         self.assertEqual(self.audit["inferno_hound_investigation"]["raw_full_csv_rows_for_weekly_gap_monsters"]["280105"]["rows"], 120)
         self.assertEqual(self.audit["inferno_hound_investigation"]["drop_rows_in_full_csv"], 0)
 
+    @unittest.skipUnless(
+        (ROOT / "PatchTable_latest.bin").is_file(), "PatchTable_latest.bin is local-only"
+    )
     def test_hound_quest_evidence_matches_patchtable(self):
         import subprocess
         probe = ROOT / "data" / "research" / "map_spawn_regions_2026-12-25" / "probe_hound_quest.py"

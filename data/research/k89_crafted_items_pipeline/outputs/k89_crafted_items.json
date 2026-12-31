@@ -1,6 +1,6 @@
 {
  "schema": "k89.crafted_items.v1",
- "generated_at": "2026-12-26T01:12:48.913837+00:00",
+ "generated_at": "2026-12-30T21:59:48.033500+00:00",
  "generated_by": "data/research/k89_crafted_items_pipeline/build_k89_crafted_items.py",
  "source": {
   "k78_crafting_web": {
@@ -9,11 +9,11 @@
   },
   "k82_web": {
    "path": "data/research/k82_equipment_base_stats_pipeline/web/k82_equipment_base_stats_web.json",
-   "sha256": "42c83286e4d462da98aa31ec58456488abac6727d2c374000644a1150fa5f70c"
+   "sha256": "dcd71f77d3e0aca357953537a1d190a1d1324f25d7fb42ea3b0f57b56f5a16eb"
   },
   "dataset": {
    "path": "data/gem_loot_finder.json",
-   "sha256": "ef2993fbaabed5ec9859d3b2623e1398e718802dc9e1b4f71443713de32af247"
+   "sha256": "4da8bf62e77751a6812a3388d94cad818103eb43bbf5484296df6a7d0d35dc1c"
   },
   "k83_equipment_audit": {
    "path": "data/research/k83_monster_profiles_pipeline/outputs/k83_equipment_audit.json",
@@ -25,7 +25,7 @@
   },
   "k81_sets_web": {
    "path": "data/research/k81_equipment_sets_pipeline/web/k81_equipment_sets_web.json",
-   "sha256": "dcb64d68e14440aba8a5f40b914973d387169d0ea0a5e7db0f709451787c9723"
+   "sha256": "ce18d829c196d67c26c5e9d66fbd9d6dea31a412991b7f07a8219f8bd8c531d4"
   }
  },
  "counts": {

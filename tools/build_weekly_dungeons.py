@@ -718,9 +718,16 @@ def build(
         drop_rows = drop_table["rows_by_key"].get(drop_index)
         if not drop_rows:
             raise RuntimeError(f"cDropTable has no rows for {day_name} map index {drop_index}")
-        drop_pool = _build_drop_pool(drop_rows, item_catalog)
-        if not drop_pool:
+        raw_drop_pool = _build_drop_pool(drop_rows, item_catalog)
+        if not raw_drop_pool:
             raise RuntimeError(f"cDropTable drop index {drop_index} has no items")
+        # The day pools also hold shared Monster Piece (codex) rows for monsters
+        # from other regions. They are not drops for this hall, so keep only
+        # the hall's own drops (Vis, Crystal and the day's Hero Piece RandomBox).
+        drop_pool = [d for d in raw_drop_pool if d["category"] != "Monster Piece"]
+        excluded_piece_count = len(raw_drop_pool) - len(drop_pool)
+        if not drop_pool:
+            raise RuntimeError(f"cDropTable drop index {drop_index} has no hall drops after excluding Monster Pieces")
         piece_items = [d for d in drop_pool if d["category"] == "Monster Piece"]
         equipment_items = [d for d in drop_pool if d["item_type"] == "Equipment"]
         special_items = [d["name_en"] for d in drop_pool if d["category"] != "Monster Piece"]
@@ -783,6 +790,7 @@ def build(
                 "rows": len(drop_rows),
                 "unique_items": len(drop_pool),
                 "monster_piece_items": len(piece_items),
+                "excluded_monster_piece_items": excluded_piece_count,
                 "equipment_items": len(equipment_items),
                 "special_items": special_items,
             },
@@ -818,6 +826,7 @@ def build(
         "heroes_per_day": {d["day_name"]: d["hero_count"] for d in days_out},
         "drop_rows_total": sum(d["drop_summary"]["rows"] for d in days_out),
         "drop_unique_items_total": len(drop_items),
+        "drop_excluded_monster_piece_items": sum(d["drop_summary"]["excluded_monster_piece_items"] for d in days_out),
         "drop_monster_piece_days": [d["day_key"] for d in days_out if d["drop_summary"]["monster_piece_items"] > 0],
         "drop_no_monster_piece_days": [d["day_key"] for d in days_out if d["drop_summary"]["monster_piece_items"] == 0],
         "drop_equipment_items": sum(d["drop_summary"]["equipment_items"] for d in days_out),
@@ -829,13 +838,14 @@ def build(
             "splits each multi-item row rate by its nonzero item slot count (legacy CSV formula, HALF_UP 5 decimals)."
         ),
         "monster_pieces": (
-            "The cDropTable day pools DO contain shared Monster Piece (codex) rows for MON, TUE, WED, THU, SAT and SUN. "
-            "Friday's drop index 6501 has no Monster Piece rows, so Friday monsters drop no codex pieces."
+            "The raw cDropTable day pools also contain shared Monster Piece (codex) rows for MON, TUE, WED, THU, SAT and SUN "
+            "(Friday's drop index 6501 has none). These rows are codex entries for monsters from other regions and do not "
+            "belong to the halls, so the builder excludes them from every hall's drops and drop_items."
         ),
         "other_drops": (
-            "The cDropTable day pools contain Vis, Crystal and one Hero Piece RandomBox per day. "
+            "Each hall's drops are Vis, Crystal and one Hero Piece RandomBox per day. "
             "They contain no equipment drops, no Magic Mineral Ore and no other items from the old CSV lists. "
-            "The UI replaces the old CSV drop lists for weekly monsters with these native rows."
+            "The UI replaces the old CSV drop lists for weekly monsters with these native hall drops."
         ),
     }
     rules = {
@@ -861,8 +871,8 @@ def build(
             "the reserve cap in milliseconds."
         ),
         "drops": (
-            "Each hall's drop pool is cDropTable for drop index = hall MAP_INDEX. Multi-item rows match the "
-            "legacy CSV rate split; Vis native ID 102 displays as dataset item ID 101."
+            "Each hall's drop pool is cDropTable for drop index = hall MAP_INDEX, with shared Monster Piece (codex) rows "
+            "removed. Multi-item rows match the legacy CSV rate split; Vis native ID 102 displays as dataset item ID 101."
         ),
     }
     return {
@@ -870,7 +880,7 @@ def build(
         "description": (
             "Hero Trials weekly dungeon for all seven weekdays: hall name, map world key, description, "
             "open weekday flags, entry requirement, recommended power, time charge, allowed heroes and "
-            "native cDropTable drop pool per hall."
+            "native cDropTable hall drop pool per hall (shared Monster Piece rows excluded)."
         ),
         "source": {
             "input": "PatchTable_latest.bin",

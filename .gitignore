@@ -1,11 +1,11 @@
 # ============================================================================
 # GemMiner / GEM Index - files kept out of the GitHub upload
 # ----------------------------------------------------------------------------
-# Kept: app source (server.py, static UI, Electron, Android, updater), runtime
+# Kept: app source (server.py, static UI, Electron, Android), runtime
 # data and icons, data build scripts, tests.
 # Left out: Markdown notes and reports, packaged builds (dist/), raw game
-# dumps, updater backups, research scratch folders, caches, signing keys and
-# local user state.
+# dumps, the standalone PatchTable content updater, research scratch folders,
+# caches, signing keys and local user state.
 # ============================================================================
 
 # ---- Markdown notes, guides and reports (every folder) ----
@@ -25,6 +25,10 @@ android/build/
 *.rpm
 *.zip
 *.blockmap
+
+# ---- Bundled Windows Python runtime (built by tools/prepare_windows_python.py) ----
+/build/python-runtime/
+/build/.python-runtime-*/
 
 # ---- Dependencies, caches and logs ----
 .venv/
@@ -107,10 +111,9 @@ extracted/
 *.sqlite
 *.sqlite3
 
-# ---- Content updater working copies (backups, rollbacks, temp state) ----
-updater/patchfile_backups/
-updater/rollbacks/
-updater/state/
+# ---- Standalone PatchTable content updater (kept locally, not shipped) ----
+/updater/
+/start_updater.bat
 
 # ---- Root scratch scripts and dev dumps (not used by the app) ----
 /_*
@@ -211,3 +214,34 @@ data/research/wiki_cache/*.html
 data/research/k70_corrected_spawns/_k70_explore.py
 data/research/k83_monster_profiles_pipeline/probe_ai_il.ps1
 data/research/k83_monster_profiles_pipeline/outputs/k83_ai_il_probe.txt
+
+# ---- Runtime data and test inputs that must be tracked ----
+# These small generated data files are read by the app, tools and tests.
+!/data/collection_data.json
+!/data/evidence_registry/
+/data/evidence_registry/*
+!/data/evidence_registry/evidence_registry.json
+!/data/kilo_decoder_identity_repair/
+!/data/kilo_decoder_identity_repair/*
+!/data/kilo_wiki_decoder_verification/
+!/data/kilo_wiki_decoder_verification/*
+!/data/kilo_decoder_integration/
+!/data/kilo_decoder_integration/*
+!/data/reports/
+/data/reports/*
+!/data/reports/K39_WIRE_VALIDATION.json
+!/data/probes/
+/data/probes/*
+!/data/probes/c4_wire.py
+!/data/probes/c4_wire_format.txt
+!/data/probes/k35_complex_wire.py
+!/data/probes/c4_record_fields.json
+!/data/probes/c4_rva_map.json
+!/data/research/k46_ferruccio_integration_preview.json
+!/data/research/k68_spawn_table_parse/
+/data/research/k68_spawn_table_parse/*
+!/data/research/k68_spawn_table_parse/map_index_to_world_key.json
+!/data/research/k90_status_reference_pipeline/
+!/data/research/k90_status_reference_pipeline/README.md
+!/data/research/k91_hero_costumes_pipeline/
+!/data/research/k91_hero_costumes_pipeline/README.md

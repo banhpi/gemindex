@@ -154,9 +154,9 @@ def main() -> int:
         _assert_http("/static/css/styles.css", 200, "CSS stylesheet")
         _assert_http("/static/js/app.js", 200, "JavaScript application")
         _assert_http("/static/images/maps/map_image_auchcity_01.webp", 200, "Map image")
-        _assert_http("/boss_icons/10001.png", 200, "Boss icon")
-        _assert_http("/loot_icons/items/4070710002.png", 200, "Item icon")
-        _assert_http("/static/img/hub_heroes.png", 200, "Hub hero image")
+        _assert_http("/boss_icons/10001.webp", 200, "Boss icon")
+        _assert_http("/loot_icons/items/4070710002.webp", 200, "Item icon")
+        _assert_http("/static/img/hub_heroes.webp", 200, "Hub hero image")
 
     finally:
         if server_proc:

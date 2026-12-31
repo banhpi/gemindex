@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from PIL import Image, ImageChops
+    from PIL import Image, ImageChops, ImageStat
 except ImportError as exc:  # pragma: no cover
     raise SystemExit("Pillow is required") from exc
 
@@ -199,7 +199,7 @@ def extract(output: Path, families: set[str]) -> dict[str, Any]:
 
 def compare_preview(extracted: Path, preview_root: Path) -> dict[str, Any]:
     """Compare PC names to an existing preview directory without replacing it."""
-    result = {"preview_root": str(preview_root), "matched_names": 0, "pixel_matches": 0, "preview_root_exists": preview_root.exists()}
+    result = {"preview_root": str(preview_root), "matched_names": 0, "pixel_matches": 0, "near_matches": 0, "near_match_max_mean_diff": 8.0, "preview_root_exists": preview_root.exists()}
     preview_manifest = ROOT / "static" / "data" / "character_assets_preview.json"
     if not extracted.exists() or not preview_manifest.exists():
         return result
@@ -215,9 +215,20 @@ def compare_preview(extracted: Path, preview_root: Path) -> dict[str, Any]:
         if source and source.exists() and target.exists():
             result["matched_names"] += 1
             try:
-                with Image.open(source) as left, Image.open(target) as right:
-                    if image_stats(left)["pixel_sha256"] == image_stats(right)["pixel_sha256"]:
-                        result["pixel_matches"] += 1
+                with Image.open(source) as left_img, Image.open(target) as right_img:
+                    left = left_img.convert("RGBA")
+                    right = right_img.convert("RGBA")
+                    if left.size == right.size:
+                        # Previews are lossy WebP; compare flattened pixels so RGB
+                        # values under transparent pixels do not inflate the diff.
+                        background = Image.new("RGBA", left.size, (11, 15, 25, 255))
+                        left_rgb = Image.alpha_composite(background, left).convert("RGB")
+                        right_rgb = Image.alpha_composite(background, right).convert("RGB")
+                        if left_rgb.tobytes() == right_rgb.tobytes():
+                            result["pixel_matches"] += 1
+                            result["near_matches"] += 1
+                        elif max(ImageStat.Stat(ImageChops.difference(left_rgb, right_rgb)).mean) <= result["near_match_max_mean_diff"]:
+                            result["near_matches"] += 1
             except Exception:
                 pass
     return result
@@ -249,7 +260,7 @@ def write_report(result: dict[str, Any], path: Path) -> None:
     lines = ["# Character Visual Dataset Extraction", "", "Generated from the verified SpriteAtlas containers; no source bundle or existing project PNG was modified.", "", "## Results", "", f"- Assets discovered: **{summary['total']}**", f"- Assets available in the output dataset: **{summary.get('available', 0)}**", f"- Assets newly extracted this run: **{summary['extracted']}**", f"- Extraction failures: **{summary['failed']}**", f"- Duplicate pixel groups: **{len(result['duplicate_groups'])}**", "", "| Category | Discovered | Available | New | Failed |", "|---|---:|---:|---:|---:|"]
     for category, values in sorted(by_category.items()):
         lines.append(f"| {category} | {values['total']} | {values.get('available', 0)} | {values['extracted']} | {values['failed']} |")
-    lines += ["", "## Character cards", "", f"Observed extracted dimensions: {', '.join(f'{w}x{h}' for w, h in dimensions) or 'none'}.", "The character-card family is distinct from the 124x124 PC icon family: cards are approximately 156x246 and contain ornate full-character card artwork. Sprite names are preserved, but numeric suffixes are not treated as CHARACTER_INDEX values.", "", "## Coverage and limits", "", "Larger character artwork was found in the character-card sprites. This extraction does not prove a separate full-portrait or cutscene-art family. Character-piece, stance, skill, and job assets are extracted as visual families, but their joins to CHARACTER_INDEX, STANCE_INDEX, or SKILL_INDEX remain null unless independently populated.", "", "Potential variants are represented by distinct raw sprite names; unresolved associations are intentionally not guessed. Missing categories include verified full portraits outside cards, gacha-specific character art, and cutscene artwork.", "", "## Existing PC icon comparison", "", f"Preview comparison: {json.dumps(result['preview_comparison'], ensure_ascii=False)}. Existing PNGs were not replaced.", "", "## Reproduction", "", "```powershell", "& .venv\\Scripts\\python.exe tools\\character_visual_extractor.py", "```", "", "## Validation", "", "The manifest records source hashes, rectangles, texture dimensions, output dimensions, alpha/transparency statistics, nonempty-pixel checks, pixel hashes, failures, and duplicate groups. Re-running is safe: existing output names are reused without overwriting them and the output count remains stable.", "", "## Recommended integration", "", "Use `manifest.json` as the visual-asset catalog and join only through future verified resource-row keys. Treat `asset_name` plus `atlas_name` and `source_sha256` as provenance, not as gameplay identifiers."]
+    lines += ["", "## Character cards", "", f"Observed extracted dimensions: {', '.join(f'{w}x{h}' for w, h in dimensions) or 'none'}.", "The character-card family is distinct from the 124x124 PC icon family: cards are approximately 156x246 and contain ornate full-character card artwork. Sprite names are preserved, but numeric suffixes are not treated as CHARACTER_INDEX values.", "", "## Coverage and limits", "", "Larger character artwork was found in the character-card sprites. This extraction does not prove a separate full-portrait or cutscene-art family. Character-piece, stance, skill, and job assets are extracted as visual families, but their joins to CHARACTER_INDEX, STANCE_INDEX, or SKILL_INDEX remain null unless independently populated.", "", "Potential variants are represented by distinct raw sprite names; unresolved associations are intentionally not guessed. Missing categories include verified full portraits outside cards, gacha-specific character art, and cutscene artwork.", "", "## Existing PC icon comparison", "", f"Preview comparison: {json.dumps(result['preview_comparison'], ensure_ascii=False)}. Existing preview images were not replaced; WebP previews are compared with a small lossy tolerance.", "", "## Reproduction", "", "```powershell", "& .venv\\Scripts\\python.exe tools\\character_visual_extractor.py", "```", "", "## Validation", "", "The manifest records source hashes, rectangles, texture dimensions, output dimensions, alpha/transparency statistics, nonempty-pixel checks, pixel hashes, failures, and duplicate groups. Re-running is safe: existing output names are reused without overwriting them and the output count remains stable.", "", "## Recommended integration", "", "Use `manifest.json` as the visual-asset catalog and join only through future verified resource-row keys. Treat `asset_name` plus `atlas_name` and `source_sha256` as provenance, not as gameplay identifiers."]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 

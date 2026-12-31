@@ -8,8 +8,11 @@ temporary directory under the system temp dir.
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
+import shutil
+import stat
 import sys
 import tempfile
 import unittest
@@ -19,6 +22,51 @@ TOOLS_DIR = Path(__file__).resolve().parent.parent / "tools"
 sys.path.insert(0, str(TOOLS_DIR))
 
 import release_package as rp  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class AndroidStagingRuleTests(unittest.TestCase):
+    """Android staging helpers accept the versioned app script and clean old trees."""
+
+    @classmethod
+    def setUpClass(cls):
+        apk_path = Path(__file__).resolve().parent.parent / "android" / "build_apk.py"
+        spec = importlib.util.spec_from_file_location("gem_android_build_apk", apk_path)
+        cls.module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.module)
+
+    def test_android_bridge_injection_accepts_versioned_app_script(self):
+        index_html = (Path(__file__).resolve().parent.parent / "static" / "index.html").read_text(encoding="utf-8")
+        injected = self.module.inject_android_bridge(index_html)
+        self.assertIn('<script src="static/js/gem-android-bridge.js"></script>', injected)
+        self.assertLess(
+            injected.index("static/js/gem-android-bridge.js"),
+            injected.index("static/js/app.js"),
+        )
+        self.assertIn("static/js/app.js?v=58", injected)
+        with self.assertRaises(SystemExit):
+            self.module.inject_android_bridge('<script src="static/js/app.js"></script><script src="static/js/app.js"></script>')
+        with self.assertRaises(SystemExit):
+            self.module.inject_android_bridge("<html></html>")
+
+    def test_app_version_check_matches_package_json(self):
+        package_version = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
+        self.assertEqual(self.module.check_app_version(), package_version)
+
+    def test_remove_build_tree_clears_read_only_files(self):
+        tmpdir = Path(tempfile.mkdtemp(prefix="gem_apk_rmtree_"))
+        try:
+            readonly = tmpdir / "readonly.txt"
+            readonly.write_text("x", encoding="utf-8")
+            readonly.chmod(stat.S_IREAD)
+            self.module.remove_build_tree(tmpdir)
+            self.assertFalse(tmpdir.exists(), "remove_build_tree clears read-only files")
+        finally:
+            if tmpdir.exists():
+                for item in tmpdir.rglob("*"):
+                    item.chmod(stat.S_IWRITE)
+                shutil.rmtree(tmpdir, ignore_errors=True)
 
 
 class ManifestTests(unittest.TestCase):
@@ -33,6 +81,10 @@ class ManifestTests(unittest.TestCase):
         self.assertGreater(m["include_count"], 0)
         self.assertIsInstance(m["included"], list)
         self.assertIsInstance(m["excluded"], list)
+
+    def test_app_version_is_read_from_package_json(self):
+        package_version = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
+        self.assertEqual(rp._load_app_version(), package_version)
 
     def test_canonical_datasets_included(self):
         m = rp.compute_manifest()
@@ -58,9 +110,15 @@ class ManifestTests(unittest.TestCase):
             "electron/preload.js",
             "electron/python.js",
             "electron/backend.js",
+            "electron/update.js",
             "static/index.html",
+            "static/css/reference.css",
             "static/css/styles.css",
+            "static/css/touch.css",
+            "static/js/reference.js",
+            "static/js/update-core.js",
             "static/js/app.js",
+            "static/js/search.js",
             "data/research/k78_hero_pipeline/web/k78_heroes_web.json",
         ]
         for req in required:
@@ -88,15 +146,33 @@ class ManifestTests(unittest.TestCase):
 
     def test_source_binaries_excluded(self):
         m = rp.compute_manifest()
+        included_paths = {e["path"] for e in m["included"]}
         excluded_paths = {e["path"] for e in m["excluded"]}
-        self.assertIn("PatchTable.bin", excluded_paths)
-        self.assertIn("PatchTable_latest.bin", excluded_paths)
+        self.assertFalse(included_paths & {"PatchTable.bin", "PatchTable_latest.bin"})
+        for name in ("PatchTable.bin", "PatchTable_latest.bin"):
+            if (ROOT / name).is_file():
+                self.assertIn(name, excluded_paths)
+
+    def test_content_updater_excluded(self):
+        m = rp.compute_manifest()
+        included_paths = {e["path"] for e in m["included"]}
+        excluded_paths = {e["path"] for e in m["excluded"]}
+        self.assertFalse(
+            any(p == "start_updater.bat" or p.startswith("updater/") for p in included_paths),
+            "standalone content updater must not be staged for release",
+        )
+        if (ROOT / "start_updater.bat").is_file():
+            self.assertIn("start_updater.bat", excluded_paths)
+        if (ROOT / "updater").is_dir():
+            self.assertTrue(any(p.startswith("updater/") for p in excluded_paths))
 
     def test_research_probes_excluded(self):
         m = rp.compute_manifest()
+        included_paths = {e["path"] for e in m["included"]}
         excluded_paths = {e["path"] for e in m["excluded"]}
-        self.assertTrue(any("probes/" in p for p in excluded_paths))
-        self.assertTrue(any(p.endswith("_probe.py") for p in excluded_paths))
+        self.assertFalse(any("probes/" in p or p.endswith("_probe.py") for p in included_paths))
+        if (ROOT / "data" / "probes").is_dir():
+            self.assertTrue(any("probes/" in p for p in excluded_paths))
 
     def test_candidate_datasets_excluded(self):
         m = rp.compute_manifest()
@@ -106,14 +182,26 @@ class ManifestTests(unittest.TestCase):
 
     def test_recovery_outputs_excluded(self):
         m = rp.compute_manifest()
+        included_paths = {e["path"] for e in m["included"]}
         excluded_paths = {e["path"] for e in m["excluded"]}
-        self.assertTrue(any("recovered_updates/" in p for p in excluded_paths))
-        self.assertTrue(any("recovered_map_assets/" in p for p in excluded_paths))
+        names = ("recovered_updates/", "recovered_map_assets/")
+        self.assertFalse(any(name in p for name in names for p in included_paths))
+        present = [
+            ROOT / "data" / "recovered_updates",
+            ROOT / "data" / "recovered_map_assets",
+            ROOT / "data" / "reports" / "recovered_updates",
+        ]
+        if any(path.exists() for path in present):
+            for name in names:
+                self.assertTrue(any(name in p for p in excluded_paths), name)
 
     def test_dev_reports_excluded(self):
         m = rp.compute_manifest()
+        included_paths = {e["path"] for e in m["included"]}
         excluded_paths = {e["path"] for e in m["excluded"]}
-        self.assertTrue(any("data/reports/" in p for p in excluded_paths))
+        self.assertFalse(any(p.startswith("data/reports/") for p in included_paths))
+        if (ROOT / "data" / "reports").is_dir():
+            self.assertTrue(any(p.startswith("data/reports/") for p in excluded_paths))
 
     def test_no_file_both_included_and_excluded(self):
         m = rp.compute_manifest()
@@ -194,7 +282,7 @@ class StagingTests(unittest.TestCase):
         cats = {e["path"]: e["category"] for e in manifest["included"]}
         self.assertEqual(cats.get("server.py"), "application")
         self.assertEqual(cats.get("static/js/app.js"), "application")
-        self.assertEqual(cats.get("boss_icons/10001.png"), "image")
+        self.assertEqual(cats.get("boss_icons/10001.webp"), "image")
         self.assertEqual(cats.get("data/gem_loot_finder.json"), "canonical_dataset")
         self.assertEqual(cats.get("gem_entities.json"), "canonical_dataset")
 

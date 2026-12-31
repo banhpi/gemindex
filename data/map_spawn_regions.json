@@ -1,6 +1,6 @@
 {
  "schema": "gem_index.map_spawn_regions.v1",
- "generated_at": "2026-12-26T00:56:05+00:00",
+ "generated_at": "2026-12-29T14:53:50+00:00",
  "description": "Native map rosters and spawn regions projected with the client minimap formula traced from GameAssembly.dll; region polygons are per native division and clipped to zone-art alpha in the UI.",
  "source": {
   "roster": "data/research/k77_monster_map_pipeline/monster_map_roster_k77.json",
@@ -45,7 +45,7 @@
   "single_point_special_monsters": 67,
   "quest_linked_map_monster_entries": 1,
   "field_boss_entries": 5,
-  "native_grade_mismatch_entries": 216
+  "native_grade_mismatch_entries": 0
  },
  "maps": {
   "WORLD_ALQUELTMOREZABATTLE_01": {
@@ -403,7 +403,7 @@
      "monster_id": 10005,
      "name": "Elite Sabre Boar",
      "level": 18,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Boar",
      "identity_resolved": true,
@@ -437,9 +437,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10005,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -877,7 +875,7 @@
      "monster_id": 10029,
      "name": "Elite Red Fur Wolf",
      "level": 18,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "WolfCrimson",
      "identity_resolved": true,
@@ -911,9 +909,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10029,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -1327,7 +1323,7 @@
      "monster_id": 10031,
      "name": "Elite White Fur Wolf",
      "level": 19,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "WolfWhite",
      "identity_resolved": true,
@@ -1361,9 +1357,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10031,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -1825,7 +1819,7 @@
      "monster_id": 10043,
      "name": "Elite Hound Eater",
      "level": 18,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "HoundEater",
      "identity_resolved": true,
@@ -1862,9 +1856,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10043,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -2182,7 +2174,7 @@
      "monster_id": 10080,
      "name": "Elite Skeleton",
      "level": 19,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Skeleton",
      "identity_resolved": true,
@@ -2216,9 +2208,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10080,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -2384,7 +2374,7 @@
      "monster_id": 10081,
      "name": "Skeleton Leader",
      "level": 17,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Skeleton",
      "identity_resolved": true,
@@ -2421,9 +2411,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10081,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -3249,7 +3237,7 @@
      "monster_id": 210016,
      "name": "The Demon of Notorius",
      "level": 23,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Skeleton",
      "identity_resolved": true,
@@ -3275,8 +3263,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Elite, Drop_Index 0, custom group 0."
@@ -3301,7 +3288,7 @@
      "monster_id": 210031,
      "name": "Angry Skeleton",
      "level": 18,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Skeleton",
      "identity_resolved": true,
@@ -3327,8 +3314,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Elite, Drop_Index 0, custom group 0."
@@ -4120,7 +4106,7 @@
      "monster_id": 10087,
      "name": "Dilos Latem",
      "level": 25,
-     "grade": "Normal",
+     "grade": "Boss Instance",
      "native_grade": "Boss Instance",
      "model_key": "DilosLatemn",
      "identity_resolved": true,
@@ -4146,8 +4132,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Boss Instance, Drop_Index 0, custom group 0."
@@ -4172,7 +4157,7 @@
      "monster_id": 10088,
      "name": "Dilos Latem",
      "level": 30,
-     "grade": "Normal",
+     "grade": "Boss Instance",
      "native_grade": "Boss Instance",
      "model_key": "DilosLatemn",
      "identity_resolved": true,
@@ -4198,8 +4183,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Boss Instance, Drop_Index 0, custom group 0."
@@ -4224,7 +4208,7 @@
      "monster_id": 10089,
      "name": "Dilos Latem",
      "level": 35,
-     "grade": "Normal",
+     "grade": "Boss Instance",
      "native_grade": "Boss Instance",
      "model_key": "DilosLatemn",
      "identity_resolved": true,
@@ -4250,8 +4234,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Boss Instance, Drop_Index 0, custom group 0."
@@ -4276,7 +4259,7 @@
      "monster_id": 10090,
      "name": "Dilos Latem",
      "level": 40,
-     "grade": "Normal",
+     "grade": "Boss Instance",
      "native_grade": "Boss Instance",
      "model_key": "DilosLatemn",
      "identity_resolved": true,
@@ -4302,8 +4285,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Boss Instance, Drop_Index 0, custom group 0."
@@ -4328,7 +4310,7 @@
      "monster_id": 10161,
      "name": "Dilos Latem",
      "level": 30,
-     "grade": "Normal",
+     "grade": "Boss Instance",
      "native_grade": "Boss Instance",
      "model_key": "DilosLatemn",
      "identity_resolved": true,
@@ -4354,8 +4336,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Boss Instance, Drop_Index 0, custom group 0."
@@ -4687,7 +4668,7 @@
      "monster_id": 10059,
      "name": "Elite Fanatic",
      "level": 27,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Fanatic",
      "identity_resolved": true,
@@ -4712,9 +4693,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10059,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -4888,7 +4867,7 @@
      "monster_id": 10062,
      "name": "Elite Frenzy",
      "level": 27,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Frenzy",
      "identity_resolved": true,
@@ -4919,9 +4898,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10062,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -5247,7 +5224,7 @@
      "monster_id": 10067,
      "name": "Elite Mask Raider",
      "level": 28,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Masquerader",
      "identity_resolved": true,
@@ -5278,9 +5255,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10067,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -5880,7 +5855,7 @@
      "monster_id": 10105,
      "name": "Elite Heretic",
      "level": 27,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Heretic",
      "identity_resolved": true,
@@ -5905,9 +5880,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10105,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -5953,7 +5926,7 @@
      "monster_id": 10106,
      "name": "Elite Hound Eater",
      "level": 28,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "HoundEater",
      "identity_resolved": true,
@@ -5979,8 +5952,7 @@
      "native_drop_index": 10106,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [],
      "spawn_points": [
@@ -6298,7 +6270,7 @@
      "monster_id": 10299,
      "name": "Elite Zealot",
      "level": 27,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Zealot",
      "identity_resolved": true,
@@ -6335,9 +6307,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10299,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -6467,7 +6437,7 @@
      "monster_id": 220004,
      "name": "Silk Hat Giant",
      "level": 30,
-     "grade": "Normal",
+     "grade": "Field Boss",
      "native_grade": "Field Boss",
      "model_key": "HuganoidSilkhat",
      "identity_resolved": true,
@@ -6493,8 +6463,7 @@
      "native_drop_index": 220004,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [],
      "spawn_points": [
@@ -7221,7 +7190,7 @@
      "monster_id": 10051,
      "name": "Elite Zealot",
      "level": 26,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Zealot",
      "identity_resolved": true,
@@ -7252,9 +7221,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10051,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -7587,7 +7554,7 @@
      "monster_id": 10056,
      "name": "Elite Heretic",
      "level": 26,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Heretic",
      "identity_resolved": true,
@@ -7621,9 +7588,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10056,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -8984,7 +8949,7 @@
      "monster_id": 210018,
      "name": "Zellus",
      "level": 25,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Zealot",
      "identity_resolved": true,
@@ -9010,8 +8975,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Elite, Drop_Index 0, custom group 0."
@@ -9036,7 +9000,7 @@
      "monster_id": 220003,
      "name": "Bird's Nest Head Giant",
      "level": 28,
-     "grade": "Normal",
+     "grade": "Field Boss",
      "native_grade": "Field Boss",
      "model_key": "HuganoidNesthair",
      "identity_resolved": true,
@@ -9062,8 +9026,7 @@
      "native_drop_index": 220003,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [],
      "spawn_points": [
@@ -9653,7 +9616,7 @@
      "monster_id": 10038,
      "name": "Elite Marcus",
      "level": 23,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Marcurse",
      "identity_resolved": true,
@@ -9678,9 +9641,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10038,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -9762,7 +9723,7 @@
      "monster_id": 10045,
      "name": "Elite Vedanova",
      "level": 23,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Vedanobah",
      "identity_resolved": true,
@@ -9792,9 +9753,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10045,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -10336,7 +10295,7 @@
      "monster_id": 10049,
      "name": "Elite Vedanova Rog",
      "level": 23,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "VedanobahRogue",
      "identity_resolved": true,
@@ -10366,9 +10325,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10049,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -11179,7 +11136,7 @@
      "monster_id": 10099,
      "name": "Elite Zebra Eater",
      "level": 23,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "ZebraEater",
      "identity_resolved": true,
@@ -11210,9 +11167,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10099,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -11712,7 +11667,7 @@
      "monster_id": 210017,
      "name": "Vedanuevo Warrior",
      "level": 23,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "VedanobahKnight",
      "identity_resolved": true,
@@ -11738,8 +11693,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Elite, Drop_Index 0, custom group 0."
@@ -11764,7 +11718,7 @@
      "monster_id": 220002,
      "name": "Cerbera",
      "level": 25,
-     "grade": "FieldBoss",
+     "grade": "Field Boss",
      "native_grade": "Field Boss",
      "model_key": "Marcurse_FieldBoss",
      "identity_resolved": true,
@@ -11788,8 +11742,7 @@
      "native_drop_index": 220002,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [],
      "spawn_points": [
@@ -12852,7 +12805,7 @@
      "monster_id": 10041,
      "name": "Elite Zebra Eater",
      "level": 14,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "ZebraEater",
      "identity_resolved": true,
@@ -12898,9 +12851,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10041,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -13550,7 +13501,7 @@
      "monster_id": 10094,
      "name": "Elite Tiger Hornet",
      "level": 13,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "HornetTiger",
      "identity_resolved": true,
@@ -13599,9 +13550,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10094,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -14311,7 +14260,7 @@
      "monster_id": 210015,
      "name": "Inferno Hound",
      "level": 18,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Hound",
      "identity_resolved": true,
@@ -14338,10 +14287,8 @@
      "native_custom_group_drop": 0,
      "flags": [
       "single_point_special",
-      "quest_target",
-      "native_grade_differs"
+      "quest_target"
      ],
-     "short_note": "The open-field check saw no Inferno Hound. Scout quest Way to Purification targets it here, which fits a quest-only target.",
      "notes": [
       "Inferno Hound: native cMonsterSpawnListTable row 36 (division 17) maps to spawn point 47 at (-11.99, -101.06); it projects onto visible map art at pixel (215, 303), alpha 255. Native cMonsterBasicTable record has grade Elite and Drop_Index 0 (no direct drop table link); no drop rows exist for this monster ID in the full CSV. Quest target: Scout quest Way to Purification (quest 30301016340, SCOUT, REMOTE start) has one cQuestPlayHuntTable record targeting monster 210015: defeat it once at waypoint 501 (Al Quelt Moreza Crossroads, 4.008 map units away); cQuestAutomoveTable record 30301016340 gives map 5 at (-11.99, -101.06), the same X/Z as this spawn point. Division 17 contains only this spawn. The normal field check saw no hound, which fits a quest-only target; local client data has no server spawn-condition flag, so the row is flagged quest_target, not deleted."
      ],
@@ -14359,6 +14306,7 @@
        "on_land": true
       }
      ],
+     "short_note": "The open-field check saw no Inferno Hound. Scout quest Way to Purification targets it here, which fits a quest-only target.",
      "visible_region_count": 1
     }
    ],
@@ -15024,7 +14972,7 @@
      "monster_id": 10240,
      "name": "Elite Dynamiter",
      "level": 72,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "RogueBombAgent",
      "identity_resolved": true,
@@ -15058,9 +15006,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10240,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -15372,7 +15318,7 @@
      "monster_id": 10242,
      "name": "Elite Smashshipper",
      "level": 73,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "RogueSlashAgent",
      "identity_resolved": true,
@@ -15409,9 +15355,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10242,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -15783,7 +15727,7 @@
      "monster_id": 10244,
      "name": "Elite Hammer Picker",
      "level": 73,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "RogueHammerAgent",
      "identity_resolved": true,
@@ -15820,9 +15764,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10244,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -16260,7 +16202,7 @@
      "monster_id": 10246,
      "name": "Elite Dandelion Pond Monkey",
      "level": 72,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "SwampMonkeyDand",
      "identity_resolved": true,
@@ -16294,9 +16236,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10246,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -17141,7 +17081,7 @@
      "monster_id": 220012,
      "name": "Sunflower Pond Monkey",
      "level": 75,
-     "grade": "Normal",
+     "grade": "Field Boss",
      "native_grade": "Field Boss",
      "model_key": "SwampMonkeySunfla",
      "identity_resolved": true,
@@ -17167,8 +17107,7 @@
      "native_drop_index": 220012,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [],
      "spawn_points": [
@@ -19365,7 +19304,7 @@
      "monster_id": 10334,
      "name": "Elite Pirate Bandelier",
      "level": 80,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Bandelier",
      "identity_resolved": true,
@@ -19396,9 +19335,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10334,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -21234,7 +21171,7 @@
      "monster_id": 10225,
      "name": "Elite Black Buffalo",
      "level": 87,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "BuffaloDark",
      "identity_resolved": true,
@@ -21262,9 +21199,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10225,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -21418,7 +21353,7 @@
      "monster_id": 10226,
      "name": "Elite Dandelion Pond Monkey",
      "level": 87,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "SwampMonkeyDand",
      "identity_resolved": true,
@@ -21446,9 +21381,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10226,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -21602,7 +21535,7 @@
      "monster_id": 10227,
      "name": "Elite Dynamiter",
      "level": 87,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "RogueBombAgent",
      "identity_resolved": true,
@@ -21630,9 +21563,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10227,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -21774,7 +21705,7 @@
      "monster_id": 10228,
      "name": "Elite Gray Buffalo",
      "level": 87,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "BuffaloGray",
      "identity_resolved": true,
@@ -21802,9 +21733,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10228,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -21946,7 +21875,7 @@
      "monster_id": 10331,
      "name": "Elite White Fur Wolf",
      "level": 85,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "WolfWhite",
      "identity_resolved": true,
@@ -22004,9 +21933,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10331,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -23263,7 +23190,7 @@
      "monster_id": 10193,
      "name": "Elite Pirate Bandelier",
      "level": 70,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Bandelier",
      "identity_resolved": true,
@@ -23303,9 +23230,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10193,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -24119,7 +24044,7 @@
      "monster_id": 10194,
      "name": "Elite Pirate Milu",
      "level": 70,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Milhou",
      "identity_resolved": true,
@@ -24159,9 +24084,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10194,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -26979,7 +26902,7 @@
      "monster_id": 10198,
      "name": "Elite White Fur Wolf",
      "level": 71,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "WolfWhite",
      "identity_resolved": true,
@@ -27019,9 +26942,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10198,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -30815,7 +30736,7 @@
      "monster_id": 10212,
      "name": "Elite Skeleton Soldier",
      "level": 69,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "SkeletonJavelinSTG",
      "identity_resolved": true,
@@ -30852,9 +30773,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10212,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -31164,7 +31083,7 @@
      "monster_id": 10213,
      "name": "Elite Skeleton Defender",
      "level": 71,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "SkeletonMaceDFD",
      "identity_resolved": true,
@@ -31204,9 +31123,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10213,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -31804,7 +31721,7 @@
      "monster_id": 10214,
      "name": "Elite Skeleton Attacker",
      "level": 72,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "SkeletonTHSwordSW",
      "identity_resolved": true,
@@ -31844,9 +31761,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10214,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -32983,7 +32898,7 @@
      "monster_id": 10328,
      "name": "Elite Pirate Milu",
      "level": 71,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Milhou",
      "identity_resolved": true,
@@ -33008,9 +32923,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10328,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -34032,7 +33945,7 @@
      "monster_id": 10162,
      "name": "Elite Pirate Bandelier",
      "level": 50,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Bandelier",
      "identity_resolved": true,
@@ -34067,9 +33980,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10162,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -34247,7 +34158,7 @@
      "monster_id": 10163,
      "name": "Elite Pirate Sepuilveda",
      "level": 51,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Sepulveda",
      "identity_resolved": true,
@@ -34309,9 +34220,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10163,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -34813,7 +34722,7 @@
      "monster_id": 10164,
      "name": "Elite Pirate Milu",
      "level": 52,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Milhou",
      "identity_resolved": true,
@@ -34883,9 +34792,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10164,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -35615,7 +35522,7 @@
      "monster_id": 10165,
      "name": "Elite Kegged Octopus",
      "level": 53,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "CaskOctopus",
      "identity_resolved": true,
@@ -35670,9 +35577,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10165,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -36306,7 +36211,7 @@
      "monster_id": 10166,
      "name": "Elite Boxed Octopus",
      "level": 53,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "CaseOctopus",
      "identity_resolved": true,
@@ -36340,9 +36245,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10166,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -36580,7 +36483,7 @@
      "monster_id": 10313,
      "name": "Elite Merman",
      "level": 50,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Merman",
      "identity_resolved": true,
@@ -36605,9 +36508,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10313,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -36893,7 +36794,7 @@
      "monster_id": 10314,
      "name": "Elite Imagnon",
      "level": 52,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Imanon",
      "identity_resolved": true,
@@ -36918,9 +36819,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10314,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -38647,7 +38546,7 @@
      "monster_id": 10114,
      "name": "Elite Skeleton",
      "level": 32,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Skeleton",
      "identity_resolved": true,
@@ -38672,9 +38571,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10114,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -42804,7 +42701,7 @@
      "monster_id": 260055,
      "name": "Elite Vistia La Fighter",
      "level": 78,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosFighterFemale",
      "identity_resolved": true,
@@ -42835,9 +42732,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260055,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -43111,7 +43006,7 @@
      "monster_id": 260056,
      "name": "Elite Vistia El Fighter",
      "level": 79,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosFighterMale",
      "identity_resolved": true,
@@ -43139,9 +43034,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260056,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -43355,7 +43248,7 @@
      "monster_id": 260057,
      "name": "Elite Vistia La Musketeer",
      "level": 78,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosMusketeerFemale",
      "identity_resolved": true,
@@ -43383,9 +43276,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260057,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -43599,7 +43490,7 @@
      "monster_id": 260058,
      "name": "Elite Vistia El Musketeer",
      "level": 79,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosMusketeerMale",
      "identity_resolved": true,
@@ -43627,9 +43518,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260058,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -43819,7 +43708,7 @@
      "monster_id": 260059,
      "name": "Elite Vistia La Warlock",
      "level": 78,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosWarlockFeale",
      "identity_resolved": true,
@@ -43847,9 +43736,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260059,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -44039,7 +43926,7 @@
      "monster_id": 260060,
      "name": "Elite Vistia El Warlock",
      "level": 79,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosWarlockMale",
      "identity_resolved": true,
@@ -44067,9 +43954,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260060,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -44307,7 +44192,7 @@
      "monster_id": 260061,
      "name": "Elite Vistia La Wizard",
      "level": 78,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosWizardFemale",
      "identity_resolved": true,
@@ -44335,9 +44220,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260061,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -44575,7 +44458,7 @@
      "monster_id": 260062,
      "name": "Elite Vistia El Wizard",
      "level": 79,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosWizardMale",
      "identity_resolved": true,
@@ -44606,9 +44489,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260062,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -44906,7 +44787,7 @@
      "monster_id": 260063,
      "name": "Elite Vistia La Scout",
      "level": 78,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosScoutFemale",
      "identity_resolved": true,
@@ -44937,9 +44818,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260063,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -45237,7 +45116,7 @@
      "monster_id": 260064,
      "name": "Elite Vistia El Scout",
      "level": 79,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosScoutMale",
      "identity_resolved": true,
@@ -45265,9 +45144,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260064,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -48829,7 +48706,7 @@
      "monster_id": 260055,
      "name": "Elite Vistia La Fighter",
      "level": 78,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosFighterFemale",
      "identity_resolved": true,
@@ -48860,9 +48737,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260055,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -49136,7 +49011,7 @@
      "monster_id": 260056,
      "name": "Elite Vistia El Fighter",
      "level": 79,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosFighterMale",
      "identity_resolved": true,
@@ -49164,9 +49039,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260056,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -49380,7 +49253,7 @@
      "monster_id": 260057,
      "name": "Elite Vistia La Musketeer",
      "level": 78,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosMusketeerFemale",
      "identity_resolved": true,
@@ -49408,9 +49281,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260057,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -49624,7 +49495,7 @@
      "monster_id": 260058,
      "name": "Elite Vistia El Musketeer",
      "level": 79,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosMusketeerMale",
      "identity_resolved": true,
@@ -49652,9 +49523,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260058,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -49844,7 +49713,7 @@
      "monster_id": 260059,
      "name": "Elite Vistia La Warlock",
      "level": 78,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosWarlockFeale",
      "identity_resolved": true,
@@ -49872,9 +49741,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260059,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -50064,7 +49931,7 @@
      "monster_id": 260060,
      "name": "Elite Vistia El Warlock",
      "level": 79,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosWarlockMale",
      "identity_resolved": true,
@@ -50092,9 +49959,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260060,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -50332,7 +50197,7 @@
      "monster_id": 260061,
      "name": "Elite Vistia La Wizard",
      "level": 78,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosWizardFemale",
      "identity_resolved": true,
@@ -50360,9 +50225,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260061,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -50600,7 +50463,7 @@
      "monster_id": 260062,
      "name": "Elite Vistia El Wizard",
      "level": 79,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosWizardMale",
      "identity_resolved": true,
@@ -50631,9 +50494,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260062,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -50931,7 +50792,7 @@
      "monster_id": 260063,
      "name": "Elite Vistia La Scout",
      "level": 78,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosScoutFemale",
      "identity_resolved": true,
@@ -50962,9 +50823,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260063,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -51262,7 +51121,7 @@
      "monster_id": 260064,
      "name": "Elite Vistia El Scout",
      "level": 79,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosScoutMale",
      "identity_resolved": true,
@@ -51290,9 +51149,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260064,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -52042,7 +51899,7 @@
      "monster_id": 220024,
      "name": "Demonio Chief",
      "level": 90,
-     "grade": "Normal",
+     "grade": "Field Boss",
      "native_grade": "Field Boss",
      "model_key": "MuertosChieftain",
      "identity_resolved": true,
@@ -52069,8 +51926,7 @@
      "native_custom_group_drop": 0,
      "flags": [
       "single_point_special",
-      "field_boss",
-      "native_grade_differs"
+      "field_boss"
      ],
      "notes": [],
      "spawn_points": [
@@ -54948,7 +54804,7 @@
      "monster_id": 260101,
      "name": "Elite Demonio La Fighter",
      "level": 83,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosFighterFemale",
      "identity_resolved": true,
@@ -54979,9 +54835,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260101,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -55255,7 +55109,7 @@
      "monster_id": 260102,
      "name": "Elite Demonio El Fighter",
      "level": 84,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosFighterMale",
      "identity_resolved": true,
@@ -55283,9 +55137,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260102,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -55499,7 +55351,7 @@
      "monster_id": 260103,
      "name": "Elite Demonio La Musketeer",
      "level": 83,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosMusketeerFemale",
      "identity_resolved": true,
@@ -55527,9 +55379,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260103,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -55743,7 +55593,7 @@
      "monster_id": 260104,
      "name": "Elite Demonio El Musketeer",
      "level": 84,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosMusketeerMale",
      "identity_resolved": true,
@@ -55771,9 +55621,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260104,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -55963,7 +55811,7 @@
      "monster_id": 260105,
      "name": "Elite Demonio La Warlock",
      "level": 83,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosWarlockFeale",
      "identity_resolved": true,
@@ -55991,9 +55839,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260105,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -56183,7 +56029,7 @@
      "monster_id": 260106,
      "name": "Elite Demonio El Warlock",
      "level": 84,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosWarlockMale",
      "identity_resolved": true,
@@ -56211,9 +56057,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260106,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -56451,7 +56295,7 @@
      "monster_id": 260107,
      "name": "Elite Demonio La Wizard",
      "level": 83,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosWizardFemale",
      "identity_resolved": true,
@@ -56479,9 +56323,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260107,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -56719,7 +56561,7 @@
      "monster_id": 260108,
      "name": "Elite Demonio El Wizard",
      "level": 84,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosWizardMale",
      "identity_resolved": true,
@@ -56750,9 +56592,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260108,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -57050,7 +56890,7 @@
      "monster_id": 260109,
      "name": "Elite Demonio La Scout",
      "level": 83,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosScoutFemale",
      "identity_resolved": true,
@@ -57081,9 +56921,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260109,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -57381,7 +57219,7 @@
      "monster_id": 260110,
      "name": "Elite Demonio El Scout",
      "level": 84,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosScoutMale",
      "identity_resolved": true,
@@ -57409,9 +57247,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260110,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -58134,7 +57970,7 @@
      "monster_id": 220024,
      "name": "Demonio Chief",
      "level": 90,
-     "grade": "Normal",
+     "grade": "Field Boss",
      "native_grade": "Field Boss",
      "model_key": "MuertosChieftain",
      "identity_resolved": true,
@@ -58161,8 +57997,7 @@
      "native_custom_group_drop": 0,
      "flags": [
       "single_point_special",
-      "field_boss",
-      "native_grade_differs"
+      "field_boss"
      ],
      "notes": [],
      "spawn_points": [
@@ -61040,7 +60875,7 @@
      "monster_id": 260101,
      "name": "Elite Demonio La Fighter",
      "level": 83,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosFighterFemale",
      "identity_resolved": true,
@@ -61071,9 +60906,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260101,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -61347,7 +61180,7 @@
      "monster_id": 260102,
      "name": "Elite Demonio El Fighter",
      "level": 84,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosFighterMale",
      "identity_resolved": true,
@@ -61375,9 +61208,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260102,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -61591,7 +61422,7 @@
      "monster_id": 260103,
      "name": "Elite Demonio La Musketeer",
      "level": 83,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosMusketeerFemale",
      "identity_resolved": true,
@@ -61619,9 +61450,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260103,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -61835,7 +61664,7 @@
      "monster_id": 260104,
      "name": "Elite Demonio El Musketeer",
      "level": 84,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosMusketeerMale",
      "identity_resolved": true,
@@ -61863,9 +61692,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260104,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -62055,7 +61882,7 @@
      "monster_id": 260105,
      "name": "Elite Demonio La Warlock",
      "level": 83,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosWarlockFeale",
      "identity_resolved": true,
@@ -62083,9 +61910,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260105,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -62275,7 +62100,7 @@
      "monster_id": 260106,
      "name": "Elite Demonio El Warlock",
      "level": 84,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosWarlockMale",
      "identity_resolved": true,
@@ -62303,9 +62128,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260106,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -62543,7 +62366,7 @@
      "monster_id": 260107,
      "name": "Elite Demonio La Wizard",
      "level": 83,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosWizardFemale",
      "identity_resolved": true,
@@ -62571,9 +62394,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260107,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -62811,7 +62632,7 @@
      "monster_id": 260108,
      "name": "Elite Demonio El Wizard",
      "level": 84,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosWizardMale",
      "identity_resolved": true,
@@ -62842,9 +62663,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260108,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -63142,7 +62961,7 @@
      "monster_id": 260109,
      "name": "Elite Demonio La Scout",
      "level": 83,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosScoutFemale",
      "identity_resolved": true,
@@ -63173,9 +62992,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260109,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -63473,7 +63290,7 @@
      "monster_id": 260110,
      "name": "Elite Demonio El Scout",
      "level": 84,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosScoutMale",
      "identity_resolved": true,
@@ -63501,9 +63318,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 260110,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -67036,7 +66851,7 @@
      "monster_id": 10413,
      "name": "Elite Muertos La Fighter",
      "level": 78,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosFighterFemale",
      "identity_resolved": true,
@@ -67064,9 +66879,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10413,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -67280,7 +67093,7 @@
      "monster_id": 10414,
      "name": "Elite Muertos El Fighter",
      "level": 79,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosFighterMale",
      "identity_resolved": true,
@@ -67308,9 +67121,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10414,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -67524,7 +67335,7 @@
      "monster_id": 10415,
      "name": "Elite Muertos La Musketeer",
      "level": 78,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosMusketeerFemale",
      "identity_resolved": true,
@@ -67555,9 +67366,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10415,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -67771,7 +67580,7 @@
      "monster_id": 10416,
      "name": "Elite Muertos El Musketeer",
      "level": 79,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosMusketeerMale",
      "identity_resolved": true,
@@ -67802,9 +67611,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10416,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -68018,7 +67825,7 @@
      "monster_id": 10417,
      "name": "Elite Muertos La Warlock",
      "level": 78,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosWarlockFeale",
      "identity_resolved": true,
@@ -68049,9 +67856,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10417,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -68265,7 +68070,7 @@
      "monster_id": 10418,
      "name": "Elite Muertos El Warlock",
      "level": 79,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosWarlockMale",
      "identity_resolved": true,
@@ -68299,9 +68104,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10418,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -68515,7 +68318,7 @@
      "monster_id": 10419,
      "name": "Elite Muertos La Wizard",
      "level": 78,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosWizardFemale",
      "identity_resolved": true,
@@ -68549,9 +68352,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10419,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -68765,7 +68566,7 @@
      "monster_id": 10420,
      "name": "Elite Muertos El Wizard",
      "level": 79,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosWizardMale",
      "identity_resolved": true,
@@ -68793,9 +68594,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10420,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -69105,7 +68904,7 @@
      "monster_id": 10421,
      "name": "Elite Muertos La Scout",
      "level": 78,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosScoutFemale",
      "identity_resolved": true,
@@ -69133,9 +68932,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10421,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -69445,7 +69242,7 @@
      "monster_id": 10422,
      "name": "Elite Muertos El Scout",
      "level": 79,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MuertosScoutMale",
      "identity_resolved": true,
@@ -69473,9 +69270,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10422,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -71346,7 +71141,7 @@
      "monster_id": 220022,
      "name": "Muertos Chief",
      "level": 90,
-     "grade": "Normal",
+     "grade": "Field Boss",
      "native_grade": "Field Boss",
      "model_key": "MuertosChieftain",
      "identity_resolved": true,
@@ -71373,8 +71168,7 @@
      "native_custom_group_drop": 0,
      "flags": [
       "single_point_special",
-      "field_boss",
-      "native_grade_differs"
+      "field_boss"
      ],
      "notes": [],
      "spawn_points": [
@@ -75298,7 +75092,7 @@
      "monster_id": 220019,
      "name": "Captain Scharffenberger",
      "level": 69,
-     "grade": "Normal",
+     "grade": "Field Boss",
      "native_grade": "Field Boss",
      "model_key": "Sharffenberger",
      "identity_resolved": true,
@@ -75324,8 +75118,7 @@
      "native_drop_index": 220019,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [],
      "spawn_points": [
@@ -82463,7 +82256,7 @@
      "monster_id": 10323,
      "name": "Elite Imagnon",
      "level": 68,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Imanon",
      "identity_resolved": true,
@@ -82488,9 +82281,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10323,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -84731,7 +84522,7 @@
      "monster_id": 220011,
      "name": "Balanche",
      "level": 72,
-     "grade": "Normal",
+     "grade": "Field Boss",
      "native_grade": "Field Boss",
      "model_key": "Wahlanche",
      "identity_resolved": true,
@@ -84755,8 +84546,7 @@
      "native_drop_index": 220011,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [],
      "spawn_points": [
@@ -85304,7 +85094,7 @@
      "monster_id": 230011,
      "name": "Chimera",
      "level": 70,
-     "grade": "Normal",
+     "grade": "Boss Instance",
      "native_grade": "Boss Instance",
      "model_key": "Chimera",
      "identity_resolved": true,
@@ -85330,8 +85120,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Boss Instance, Drop_Index 0, custom group 0."
@@ -85356,7 +85145,7 @@
      "monster_id": 230012,
      "name": "Chimera",
      "level": 75,
-     "grade": "Normal",
+     "grade": "Boss Instance",
      "native_grade": "Boss Instance",
      "model_key": "Chimera",
      "identity_resolved": true,
@@ -85382,8 +85171,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Boss Instance, Drop_Index 0, custom group 0."
@@ -85408,7 +85196,7 @@
      "monster_id": 230013,
      "name": "Chimera",
      "level": 80,
-     "grade": "Normal",
+     "grade": "Boss Instance",
      "native_grade": "Boss Instance",
      "model_key": "Chimera",
      "identity_resolved": true,
@@ -85434,8 +85222,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Boss Instance, Drop_Index 0, custom group 0."
@@ -85460,7 +85247,7 @@
      "monster_id": 230014,
      "name": "Chimera",
      "level": 85,
-     "grade": "Normal",
+     "grade": "Boss Instance",
      "native_grade": "Boss Instance",
      "model_key": "Chimera",
      "identity_resolved": true,
@@ -85486,8 +85273,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Boss Instance, Drop_Index 0, custom group 0."
@@ -85512,7 +85298,7 @@
      "monster_id": 230015,
      "name": "Chimera",
      "level": 90,
-     "grade": "Normal",
+     "grade": "Boss Instance",
      "native_grade": "Boss Instance",
      "model_key": "Chimera",
      "identity_resolved": true,
@@ -85538,8 +85324,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Boss Instance, Drop_Index 0, custom group 0."
@@ -85808,7 +85593,7 @@
      "monster_id": 10180,
      "name": "Elite Corpse Half Fish Man",
      "level": 61,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MermanZombie",
      "identity_resolved": true,
@@ -85860,9 +85645,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10180,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -87780,7 +87563,7 @@
      "monster_id": 10181,
      "name": "Elite Dread Anchor",
      "level": 61,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "DreadAnchor",
      "identity_resolved": true,
@@ -87820,9 +87603,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10181,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -88744,7 +88525,7 @@
      "monster_id": 10182,
      "name": "Elite Abyss Claw",
      "level": 63,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "AbyssalClaw",
      "identity_resolved": true,
@@ -88787,9 +88568,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10182,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -89819,7 +89598,7 @@
      "monster_id": 10183,
      "name": "Elite Nojiyar",
      "level": 62,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Nosiar",
      "identity_resolved": true,
@@ -89862,9 +89641,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10183,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -91494,7 +91271,7 @@
      "monster_id": 10184,
      "name": "Elite Fajiyar",
      "level": 64,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Pasiar",
      "identity_resolved": true,
@@ -91528,9 +91305,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10184,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -91936,7 +91711,7 @@
      "monster_id": 10319,
      "name": "Elite Gabi Di Gabi",
      "level": 61,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "GaviDiGavi",
      "identity_resolved": true,
@@ -91961,9 +91736,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10319,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -92801,7 +92574,7 @@
      "monster_id": 10320,
      "name": "Elite Dumagnon",
      "level": 63,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Dumanon",
      "identity_resolved": true,
@@ -92826,9 +92599,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10320,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -93366,7 +93137,7 @@
      "monster_id": 210030,
      "name": "The Abyss's Corpse Half Fish Man",
      "level": 65,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MermanZombie",
      "identity_resolved": true,
@@ -93392,8 +93163,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Elite, Drop_Index 0, custom group 0."
@@ -93418,7 +93188,7 @@
      "monster_id": 220009,
      "name": "Nojiyar Captain",
      "level": 66,
-     "grade": "Normal",
+     "grade": "Field Boss",
      "native_grade": "Field Boss",
      "model_key": "NosiarCaptain",
      "identity_resolved": true,
@@ -93444,8 +93214,7 @@
      "native_drop_index": 220009,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [],
      "spawn_points": [
@@ -93891,7 +93660,7 @@
      "monster_id": 10185,
      "name": "Elite Abyss Claw",
      "level": 64,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "AbyssalClaw",
      "identity_resolved": true,
@@ -93925,9 +93694,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10185,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -95149,7 +94916,7 @@
      "monster_id": 10186,
      "name": "Elite Zabi Di Gabi",
      "level": 65,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "ZaviDiGavi",
      "identity_resolved": true,
@@ -95192,9 +94959,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10186,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -97412,7 +97177,7 @@
      "monster_id": 10187,
      "name": "Elite Dumagnon",
      "level": 66,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Dumanon",
      "identity_resolved": true,
@@ -97461,9 +97226,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10187,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -99285,7 +99048,7 @@
      "monster_id": 10188,
      "name": "Elite Fajiyar",
      "level": 67,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Pasiar",
      "identity_resolved": true,
@@ -99325,9 +99088,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10188,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -100153,7 +99914,7 @@
      "monster_id": 10321,
      "name": "Elite Nojiyar",
      "level": 64,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Nosiar",
      "identity_resolved": true,
@@ -100178,9 +99939,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10321,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -101162,7 +100921,7 @@
      "monster_id": 10322,
      "name": "Elite Corpse Half Fish Man",
      "level": 66,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MermanZombie",
      "identity_resolved": true,
@@ -101187,9 +100946,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10322,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -101691,7 +101448,7 @@
      "monster_id": 220010,
      "name": "Fajiyar Captain",
      "level": 69,
-     "grade": "Normal",
+     "grade": "Field Boss",
      "native_grade": "Field Boss",
      "model_key": "PasiarCaptain",
      "identity_resolved": true,
@@ -101717,8 +101474,7 @@
      "native_drop_index": 220010,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [],
      "spawn_points": [
@@ -103017,7 +102773,7 @@
      "monster_id": 10174,
      "name": "Elite Imagnon",
      "level": 58,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Imanon",
      "identity_resolved": true,
@@ -103051,9 +102807,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10174,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -103951,7 +103705,7 @@
      "monster_id": 10175,
      "name": "Elite Gabi Di Gabi",
      "level": 59,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "GaviDiGavi",
      "identity_resolved": true,
@@ -103985,9 +103739,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10175,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -105101,7 +104853,7 @@
      "monster_id": 10176,
      "name": "Elite Corpse Half Fish Man",
      "level": 59,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "MermanZombie",
      "identity_resolved": true,
@@ -105135,9 +104887,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10176,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -106251,7 +106001,7 @@
      "monster_id": 10177,
      "name": "Elite Merman",
      "level": 60,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Merman",
      "identity_resolved": true,
@@ -106285,9 +106035,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10177,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -106957,7 +106705,7 @@
      "monster_id": 10178,
      "name": "Elite Scarlet Claw",
      "level": 60,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "ScarletClaw",
      "identity_resolved": true,
@@ -106991,9 +106739,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10178,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -107663,7 +107409,7 @@
      "monster_id": 10179,
      "name": "Elite Nojiyar",
      "level": 61,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Nosiar",
      "identity_resolved": true,
@@ -107694,9 +107440,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10179,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -108054,7 +107798,7 @@
      "monster_id": 10317,
      "name": "Elite Kegged Octopus",
      "level": 57,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "CaskOctopus",
      "identity_resolved": true,
@@ -108079,9 +107823,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10317,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -108847,7 +108589,7 @@
      "monster_id": 10318,
      "name": "Elite King Octopus",
      "level": 60,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "KingOctopus",
      "identity_resolved": true,
@@ -108872,9 +108614,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10318,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -109352,7 +109092,7 @@
      "monster_id": 210029,
      "name": "Scarlet Nipper",
      "level": 64,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "ScarletClaw",
      "identity_resolved": true,
@@ -109378,8 +109118,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Elite, Drop_Index 0, custom group 0."
@@ -109404,7 +109143,7 @@
      "monster_id": 220008,
      "name": "Merman Chieftain",
      "level": 63,
-     "grade": "Normal",
+     "grade": "Field Boss",
      "native_grade": "Field Boss",
      "model_key": "MermanChieftain",
      "identity_resolved": true,
@@ -109430,8 +109169,7 @@
      "native_drop_index": 220008,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [],
      "spawn_points": [
@@ -109840,7 +109578,7 @@
      "monster_id": 10167,
      "name": "Elite Merman",
      "level": 54,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Merman",
      "identity_resolved": true,
@@ -109874,9 +109612,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10167,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -110054,7 +109790,7 @@
      "monster_id": 10168,
      "name": "Elite Kegged Octopus",
      "level": 54,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "CaskOctopus",
      "identity_resolved": true,
@@ -110088,9 +109824,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10168,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -110268,7 +110002,7 @@
      "monster_id": 10169,
      "name": "Elite Imagnon",
      "level": 55,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Imanon",
      "identity_resolved": true,
@@ -110302,9 +110036,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10169,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -110482,7 +110214,7 @@
      "monster_id": 10170,
      "name": "Elite Boxed Octopus",
      "level": 55,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "CaseOctopus",
      "identity_resolved": true,
@@ -110516,9 +110248,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10170,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -110696,7 +110426,7 @@
      "monster_id": 10171,
      "name": "Elite Gabi Di Gabi",
      "level": 56,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "GaviDiGavi",
      "identity_resolved": true,
@@ -110724,9 +110454,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10171,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -110892,7 +110620,7 @@
      "monster_id": 10172,
      "name": "Elite King Octopus",
      "level": 55,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "KingOctopus",
      "identity_resolved": true,
@@ -110926,9 +110654,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10172,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -111130,7 +110856,7 @@
      "monster_id": 10315,
      "name": "Elite Pirate Sepuilveda",
      "level": 54,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Sepulveda",
      "identity_resolved": true,
@@ -111155,9 +110881,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10315,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -111323,7 +111047,7 @@
      "monster_id": 10316,
      "name": "Elite Pirate Milu",
      "level": 56,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Milhou",
      "identity_resolved": true,
@@ -111348,9 +111072,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10316,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -111543,7 +111265,7 @@
      "monster_id": 210028,
      "name": "Undead Imagnon",
      "level": 59,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Imanon",
      "identity_resolved": true,
@@ -111569,8 +111291,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Elite, Drop_Index 0, custom group 0."
@@ -113468,7 +113189,7 @@
      "monster_id": 10356,
      "name": "Elite Lightning Cockatrice",
      "level": 67,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "CockatriesLightning",
      "identity_resolved": true,
@@ -113499,9 +113220,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10356,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -114493,7 +114212,7 @@
      "monster_id": 220020,
      "name": "Big Cockatrice",
      "level": 69,
-     "grade": "Normal",
+     "grade": "Field Boss",
      "native_grade": "Field Boss",
      "model_key": "BigCockatries",
      "identity_resolved": true,
@@ -114519,8 +114238,7 @@
      "native_drop_index": 220020,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [],
      "spawn_points": [
@@ -116523,7 +116241,7 @@
      "monster_id": 10351,
      "name": "Elite Jacquin Komodo",
      "level": 65,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Comodo",
      "identity_resolved": true,
@@ -116554,9 +116272,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10351,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -118333,7 +118049,7 @@
      "monster_id": 10012,
      "name": "Elite Mandrelira",
      "level": 10,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Mandrelrira",
      "identity_resolved": true,
@@ -118380,9 +118096,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10012,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -118524,7 +118238,7 @@
      "monster_id": 10014,
      "name": "Elite Tiger Hornet",
      "level": 11,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "HornetTiger",
      "identity_resolved": true,
@@ -118571,9 +118285,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10014,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -118715,7 +118427,7 @@
      "monster_id": 10017,
      "name": "Elite Grassland Crocodile",
      "level": 10,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Croc",
      "identity_resolved": true,
@@ -118758,9 +118470,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10017,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -119058,7 +118768,7 @@
      "monster_id": 10020,
      "name": "Elite Striped Sabre Boar",
      "level": 10,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "BoarStripeSaber",
      "identity_resolved": true,
@@ -119105,9 +118815,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10020,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -119249,7 +118957,7 @@
      "monster_id": 10021,
      "name": "Striped Sabre Boar Leader",
      "level": 9,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "BoarStripeSaber",
      "identity_resolved": true,
@@ -119283,9 +118991,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10021,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -119784,7 +119490,7 @@
      "monster_id": 10027,
      "name": "Elite Gray Fur Wolf",
      "level": 9,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "WolfGray",
      "identity_resolved": true,
@@ -119827,9 +119533,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10027,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -121464,7 +121168,7 @@
      "monster_id": 210014,
      "name": "Anger Wolf",
      "level": 13,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "WolfGray",
      "identity_resolved": true,
@@ -121490,8 +121194,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Elite, Drop_Index 0, custom group 0."
@@ -121516,7 +121219,7 @@
      "monster_id": 220001,
      "name": "Hill Giant",
      "level": 13,
-     "grade": "Normal",
+     "grade": "Field Boss",
      "native_grade": "Field Boss",
      "model_key": "HillGiant",
      "identity_resolved": true,
@@ -121540,8 +121243,7 @@
      "native_drop_index": 220001,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [],
      "spawn_points": [
@@ -124887,7 +124589,7 @@
      "monster_id": 10359,
      "name": "Grassland Plain Phobitan",
      "level": 68,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "PhobitanSolid",
      "identity_resolved": true,
@@ -124921,9 +124623,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10359,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -127623,7 +127323,7 @@
      "monster_id": 10013,
      "name": "Elite Hornet",
      "level": 6,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Hornet",
      "identity_resolved": true,
@@ -127654,9 +127354,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10013,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -127786,7 +127484,7 @@
      "monster_id": 10015,
      "name": "Elite Cockatrice",
      "level": 6,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Cockatries",
      "identity_resolved": true,
@@ -127817,9 +127515,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10015,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -129155,7 +128851,7 @@
      "monster_id": 10232,
      "name": "Elite Honey Spider",
      "level": 3,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "HoneySpider",
      "identity_resolved": true,
@@ -129186,9 +128882,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10232,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -130659,7 +130353,7 @@
      "monster_id": 10070,
      "name": "Elite Brown Buffalo",
      "level": 31,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Buffalo",
      "identity_resolved": true,
@@ -130706,9 +130400,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10070,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -131470,7 +131162,7 @@
      "monster_id": 10072,
      "name": "Elite Rajim Lam",
      "level": 32,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "LazimLam",
      "identity_resolved": true,
@@ -131506,9 +131198,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10072,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -132308,7 +131998,7 @@
      "monster_id": 10109,
      "name": "Elite Skeleton",
      "level": 32,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Skeleton",
      "identity_resolved": true,
@@ -132344,9 +132034,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10109,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -134360,7 +134048,7 @@
      "monster_id": 10121,
      "name": "Elite Phobitan",
      "level": 34,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Phobitan",
      "identity_resolved": true,
@@ -134399,9 +134087,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10121,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -134964,7 +134650,7 @@
      "monster_id": 10123,
      "name": "Elite Rajim Lam",
      "level": 35,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "LazimLam",
      "identity_resolved": true,
@@ -134995,9 +134681,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10123,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -136299,7 +135983,7 @@
      "monster_id": 210022,
      "name": "Xeno Phobitan",
      "level": 38,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Phobitan",
      "identity_resolved": true,
@@ -136325,8 +136009,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Elite, Drop_Index 0, custom group 0."
@@ -137160,7 +136843,7 @@
      "monster_id": 230006,
      "name": "Treasure Golem",
      "level": 50,
-     "grade": "Normal",
+     "grade": "Boss Instance",
      "native_grade": "Boss Instance",
      "model_key": "TreasureGolem",
      "identity_resolved": true,
@@ -137186,8 +136869,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Boss Instance, Drop_Index 0, custom group 0."
@@ -137212,7 +136894,7 @@
      "monster_id": 230007,
      "name": "Treasure Golem",
      "level": 55,
-     "grade": "Normal",
+     "grade": "Boss Instance",
      "native_grade": "Boss Instance",
      "model_key": "TreasureGolem",
      "identity_resolved": true,
@@ -137238,8 +136920,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Boss Instance, Drop_Index 0, custom group 0."
@@ -137264,7 +136945,7 @@
      "monster_id": 230008,
      "name": "Treasure Golem",
      "level": 60,
-     "grade": "Normal",
+     "grade": "Boss Instance",
      "native_grade": "Boss Instance",
      "model_key": "TreasureGolem",
      "identity_resolved": true,
@@ -137290,8 +136971,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Boss Instance, Drop_Index 0, custom group 0."
@@ -137316,7 +136996,7 @@
      "monster_id": 230009,
      "name": "Treasure Golem",
      "level": 65,
-     "grade": "Normal",
+     "grade": "Boss Instance",
      "native_grade": "Boss Instance",
      "model_key": "TreasureGolem",
      "identity_resolved": true,
@@ -137342,8 +137022,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Boss Instance, Drop_Index 0, custom group 0."
@@ -137368,7 +137047,7 @@
      "monster_id": 230010,
      "name": "Treasure Golem",
      "level": 70,
-     "grade": "Normal",
+     "grade": "Boss Instance",
      "native_grade": "Boss Instance",
      "model_key": "TreasureGolem",
      "identity_resolved": true,
@@ -137394,8 +137073,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Boss Instance, Drop_Index 0, custom group 0."
@@ -139069,7 +138747,7 @@
      "monster_id": 10146,
      "name": "Elite Lesser Gargoyle",
      "level": 43,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "LesserGargoyle",
      "identity_resolved": true,
@@ -139106,9 +138784,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10146,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -140341,7 +140017,7 @@
      "monster_id": 10148,
      "name": "Elite Demon",
      "level": 45,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Demon",
      "identity_resolved": true,
@@ -140381,9 +140057,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10148,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -141269,7 +140943,7 @@
      "monster_id": 10149,
      "name": "Elite Novar",
      "level": 45,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Nevare",
      "identity_resolved": true,
@@ -141309,9 +140983,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10149,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -143542,7 +143214,7 @@
      "monster_id": 220006,
      "name": "Pollux",
      "level": 47,
-     "grade": "Normal",
+     "grade": "Field Boss",
      "native_grade": "Field Boss",
      "model_key": "Pollux",
      "identity_resolved": true,
@@ -143568,8 +143240,7 @@
      "native_drop_index": 220006,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [],
      "spawn_points": [
@@ -144901,7 +144572,7 @@
      "monster_id": 10152,
      "name": "Elite Novar",
      "level": 47,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Nevare",
      "identity_resolved": true,
@@ -144932,9 +144603,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10152,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -145498,7 +145167,7 @@
      "monster_id": 10154,
      "name": "Elite Rufus Faux",
      "level": 47,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "RufusFaux",
      "identity_resolved": true,
@@ -145526,9 +145195,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10154,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -146008,7 +145675,7 @@
      "monster_id": 10156,
      "name": "Elite Visage Rouge",
      "level": 48,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "VisageRouge",
      "identity_resolved": true,
@@ -146042,9 +145709,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10156,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -147041,7 +146706,7 @@
      "monster_id": 10160,
      "name": "Elite Visage Noir",
      "level": 49,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "VisageNoir",
      "identity_resolved": true,
@@ -147066,9 +146731,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10160,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -147258,7 +146921,7 @@
      "monster_id": 10311,
      "name": "Elite Demon",
      "level": 46,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Demon",
      "identity_resolved": true,
@@ -147292,9 +146955,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10311,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -147786,7 +147447,7 @@
      "monster_id": 220007,
      "name": "Castor",
      "level": 51,
-     "grade": "Normal",
+     "grade": "Field Boss",
      "native_grade": "Field Boss",
      "model_key": "Castor",
      "identity_resolved": true,
@@ -147812,8 +147473,7 @@
      "native_drop_index": 220007,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [],
      "spawn_points": [
@@ -148796,7 +148456,7 @@
      "monster_id": 10136,
      "name": "Elite Phobitan Rogue",
      "level": 40,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "PhobitanRogue",
      "identity_resolved": true,
@@ -148824,9 +148484,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10136,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -149990,7 +149648,7 @@
      "monster_id": 10141,
      "name": "Elite Stone Gargoyle",
      "level": 41,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "StoneGargoyle",
      "identity_resolved": true,
@@ -150024,9 +149682,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10141,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -150312,7 +149968,7 @@
      "monster_id": 10142,
      "name": "Elite Winged Gargoyle",
      "level": 43,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "WingedGargoyle",
      "identity_resolved": true,
@@ -150345,9 +150001,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10142,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -150585,7 +150239,7 @@
      "monster_id": 10143,
      "name": "Elite Lesser Gargoyle",
      "level": 43,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "LesserGargoyle",
      "identity_resolved": true,
@@ -150618,9 +150272,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10143,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -151609,7 +151261,7 @@
      "monster_id": 210024,
      "name": "Giant Stone Gargoyle",
      "level": 43,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "StoneGargoyle",
      "identity_resolved": true,
@@ -151635,8 +151287,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Elite, Drop_Index 0, custom group 0."
@@ -151661,7 +151312,7 @@
      "monster_id": 220005,
      "name": "Phobitan Chieftain",
      "level": 45,
-     "grade": "Normal",
+     "grade": "Field Boss",
      "native_grade": "Field Boss",
      "model_key": "PhobitanChieftain",
      "identity_resolved": true,
@@ -151687,8 +151338,7 @@
      "native_drop_index": 220005,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [],
      "spawn_points": [
@@ -153452,7 +153102,7 @@
      "monster_id": 10130,
      "name": "Elite Phobitan",
      "level": 37,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Phobitan",
      "identity_resolved": true,
@@ -153483,9 +153133,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10130,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -153824,7 +153472,7 @@
      "monster_id": 10132,
      "name": "Elite Phobitan Rogue",
      "level": 38,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "PhobitanRogue",
      "identity_resolved": true,
@@ -153861,9 +153509,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10132,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -154965,7 +154611,7 @@
      "monster_id": 210023,
      "name": "Xeno Phobitan Knight",
      "level": 41,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "PhobitanKnight",
      "identity_resolved": true,
@@ -154991,8 +154637,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Elite, Drop_Index 0, custom group 0."
@@ -155628,7 +155273,7 @@
      "monster_id": 230016,
      "name": "Dr. Torsche",
      "level": 85,
-     "grade": "Normal",
+     "grade": "Boss Instance",
      "native_grade": "Boss Instance",
      "model_key": "DoctorTorsche",
      "identity_resolved": true,
@@ -155654,8 +155299,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Boss Instance, Drop_Index 0, custom group 0."
@@ -155680,7 +155324,7 @@
      "monster_id": 230017,
      "name": "Dr. Torsche",
      "level": 90,
-     "grade": "Normal",
+     "grade": "Boss Instance",
      "native_grade": "Boss Instance",
      "model_key": "DoctorTorsche",
      "identity_resolved": true,
@@ -155706,8 +155350,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Boss Instance, Drop_Index 0, custom group 0."
@@ -155732,7 +155375,7 @@
      "monster_id": 230018,
      "name": "Dr. Torsche",
      "level": 95,
-     "grade": "Normal",
+     "grade": "Boss Instance",
      "native_grade": "Boss Instance",
      "model_key": "DoctorTorsche",
      "identity_resolved": true,
@@ -155758,8 +155401,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Boss Instance, Drop_Index 0, custom group 0."
@@ -155784,7 +155426,7 @@
      "monster_id": 230019,
      "name": "Dr. Torsche",
      "level": 100,
-     "grade": "Normal",
+     "grade": "Boss Instance",
      "native_grade": "Boss Instance",
      "model_key": "DoctorTorsche",
      "identity_resolved": true,
@@ -155810,8 +155452,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Boss Instance, Drop_Index 0, custom group 0."
@@ -155836,7 +155477,7 @@
      "monster_id": 230020,
      "name": "Dr. Torsche",
      "level": 105,
-     "grade": "Normal",
+     "grade": "Boss Instance",
      "native_grade": "Boss Instance",
      "model_key": "DoctorTorsche",
      "identity_resolved": true,
@@ -155862,8 +155503,7 @@
      "native_drop_index": 0,
      "native_custom_group_drop": 0,
      "flags": [
-      "single_point_special",
-      "native_grade_differs"
+      "single_point_special"
      ],
      "notes": [
       "No drop rows exist for this monster ID in GEM_monster_drops_full.csv. native grade Boss Instance, Drop_Index 0, custom group 0."
@@ -159689,7 +159329,7 @@
      "monster_id": 10281,
      "name": "Elite Sasha",
      "level": 82,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Sasha",
      "identity_resolved": true,
@@ -159723,9 +159363,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10281,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -160035,7 +159673,7 @@
      "monster_id": 10282,
      "name": "Elite Elena",
      "level": 83,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Helena",
      "identity_resolved": true,
@@ -160066,9 +159704,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10282,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -160306,7 +159942,7 @@
      "monster_id": 10283,
      "name": "Elite Hollow Footman",
      "level": 83,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "HollowFootman",
      "identity_resolved": true,
@@ -160337,9 +159973,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10283,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -165820,7 +165454,7 @@
      "monster_id": 10341,
      "name": "Elite Hollow Footman",
      "level": 79,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "HollowFootman",
      "identity_resolved": true,
@@ -165863,9 +165497,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10341,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -170985,7 +170617,7 @@
      "monster_id": 10261,
      "name": "Elite Walter",
      "level": 78,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Walter",
      "identity_resolved": true,
@@ -171016,9 +170648,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10261,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -171400,7 +171030,7 @@
      "monster_id": 10262,
      "name": "Elite Hollow Footman",
      "level": 80,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "HollowFootman",
      "identity_resolved": true,
@@ -171431,9 +171061,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10262,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -171815,7 +171443,7 @@
      "monster_id": 10263,
      "name": "Elite Lloyd",
      "level": 79,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Lloyd",
      "identity_resolved": true,
@@ -171846,9 +171474,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10263,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -174709,7 +174335,7 @@
      "monster_id": 10249,
      "name": "Wild Dog",
      "level": 75,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "WildDog",
      "identity_resolved": true,
@@ -174743,9 +174369,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10249,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -175231,7 +174855,7 @@
      "monster_id": 10251,
      "name": "Elite Gehcos",
      "level": 74,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "Gehcos",
      "identity_resolved": true,
@@ -175265,9 +174889,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10251,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -175457,7 +175079,7 @@
      "monster_id": 10252,
      "name": "Elite Haunted Candle",
      "level": 75,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "HauntedCandle",
      "identity_resolved": true,
@@ -175491,9 +175113,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10252,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {
@@ -175683,7 +175303,7 @@
      "monster_id": 10337,
      "name": "Elite Smashshipper",
      "level": 73,
-     "grade": "Normal",
+     "grade": "Elite",
      "native_grade": "Elite",
      "model_key": "RogueSlashAgent",
      "identity_resolved": true,
@@ -175723,9 +175343,7 @@
      "drop_status": "has_recorded_drops",
      "native_drop_index": 10337,
      "native_custom_group_drop": 0,
-     "flags": [
-      "native_grade_differs"
-     ],
+     "flags": [],
      "notes": [],
      "spawn_points": [
       {

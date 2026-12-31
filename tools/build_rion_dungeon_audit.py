@@ -29,12 +29,18 @@ import argparse
 import hashlib
 import json
 import struct
+import sys
 from collections import defaultdict
 from datetime import datetime, timezone
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+K78_CRAFT_DIR = ROOT / "data" / "research" / "k78_crafting_pipeline"
+if str(K78_CRAFT_DIR) not in sys.path:
+    sys.path.insert(0, str(K78_CRAFT_DIR))
+import build_k78_crafting_pipeline as k78_crafting  # noqa: E402
+
 K77_ROSTER = ROOT / "data" / "research" / "k77_monster_map_pipeline" / "monster_map_roster_k77.json"
 NATIVE_DROPS = ROOT / "data" / "research" / "native_drop_pipeline" / "native_drop_records.json"
 STRINGS = ROOT / "data" / "probes" / "patchtable_full_keys.json"
@@ -75,6 +81,40 @@ def write_json(path: Path, obj) -> None:
 def rate_pct(raw_rate: int, item_count: int) -> float:
     value = Decimal(raw_rate) / Decimal(10000) / Decimal(item_count)
     return float(value.quantize(Decimal("0.00001"), rounding=ROUND_HALF_UP))
+
+
+def patchtable_item_catalog(path: Path, needed_ids: set[int]) -> dict[int, dict]:
+    """Read names and labels for item IDs that are missing from the live catalog."""
+    if not needed_ids:
+        return {}
+    raw = path.read_bytes()
+    records, _stats = k78_crafting.discover_item_table(raw, [4_010_110_001])
+    names = k78_crafting.parse_tlv_names(raw)
+    out: dict[int, dict] = {}
+    for rec in records:
+        item_id = int(rec["base"])
+        if item_id not in needed_ids:
+            continue
+        name = k78_crafting.clean_text(
+            k78_crafting.localized_raw(names, rec.get("name_key") or "")
+        )
+        if not name:
+            continue
+        out[item_id] = {
+            "base": item_id,
+            "native_item_id": item_id,
+            "conn": int(rec.get("conn") or 0),
+            "name_en": name,
+            "name_en_raw": name,
+            "item_type": k78_crafting.ITEM_TYPE_LABEL.get(
+                rec.get("type1"), f"TYPE_{rec.get('type1')}"
+            ),
+            "item_category": k78_crafting.ITEM_CATEGORY_LABELS.get(
+                rec.get("type2"), f"CAT_{rec.get('type2')}"
+            ),
+            "item_grade": k78_crafting.GRADE_LABEL.get(rec.get("grade"), "Normal"),
+        }
+    return out
 
 
 def english_string(records: list[dict], key: str) -> str | None:
@@ -185,7 +225,23 @@ def main(argv: list[str] | None = None) -> int:
         if row.get("drop_key") in {spec["drop_index"] for spec in TARGET_MAPS.values()}:
             native_drop_rows[int(row["drop_key"])].append(row)
 
+    legacy_export_by_native: dict[int, int] = {}
+    for row in native.get("drop_rows", []):
+        for slot in row.get("slot_items", []):
+            native_item_id = slot.get("native_item_id")
+            legacy_item_id = slot.get("legacy_csv_export_item_id")
+            if native_item_id and legacy_item_id:
+                legacy_export_by_native.setdefault(int(native_item_id), int(legacy_item_id))
+
     workspace_rows = parse_workspace_drop_rows(args.patchtable)
+    missing_catalog_ids = {
+        int(item_id)
+        for spec in TARGET_MAPS.values()
+        for row in workspace_rows.get(spec["drop_index"], [])
+        for item_id in row["items"]
+        if int(item_id) not in catalog
+    }
+    catalog.update(patchtable_item_catalog(args.patchtable, missing_catalog_ids))
     effective_drop_rows: dict[int, list[dict]] = {}
     drift_keys: list[int] = []
     for spec in TARGET_MAPS.values():
@@ -212,7 +268,11 @@ def main(argv: list[str] | None = None) -> int:
             slots = []
             for native_item_id in row["items"]:
                 meta = catalog.get(int(native_item_id)) or {}
-                legacy_id = int(meta.get("conn") or meta.get("native_item_id") or native_item_id)
+                legacy_id = legacy_export_by_native.get(int(native_item_id))
+                if legacy_id is None:
+                    conn = int(meta.get("conn") or 0)
+                    base = int(native_item_id)
+                    legacy_id = min(base, conn) if conn and meta.get("item_category") != "Currency" else base
                 slots.append({
                     "native_item_id": int(native_item_id),
                     "legacy_csv_export_item_id": legacy_id,

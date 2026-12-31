@@ -50,7 +50,12 @@
         "ability": 46621604,
         "pro": 46633308,
         "upgrade": 46671526,
-        "item": 45501714
+        "item": 45501714,
+        "price": 46306146,
+        "exclusive_main": 51535977,
+        "exclusive_sub": 51547013,
+        "exclusive_option": 51569079,
+        "exclusive_ladder": 51643835
       }
     },
     {
@@ -474,6 +479,154 @@
       "detail": 38
     },
     {
+      "name": "cItemPriceTable_12_rows_1001_1007_vis_steps",
+      "pass": true,
+      "detail": {
+        "1001": [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ],
+        "1007": [
+          2000000,
+          2000000,
+          4000000,
+          4000000,
+          4000000,
+          10000000,
+          10000000,
+          10000000,
+          20000000,
+          20000000,
+          20000000,
+          36000000,
+          36000000,
+          36000000,
+          60000000
+        ]
+      }
+    },
+    {
+      "name": "cExclusive_main_38_selects_25_group_pro_1m",
+      "pass": true,
+      "detail": {
+        "rows": 38,
+        "selects": 25,
+        "group_sums_ok": true
+      }
+    },
+    {
+      "name": "cExclusive_sub_394_pools_38_random_weights_1m",
+      "pass": true,
+      "detail": {
+        "rows": 394,
+        "pools": 38,
+        "random_weights_ok": true,
+        "fixed_pro_1m": true,
+        "no_duplicate_options": true
+      }
+    },
+    {
+      "name": "cExclusive_options_399_fixed_26_types",
+      "pass": true,
+      "detail": {
+        "options": 399,
+        "fixed": 26,
+        "types": {
+          "2": 2,
+          "3": 23,
+          "4": 234,
+          "5": 25,
+          "6": 35,
+          "7": 70,
+          "8": 10
+        }
+      }
+    },
+    {
+      "name": "exclusive_options_394_referenced_5_unreferenced",
+      "pass": true,
+      "detail": {
+        "referenced": 394,
+        "unreferenced": [
+          110,
+          111,
+          112,
+          113,
+          114
+        ]
+      }
+    },
+    {
+      "name": "cExclusiveReinAbility_4672_292x16",
+      "pass": true,
+      "detail": {
+        "rows": 4672,
+        "indexes": 292
+      }
+    },
+    {
+      "name": "exclusive_options_399_join_ladders",
+      "pass": true,
+      "detail": {
+        "option_101": 1,
+        "option_400010101": 401,
+        "option_500110101": 500110101
+      }
+    },
+    {
+      "name": "k82_exclusive_38_rows_25_selects_join",
+      "pass": true,
+      "detail": {
+        "rows": 38,
+        "selects": 25,
+        "selects_joined": 38
+      }
+    },
+    {
+      "name": "wrath_step10_outcome_example",
+      "pass": true,
+      "detail": {
+        "shiny": {
+          "plus1_pct": 45.0,
+          "plus2_pct": 0.0,
+          "plus3_pct": 0.0,
+          "destroy_pct": 55.0
+        },
+        "mysterious": {
+          "plus1_pct": 40.5,
+          "plus2_pct": 4.5,
+          "plus3_pct": 0.0,
+          "destroy_pct": 55.0
+        },
+        "blessed": {
+          "plus1_pct": 38.25,
+          "plus2_pct": 4.5,
+          "plus3_pct": 2.25,
+          "destroy_pct": 55.0
+        }
+      }
+    },
+    {
+      "name": "bonus_no_overshoot_step15_and_step14",
+      "pass": true,
+      "detail": {
+        "checked_rate_sets": 15
+      }
+    },
+    {
       "name": "material_names_resolved",
       "pass": true,
       "detail": {
@@ -507,7 +660,22 @@
     "linked_pro_indexes": 10,
     "pro_indexes_not_linked": 5,
     "ladders_with_multiple_pro_indexes": 3,
+    "k82_rows_with_price_index": 1306,
+    "linked_price_indexes": 9,
+    "cItemPriceTable_rows": 12,
+    "cExclusiveOptionMainSelectTable_rows": 38,
+    "cExclusiveOptionMainSelectTable_selects": 25,
+    "cExclusiveOptionSubSelectTable_rows": 394,
+    "cExclusiveOptionSubSelectTable_pools": 38,
+    "cExclusiveOptionTable_rows": 399,
+    "cExclusiveOptionTable_fixed": 26,
+    "cExclusiveOptionTable_random": 373,
+    "cExclusiveOptionTable_referenced": 394,
+    "cExclusiveOptionTable_unreferenced": 5,
+    "cExclusiveReinAbilityTable_rows": 4672,
+    "cExclusiveReinAbilityTable_indexes": 292,
     "k82_rows_with_exclusive_select_index": 38,
+    "k82_exclusive_selects_linked": 25,
     "cReinTable_output_item_ids": 16,
     "cReinTable_output_items_missing_table": 1,
     "cReinTable_output_items_missing_name": 0,

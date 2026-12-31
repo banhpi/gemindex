@@ -125,7 +125,7 @@ assert(modal.includes("Equipment set"), "Wrath item modal keeps K81 Equipment se
 
 run("openItem(999999);");
 modal = run("__modalHtml");
-assert(plain(modal).includes("No base stats in the local dataset for this item."), "non-equipment item keeps missing-stats fallback");
+assert(plain(modal).includes("Base stats are not available for this item.") && !plain(modal).includes("local dataset"), "non-equipment item keeps a plain missing-stats fallback");
 
 // ---- Set modal: every set piece has stats ----
 run("openGameSet(40025);");

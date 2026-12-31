@@ -267,12 +267,20 @@ def ability_catalog(enum_map: dict[int, str]):
     return info, aggregate
 
 
-def parse_tables(data: bytes) -> dict[str, list[dict]]:
+def _parse_tables_at(
+    data: bytes,
+    anchors: dict[str, tuple[int, int]],
+    require_expected: bool,
+) -> dict[str, list[dict]]:
     def start(name: str) -> tuple[int, int]:
-        offset, expected = TABLE_ANCHORS[name]
+        offset, expected = anchors[name]
+        if offset < 0 or offset + 4 > len(data):
+            raise ValueError(f"{name}: table offset {offset} is out of range")
         count = int.from_bytes(data[offset:offset + 4], "little")
-        if count != expected:
+        if require_expected and count != expected:
             raise ValueError(f"{name}: expected {expected} rows, found {count}")
+        if not 1 <= count <= 1_000_000:
+            raise ValueError(f"{name}: implausible row count {count} at {offset}")
         return offset + 4, count
 
     out: dict[str, list[dict]] = {}
@@ -454,6 +462,341 @@ def parse_tables(data: bytes) -> dict[str, list[dict]]:
     return out
 
 
+def _u32_at(data: bytes, pos: int) -> int:
+    if pos < 0 or pos + 4 > len(data):
+        raise ValueError("table count runs past data end")
+    return int.from_bytes(data[pos:pos + 4], "little")
+
+
+def _printable_key(value: str, limit: int = 128) -> bool:
+    return len(value) <= limit and all(32 <= ord(ch) <= 126 for ch in value)
+
+
+def _collection_basic_rows(data: bytes, pos: int, count: int) -> tuple[list[dict], int]:
+    rows = []
+    seen = set()
+    for _ in range(count):
+        if pos < 0 or pos + 36 > len(data):
+            raise ValueError("collection_basic row runs past data end")
+        idx = int.from_bytes(data[pos:pos + 8], "little", signed=True); pos += 8
+        ctype = int.from_bytes(data[pos:pos + 4], "little", signed=True); pos += 4
+        conn = int.from_bytes(data[pos:pos + 8], "little", signed=True); pos += 8
+        grow = int.from_bytes(data[pos:pos + 8], "little", signed=True); pos += 8
+        a1 = int.from_bytes(data[pos:pos + 2], "little", signed=True); pos += 2
+        v1 = int.from_bytes(data[pos:pos + 4], "little", signed=True); pos += 4
+        a2 = int.from_bytes(data[pos:pos + 2], "little", signed=True); pos += 2
+        v2 = int.from_bytes(data[pos:pos + 4], "little", signed=True); pos += 4
+        period = data[pos]; pos += 1
+        ds, pos = _read_7bit_string(data, pos)
+        de, pos = _read_7bit_string(data, pos)
+        itype = int.from_bytes(data[pos:pos + 4], "little", signed=True); pos += 4
+        name, pos = _read_7bit_string(data, pos)
+        story, pos = _read_7bit_string(data, pos)
+        order = int.from_bytes(data[pos:pos + 4], "little", signed=True); pos += 4
+        if idx <= 0 or idx in seen:
+            raise ValueError("bad collection_basic index")
+        seen.add(idx)
+        if ctype not in (1, 2, 3, 4) or period not in (0, 1, 2) or itype not in (0, 1, 2, 3, 4):
+            raise ValueError("bad collection_basic type")
+        if conn <= 0 or grow < 0:
+            raise ValueError("bad collection_basic link")
+        if not name or not _printable_key(name):
+            raise ValueError("bad collection_basic name")
+        if not (_printable_key(ds) and _printable_key(de) and _printable_key(story)):
+            raise ValueError("bad collection_basic text")
+        rows.append({
+            "collection_index": idx, "collection_type": ctype, "connect_index": conn,
+            "grow_index": grow, "ability_type_01": a1, "ability_value_01": v1,
+            "ability_type_02": a2, "ability_value_02": v2, "period_type": period,
+            "date_start": ds, "date_end": de, "item_tab_type": itype,
+            "name_key": name, "story_key": story, "order": order,
+        })
+    return rows, pos
+
+
+def _hero_collection_end(data: bytes, pos: int, count: int) -> int:
+    for _ in range(count):
+        if pos < 0 or pos + 30 > len(data):
+            raise ValueError("hero_collection row runs past data end")
+        pos += 30
+        _source, pos = _read_7bit_string(data, pos)
+    return pos
+
+
+def _pet_basic_indexes(data: bytes, pos: int, count: int) -> set[int]:
+    indexes = set()
+    for _ in range(count):
+        if pos < 0 or pos + 87 > len(data):
+            raise ValueError("pet_basic row runs past data end")
+        idx = int.from_bytes(data[pos:pos + 8], "little", signed=True)
+        view = int.from_bytes(data[pos + 8:pos + 12], "little", signed=True)
+        event = int.from_bytes(data[pos + 12:pos + 16], "little", signed=True)
+        exchange = data[pos + 16]
+        confirm = data[pos + 17]
+        grade = data[pos + 18]
+        if idx <= 0 or idx in indexes:
+            raise ValueError("bad pet_basic pet index")
+        if not 0 <= view <= 100 or not 0 <= event <= 100:
+            raise ValueError("bad pet_basic type")
+        if exchange not in (0, 1) or confirm not in (0, 1) or not 1 <= grade <= 5:
+            raise ValueError("bad pet_basic flags")
+        indexes.add(idx)
+        pos += 87
+    return indexes
+
+
+def _pet_resource_indexes(data: bytes, pos: int, count: int) -> set[int]:
+    indexes = set()
+    for _ in range(count):
+        if pos < 0 or pos + 8 > len(data):
+            raise ValueError("pet_resource row runs past data end")
+        idx = int.from_bytes(data[pos:pos + 8], "little", signed=True); pos += 8
+        if idx <= 0 or idx in indexes:
+            raise ValueError("bad pet_resource pet index")
+        for field in range(10):
+            if field == 2:
+                if pos + 4 > len(data):
+                    raise ValueError("pet_resource gap runs past data end")
+                pos += 4
+                continue
+            text, pos = _read_7bit_string(data, pos)
+            if not _printable_key(text):
+                raise ValueError("pet_resource key is not printable ASCII")
+        indexes.add(idx)
+    return indexes
+
+
+def _valid_collection_basic(rows: list[dict]) -> bool:
+    seen = set()
+    for row in rows:
+        if row["collection_index"] <= 0 or row["collection_index"] in seen:
+            return False
+        seen.add(row["collection_index"])
+        if row["collection_type"] not in (1, 2, 3, 4):
+            return False
+        if row["period_type"] not in (0, 1, 2):
+            return False
+        if row["item_tab_type"] not in (0, 1, 2, 3, 4):
+            return False
+        if row["connect_index"] <= 0 or row["grow_index"] < 0:
+            return False
+        if not row["name_key"] or not _printable_key(row["name_key"]):
+            return False
+        if not all(_printable_key(row[key]) for key in ("story_key", "date_start", "date_end")):
+            return False
+    return bool(rows)
+
+
+def _valid_hero_collection(rows: list[dict]) -> bool:
+    return bool(rows) and all(
+        row["collection_index"] > 0 and row["hero_index"] > 0 and row["sequence"] >= 1
+        and _printable_key(row["source_key"])
+        and (not row["source_key"] or row["source_key"].startswith("UI_HERO_COLLECTION_"))
+        for row in rows
+    )
+
+
+def _valid_hero_grow(rows: list[dict]) -> bool:
+    return bool(rows) and all(
+        row["grow_index"] > 0 and 1 <= row["sub_key"] <= 1000 and row["grow_type"] in (0, 1, 2)
+        for row in rows
+    )
+
+
+def _valid_item_collection(rows: list[dict]) -> bool:
+    return bool(rows) and all(
+        row["collection_index"] > 0 and row["row_key"] > 0
+        and row["item_index_01"] > 0 and row["item_index_02"] >= 0
+        for row in rows
+    )
+
+
+def _valid_pet_collection(rows: list[dict]) -> bool:
+    return bool(rows) and all(
+        row["collection_priority"] > 0 and row["collection_key"] > 0
+        and 1 <= row["grade"] <= 5 and row["threshold"] > 0
+        for row in rows
+    )
+
+
+def _valid_monster_collection(rows: list[dict]) -> bool:
+    return bool(rows) and all(
+        row["collection_index"] > 0 and row["row_key"] > 0 and row["group_index"] > 0
+        and row["piece_item_index"] > 0 and row["monster_index"] > 0
+        and 1 <= row["level"] <= 5 and row["item_value"] > 0 and row["jumping_value"] >= 0
+        for row in rows
+    )
+
+
+def _valid_monster_grow(rows: list[dict]) -> bool:
+    return bool(rows) and all(
+        row["grow_index"] > 0 and row["grow_key"] > 0 and row["level_value"] > 0
+        for row in rows
+    )
+
+
+def _valid_pet_basic(rows: list[dict]) -> bool:
+    indexes = [row["pet_index"] for row in rows]
+    return bool(rows) and len(set(indexes)) == len(indexes) and all(
+        row["pet_index"] > 0 and 0 <= row["view_type"] <= 100 and 0 <= row["event_type"] <= 100
+        and row["exchange_type"] in (0, 1) and row["confirm_move"] in (0, 1)
+        and 1 <= row["grade"] <= 5
+        for row in rows
+    )
+
+
+def _valid_pet_resource(rows: list[dict]) -> bool:
+    indexes = [row["pet_index"] for row in rows]
+    keys = (
+        "pawn", "mesh", "icon_key", "prefab_key", "image_key",
+        "name_key", "desc_key", "gacha_key", "appear_key",
+    )
+    return bool(rows) and len(set(indexes)) == len(indexes) and all(
+        row["pet_index"] > 0 and all(_printable_key(row[key]) for key in keys)
+        for row in rows
+    )
+
+
+def _valid_tables(tables: dict[str, list[dict]]) -> bool:
+    return (
+        _valid_collection_basic(tables["collection_basic"])
+        and _valid_hero_collection(tables["hero_collection"])
+        and _valid_hero_grow(tables["hero_grow"])
+        and _valid_item_collection(tables["item_collection"])
+        and _valid_pet_collection(tables["pet_collection"])
+        and _valid_monster_collection(tables["monster_collection"])
+        and _valid_monster_grow(tables["monster_grow"])
+        and _valid_pet_basic(tables["pet_basic"])
+        and _valid_pet_resource(tables["pet_resource"])
+    )
+
+
+def locate_tables(data: bytes) -> dict[str, tuple[int, int]]:
+    """Locate collection tables by structure when the fixed offsets do not fit."""
+    sig = (
+        (11111).to_bytes(8, "little", signed=True)
+        + (1000100100).to_bytes(8, "little", signed=True)
+        + (1).to_bytes(4, "little", signed=True)
+    )
+    chain = None
+    pos = 0
+    while True:
+        pos = data.find(sig, pos)
+        if pos < 0 or pos + 4 > len(data):
+            break
+        try:
+            header = pos - 4
+            hc_count = _u32_at(data, header)
+            if not 1 <= hc_count <= 100_000:
+                raise ValueError("bad hero_collection count")
+            hg_header = _hero_collection_end(data, pos, hc_count)
+            hg_count = _u32_at(data, hg_header)
+            if not 1 <= hg_count <= 1_000_000:
+                raise ValueError("bad hero_grow count")
+            ic_header = hg_header + 4 + hg_count * 40
+            ic_count = _u32_at(data, ic_header)
+            if not 1 <= ic_count <= 1_000_000:
+                raise ValueError("bad item_collection count")
+            pc_header = ic_header + 4 + ic_count * 76
+            pc_count = _u32_at(data, pc_header)
+            if not 1 <= pc_count <= 100_000:
+                raise ValueError("bad pet_collection count")
+            mc_header = pc_header + 4 + pc_count * 41
+            mc_count = _u32_at(data, mc_header)
+            if not 1 <= mc_count <= 1_000_000:
+                raise ValueError("bad monster_collection count")
+            mg_header = mc_header + 4 + mc_count * 56
+            mg_count = _u32_at(data, mg_header)
+            if not 1 <= mg_count <= 1_000_000:
+                raise ValueError("bad monster_grow count")
+            mg_end = mg_header + 4 + mg_count * 44
+            if mg_end > len(data):
+                raise ValueError("monster_grow runs past data end")
+            chain = {
+                "hero_collection": (header, hc_count),
+                "hero_grow": (hg_header, hg_count),
+                "item_collection": (ic_header, ic_count),
+                "pet_collection": (pc_header, pc_count),
+                "monster_collection": (mc_header, mc_count),
+                "monster_grow": (mg_header, mg_count),
+            }, mg_end
+            break
+        except (ValueError, IndexError):
+            pos += 1
+    if chain is None:
+        raise ValueError("Could not locate the collection tables in PatchTable_latest.bin")
+    anchors, mg_end = chain
+    hero_header = anchors["hero_collection"][0]
+
+    old_basic = TABLE_ANCHORS["collection_basic"][0]
+    old_hero = TABLE_ANCHORS["hero_collection"][0]
+    max_span = (old_hero - old_basic) + 1_000_000
+    basic_anchor = None
+    for off in range(max(0, hero_header - max_span), hero_header - 4):
+        count = int.from_bytes(data[off:off + 4], "little")
+        if not 1 <= count <= 100_000:
+            continue
+        try:
+            rows, end = _collection_basic_rows(data, off + 4, count)
+        except (ValueError, IndexError):
+            continue
+        if end == hero_header and _valid_collection_basic(rows):
+            basic_anchor = (off, count)
+            break
+    if basic_anchor is None:
+        raise ValueError("Could not locate cCollectionBasicTable before cHeroCollectionTable")
+    anchors["collection_basic"] = basic_anchor
+
+    old_gap = TABLE_ANCHORS["pet_basic"][0] - (
+        TABLE_ANCHORS["monster_grow"][0] + 4 + TABLE_ANCHORS["monster_grow"][1] * 44
+    )
+    pet_limit = min(len(data), mg_end + max(0, old_gap) + 1_000_000)
+    pet_anchors = None
+    for off in range(mg_end, max(mg_end, pet_limit - 4)):
+        count = int.from_bytes(data[off:off + 4], "little")
+        if not 1 <= count <= 10_000 or off + 4 + count * 87 > len(data):
+            continue
+        try:
+            pet_indexes = _pet_basic_indexes(data, off + 4, count)
+        except (ValueError, IndexError):
+            continue
+        end = off + 4 + count * 87
+        resource_anchor = None
+        search_end = min(len(data), end + 512_000)
+        for roff in range(end, max(end, search_end - 4)):
+            rcount = int.from_bytes(data[roff:roff + 4], "little")
+            if not 1 <= rcount <= 10_000 or roff + 12 > len(data):
+                continue
+            try:
+                resource_indexes = _pet_resource_indexes(data, roff + 4, rcount)
+            except (ValueError, IndexError):
+                continue
+            if pet_indexes <= resource_indexes:
+                resource_anchor = (roff, rcount)
+                break
+        if resource_anchor is not None:
+            pet_anchors = {"pet_basic": (off, count), "pet_resource": resource_anchor}
+            break
+    if pet_anchors is None:
+        raise ValueError("Could not locate cPetBasicTable/cPetResourceTable after the collection tables")
+    anchors.update(pet_anchors)
+
+    tables = _parse_tables_at(data, anchors, require_expected=False)
+    if not _valid_tables(tables):
+        raise ValueError("Located collection tables failed structural validation")
+    return anchors
+
+
+def parse_tables(data: bytes, allow_content_drift: bool = False) -> dict[str, list[dict]]:
+    try:
+        return _parse_tables_at(data, TABLE_ANCHORS, require_expected=True)
+    except (ValueError, IndexError):
+        if not allow_content_drift:
+            raise
+    anchors = locate_tables(data)
+    return _parse_tables_at(data, anchors, require_expected=False)
+
+
 def _normalize_space(value: str) -> str:
     return re.sub(r"\s+", " ", (value or "").replace("\xa0", " ")).strip()
 
@@ -536,7 +879,7 @@ def build_heroes(
 
         effect_source = []
         for r in grow_by_group.get(grow_index, []):
-            if r["grow_type"] not in (0, 1):
+            if r["grow_type"] not in (0, 1, 2):
                 continue
             for at, av in ((r["ability_type_01"], r["ability_value_01"]), (r["ability_type_02"], r["ability_value_02"])):
                 item = ability_info(at, av)
@@ -586,7 +929,7 @@ def build_heroes(
             "growth": {
                 "types": grow_out,
                 "effect": effect,
-                "effect_note": "Collection effect sums Level and Skill Level growth rows (types 0 and 1), raw table values.",
+                "effect_note": "Maximum growth bonus sums all Level, Skill Level and Costume tier rows (types 0, 1 and 2), raw table values. Earned tiers depend on the combined totals entered in the tracker.",
             },
         })
 
@@ -694,8 +1037,8 @@ def build_items(
                     craft_outputs[sid].append(craft_index)
 
     def icon_for(item_id: int) -> str:
-        rel = f"/loot_icons/items/{item_id}.png"
-        return rel if (loot_icon_dir / f"{item_id}.png").exists() else ""
+        rel = f"/loot_icons/items/{item_id}.webp"
+        return rel if (loot_icon_dir / f"{item_id}.webp").exists() else ""
 
     basic_items = [r for r in tables["collection_basic"] if r["collection_type"] == 2]
     rows_by_index = defaultdict(list)
@@ -1035,8 +1378,8 @@ def build_pets(
 
         icon_asset = resource.get("icon_key", "")
         sprite = catalog_pairs.get(icon_asset, "")
-        icon_path = f"/static/images/pets/{pet_index}.png"
-        icon_exists = (icon_dir / f"{pet_index}.png").exists()
+        icon_path = f"/static/images/pets/{pet_index}.webp"
+        icon_exists = (icon_dir / f"{pet_index}.webp").exists()
 
         specific = []
         for source in all_sources:
@@ -1201,11 +1544,11 @@ def build_monsters(
                 piece_name = name_resolver(piece_id)
             if not piece_name:
                 piece_name = f"{monster_name} Piece"
-            icon = f"/boss_icons/{monster_id}.png"
-            icon_exists = (boss_icon_dir / f"{monster_id}.png").exists()
+            icon = f"/boss_icons/{monster_id}.webp"
+            icon_exists = (boss_icon_dir / f"{monster_id}.webp").exists()
             if icon_exists:
                 boss_icons += 1
-            piece_icon = f"/loot_icons/items/{piece_id}.png"
+            piece_icon = f"/loot_icons/items/{piece_id}.webp"
             levels = []
             for raw in raw_levels:
                 levels.append({
@@ -1225,7 +1568,7 @@ def build_monsters(
                 "icon_exists": icon_exists,
                 "piece_item_id": piece_id,
                 "piece_name": piece_name,
-                "piece_icon": piece_icon if (loot_icon_dir / f"{piece_id}.png").exists() else "",
+                "piece_icon": piece_icon if (loot_icon_dir / f"{piece_id}.webp").exists() else "",
                 "levels": levels,
                 "max_level": max(l["level"] for l in levels),
             })
@@ -1322,6 +1665,7 @@ def build_collection_data(
     probe_dir: Path = DEFAULT_PROBE_DIR,
     catalog_path: Path = DEFAULT_CATALOG,
     ability_map_path: Path = DEFAULT_ABILITY_MAP,
+    allow_content_drift: bool = False,
 ) -> dict:
     data = input_path.read_bytes()
     as_of = as_of or date.today().isoformat()
@@ -1330,7 +1674,7 @@ def build_collection_data(
     enum_map = {int(k): v for k, v in (enum_payload.get("enum") or {}).items()}
     ability_info, aggregate = ability_catalog(enum_map)
 
-    tables = parse_tables(data)
+    tables = parse_tables(data, allow_content_drift=allow_content_drift)
     gem = read_json(gem_path)
     k78_crafting = read_json(k78_crafting_path)
     k82 = read_json(k82_path)
@@ -1359,15 +1703,19 @@ def build_collection_data(
     pets = build_pets(tables, loc, probe_dir, ability_info, aggregate, icon_dir, catalog_path)
     monsters = build_monsters(tables, loc, gem, ability_info, boss_icon_dir, loot_icon_dir, piece_name_resolver)
 
-    # Verify hero groups and item rows match expected anchors.
-    if len(heroes["groups"]) != 25 or heroes["summary"]["heroes"] != 71:
-        raise ValueError("unexpected hero collection counts")
-    if items["summary"]["total_rows"] != 1635:
-        raise ValueError("unexpected item collection row count")
-    if pets["summary"]["pets_collectible"] != 43 or pets["summary"]["pets_event"] != 1:
-        raise ValueError("unexpected pet collection counts")
-    if monsters["summary"]["monsters"] != 299 or monsters["summary"]["levels"] != 1495:
-        raise ValueError("unexpected monster collection counts")
+    # Reference counts pin the known build; updater builds accept new content.
+    if allow_content_drift:
+        if not heroes["groups"] or not items["groups"] or not pets["pets"] or not monsters["groups"]:
+            raise ValueError("collection data has an empty section")
+    else:
+        if len(heroes["groups"]) != 25 or heroes["summary"]["heroes"] != 71:
+            raise ValueError("unexpected hero collection counts")
+        if items["summary"]["total_rows"] != 1635:
+            raise ValueError("unexpected item collection row count")
+        if pets["summary"]["pets_collectible"] != 43 or pets["summary"]["pets_event"] != 1:
+            raise ValueError("unexpected pet collection counts")
+        if monsters["summary"]["monsters"] != 299 or monsters["summary"]["levels"] != 1495:
+            raise ValueError("unexpected monster collection counts")
 
     # Labels actually used by the dataset, so the frontend can format bonuses.
     used_types: set[int] = set()
@@ -1448,11 +1796,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--k78-crafting", type=Path, default=DEFAULT_K78_CRAFTING)
     parser.add_argument("--k82", type=Path, default=DEFAULT_K82)
     parser.add_argument("--k89", type=Path, default=DEFAULT_K89)
+    parser.add_argument(
+        "--allow-content-drift",
+        action="store_true",
+        help="Locate shifted collection tables and accept new row counts from a newer PatchTable (updater builds)",
+    )
     args = parser.parse_args(argv)
     payload = build_collection_data(
         input_path=args.input, as_of=args.as_of, out_path=args.out, icon_dir=args.icons,
         gem_path=args.gem, k78_out_path=args.k78_heroes_out, k78_web_path=args.k78_heroes_web,
         k78_crafting_path=args.k78_crafting, k82_path=args.k82, k89_path=args.k89,
+        allow_content_drift=args.allow_content_drift,
     )
     print(json.dumps(payload["summary"], indent=2, ensure_ascii=False))
     print("heroes:", json.dumps(payload["heroes"]["summary"], ensure_ascii=False))

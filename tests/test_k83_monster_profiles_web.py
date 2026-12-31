@@ -90,7 +90,7 @@ class K83MonsterProfilesWebTests(unittest.TestCase):
         block = self.css.split(".badge.aggro-badge--aggressive")[1].split("}")[0]
         self.assertIn("rgba(220, 38, 38", block)
         self.assertIn(".item-desc", self.css)
-        self.assertIn("styles.css?v=27", self.index)
+        self.assertIn("styles.css?v=51", self.index)
         self.assertNotIn("styles.css?v=17", self.index)
 
     def test_server_route_serves_export(self):

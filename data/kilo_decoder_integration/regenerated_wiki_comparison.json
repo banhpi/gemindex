@@ -1,0 +1,58 @@
+{
+  "task": "K66",
+  "description": "Comparison of the pre-integration wiki decoder, the regenerated decoder after the minimal mc.mons name correction, and the K65 corrected extraction.",
+  "canonical_data_modified": false,
+  "built_at": "2026-12-22T07:23:16.182632+00:00",
+  "reproduction": "python tools/build_wiki_decoder.py",
+  "pre_integration": {
+    "mc_mons_entries": 272,
+    "mc_mons_image_path_names": 272,
+    "mc_mons_resolved_display_names": 0,
+    "mc_mons_unresolved": 0,
+    "raw_cache_name_preserved": false
+  },
+  "regenerated": {
+    "mc_mons_entries": 272,
+    "mc_mons_resolved_display_names": 271,
+    "mc_mons_names_unresolved": 1,
+    "mc_mons_unresolved_internal_names": [
+      "MONSTER_NAME_243"
+    ],
+    "raw_cache_name_preserved": true,
+    "raw_cache_name_equals_previous_name": false,
+    "internal_name_set_identical": true,
+    "non_global_zone_groups_identical": true,
+    "non_global_zone_groups": 169,
+    "structural_keys_identical": {
+      "internal_name_to_candidate_ids": true,
+      "unresolved_internal_names": true,
+      "wiki_slug_to_world_key": true,
+      "world_key_to_level_band": true,
+      "item_id_to_zones": true
+    }
+  },
+  "comparison_to_k65_corrected_extraction": {
+    "mc_mons_total": 272,
+    "mc_mons_resolved": 271,
+    "mc_mons_unresolved": 1,
+    "mc_mons_unresolved_internal_names": [
+      "MONSTER_NAME_243"
+    ],
+    "zone_records": 436,
+    "name_resolution_differences": 0,
+    "unresolved_internal_name_differences": 0
+  },
+  "differences": [
+    "mc.mons __global__ 'name' changed from image path (272) to resolved display name (271), null for MONSTER_NAME_243",
+    "mc.mons __global__ entries now carry raw_cache_name, image, and name_source fields",
+    "Zone entries and all mapping/unresolved structures are byte-for-byte equivalent in content"
+  ],
+  "summary": {
+    "mc_mons_entries": 272,
+    "mc_mons_resolved": 271,
+    "mc_mons_unresolved": 1,
+    "zone_records": 436,
+    "zone_records_unchanged_correct": 436,
+    "structural_identical": true
+  }
+}

@@ -8,7 +8,8 @@ const vm = require("vm");
 
 const ROOT = path.join(__dirname, "..");
 const APP_JS = path.join(ROOT, "static", "js", "app.js");
-const CSS = fs.readFileSync(path.join(ROOT, "static", "css", "styles.css"), "utf8");
+const SEARCH_JS = path.join(ROOT, "static", "js", "search.js");
+const CSS = fs.readFileSync(path.join(ROOT, "static", "css", "styles.css"), "utf8") + "\n" + fs.readFileSync(path.join(ROOT, "static", "css", "touch.css"), "utf8");
 const INDEX_HTML = fs.readFileSync(path.join(ROOT, "static", "index.html"), "utf8");
 const gem = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "gem_loot_finder.json"), "utf8"));
 const mm = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "monster_map_complete.json"), "utf8"));
@@ -80,6 +81,7 @@ const sandbox = {
 };
 vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync(APP_JS, "utf8"), sandbox, { filename: "static/js/app.js" });
+vm.runInContext(fs.readFileSync(SEARCH_JS, "utf8"), sandbox, { filename: "static/js/search.js" });
 
 function run(code) { return vm.runInContext(code, sandbox); }
 function plain(html) {
@@ -262,11 +264,11 @@ assert(monCard.includes("Today · open now") && monCard.includes("This map") && 
 assertEqual(weeklyDayCard(monHtml, "TUE"), "", "Monday's panel does not render Tuesday's day card");
 assert(monCard.includes("Monday Dungeon · Old Hall of Ages · Open only on Monday"), "Monday's card names its dungeon, native map and open day");
 assert(monCard.includes("Allowed heroes (10)"), "Monday's card shows its allowed-hero count");
-assert(monCard.includes("Drop pool:") && monCard.includes("110 items") && monCard.includes("107 Monster Piece (codex) items") && monCard.includes("Hero Piece RandomBox of Ages"), "Monday's card states its shared codex piece pool");
+assert(monCard.includes("Drop pool:") && monCard.includes("3 items") && monCard.includes("Vis, Crystal, Hero Piece RandomBox of Ages") && !monCard.includes("Monster Piece"), "Monday's card lists the hall's three drops and leaves out Monster Pieces");
 const friHtml = weeklyHtmlFor("WORLD_WEEKLYDUNGEONFRI_01", "2026-01-05T12:00:00Z");
 const friCard = weeklyDayCard(friHtml, "FRI");
 assertEqual((friHtml.match(/data-weekly-day="/g) || []).length, 1, "the Friday map page shows only the Friday day card");
-assert(friCard.includes("Drop pool:") && friCard.includes("3 items") && friCard.includes("Hero Piece RandomBox of Hearts") && friCard.includes("no Monster Piece (codex) drops"), "Friday's card states that its hall has no codex piece drops");
+assert(friCard.includes("Drop pool:") && friCard.includes("3 items") && friCard.includes("Vis, Crystal, Hero Piece RandomBox of Hearts") && !friCard.includes("Monster Piece"), "Friday's card lists the hall's three drops without Monster Pieces");
 assert(friCard.includes("Gentle Hall of Hearts") && friCard.includes("Allowed heroes (10)"), "Friday's card shows its map name and allowed-hero count");
 
 // ---- 4. Allowed heroes: each map shows only its own day's heroes ----
@@ -294,7 +296,7 @@ for (const day of weekly.days) {
 }
 assertEqual(allWeekChipIds.length, 71, "all 71 weekly hero slots render across the seven maps");
 assert(allWeekChipIds.every((id) => heroIdsWeb.has(id)), "every weekly hero button points at a real K78 hero id");
-assert(monHtml.includes('data-act="character" data-id="RETIFF" title="Open Retiff hero details"><img src="/static/images/characters/retiff-01.png" alt="" loading="lazy"'), "a weekly hero button shows the hero icon when the hero data has one");
+assert(monHtml.includes('data-act="character" data-id="RETIFF" title="Open Retiff hero details"><img src="/static/images/characters/retiff-01.webp" alt="" loading="lazy"'), "a weekly hero button shows the hero icon when the hero data has one");
 const noIconChip = run(`(() => { const saved = DB.characters; DB.characters = []; try { return weeklyHeroChipHtml(WEEKLY_DUNGEONS.days[0].heroes[0]); } finally { DB.characters = saved; } })()`);
 assert(noIconChip.includes('class="map-weekly-hero" data-act="character" data-id="RETIFF"') && !noIconChip.includes("<img"), "hero buttons still render without an icon when hero data is missing");
 
@@ -365,6 +367,8 @@ const clockDayKey = run(`weeklyDungeonClock().dayKey`);
 assertEqual((capturedModal.html.match(/map-weekly-today/g) || []).length, 1, "the Hero Trials category modal highlights one map card for the current game day");
 assert(new RegExp(`class="card map-card map-weekly-today" data-act="map" data-id="[^"]+" data-weekly-card="${clockDayKey}"`).test(capturedModal.html), "the highlighted card is the current game day's hall card");
 assertEqual((capturedModal.html.match(/data-weekly-card="/g) || []).length, 7, "all seven Hero Trials cards keep a weekly card hook for the rollover ticker");
+assert((capturedModal.html.match(/Drops:<\/span> 3 items/g) || []).length === 7 && !plain(capturedModal.html).includes("Monster Piece"), "every Hero Trials card counts only the 3 hall drops and shows no Monster Pieces");
+assert(plain(capturedModal.html).includes("9 drops"), "the Hero Trials category summary counts the 9 unique hall drops");
 for (const day of weekly.days) {
   const cardHtml = run(`mapCard(byId.map.get(GEM_MAP_BY_WK.get(${JSON.stringify(day.world_key)}).id))`);
   const cardText = plain(cardHtml);
@@ -380,35 +384,40 @@ assert(!nonWeeklyGroupCard.includes("Hero Trials") && !nonWeeklyGroupCard.includ
 // ---- 6b3. Native cDropTable drops replace the old weekly CSV rows ----
 const applyResult = run(`applyWeeklyDungeonDrops()`);
 assertEqual(applyResult.monsters, 58, "the weekly drop pools apply to all 58 native hall monsters");
-assert(run(`byId.item.get(4020714041) && byId.item.get(4020714041).source_type === "native_weekly_cDropTable"`) && run(`DB.items.length`) > 1105, "native-only weekly drop items (codex pieces and Hero Piece RandomBoxes) are added to the item index");
+assert(run(`byId.item.get(4020714041) && byId.item.get(4020714041).source_type === "native_weekly_cDropTable"`) && run(`DB.items.filter((x) => x.source_type === "native_weekly_cDropTable").length`) === 7 && run(`DB.items.filter((x) => x.source_type === "native_weekly_cDropTable").every((x) => x.category === "Random Box")`), "only the seven Hero Piece RandomBoxes are added to the item index; Monster Pieces are left out");
 const friPhobitanDrops = run(`byId.monster.get(280105)`);
 assertEqual(friPhobitanDrops.zero_loot, false, "Friday Grassland Plain Phobitan is no longer flagged zero-loot");
 assertEqual(friPhobitanDrops.drops.length, 3, "Friday Grassland Plain Phobitan drops the three native Friday items");
 assertEqual(friPhobitanDrops.drop_rates["4020714041"], 0.0122, "Friday monsters keep the native Hero Piece RandomBox rate");
 assertEqual(run(`JSON.stringify(byId.monster.get(280103).drops.map(Number).sort((a, b) => a - b))`), JSON.stringify([101, 4020714041, 4070110003]), "Friday Jacquin Bear has only Vis, Crystal and Hero Piece RandomBox of Hearts");
 assertEqual(run(`byId.monster.get(280104).drops.length`), 3, "Friday Zehcos keeps the Friday drop pool");
-assertEqual(run(`byId.monster.get(280152).drops.length`), 236, "Sunday Zehcos keeps the separate Sunday drop pool");
-assertEqual(run(`byId.monster.get(280001).drops.length`), 110, "Monday Mandradora gets the full 110-item Monday cDropTable pool");
-assertEqual(run(`byId.monster.get(280001).drops.filter((id) => byId.item.get(id).category === "Monster Piece").length`), 107, "Monday monsters drop 107 shared Monster Piece (codex) items");
-assertEqual(run(`byId.monster.get(280103).drops.filter((id) => byId.item.get(id).category === "Monster Piece").length`), 0, "Friday monsters drop no Monster Piece (codex) items");
-assertEqual(run(`Array.from(new Set(__weekly.days.flatMap((d) => d.drops.map((x) => byId.item.get(x.item_id).category)))).filter((c) => c === "Equipment" || c === "Artifact" || c === "Weapon" || c === "Armor").length`), 0, "the weekly drop pools contain no equipment drops");
+assertEqual(run(`byId.monster.get(280152).drops.length`), 3, "Sunday Zehcos keeps the separate Sunday drop pool");
+assertEqual(run(`byId.monster.get(280001).drops.length`), 3, "Monday Mandradora gets only the three Monday hall drops");
+assertEqual(run(`JSON.stringify(byId.monster.get(280001).drops.map(Number).sort((a, b) => a - b))`), JSON.stringify([101, 4020714001, 4070110003]), "Monday Mandradora drops only Vis, Crystal and Hero Piece RandomBox of Ages");
+assert(run(`__weekly.days.every((day) => (__regions.maps[day.world_key].monsters || []).every((nm) => { const mob = byId.monster.get(Number(nm.monster_id)); return mob && mob.drops.length === 3 && mob.drops.every((id) => byId.item.get(id).category !== "Monster Piece"); }))`), "every weekly hall monster keeps exactly its three hall drops with no Monster Pieces");
+assertEqual(run(`__weekly.summary.drop_excluded_monster_piece_items`), 814, "the source data records the 814 shared Monster Piece rows that are kept out of the halls");
+assertEqual(run(`Array.from(new Set(__weekly.days.flatMap((d) => d.drops.map((x) => (__weekly.drop_items[String(x.item_id)] || {}).category)))).filter((c) => c === "Equipment" || c === "Artifact" || c === "Weapon" || c === "Armor").length`), 0, "the raw weekly drop pools contain no equipment drops");
+assert(run(`byId.item.get(4070710001) && byId.monster.get(280001).drops.includes(4070710001) === false && byId.item.get(4070710001).drops_from.every((src) => !__weekly.days.some((d) => (__regions.maps[d.world_key].monsters || []).some((nm) => Number(nm.monster_id) === Number(src.id))))`), "Monster Piece items are not linked to Hero Trials monsters as drop sources");
 assert(!run(`byId.monster.get(280103).drops.includes(4070110035)`), "Magic Mineral Ore is removed from weekly monster drops");
 assert(run(`byId.item.get(4020714041)` ) && run(`byId.item.get(4020714041).name_en`) === "Hero Piece RandomBox of Hearts", "native RandomBox items become clickable item records");
 assertEqual(run(`byId.item.get(4020714041).drops_from.length`), 8, "the new Friday RandomBox lists its 8 Friday monster sources");
-assert(plain(run(`weeklyDropAuditHtml(__weekly.days[4])`)).includes("Drop_Index 6501") && plain(run(`weeklyDropAuditHtml(__weekly.days[4])`)).includes("No Monster Piece (codex) items are in this hall's drop table."), "the weekly drop audit note states Friday's native no-codex result");
-const mergedZehcos = run(`monsterView.find((m) => Number(m.id) === 280152)`);
-assertEqual(mergedZehcos.drops.length, 237, "the Monsters-tab Zehcos card merges Friday's RandomBox into Sunday's record");
-assert(run(`monsterCard(monsterView.find((m) => Number(m.id) === 280152))`).includes('data-merged="1"') && run(`monsterCard(monsterView.find((m) => Number(m.id) === 280152))`).includes("237 loot items"), "the merged Zehcos card shows its merged drop count and carries the merged-view hook");
+const friAudit = plain(run(`weeklyDropAuditHtml(__weekly.days[4])`));
+assert(friAudit.includes("Drop_Index 6501") && friAudit.includes("3 hall drops") && friAudit.includes("Drops: Vis, Crystal, Hero Piece RandomBox of Hearts.") && friAudit.includes("Only hall drops are shown.") && !friAudit.includes("Monster Piece"), "the Friday drop audit lists only the three hall drops");
+const monAudit = plain(run(`weeklyDropAuditHtml(__weekly.days[0])`));
+assert(monAudit.includes("Drop_Index 6101") && monAudit.includes("3 hall drops") && monAudit.includes("Drops: Vis, Crystal, Hero Piece RandomBox of Ages.") && monAudit.includes("Only hall drops are shown.") && !monAudit.includes("Monster Piece"), "the Monday drop audit lists only the hall drops and has no Monster Piece text");
+const mergedZehcos = run(`monsterView.find((m) => (m.merged_ids || [m.id]).map(Number).includes(280152) && m.name === "Zehcos")`);
+assertEqual(mergedZehcos.drops.length, 4, "the Monsters-tab Zehcos card merges Friday's and Sunday's RandomBoxes with the shared Vis and Crystal");
+assert(run(`monsterCard(monsterView.find((m) => (m.merged_ids || [m.id]).map(Number).includes(280152) && m.name === "Zehcos"))`).includes('data-merged="1"') && run(`monsterCard(monsterView.find((m) => (m.merged_ids || [m.id]).map(Number).includes(280152) && m.name === "Zehcos"))`).includes("4 loot items"), "the merged Zehcos card shows its merged drop count and carries the merged-view hook");
 capturedModal = { html: "", panelClass: "" };
-run(`openMonster(280152, true)`);
-assert(capturedModal.html.includes("Loot drops (237)") && capturedModal.html.includes("prov-native") && capturedModal.html.includes("Native cDropTable") && !capturedModal.html.includes("CSV Recorded"), "clicking the Monsters-tab Zehcos card opens the merged 237-drop record with native provenance");
+run(`openMonster(${Number(mergedZehcos.id)}, true)`);
+assert(capturedModal.html.includes("Loot drops (4)") && capturedModal.html.includes("prov-native") && capturedModal.html.includes("Native cDropTable") && !capturedModal.html.includes("CSV Recorded"), "clicking the Monsters-tab Zehcos card opens the merged 4-drop record with native provenance");
 assert(mergedZehcos.merged_ids.slice().sort((a, b) => a - b).join(",") === "280104,280152", "the merged Zehcos clone records both weekly monster IDs");
 assert(capturedModal.html.includes("Merged view:") && capturedModal.html.includes("Native Map Spawn Locations") && capturedModal.html.includes("Gentle Hall of Hearts") && capturedModal.html.includes("Rugged Hall of Solitude") && capturedModal.html.includes('data-highlight-monster="280104"') && capturedModal.html.includes('data-highlight-monster="280152"'), "the merged Zehcos modal lists the native spawn locations for Friday and Sunday");
 capturedModal = { html: "", panelClass: "" };
 run(`openMonster(280152)`);
-assert(capturedModal.html.includes("Loot drops (236)"), "a direct Sunday Zehcos open keeps Sunday's own 236 drops");
+assert(capturedModal.html.includes("Loot drops (3)"), "a direct Sunday Zehcos open keeps Sunday's own 3 hall drops");
 const panzer = run(`monsterView.find((m) => m.name === "Doggy Panzer" && Number(m.level) === 80)`);
-assert(panzer && panzer.drops.length > 236, "the merged Doggy Panzer Lv 80 card holds more drops than its own record");
+assert(panzer && panzer.drops.length === 24 && panzer.merged_ids.length === 4, "the merged Doggy Panzer Lv 80 card holds its hall drops plus the drops from its regular maps");
 assert(run(`hasType(${Number(panzer.id)}, "equipment")`) === true, "the Drops equipment filter uses the merged Monsters-tab record");
 capturedModal = { html: "", panelClass: "" };
 run(`openMonster(${Number(panzer.id)}, true)`);
@@ -481,8 +490,8 @@ assert(friDetail.html.includes(`data-weekly-clock-day="${clockNow.dayKey}"`), "t
 assert(friDetail.html.includes("Gentle Hall of Hearts") && friDetail.html.includes("Open only on Friday"), "the Friday map page keeps its map name and labels Friday as its open day");
 assert(friDetail.html.includes("Hero Trials · Hall of Hearts") && friDetail.html.includes("<span class=\"map-fact-label\">Region</span><span class=\"map-fact-value\">Hero Trials</span>"), "the Friday map page shows Hero Trials as its category and region");
 const friDetailItems = friDetail.html.split('id="map-items-section"')[1]?.split("</details>")[0] || "";
-assert(friDetailItems.includes("Obtainable items (3)") && friDetailItems.includes("Hero Piece RandomBox of Hearts") && !friDetailItems.includes("Magic Mineral Ore") && !friDetailItems.includes("Bloody Mary Staff"), "the Friday map page lists the 3 native drops and no old equipment rows");
-assert(friDetail.html.includes("Weekly dungeon drop check") && friDetail.html.includes("Drop_Index 6501") && friDetail.html.includes("No Monster Piece (codex) items"), "the Friday map Data notes show the native drop check");
+assert(friDetailItems.includes("Obtainable items (3)") && friDetailItems.includes("Hero Piece RandomBox of Hearts") && !friDetailItems.includes("Monster Piece") && !friDetailItems.includes("Magic Mineral Ore") && !friDetailItems.includes("Bloody Mary Staff"), "the Friday map page lists the 3 native drops and no Monster Pieces or old equipment rows");
+assert(friDetail.html.includes("Weekly dungeon drop check") && friDetail.html.includes("Drop_Index 6501") && plain(friDetail.html).includes("Drops: Vis, Crystal, Hero Piece RandomBox of Hearts.") && plain(friDetail.html).includes("Only hall drops are shown.") && !plain(friDetail.html).includes("Monster Piece"), "the Friday map Data notes list only the hall drops");
 capturedModal = { html: "", panelClass: "" };
 run(`openItem(4020714041)`);
 assert(capturedModal.html.includes("Hero Piece RandomBox of Hearts") && capturedModal.html.includes("Dropped by (8)") && capturedModal.html.includes("Jacquin Bear"), "the new Friday RandomBox opens a normal item modal with weekly drop sources");
@@ -495,6 +504,9 @@ assert(plainFri.includes("cMapLimitTable") && plainFri.includes("cMapLimitKeyTab
 
 const monDetail = openMapDetail(MON);
 assert(monDetail.html.includes("Old Hall of Ages") && weeklyDayCard(monDetail.html, "MON").includes("This map") && weeklyDayCard(monDetail.html, "TUE") === "", "the Monday map page lists its own map and only Monday's day card");
+const monDetailItems = monDetail.html.split('id="map-items-section"')[1]?.split("</details>")[0] || "";
+assert(monDetailItems.includes("Obtainable items (3)") && monDetailItems.includes("Hero Piece RandomBox of Ages") && !monDetailItems.includes("Monster Piece") && !plain(monDetail.html).includes("107 Monster"), "the Monday map page lists its 3 hall drops and no shared Monster Pieces");
+assert(plain(monDetail.html).includes("Drops: Vis, Crystal, Hero Piece RandomBox of Ages.") && plain(monDetail.html).includes("Only hall drops are shown.") && !plain(monDetail.html).includes("Monster Piece"), "the Monday map Data notes drop audit lists only the hall drops");
 assert((monDetail.html.match(/data-weekly-day="/g) || []).length === 1, "the opened Monday map page hides the other six halls and their heroes");
 assert(monDetail.html.includes("Today in game") && monDetail.html.includes(clockTodayTitle), "the Monday map page keeps the Today in game link to the current hall");
 
@@ -516,8 +528,8 @@ for (const sel of [".map-weekly-section", ".map-weekly-body", ".map-weekly-now",
   assert(CSS.includes(sel), "stylesheet has " + sel);
 }
 assert(CSS.includes(".map-weekly-open:hover, .map-weekly-open:focus-visible") && CSS.includes(".map-weekly-hero:hover, .map-weekly-hero:focus-visible"), "weekly hall and hero buttons show hover and focus feedback");
-assert(CSS.includes("@media (max-width: 600px)") && CSS.includes(".map-weekly-open { min-height: 34px; }"), "weekly buttons keep compact phone styles");
-assert(INDEX_HTML.includes("styles.css?v=27") && !INDEX_HTML.includes("styles.css?v=26"), "index bumps the stylesheet cache version to 27");
+assert(CSS.includes("Consolidated touch rules") && CSS.includes(".map-weekly-open { min-height: 44px; }"), "weekly buttons keep 44px phone touch targets in the consolidated touch section");
+assert(INDEX_HTML.includes("styles.css?v=51") && !INDEX_HTML.includes("styles.css?v=29"), "index bumps the stylesheet cache version to 49");
 
 console.log("\nWeekly dungeon UI tests: " + passed + " passed, " + failed + " failed");
 process.exit(failed > 0 ? 1 : 0);

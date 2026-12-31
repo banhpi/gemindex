@@ -271,9 +271,57 @@ def project_skill(skill: dict, kind: str) -> dict:
     }
 
 
+def project_skill_upgrade_costs(rows: list[dict]) -> list[dict]:
+    """Project cSkillUpgradeTable rows into one cost row per target skill level.
+
+    The local table has 4 REQUIRE_CHARACTER_LEVEL rows (the 4 skill gate
+    families) for every SKILL_LEVEL_INDEX; each group carries the same cost.
+    The projection fails if a group does not have 4 identical-cost rows.
+    """
+    grouped: dict[int, list[dict]] = {}
+    for row in rows:
+        grouped.setdefault(row.get("SKILL_LEVEL_INDEX"), []).append(row)
+    cost_fields = (
+        "REQUIRE_CHARACTER_PIECE_VALUE", "REQUIRE_MONEY", "MONEY_TYPE",
+        "REQUIRE_ITEM_INDEX_01_01", "REQUIRE_ITEM_INDEX_01_02", "REQUIRE_ITEM_COUNT_01",
+        "REQUIRE_ITEM_INDEX_02_01", "REQUIRE_ITEM_INDEX_02_02", "REQUIRE_ITEM_COUNT_02",
+        "REQUIRE_ITEM_INDEX_03_01", "REQUIRE_ITEM_INDEX_03_02", "REQUIRE_ITEM_COUNT_03",
+    )
+    out: list[dict] = []
+    for level in sorted(key for key in grouped if isinstance(key, int)):
+        group = sorted(grouped[level], key=lambda r: r.get("REQUIRE_CHARACTER_LEVEL") or 0)
+        first = group[0]
+        signature = tuple(first.get(field) for field in cost_fields)
+        if len(group) != 4 or any(tuple(r.get(field) for field in cost_fields) != signature for r in group):
+            raise ValueError(
+                f"cSkillUpgradeTable rows differ at SKILL_LEVEL_INDEX {level}; expected 4 identical-cost rows"
+            )
+        items = []
+        for slot in ("01", "02", "03"):
+            count = first.get(f"REQUIRE_ITEM_COUNT_{slot}")
+            if count:
+                items.append({
+                    "item_ids": [
+                        first.get(f"REQUIRE_ITEM_INDEX_{slot}_01"),
+                        first.get(f"REQUIRE_ITEM_INDEX_{slot}_02"),
+                    ],
+                    "count": count,
+                })
+        out.append({
+            "level": level,
+            "require_character_levels": [row.get("REQUIRE_CHARACTER_LEVEL") for row in group],
+            "hero_pieces": first.get("REQUIRE_CHARACTER_PIECE_VALUE"),
+            "money_type": first.get("MONEY_TYPE"),
+            "money": first.get("REQUIRE_MONEY"),
+            "items": items,
+        })
+    return out
+
+
 def build_payload(raw: bytes) -> tuple[dict, dict, dict, dict]:
     hero_doc = json.loads(K78_HEROES.read_text(encoding="utf-8"))
     progression_doc = json.loads(K78_PROGRESSION.read_text(encoding="utf-8"))
+    skill_upgrade_costs = project_skill_upgrade_costs(progression_doc.get("skill_upgrade_costs") or [])
     heroes = hero_doc.get("heroes") or []
 
     # Join the full local progression tables by their real keys:
@@ -658,6 +706,25 @@ def build_payload(raw: bytes) -> tuple[dict, dict, dict, dict]:
     add_check("all_described_passive_skills_readable",
               all(bool(s["readable"]) for s in passive if s["desc_template"]),
               len([s for s in passive if s["desc_template"] and not s["readable"]]))
+    upgrade_rows = progression_doc.get("skill_upgrade_costs") or []
+    upgrade_pieces = {row["level"]: row["hero_pieces"] for row in skill_upgrade_costs}
+    hero_pieces_to_max = sum(pieces for level, pieces in upgrade_pieces.items() if level >= 2)
+    add_check(
+        "skill_upgrade_cost_table_60_rows_15_levels",
+        len(upgrade_rows) == 60 and [row["level"] for row in skill_upgrade_costs] == list(range(1, 16))
+        and all(len(row["require_character_levels"]) == 4 for row in skill_upgrade_costs),
+        {"raw_rows": len(upgrade_rows), "levels": len(skill_upgrade_costs),
+         "gates_per_level": [len(row["require_character_levels"]) for row in skill_upgrade_costs]},
+    )
+    add_check(
+        "skill_upgrade_hero_pieces_start_at_level_6_23_to_max",
+        all(upgrade_pieces.get(level) == 0 for level in range(1, 6))
+        and upgrade_pieces.get(6) == 1 and upgrade_pieces.get(15) == 5
+        and hero_pieces_to_max == 23
+        and all(skill.get("level_count") == 15 for skill in active)
+        and all(skill.get("level_count") == 1 for skill in passive),
+        {"pieces_by_level": upgrade_pieces, "hero_pieces_to_max": hero_pieces_to_max},
+    )
     validation["all_checks_pass"] = all(c["pass"] for c in validation["checks"])
     validation["counts"] = audit["counts"]
 
@@ -678,6 +745,7 @@ def build_payload(raw: bytes) -> tuple[dict, dict, dict, dict]:
             "Readable skill text uses raw ability values; only ms -> seconds is converted when the template says 'seconds'.",
             "Top-level readable text and substitutions use Lv 1 values. Every skill level row also carries readable, substitutions and unresolved_tokens rendered from the same local template with that level's raw ability values; no damage or percent formula is applied.",
             "Missing means absent from the local tables for this build; it does not prove the game has no such row.",
+            "Skill upgrade costs come from the local K78 cSkillUpgradeTable (60 rows: 15 SKILL_LEVEL_INDEX values x 4 REQUIRE_CHARACTER_LEVEL gates; the 4 rows at each index carry identical costs). hero_pieces is the raw REQUIRE_CHARACTER_PIECE_VALUE: 0 for levels 1-5, then 1,1,1,1,2,2,3,3,4,5 for levels 6-15. Maxing one 15-level active skill from Lv 1 needs 23 hero pieces; all 266 passive skills have 1 level and need 0. Item and money costs are kept raw and are not shown as hero-piece values.",
         ],
         "counts": {
             "heroes_total": len(heroes),
@@ -689,11 +757,14 @@ def build_payload(raw: bytes) -> tuple[dict, dict, dict, dict]:
             "global_character_level_rows": len(global_levels),
             "global_promotion_rows": len(progression_doc.get("promotion") or []),
             "global_awakening_rows": len(progression_doc.get("awakening_add_stats") or []),
+            "skill_upgrade_cost_levels": len(skill_upgrade_costs),
+            "hero_pieces_to_max_active_skill": hero_pieces_to_max,
             "unattached_level_character_indexes": unattached,
             **audit["counts"],
         },
         "hero_stats": hero_stats,
         "hero_gaps": hero_gaps,
+        "skill_upgrade_costs": skill_upgrade_costs,
         "skills": {key: skills[key] for key in sorted(skills, key=lambda k: int(k))},
         "readability_audit": audit["counts"],
         "validation": {"all_checks_pass": validation["all_checks_pass"], "checks": validation["checks"]},

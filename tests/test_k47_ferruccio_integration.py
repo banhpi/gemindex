@@ -204,11 +204,13 @@ class FerruccioIntegrationTests(unittest.TestCase):
     # ------------------------------------------------------------------
 
     def test_loot_finder_unmodified(self):
-        """gem_loot_finder.json hash matches baseline (no modifications)."""
+        """gem_loot_finder.json hash matches the canonical baseline."""
         import hashlib
         h = hashlib.sha256(LOOT_FINDER_PATH.read_bytes()).hexdigest()
-        self.assertEqual(h, "4cf0ed9f61e6258aacfc5a836ae11b3fd5e02dcdabd1de106b44c39b25cdf2d7",
-                         "gem_loot_finder.json must not be modified")
+        # Current canonical baseline after the December 2026 per-ID drop CSV refresh;
+        # newer K87-K89 pipeline outputs record the same source hash.
+        self.assertEqual(h, "4da8bf62e77751a6812a3388d94cad818103eb43bbf5484296df6a7d0d35dc1c",
+                         "gem_loot_finder.json must match the canonical baseline")
 
     def test_all_ferruccio_drops_csv_recorded(self):
         """All Ferruccio Junction drop relationships remain CSV_RECORDED (not NATIVE_TABLE_VERIFIED)."""

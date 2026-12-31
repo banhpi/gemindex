@@ -1,0 +1,7908 @@
+{
+ "schema": "k90.reference.v1",
+ "generated_at": "2026-12-30T21:59:48.758397+00:00",
+ "generated_by": "data/research/k90_status_reference_pipeline/build_k90_reference.py",
+ "sources": {
+  "patchtable": {
+   "path": "PatchTable_latest.bin",
+   "sha256": "d37ebf8a3c9af1bc25e901eea70602a86b3f521faea891382b236ebed37a3959"
+  },
+  "k78_heroes": {
+   "path": "data/research/k78_hero_pipeline/outputs/k78_heroes.json",
+   "sha256": "4f2ef6e343ebbb1bdf193b905f708cdc7c8f636069ddc030313348db4ef9326d"
+  },
+  "ability_type_map": {
+   "path": "data/ability_type_map.json",
+   "sha256": "6f355113a3c359083203227366405c3ff4632d11ce71464b5f3810f76909d3d5"
+  },
+  "gem_loot_finder": {
+   "path": "data/gem_loot_finder.json",
+   "sha256": "4da8bf62e77751a6812a3388d94cad818103eb43bbf5484296df6a7d0d35dc1c"
+  },
+  "mez_immunity_enum": {
+   "path": "assetdump/ExportedProject/Assets/Scripts/Assembly-CSharp/GEM/eNetMezImmunityType.cs",
+   "sha256": "33f60bd039a8d76cf59d09a19944b691b977e12113b3cbfbb3a199cc3dffdd32"
+  },
+  "buff_type_enum": {
+   "path": "assetdump/ExportedProject/Assets/Scripts/Assembly-CSharp/GEM/eNetBuffType.cs",
+   "sha256": "e4c36a0dee27383709e75ea0c6b9dbab2367a70da43fb721a1d7cb29078bfc1c"
+  },
+  "family_category_enum": {
+   "path": "assetdump/ExportedProject/Assets/Scripts/Assembly-CSharp/GEM/eNetFamilyAbilityCategory.cs",
+   "sha256": "35e8ea397cb4aa037761fb213205d6e69118d32d4f4a9984ef6b3bbe2b35df2f"
+  },
+  "character_attack_enum": {
+   "path": "assetdump/ExportedProject/Assets/Scripts/Assembly-CSharp/GEM/Types/eAttackType.cs",
+   "sha256": "9cba746fb5a37b59371652fef40a26633b99aa70f7bcaced837302f96cb33307"
+  },
+  "monster_attack_enum": {
+   "path": "assetdump/ExportedProject/Assets/Scripts/Assembly-CSharp/GEM/Types/eMonsterAttackType.cs",
+   "sha256": "45257a7dd18707a37cf00dc569de9df84169f049071f1d21a7b63a17efe1ea30"
+  },
+  "skill_attack_enum": {
+   "path": "assetdump/ExportedProject/Assets/Scripts/Assembly-CSharp/GEM/eNetSkillAttackType.cs",
+   "sha256": "feb831317cd088f3375e56e482ddb52f495dcbf7ffcb944800d6c0132c95ca08"
+  }
+ },
+ "tables": {
+  "cSkillAbilityTable": {
+   "header_offset": 41660902,
+   "count": 716,
+   "end_offset": 41717722
+  },
+  "cFamilyAbilityTable": {
+   "header_offset": 33816554,
+   "count": 39,
+   "end_offset": 33821416
+  },
+  "cFamilyAbilityLevelTable": {
+   "header_offset": 33821416,
+   "count": 195,
+   "end_offset": 33826100
+  }
+ },
+ "config": {
+  "family_ability_max_point": 150,
+  "family_ability_max_point_source": "data/gem_loot_finder.json config.constants.FAMILY_ABILITY_MAX_POINT",
+  "family_points_to_max_all": 290
+ },
+ "counts": {
+  "status_effects": 225,
+  "status_by_category": {
+   "buff": 114,
+   "crowd_control": 4,
+   "debuff": 107
+  },
+  "status_hero_skill": 95,
+  "status_hero_skill_rows": 161,
+  "status_ability_rows_total": 646,
+  "status_ability_rows_listed": 601,
+  "status_ability_rows_blank_hud_key": 40,
+  "status_hud_keys_total": 230,
+  "status_hud_keys_missing_english": 5,
+  "family_traits": 39,
+  "family_trait_level_rows": 195,
+  "family_traits_by_category": {
+   "attack": 14,
+   "defense": 14,
+   "utility": 11
+  },
+  "family_requirements": 36,
+  "family_points_to_max_all": 290,
+  "family_max_points_config": 150,
+  "cc_immunity_bits": 12,
+  "cc_immunity_all_bits_mask": 4095,
+  "damage_types": 11,
+  "damage_type_labels": 44,
+  "attack_type_enums": 3
+ },
+ "notes": [
+  "Status effects are all buff, debuff and crowd-control HUD text entries referenced by local cSkillAbilityTable rows that have English text. Hero-skill usage is marked. Rows with a blank HUD key or a HUD key with no English text are not listed.",
+  "Family traits are the 39 local Family Attribute rows: 3 categories, 7 stages and 5 levels per trait.",
+  "Damage types are the 11 local damage/resistance stat groups (attack style, element, target or source, including PvP Skill) built from eNetAbilityType codes and English UI labels.",
+  "Values are local table values. They are not checked in game. No damage formula, stat cap, rounding rule or unit conversion is applied.",
+  "Trait icon images are not shown. The stage number in the trait requirement template is not stored in cFamilyAbilityTable, so it is left as {0}.",
+  "The 12 crowd-control immunity bits come from local eNetMezImmunityType.cs. Reading a set bit as immunity is inferred from the enum name, as in the Field Boss pages."
+ ],
+ "family_requirement_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+ "status_missing_english_hud_keys": [
+  "SKILL_HUD_BUFF_IBLK_IN",
+  "SKILL_HUD_BUFF_IBLK_IN_RATE",
+  "SKILL_HUD_DEBUFF_DMG_RATE_TICK",
+  "SKILL_HUD_DEBUFF_IBLK_DE",
+  "SKILL_HUD_DEBUFF_IBLK_DE_RATE"
+ ],
+ "status_effects": [
+  {
+   "hud_key": "SKILL_HUD_BUFF_HIT_IN",
+   "template": "Accuracy: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    25
+   ],
+   "ability_type_codes": [
+    "HIT_IN"
+   ],
+   "ability_rows_total": 8,
+   "ability_rows_hero_skill": 4,
+   "ability_row_ids": [
+    21011,
+    210111010120,
+    210111010130,
+    210111010140,
+    220511010100,
+    22051,
+    220511010500,
+    60018
+   ],
+   "hero_skill": true,
+   "ability_type": 25,
+   "ability_type_code": "HIT_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_HIT_IN_RATE",
+   "template": "Accuracy: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    26
+   ],
+   "ability_type_codes": [
+    "HIT_IN_RATE"
+   ],
+   "ability_rows_total": 6,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    21012,
+    210121010100,
+    210121010110,
+    210122010120,
+    22052,
+    70006
+   ],
+   "hero_skill": true,
+   "ability_type": 26,
+   "ability_type_code": "HIT_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_ATK_IN",
+   "template": "Attack Power: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    21
+   ],
+   "ability_type_codes": [
+    "ATK_IN"
+   ],
+   "ability_rows_total": 14,
+   "ability_rows_hero_skill": 4,
+   "ability_row_ids": [
+    21001,
+    210011010110,
+    210011010120,
+    210012010120,
+    210013010120,
+    210011010100,
+    22041,
+    20002,
+    200021010100,
+    200021010110,
+    60001,
+    81042,
+    100001,
+    900000001
+   ],
+   "hero_skill": true,
+   "ability_type": 21,
+   "ability_type_code": "ATK_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_ATK_IN_RATE",
+   "template": "Attack Power: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    22
+   ],
+   "ability_type_codes": [
+    "ATK_IN_RATE"
+   ],
+   "ability_rows_total": 14,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    210014010120,
+    21002,
+    210021010100,
+    210023010100,
+    210021010200,
+    210021010210,
+    2100210175,
+    2100211000,
+    22042,
+    2204210104,
+    70005,
+    81041,
+    100101,
+    900000011
+   ],
+   "hero_skill": true,
+   "ability_type": 22,
+   "ability_type_code": "ATK_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_ASPD_IN",
+   "template": "Attack Speed: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    57
+   ],
+   "ability_type_codes": [
+    "ASPD_IN"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    21021,
+    210211010100,
+    22091,
+    20004,
+    60008
+   ],
+   "hero_skill": true,
+   "ability_type": 57,
+   "ability_type_code": "ASPD_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_ASPD_IN_RATE",
+   "template": "Attack Speed: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    58
+   ],
+   "ability_type_codes": [
+    "ASPD_IN_RATE"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    21022,
+    210221020100,
+    210221010100,
+    22092,
+    70010
+   ],
+   "hero_skill": true,
+   "ability_type": 58,
+   "ability_type_code": "ASPD_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_BLK_IN",
+   "template": "Block: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    89
+   ],
+   "ability_type_codes": [
+    "BLK_IN"
+   ],
+   "ability_rows_total": 6,
+   "ability_rows_hero_skill": 3,
+   "ability_row_ids": [
+    21041,
+    22171,
+    20001,
+    200011010110,
+    200011010120,
+    60003
+   ],
+   "hero_skill": true,
+   "ability_type": 89,
+   "ability_type_code": "BLK_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_BLK_IN_RATE",
+   "template": "Block: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    90
+   ],
+   "ability_type_codes": [
+    "BLK_IN_RATE"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    21042,
+    210421010100,
+    210421010110,
+    22172,
+    70017
+   ],
+   "hero_skill": true,
+   "ability_type": 90,
+   "ability_type_code": "BLK_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_BLK_DEF_IN",
+   "template": "Blocking Damage Reduction: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    197
+   ],
+   "ability_type_codes": [
+    "BLK_DEF_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22403
+   ],
+   "hero_skill": false,
+   "ability_type": 197,
+   "ability_type_code": "BLK_DEF_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_BLK_DEF_IN_RATE",
+   "template": "Blocking Damage Reduction: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    198
+   ],
+   "ability_type_codes": [
+    "BLK_DEF_IN_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22404
+   ],
+   "hero_skill": false,
+   "ability_type": 198,
+   "ability_type_code": "BLK_DEF_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_EVA_IN",
+   "template": "Chance of Evasion: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    81
+   ],
+   "ability_type_codes": [
+    "EVA_IN"
+   ],
+   "ability_rows_total": 4,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    221511010100,
+    22151,
+    221511010110,
+    60019
+   ],
+   "hero_skill": true,
+   "ability_type": 81,
+   "ability_type_code": "EVA_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_EVA_IN_RATE",
+   "template": "Chance of Evasion: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    82
+   ],
+   "ability_type_codes": [
+    "EVA_IN_RATE"
+   ],
+   "ability_rows_total": 4,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    22152,
+    221521010100,
+    221521010110,
+    70015
+   ],
+   "hero_skill": true,
+   "ability_type": 82,
+   "ability_type_code": "EVA_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_COOL_TIME_IN",
+   "template": "Cooldown: -{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    61
+   ],
+   "ability_type_codes": [
+    "COOL_TIME_IN"
+   ],
+   "ability_rows_total": 4,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22101,
+    221011010100,
+    221011010110,
+    60024
+   ],
+   "hero_skill": true,
+   "ability_type": 61,
+   "ability_type_code": "COOL_TIME_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_COOL_TIME_IN_RATE",
+   "template": "Cooldown: -{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    62
+   ],
+   "ability_type_codes": [
+    "COOL_TIME_IN_RATE"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    22102,
+    221021010100,
+    221021010110,
+    60033,
+    70011
+   ],
+   "hero_skill": true,
+   "ability_type": 62,
+   "ability_type_code": "COOL_TIME_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CRI_ATK_RES_IN",
+   "template": "Critical Damage Resistance: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    193
+   ],
+   "ability_type_codes": [
+    "CRI_ATK_RES_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22407
+   ],
+   "hero_skill": false,
+   "ability_type": 193,
+   "ability_type_code": "CRI_ATK_RES_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CRI_ATK_RES_IN_RATE",
+   "template": "Critical Damage Resistance: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    194
+   ],
+   "ability_type_codes": [
+    "CRI_ATK_RES_IN_RATE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22408,
+    224081010100
+   ],
+   "hero_skill": true,
+   "ability_type": 194,
+   "ability_type_code": "CRI_ATK_RES_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CRI_ATK_IN",
+   "template": "Critical Damage: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    53
+   ],
+   "ability_type_codes": [
+    "CRI_ATK_IN"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22081,
+    220811010100,
+    220811010110,
+    220811010120,
+    60021
+   ],
+   "hero_skill": false,
+   "ability_type": 53,
+   "ability_type_code": "CRI_ATK_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CRI_ATK_IN_RATE",
+   "template": "Critical Damage: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    54
+   ],
+   "ability_type_codes": [
+    "CRI_ATK_IN_RATE"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    22082,
+    220821010110,
+    220821010100,
+    70009,
+    900000004
+   ],
+   "hero_skill": true,
+   "ability_type": 54,
+   "ability_type_code": "CRI_ATK_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CRI_RES_IN",
+   "template": "Critical Resistance: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    109
+   ],
+   "ability_type_codes": [
+    "CRI_RES_IN"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22221,
+    60039
+   ],
+   "hero_skill": false,
+   "ability_type": 109,
+   "ability_type_code": "CRI_RES_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CRI_RES_IN_RATE",
+   "template": "Critical Resistance: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    110
+   ],
+   "ability_type_codes": [
+    "CRI_RES_IN_RATE"
+   ],
+   "ability_rows_total": 4,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    22222,
+    222221010110,
+    222221010120,
+    70022
+   ],
+   "hero_skill": true,
+   "ability_type": 110,
+   "ability_type_code": "CRI_RES_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CRI_IN",
+   "template": "Critical: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    49
+   ],
+   "ability_type_codes": [
+    "CRI_IN"
+   ],
+   "ability_rows_total": 4,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    22071,
+    220711010100,
+    220711010110,
+    60020
+   ],
+   "hero_skill": true,
+   "ability_type": 49,
+   "ability_type_code": "CRI_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CRI_IN_RATE",
+   "template": "Critical: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    50
+   ],
+   "ability_type_codes": [
+    "CRI_IN_RATE"
+   ],
+   "ability_rows_total": 6,
+   "ability_rows_hero_skill": 3,
+   "ability_row_ids": [
+    22072,
+    220721010100,
+    220721010110,
+    60040,
+    70008,
+    900000003
+   ],
+   "hero_skill": true,
+   "ability_type": 50,
+   "ability_type_code": "CRI_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_LINK_DMG_DE_RATE",
+   "template": "Damage Reduced: {0}% Reduction",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    10037
+   ],
+   "ability_type_codes": [
+    "LINK_DMG_DE_RATE"
+   ],
+   "ability_rows_total": 3,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    22415,
+    224151010100,
+    224151010110
+   ],
+   "hero_skill": true,
+   "ability_type": 10037,
+   "ability_type_code": "LINK_DMG_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_REFLECT_DMG_PROB_IN",
+   "template": "Damage Reflection Chance: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    145
+   ],
+   "ability_type_codes": [
+    "REFLECT_DMG_PROB_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22311
+   ],
+   "hero_skill": false,
+   "ability_type": 145,
+   "ability_type_code": "REFLECT_DMG_PROB_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_REFLECT_DMG_PROB_IN_RATE",
+   "template": "Damage Reflection Chance: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    146
+   ],
+   "ability_type_codes": [
+    "REFLECT_DMG_PROB_IN_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22312
+   ],
+   "hero_skill": false,
+   "ability_type": 146,
+   "ability_type_code": "REFLECT_DMG_PROB_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_REFLECT_DMG_RATE_IN",
+   "template": "Damage Reflection Damage: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    149
+   ],
+   "ability_type_codes": [
+    "REFLECT_DMG_RATE_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22307
+   ],
+   "hero_skill": false,
+   "ability_type": 149,
+   "ability_type_code": "REFLECT_DMG_RATE_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_REFLECT_DMG_RATE_IN_RATE",
+   "template": "Damage Reflection Damage: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    150
+   ],
+   "ability_type_codes": [
+    "REFLECT_DMG_RATE_IN_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22308
+   ],
+   "hero_skill": false,
+   "ability_type": 150,
+   "ability_type_code": "REFLECT_DMG_RATE_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_BOSS_ATK_IN",
+   "template": "Damage to Boss: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    65
+   ],
+   "ability_type_codes": [
+    "BOSS_ATK_IN"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22111,
+    60022
+   ],
+   "hero_skill": false,
+   "ability_type": 65,
+   "ability_type_code": "BOSS_ATK_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_BOSS_ATK_IN_RATE",
+   "template": "Damage to Boss: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    66
+   ],
+   "ability_type_codes": [
+    "BOSS_ATK_IN_RATE"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 4,
+   "ability_row_ids": [
+    22112,
+    221121010100,
+    221121010110,
+    60038,
+    70012
+   ],
+   "hero_skill": true,
+   "ability_type": 66,
+   "ability_type_code": "BOSS_ATK_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_IDEF_DEF_IN",
+   "template": "Defense Negation Resistance: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    85
+   ],
+   "ability_type_codes": [
+    "IDEF_DEF_IN"
+   ],
+   "ability_rows_total": 4,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22161,
+    2216100000,
+    60026,
+    100031
+   ],
+   "hero_skill": false,
+   "ability_type": 85,
+   "ability_type_code": "IDEF_DEF_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_IDEF_DEF_IN_RATE",
+   "template": "Defense Negation Resistance: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    86
+   ],
+   "ability_type_codes": [
+    "IDEF_DEF_IN_RATE"
+   ],
+   "ability_rows_total": 4,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    22162,
+    221621010100,
+    221621010200,
+    70016
+   ],
+   "hero_skill": true,
+   "ability_type": 86,
+   "ability_type_code": "IDEF_DEF_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_IDEF_IN",
+   "template": "Defense Negation: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    29
+   ],
+   "ability_type_codes": [
+    "IDEF_IN"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    22061,
+    220611010100,
+    60025,
+    100021,
+    900000005
+   ],
+   "hero_skill": true,
+   "ability_type": 29,
+   "ability_type_code": "IDEF_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_IDEF_IN_RATE",
+   "template": "Defense Negation: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    30
+   ],
+   "ability_type_codes": [
+    "IDEF_IN_RATE"
+   ],
+   "ability_rows_total": 4,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    22062,
+    220621010100,
+    220621010110,
+    70007
+   ],
+   "hero_skill": true,
+   "ability_type": 30,
+   "ability_type_code": "IDEF_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_DEF_IN",
+   "template": "Defense Power: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    77
+   ],
+   "ability_type_codes": [
+    "DEF_IN"
+   ],
+   "ability_rows_total": 12,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    21031,
+    210311010110,
+    210311010130,
+    210311010120,
+    210312010120,
+    210313010120,
+    210311010100,
+    210321020100,
+    22141,
+    60002,
+    100011,
+    900000002
+   ],
+   "hero_skill": true,
+   "ability_type": 77,
+   "ability_type_code": "DEF_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_DEF_IN_RATE",
+   "template": "Defense Power: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    78
+   ],
+   "ability_type_codes": [
+    "DEF_IN_RATE"
+   ],
+   "ability_rows_total": 10,
+   "ability_rows_hero_skill": 5,
+   "ability_row_ids": [
+    21032,
+    210321010100,
+    210321010110,
+    22142,
+    221421010130,
+    221421010120,
+    221421010110,
+    70014,
+    100111,
+    900000012
+   ],
+   "hero_skill": true,
+   "ability_type": 78,
+   "ability_type_code": "DEF_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_FIRE_DEF_IN",
+   "template": "Fire Damage Resistance: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    93
+   ],
+   "ability_type_codes": [
+    "FIRE_DEF_IN"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22181,
+    221811010110,
+    221811010120,
+    60014,
+    600141010100
+   ],
+   "hero_skill": true,
+   "ability_type": 93,
+   "ability_type_code": "FIRE_DEF_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_FIRE_DEF_IN_RATE",
+   "template": "Fire Damage Resistance: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    94
+   ],
+   "ability_type_codes": [
+    "FIRE_DEF_IN_RATE"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    22182,
+    221821010100,
+    70018,
+    700181010100,
+    700181010110
+   ],
+   "hero_skill": true,
+   "ability_type": 94,
+   "ability_type_code": "FIRE_DEF_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_FIRE_ATK_IN",
+   "template": "Fire Damage: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    33
+   ],
+   "ability_type_codes": [
+    "FIRE_ATK_IN"
+   ],
+   "ability_rows_total": 3,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22001,
+    20008,
+    60010
+   ],
+   "hero_skill": false,
+   "ability_type": 33,
+   "ability_type_code": "FIRE_ATK_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_FIRE_ATK_IN_RATE",
+   "template": "Fire Damage: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    34
+   ],
+   "ability_type_codes": [
+    "FIRE_ATK_IN_RATE"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 3,
+   "ability_row_ids": [
+    22002,
+    220021010100,
+    220021010110,
+    60034,
+    70001
+   ],
+   "hero_skill": true,
+   "ability_type": 34,
+   "ability_type_code": "FIRE_ATK_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_EXP_RATE_IN_RATE",
+   "template": "Hero EXP Gain: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    142
+   ],
+   "ability_type_codes": [
+    "EXP_RATE_IN_RATE"
+   ],
+   "ability_rows_total": 6,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    10013,
+    100131010100,
+    90001,
+    100051,
+    900000007,
+    900000017
+   ],
+   "hero_skill": false,
+   "ability_type": 142,
+   "ability_type_code": "EXP_RATE_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_HP_POTION_QUANTITY_IN",
+   "template": "HP Potion Possession Amount +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    5008
+   ],
+   "ability_type_codes": [
+    "HP_POTION_QUANTITY_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    10015
+   ],
+   "hero_skill": false,
+   "ability_type": 5008,
+   "ability_type_code": "HP_POTION_QUANTITY_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_HP_HEAL_POTION_IN",
+   "template": "HP Potion Recovery +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    133
+   ],
+   "ability_type_codes": [
+    "HP_HEAL_POTION_RATE_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    70031
+   ],
+   "hero_skill": false,
+   "ability_type": 133,
+   "ability_type_code": "HP_HEAL_POTION_RATE_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_HP_HEAL_POTION_IN_RATE",
+   "template": "HP Potion Recovery +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    134
+   ],
+   "ability_type_codes": [
+    "HP_HEAL_POTION_RATE_IN_RATE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    70032,
+    700321010100
+   ],
+   "hero_skill": true,
+   "ability_type": 134,
+   "ability_type_code": "HP_HEAL_POTION_RATE_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_HP_REGEN_IN",
+   "template": "HP Recovery: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    9
+   ],
+   "ability_type_codes": [
+    "HP_REGEN_IN"
+   ],
+   "ability_rows_total": 7,
+   "ability_rows_hero_skill": 3,
+   "ability_row_ids": [
+    210911010100,
+    21091,
+    210911010120,
+    210911010110,
+    22291,
+    20006,
+    60006
+   ],
+   "hero_skill": true,
+   "ability_type": 9,
+   "ability_type_code": "HP_REGEN_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_HP_REGEN_IN_RATE",
+   "template": "HP Recovery: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    10
+   ],
+   "ability_type_codes": [
+    "HP_REGEN_IN_RATE"
+   ],
+   "ability_rows_total": 4,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    21092,
+    210921010100,
+    22292,
+    70028
+   ],
+   "hero_skill": false,
+   "ability_type": 10,
+   "ability_type_code": "HP_REGEN_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_ICE_DEF_IN",
+   "template": "Ice Damage Resistance: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    97
+   ],
+   "ability_type_codes": [
+    "ICE_DEF_IN"
+   ],
+   "ability_rows_total": 7,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    22191,
+    221911010120,
+    221911010130,
+    221911010110,
+    221911010100,
+    60015,
+    600151010100
+   ],
+   "hero_skill": true,
+   "ability_type": 97,
+   "ability_type_code": "ICE_DEF_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_ICE_DEF_IN_RATE",
+   "template": "Ice Damage Resistance: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    98
+   ],
+   "ability_type_codes": [
+    "ICE_DEF_IN_RATE"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    22192,
+    221921010100,
+    70019,
+    700191010100,
+    700191010110
+   ],
+   "hero_skill": true,
+   "ability_type": 98,
+   "ability_type_code": "ICE_DEF_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_ICE_ATK_IN",
+   "template": "Ice Damage: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    37
+   ],
+   "ability_type_codes": [
+    "ICE_ATK_IN"
+   ],
+   "ability_rows_total": 3,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22011,
+    220111010110,
+    60011
+   ],
+   "hero_skill": false,
+   "ability_type": 37,
+   "ability_type_code": "ICE_ATK_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_ICE_ATK_IN_RATE",
+   "template": "Ice Damage: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    38
+   ],
+   "ability_type_codes": [
+    "ICE_ATK_IN_RATE"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 3,
+   "ability_row_ids": [
+    22012,
+    220121010100,
+    220121010110,
+    60035,
+    70002
+   ],
+   "hero_skill": true,
+   "ability_type": 38,
+   "ability_type_code": "ICE_ATK_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MEZ_IMMUNTY",
+   "template": "Immunity to Debuffs",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    15012
+   ],
+   "ability_type_codes": [
+    "MEZ_IMMUN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    40013
+   ],
+   "hero_skill": true,
+   "ability_type": 15012,
+   "ability_type_code": "MEZ_IMMUN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_IMMUN",
+   "template": "Invincible",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    15010
+   ],
+   "ability_type_codes": [
+    "IMMUN"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    20010,
+    200101010100
+   ],
+   "hero_skill": true,
+   "ability_type": 15010,
+   "ability_type_code": "IMMUN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_LIGHT_DEF_IN",
+   "template": "Lightning Damage Resistance: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    101
+   ],
+   "ability_type_codes": [
+    "LIGHT_DEF_IN"
+   ],
+   "ability_rows_total": 4,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22201,
+    222011010110,
+    60016,
+    600161010100
+   ],
+   "hero_skill": true,
+   "ability_type": 101,
+   "ability_type_code": "LIGHT_DEF_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_LIGHT_DEF_IN_RATE",
+   "template": "Lightning Damage Resistance: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    102
+   ],
+   "ability_type_codes": [
+    "LIGHT_DEF_IN_RATE"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    22202,
+    222021010100,
+    70020,
+    700201010100,
+    700201010110
+   ],
+   "hero_skill": true,
+   "ability_type": 102,
+   "ability_type_code": "LIGHT_DEF_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_LIGHT_ATK_IN",
+   "template": "Lightning Damage: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    41
+   ],
+   "ability_type_codes": [
+    "LIGHT_ATK_IN"
+   ],
+   "ability_rows_total": 3,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22021,
+    220211010100,
+    60012
+   ],
+   "hero_skill": false,
+   "ability_type": 41,
+   "ability_type_code": "LIGHT_ATK_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_LIGHT_ATK_IN_RATE",
+   "template": "Lightning Damage: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    42
+   ],
+   "ability_type_codes": [
+    "LIGHT_ATK_IN_RATE"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 3,
+   "ability_row_ids": [
+    22022,
+    220221010100,
+    220221010110,
+    60036,
+    70003
+   ],
+   "hero_skill": true,
+   "ability_type": 42,
+   "ability_type_code": "LIGHT_ATK_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MAGIC_ATK_IN",
+   "template": "Magic Attack Power: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    177
+   ],
+   "ability_type_codes": [
+    "MAGIC_ATK_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22379
+   ],
+   "hero_skill": false,
+   "ability_type": 177,
+   "ability_type_code": "MAGIC_ATK_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MAGIC_ATK_IN_RATE",
+   "template": "Magic Attack Power: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    178
+   ],
+   "ability_type_codes": [
+    "MAGIC_ATK_IN_RATE"
+   ],
+   "ability_rows_total": 3,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    22380,
+    223801010100,
+    223801010110
+   ],
+   "hero_skill": true,
+   "ability_type": 178,
+   "ability_type_code": "MAGIC_ATK_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MAGIC_DEF_IN",
+   "template": "Magic Defense: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    189
+   ],
+   "ability_type_codes": [
+    "MAGIC_DEF_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22399
+   ],
+   "hero_skill": false,
+   "ability_type": 189,
+   "ability_type_code": "MAGIC_DEF_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MAGIC_DEF_IN_RATE",
+   "template": "Magic Defense: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    190
+   ],
+   "ability_type_codes": [
+    "MAGIC_DEF_IN_RATE"
+   ],
+   "ability_rows_total": 3,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22400,
+    224001010100,
+    224001010110
+   ],
+   "hero_skill": true,
+   "ability_type": 190,
+   "ability_type_code": "MAGIC_DEF_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MHP_IN",
+   "template": "Max HP: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    1
+   ],
+   "ability_type_codes": [
+    "MHP_IN"
+   ],
+   "ability_rows_total": 9,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    210711010100,
+    21071,
+    210711010110,
+    210711010120,
+    22271,
+    20003,
+    60004,
+    100041,
+    900000016
+   ],
+   "hero_skill": true,
+   "ability_type": 1,
+   "ability_type_code": "MHP_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MHP_IN_RATE",
+   "template": "Max HP: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    2
+   ],
+   "ability_type_codes": [
+    "MHP_IN_RATE"
+   ],
+   "ability_rows_total": 10,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    21072,
+    210722010102,
+    210722010120,
+    210723010120,
+    22272,
+    222721010100,
+    222721010200,
+    70026,
+    100141,
+    900000006
+   ],
+   "hero_skill": true,
+   "ability_type": 2,
+   "ability_type_code": "MHP_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MSP_IN",
+   "template": "Max SP: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    5
+   ],
+   "ability_type_codes": [
+    "MSP_IN"
+   ],
+   "ability_rows_total": 4,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    210811010100,
+    21081,
+    22281,
+    60005
+   ],
+   "hero_skill": true,
+   "ability_type": 5,
+   "ability_type_code": "MSP_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MSP_IN_RATE",
+   "template": "Max SP: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    6
+   ],
+   "ability_type_codes": [
+    "MSP_IN_RATE"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    21082,
+    210821010110,
+    210821010120,
+    22282,
+    70027
+   ],
+   "hero_skill": true,
+   "ability_type": 6,
+   "ability_type_code": "MSP_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MELEE_ATK_IN",
+   "template": "Melee Attack Power: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    169
+   ],
+   "ability_type_codes": [
+    "MELEE_ATK_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22371
+   ],
+   "hero_skill": false,
+   "ability_type": 169,
+   "ability_type_code": "MELEE_ATK_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MELEE_ATK_IN_RATE",
+   "template": "Melee Attack Power: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    170
+   ],
+   "ability_type_codes": [
+    "MELEE_ATK_IN_RATE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22372,
+    223721010100
+   ],
+   "hero_skill": true,
+   "ability_type": 170,
+   "ability_type_code": "MELEE_ATK_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MELEE_DEF_IN",
+   "template": "Melee Defense: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    181
+   ],
+   "ability_type_codes": [
+    "MELEE_DEF_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22391
+   ],
+   "hero_skill": false,
+   "ability_type": 181,
+   "ability_type_code": "MELEE_DEF_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MELEE_DEF_IN_RATE",
+   "template": "Melee Defense: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    182
+   ],
+   "ability_type_codes": [
+    "MELEE_DEF_IN_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22392
+   ],
+   "hero_skill": false,
+   "ability_type": 182,
+   "ability_type_code": "MELEE_DEF_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MIX_POTION_QUANTITY_IN",
+   "template": "Mixed Potion Possession Amount +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    5004
+   ],
+   "ability_type_codes": [
+    "MIX_POTION_QUANTITY_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    10017
+   ],
+   "hero_skill": false,
+   "ability_type": 5004,
+   "ability_type_code": "MIX_POTION_QUANTITY_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MSPD_IN",
+   "template": "Movement Speed: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    17
+   ],
+   "ability_type_codes": [
+    "MSPD_IN"
+   ],
+   "ability_rows_total": 6,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    210611010100,
+    21061,
+    210611010110,
+    22261,
+    20005,
+    60009
+   ],
+   "hero_skill": true,
+   "ability_type": 17,
+   "ability_type_code": "MSPD_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MSPD_IN_RATE",
+   "template": "Movement Speed: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    18
+   ],
+   "ability_type_codes": [
+    "MSPD_IN_RATE"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 3,
+   "ability_row_ids": [
+    21062,
+    210621010110,
+    210621010100,
+    22262,
+    70025
+   ],
+   "hero_skill": true,
+   "ability_type": 18,
+   "ability_type_code": "MSPD_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_PSY_DEF_IN",
+   "template": "Psychic Damage Resistance: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    105
+   ],
+   "ability_type_codes": [
+    "PSY_DEF_IN"
+   ],
+   "ability_rows_total": 4,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22211,
+    222111010120,
+    222111010110,
+    60017
+   ],
+   "hero_skill": true,
+   "ability_type": 105,
+   "ability_type_code": "PSY_DEF_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_PSY_DEF_IN_RATE",
+   "template": "Psychic Damage Resistance: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    106
+   ],
+   "ability_type_codes": [
+    "PSY_DEF_IN_RATE"
+   ],
+   "ability_rows_total": 6,
+   "ability_rows_hero_skill": 3,
+   "ability_row_ids": [
+    22212,
+    222121010100,
+    222121010110,
+    70021,
+    700211010100,
+    700211010110
+   ],
+   "hero_skill": true,
+   "ability_type": 106,
+   "ability_type_code": "PSY_DEF_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_PSY_ATK_IN",
+   "template": "Psychic Damage: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    45
+   ],
+   "ability_type_codes": [
+    "PSY_ATK_IN"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22031,
+    60013
+   ],
+   "hero_skill": false,
+   "ability_type": 45,
+   "ability_type_code": "PSY_ATK_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_PSY_ATK_IN_RATE",
+   "template": "Psychic Damage: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    46
+   ],
+   "ability_type_codes": [
+    "PSY_ATK_IN_RATE"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 4,
+   "ability_row_ids": [
+    22032,
+    220321010110,
+    220321010120,
+    60037,
+    70004
+   ],
+   "hero_skill": true,
+   "ability_type": 46,
+   "ability_type_code": "PSY_ATK_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_PVP_ATK_IN",
+   "template": "PvP Damage: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    69
+   ],
+   "ability_type_codes": [
+    "PVP_ATK_IN"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22121,
+    60029
+   ],
+   "hero_skill": false,
+   "ability_type": 69,
+   "ability_type_code": "PVP_ATK_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_PVP_ATK_IN_RATE",
+   "template": "PvP Damage: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    70
+   ],
+   "ability_type_codes": [
+    "PVP_ATK_IN_RATE"
+   ],
+   "ability_rows_total": 4,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    22122,
+    221221010100,
+    70013,
+    700131010100
+   ],
+   "hero_skill": true,
+   "ability_type": 70,
+   "ability_type_code": "PVP_ATK_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_PVP_SKILL_DEF_IN",
+   "template": "PVP Skill Damage Resistance: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    157
+   ],
+   "ability_type_codes": [
+    "PVP_SKILL_DEF_IN"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22315,
+    22421
+   ],
+   "hero_skill": false,
+   "ability_type": 157,
+   "ability_type_code": "PVP_SKILL_DEF_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_PVP_SKILL_DEF_IN_RATE",
+   "template": "PVP Skill Damage Resistance: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    158
+   ],
+   "ability_type_codes": [
+    "PVP_SKILL_DEF_IN_RATE"
+   ],
+   "ability_rows_total": 4,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    22316,
+    223161010110,
+    223161010120,
+    22422
+   ],
+   "hero_skill": true,
+   "ability_type": 158,
+   "ability_type_code": "PVP_SKILL_DEF_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_PVP_SKILL_ATK_IN",
+   "template": "PvP Skill Damage: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    153
+   ],
+   "ability_type_codes": [
+    "PVP_SKILL_ATK_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22417
+   ],
+   "hero_skill": false,
+   "ability_type": 153,
+   "ability_type_code": "PVP_SKILL_ATK_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_PVP_SKILL_ATK_IN_RATE",
+   "template": "PvP Skill Damage: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    154
+   ],
+   "ability_type_codes": [
+    "PVP_SKILL_ATK_IN_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22418
+   ],
+   "hero_skill": false,
+   "ability_type": 154,
+   "ability_type_code": "PVP_SKILL_ATK_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_RANGE_ATK_IN",
+   "template": "Ranged Attack Power: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    173
+   ],
+   "ability_type_codes": [
+    "RANGE_ATK_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22375
+   ],
+   "hero_skill": false,
+   "ability_type": 173,
+   "ability_type_code": "RANGE_ATK_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_RANGE_ATK_IN_RATE",
+   "template": "Ranged Attack Power: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    174
+   ],
+   "ability_type_codes": [
+    "RANGE_ATK_IN_RATE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22376,
+    223761010100
+   ],
+   "hero_skill": true,
+   "ability_type": 174,
+   "ability_type_code": "RANGE_ATK_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_RANGE_DEF_IN",
+   "template": "Ranged Defense: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    185
+   ],
+   "ability_type_codes": [
+    "RANGE_DEF_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22395
+   ],
+   "hero_skill": false,
+   "ability_type": 185,
+   "ability_type_code": "RANGE_DEF_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_RANGE_DEF_IN_RATE",
+   "template": "Ranged Defense: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    186
+   ],
+   "ability_type_codes": [
+    "RANGE_DEF_IN_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22396
+   ],
+   "hero_skill": false,
+   "ability_type": 186,
+   "ability_type_code": "RANGE_DEF_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_BOSS_DEF_IN",
+   "template": "Receiving Boss Damage Resistance: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    113
+   ],
+   "ability_type_codes": [
+    "BOSS_DEF_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22231
+   ],
+   "hero_skill": false,
+   "ability_type": 113,
+   "ability_type_code": "BOSS_DEF_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_BOSS_DEF_IN_RATE",
+   "template": "Receiving Boss Damage Resistance: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    114
+   ],
+   "ability_type_codes": [
+    "BOSS_DEF_IN_RATE"
+   ],
+   "ability_rows_total": 4,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22232,
+    222321010100,
+    222321010110,
+    70023
+   ],
+   "hero_skill": true,
+   "ability_type": 114,
+   "ability_type_code": "BOSS_DEF_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_PVP_DEF_IN",
+   "template": "Receiving PvP Damage Resistance: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    117
+   ],
+   "ability_type_codes": [
+    "PVP_DEF_IN"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22241,
+    60030
+   ],
+   "hero_skill": false,
+   "ability_type": 117,
+   "ability_type_code": "PVP_DEF_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_PVP_DEF_IN_RATE",
+   "template": "Receiving PvP Damage Resistance: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    118
+   ],
+   "ability_type_codes": [
+    "PVP_DEF_IN_RATE"
+   ],
+   "ability_rows_total": 4,
+   "ability_rows_hero_skill": 3,
+   "ability_row_ids": [
+    22242,
+    222421010100,
+    222421010110,
+    70024
+   ],
+   "hero_skill": true,
+   "ability_type": 118,
+   "ability_type_code": "PVP_DEF_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_HP_HEAL_TICK",
+   "template": "Recover {0} HP Per Sec",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    10003
+   ],
+   "ability_type_codes": [
+    "HP_HEAL"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    100061010100
+   ],
+   "hero_skill": true,
+   "ability_type": 10003,
+   "ability_type_code": "HP_HEAL"
+  },
+  {
+   "hud_key": "SKILL_HUD_HP_HEAL_TICK_RATE",
+   "template": "Recover {0}% HP every 4 seconds.",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    10004
+   ],
+   "ability_type_codes": [
+    "HP_HEAL_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    81065
+   ],
+   "hero_skill": true,
+   "ability_type": 10004,
+   "ability_type_code": "HP_HEAL_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_HP_HEAL_TICK_RATE_ECHELLA2",
+   "template": "Recover {0}% of health every 2 seconds.",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    10004
+   ],
+   "ability_type_codes": [
+    "HP_HEAL_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    810651010100
+   ],
+   "hero_skill": true,
+   "ability_type": 10004,
+   "ability_type_code": "HP_HEAL_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_HP_HEAL_TICK_RATE_2",
+   "template": "Restores {0}% HP per second",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    10004
+   ],
+   "ability_type_codes": [
+    "HP_HEAL_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    810651010200
+   ],
+   "hero_skill": false,
+   "ability_type": 10004,
+   "ability_type_code": "HP_HEAL_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CSPD_IN",
+   "template": "Skill Casting Speed: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    209
+   ],
+   "ability_type_codes": [
+    "CSPD_IN"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22387,
+    223871010100
+   ],
+   "hero_skill": false,
+   "ability_type": 209,
+   "ability_type_code": "CSPD_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CSPD_IN_RATE",
+   "template": "Skill Casting Speed: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    210
+   ],
+   "ability_type_codes": [
+    "CSPD_IN_RATE"
+   ],
+   "ability_rows_total": 4,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    22388,
+    223881010100,
+    223881010200,
+    223881010210
+   ],
+   "hero_skill": true,
+   "ability_type": 210,
+   "ability_type_code": "CSPD_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_SKILL_DEF_IN",
+   "template": "Skill Damage Resistance: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    217
+   ],
+   "ability_type_codes": [
+    "SKILL_DEF_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22429
+   ],
+   "hero_skill": false,
+   "ability_type": 217,
+   "ability_type_code": "SKILL_DEF_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_SKILL_DEF_IN_RATE",
+   "template": "Skill Damage Resistance: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    218
+   ],
+   "ability_type_codes": [
+    "SKILL_DEF_IN_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22430
+   ],
+   "hero_skill": false,
+   "ability_type": 218,
+   "ability_type_code": "SKILL_DEF_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_SKILL_ATK_IN",
+   "template": "Skill Damage: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    213
+   ],
+   "ability_type_codes": [
+    "SKILL_ATK_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22425
+   ],
+   "hero_skill": false,
+   "ability_type": 213,
+   "ability_type_code": "SKILL_ATK_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_SKILL_ATK_IN_RATE",
+   "template": "Skill Damage: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    214
+   ],
+   "ability_type_codes": [
+    "SKILL_ATK_IN_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22426
+   ],
+   "hero_skill": false,
+   "ability_type": 214,
+   "ability_type_code": "SKILL_ATK_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_SP_POTION_QUANTITY_IN",
+   "template": "SP Potion Possession Amount +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    5012
+   ],
+   "ability_type_codes": [
+    "SP_POTION_QUANTITY_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    10016
+   ],
+   "hero_skill": false,
+   "ability_type": 5012,
+   "ability_type_code": "SP_POTION_QUANTITY_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_SP_HEAL_POTION_IN",
+   "template": "SP Potion Recovery +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    137
+   ],
+   "ability_type_codes": [
+    "SP_HEAL_POTION_RATE_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    70035
+   ],
+   "hero_skill": false,
+   "ability_type": 137,
+   "ability_type_code": "SP_HEAL_POTION_RATE_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_SP_HEAL_POTION_IN_RATE",
+   "template": "SP Potion Recovery +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    138
+   ],
+   "ability_type_codes": [
+    "SP_HEAL_POTION_RATE_IN_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    70036
+   ],
+   "hero_skill": false,
+   "ability_type": 138,
+   "ability_type_code": "SP_HEAL_POTION_RATE_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_SP_REGEN_IN",
+   "template": "SP Recovery: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    13
+   ],
+   "ability_type_codes": [
+    "SP_REGEN_IN"
+   ],
+   "ability_rows_total": 7,
+   "ability_rows_hero_skill": 3,
+   "ability_row_ids": [
+    211011010100,
+    21101,
+    211011010110,
+    211011010200,
+    22301,
+    20007,
+    60007
+   ],
+   "hero_skill": true,
+   "ability_type": 13,
+   "ability_type_code": "SP_REGEN_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_SP_REGEN_IN_RATE",
+   "template": "SP Recovery: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    14
+   ],
+   "ability_type_codes": [
+    "SP_REGEN_IN_RATE"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    21102,
+    211021010100,
+    211021010110,
+    22302,
+    70029
+   ],
+   "hero_skill": true,
+   "ability_type": 14,
+   "ability_type_code": "SP_REGEN_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CC_HIT_PROB_IN",
+   "template": "Status Effect Chance: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    73
+   ],
+   "ability_type_codes": [
+    "CC_HIT_PROB_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    60023
+   ],
+   "hero_skill": true,
+   "ability_type": 73,
+   "ability_type_code": "CC_HIT_PROB_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CC_HIT_PROB_IN_RATE",
+   "template": "Status Effect Chance: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    74
+   ],
+   "ability_type_codes": [
+    "CC_HIT_PROB_IN_RATE"
+   ],
+   "ability_rows_total": 3,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22305,
+    223051010110,
+    60031
+   ],
+   "hero_skill": true,
+   "ability_type": 74,
+   "ability_type_code": "CC_HIT_PROB_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CC_TIME_IN",
+   "template": "Status Effect Duration: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    10000
+   ],
+   "ability_type_codes": [
+    "CC_TIME_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    60028
+   ],
+   "hero_skill": false,
+   "ability_type": 10000,
+   "ability_type_code": "CC_TIME_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CC_RES_PROB_IN",
+   "template": "Status Effect Resistance: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    121
+   ],
+   "ability_type_codes": [
+    "CC_RES_PROB_IN"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    223062010100,
+    60027
+   ],
+   "hero_skill": true,
+   "ability_type": 121,
+   "ability_type_code": "CC_RES_PROB_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CC_RES_PROB_IN_RATE",
+   "template": "Status Effect Resistance: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    122
+   ],
+   "ability_type_codes": [
+    "CC_RES_PROB_IN_RATE"
+   ],
+   "ability_rows_total": 3,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22306,
+    223061010100,
+    60032
+   ],
+   "hero_skill": true,
+   "ability_type": 122,
+   "ability_type_code": "CC_RES_PROB_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MEZ_IMMUNTY_STUN",
+   "template": "Stun Immunity",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    15012
+   ],
+   "ability_type_codes": [
+    "MEZ_IMMUN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    400131010100
+   ],
+   "hero_skill": true,
+   "ability_type": 15012,
+   "ability_type_code": "MEZ_IMMUN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_THORNS_DMG_PROB_IN",
+   "template": "Thorn Damage Chance: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    161
+   ],
+   "ability_type_codes": [
+    "THORNS_DMG_PROB_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22327
+   ],
+   "hero_skill": false,
+   "ability_type": 161,
+   "ability_type_code": "THORNS_DMG_PROB_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_THORNS_DMG_PROB_IN_RATE",
+   "template": "Thorn Damage Chance: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    162
+   ],
+   "ability_type_codes": [
+    "THORNS_DMG_PROB_IN_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22328
+   ],
+   "hero_skill": false,
+   "ability_type": 162,
+   "ability_type_code": "THORNS_DMG_PROB_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_THORNS_DMG_RATE_IN",
+   "template": "Thorn Damage: +{0}",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    165
+   ],
+   "ability_type_codes": [
+    "THORNS_DMG_RATE_IN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22323
+   ],
+   "hero_skill": false,
+   "ability_type": 165,
+   "ability_type_code": "THORNS_DMG_RATE_IN"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_THORNS_DMG_RATE_IN_RATE",
+   "template": "Thorn Damage: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    166
+   ],
+   "ability_type_codes": [
+    "THORNS_DMG_RATE_IN_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22324
+   ],
+   "hero_skill": false,
+   "ability_type": 166,
+   "ability_type_code": "THORNS_DMG_RATE_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_VIS_RATE_IN_RATE",
+   "template": "Vis Acquisition Rate: +{0}%",
+   "category": "buff",
+   "category_label": "Buff",
+   "buff_type": 1,
+   "ability_types": [
+    5001
+   ],
+   "ability_type_codes": [
+    "VIS_RATE_IN_RATE"
+   ],
+   "ability_rows_total": 3,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    10014,
+    90002,
+    100061
+   ],
+   "hero_skill": false,
+   "ability_type": 5001,
+   "ability_type_code": "VIS_RATE_IN_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_HIT_DE",
+   "template": "Accuracy: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    27
+   ],
+   "ability_type_codes": [
+    "HIT_DE"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    21013,
+    210131010100,
+    210131010110,
+    22053,
+    30002
+   ],
+   "hero_skill": true,
+   "ability_type": 27,
+   "ability_type_code": "HIT_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_HIT_DE_RATE",
+   "template": "Accuracy: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    28
+   ],
+   "ability_type_codes": [
+    "HIT_DE_RATE"
+   ],
+   "ability_rows_total": 4,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    21014,
+    210141010100,
+    210141010110,
+    22054
+   ],
+   "hero_skill": true,
+   "ability_type": 28,
+   "ability_type_code": "HIT_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_ATK_DE",
+   "template": "Attack Power: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    23
+   ],
+   "ability_type_codes": [
+    "ATK_DE"
+   ],
+   "ability_rows_total": 3,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    21003,
+    210031010100,
+    22043
+   ],
+   "hero_skill": true,
+   "ability_type": 23,
+   "ability_type_code": "ATK_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_ATK_DE_RATE",
+   "template": "Attack Power: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    24
+   ],
+   "ability_type_codes": [
+    "ATK_DE_RATE"
+   ],
+   "ability_rows_total": 4,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    21004,
+    210041010100,
+    210041020100,
+    22044
+   ],
+   "hero_skill": true,
+   "ability_type": 24,
+   "ability_type_code": "ATK_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_ASPD_DE",
+   "template": "Attack Speed: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    59
+   ],
+   "ability_type_codes": [
+    "ASPD_DE"
+   ],
+   "ability_rows_total": 3,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    21023,
+    22093,
+    220931010100
+   ],
+   "hero_skill": true,
+   "ability_type": 59,
+   "ability_type_code": "ASPD_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_ASPD_DE_RATE",
+   "template": "Attack Speed: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    60
+   ],
+   "ability_type_codes": [
+    "ASPD_DE_RATE"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 2,
+   "ability_row_ids": [
+    21024,
+    210241010100,
+    210241010110,
+    22094,
+    220941010100
+   ],
+   "hero_skill": true,
+   "ability_type": 60,
+   "ability_type_code": "ASPD_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_BLK_DE",
+   "template": "Block: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    91
+   ],
+   "ability_type_codes": [
+    "BLK_DE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    21043,
+    22173
+   ],
+   "hero_skill": false,
+   "ability_type": 91,
+   "ability_type_code": "BLK_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_BLK_DE_RATE",
+   "template": "Block: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    92
+   ],
+   "ability_type_codes": [
+    "BLK_DE_RATE"
+   ],
+   "ability_rows_total": 3,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    21044,
+    210441010100,
+    22174
+   ],
+   "hero_skill": true,
+   "ability_type": 92,
+   "ability_type_code": "BLK_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_BLK_DEF_DE",
+   "template": "Blocking Damage Reduction: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    199
+   ],
+   "ability_type_codes": [
+    "BLK_DEF_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22405
+   ],
+   "hero_skill": false,
+   "ability_type": 199,
+   "ability_type_code": "BLK_DEF_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_BLK_DEF_DE_RATE",
+   "template": "Blocking Damage Reduction: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    200
+   ],
+   "ability_type_codes": [
+    "BLK_DEF_DE_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22406
+   ],
+   "hero_skill": false,
+   "ability_type": 200,
+   "ability_type_code": "BLK_DEF_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_EVA_DE",
+   "template": "Chance of Evasion: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    83
+   ],
+   "ability_type_codes": [
+    "EVA_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22153
+   ],
+   "hero_skill": false,
+   "ability_type": 83,
+   "ability_type_code": "EVA_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_EVA_DE_RATE",
+   "template": "Chance of Evasion: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    84
+   ],
+   "ability_type_codes": [
+    "EVA_DE_RATE"
+   ],
+   "ability_rows_total": 3,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22154,
+    221541010100,
+    221541010110
+   ],
+   "hero_skill": true,
+   "ability_type": 84,
+   "ability_type_code": "EVA_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_COOL_TIME_DE",
+   "template": "Cooldown: +{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    63
+   ],
+   "ability_type_codes": [
+    "COOL_TIME_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22103
+   ],
+   "hero_skill": false,
+   "ability_type": 63,
+   "ability_type_code": "COOL_TIME_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_COOL_TIME_DE_RATE",
+   "template": "Cooldown: +{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    64
+   ],
+   "ability_type_codes": [
+    "COOL_TIME_DE_RATE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22104,
+    221041010100
+   ],
+   "hero_skill": true,
+   "ability_type": 64,
+   "ability_type_code": "COOL_TIME_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_CRI_ATK_RES_DE",
+   "template": "Critical Damage Resistance: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    195
+   ],
+   "ability_type_codes": [
+    "CRI_ATK_RES_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22409
+   ],
+   "hero_skill": false,
+   "ability_type": 195,
+   "ability_type_code": "CRI_ATK_RES_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_CRI_ATK_RES_DE_RATE",
+   "template": "Critical Damage Resistance: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    196
+   ],
+   "ability_type_codes": [
+    "CRI_ATK_RES_DE_RATE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22410,
+    224101010100
+   ],
+   "hero_skill": false,
+   "ability_type": 196,
+   "ability_type_code": "CRI_ATK_RES_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CRI_ATK_DE",
+   "template": "Critical Damage: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    55
+   ],
+   "ability_type_codes": [
+    "CRI_ATK_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22083
+   ],
+   "hero_skill": false,
+   "ability_type": 55,
+   "ability_type_code": "CRI_ATK_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CRI_ATK_DE_RATE",
+   "template": "Critical Damage: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    56
+   ],
+   "ability_type_codes": [
+    "CRI_ATK_DE_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22084
+   ],
+   "hero_skill": false,
+   "ability_type": 56,
+   "ability_type_code": "CRI_ATK_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CRI_RES_DE",
+   "template": "Critical Resistance: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    111
+   ],
+   "ability_type_codes": [
+    "CRI_RES_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22223
+   ],
+   "hero_skill": false,
+   "ability_type": 111,
+   "ability_type_code": "CRI_RES_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CRI_RES_DE_RATE",
+   "template": "Critical Resistance: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    112
+   ],
+   "ability_type_codes": [
+    "CRI_RES_DE_RATE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22224,
+    222241010110
+   ],
+   "hero_skill": true,
+   "ability_type": 112,
+   "ability_type_code": "CRI_RES_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CRI_DE",
+   "template": "Critical: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    51
+   ],
+   "ability_type_codes": [
+    "CRI_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22073
+   ],
+   "hero_skill": false,
+   "ability_type": 51,
+   "ability_type_code": "CRI_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CRI_DE_RATE",
+   "template": "Critical: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    52
+   ],
+   "ability_type_codes": [
+    "CRI_DE_RATE"
+   ],
+   "ability_rows_total": 3,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22074,
+    220741010110,
+    220741010120
+   ],
+   "hero_skill": true,
+   "ability_type": 52,
+   "ability_type_code": "CRI_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_REFLECT_DMG_PROB_DE",
+   "template": "Damage Reflection Chance: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    147
+   ],
+   "ability_type_codes": [
+    "REFLECT_DMG_PROB_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22313
+   ],
+   "hero_skill": false,
+   "ability_type": 147,
+   "ability_type_code": "REFLECT_DMG_PROB_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_REFLECT_DMG_PROB_DE_RATE",
+   "template": "Damage Reflection Chance: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    148
+   ],
+   "ability_type_codes": [
+    "REFLECT_DMG_PROB_DE_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22314
+   ],
+   "hero_skill": false,
+   "ability_type": 148,
+   "ability_type_code": "REFLECT_DMG_PROB_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_REFLECT_DMG_RATE_DE",
+   "template": "Damage Reflection Damage: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    151
+   ],
+   "ability_type_codes": [
+    "REFLECT_DMG_RATE_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22309
+   ],
+   "hero_skill": false,
+   "ability_type": 151,
+   "ability_type_code": "REFLECT_DMG_RATE_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_REFLECT_DMG_RATE_DE_RATE",
+   "template": "Damage Reflection Damage: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    152
+   ],
+   "ability_type_codes": [
+    "REFLECT_DMG_RATE_DE_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22310
+   ],
+   "hero_skill": false,
+   "ability_type": 152,
+   "ability_type_code": "REFLECT_DMG_RATE_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_BOSS_ATK_DE",
+   "template": "Damage to Boss: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    67
+   ],
+   "ability_type_codes": [
+    "BOSS_ATK_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22113
+   ],
+   "hero_skill": false,
+   "ability_type": 67,
+   "ability_type_code": "BOSS_ATK_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_BOSS_ATK_DE_RATE",
+   "template": "Damage to Boss: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    68
+   ],
+   "ability_type_codes": [
+    "BOSS_ATK_DE_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22114
+   ],
+   "hero_skill": false,
+   "ability_type": 68,
+   "ability_type_code": "BOSS_ATK_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_DMG_TICK_GIGANTICCELEGRIMWORM",
+   "template": "Deals {0} additional damage every 0.5 seconds",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    10017
+   ],
+   "ability_type_codes": [
+    "DMG"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    10042
+   ],
+   "hero_skill": false,
+   "ability_type": 10017,
+   "ability_type_code": "DMG"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_DMG_TICK_GOLDBAT",
+   "template": "Deals {0} additional damage every 2 seconds",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    10017
+   ],
+   "ability_type_codes": [
+    "DMG"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    100421010100
+   ],
+   "hero_skill": false,
+   "ability_type": 10017,
+   "ability_type_code": "DMG"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_DMG_TICK",
+   "template": "Deals {0} additional damage per second",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    10017
+   ],
+   "ability_type_codes": [
+    "DMG"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    100421010110
+   ],
+   "hero_skill": false,
+   "ability_type": 10017,
+   "ability_type_code": "DMG"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_FIRE_DMG_TICK",
+   "template": "Deals {0} additional fire damage per second",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    10019
+   ],
+   "ability_type_codes": [
+    "FIRE_DMG"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    10028
+   ],
+   "hero_skill": false,
+   "ability_type": 10019,
+   "ability_type_code": "FIRE_DMG"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_ICE_DMG_TICK",
+   "template": "Deals {0} additional ice damage per second",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    10021
+   ],
+   "ability_type_codes": [
+    "ICE_DMG"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    10036
+   ],
+   "hero_skill": false,
+   "ability_type": 10021,
+   "ability_type_code": "ICE_DMG"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_LIGHT_DMG_TICK",
+   "template": "Deals {0} additional lightning damage per second",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    10023
+   ],
+   "ability_type_codes": [
+    "LIGHT_DMG"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    10037
+   ],
+   "hero_skill": false,
+   "ability_type": 10023,
+   "ability_type_code": "LIGHT_DMG"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_PSY_DMG_TICK",
+   "template": "Deals {0} additional psychic damage every 2 seconds",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    10025
+   ],
+   "ability_type_codes": [
+    "PSY_DMG"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    10035
+   ],
+   "hero_skill": false,
+   "ability_type": 10025,
+   "ability_type_code": "PSY_DMG"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_IDEF_DEF_DE",
+   "template": "Defense Negation Resistance: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    87
+   ],
+   "ability_type_codes": [
+    "IDEF_DEF_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22163
+   ],
+   "hero_skill": false,
+   "ability_type": 87,
+   "ability_type_code": "IDEF_DEF_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_IDEF_DEF_DE_RATE",
+   "template": "Defense Negation Resistance: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    88
+   ],
+   "ability_type_codes": [
+    "IDEF_DEF_DE_RATE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22164,
+    221641010100
+   ],
+   "hero_skill": true,
+   "ability_type": 88,
+   "ability_type_code": "IDEF_DEF_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_IDEF_DE",
+   "template": "Defense Negation: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    31
+   ],
+   "ability_type_codes": [
+    "IDEF_DE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22063,
+    220631010100
+   ],
+   "hero_skill": true,
+   "ability_type": 31,
+   "ability_type_code": "IDEF_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_IDEF_DE_RATE",
+   "template": "Defense Negation: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    32
+   ],
+   "ability_type_codes": [
+    "IDEF_DE_RATE"
+   ],
+   "ability_rows_total": 3,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22064,
+    220641010100,
+    220641010110
+   ],
+   "hero_skill": true,
+   "ability_type": 32,
+   "ability_type_code": "IDEF_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_DEF_DE",
+   "template": "Defense Power: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    79,
+    80
+   ],
+   "ability_type_codes": [
+    "DEF_DE",
+    "DEF_DE_RATE"
+   ],
+   "ability_rows_total": 9,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    21033,
+    210331010100,
+    210332010110,
+    210332010120,
+    210341010100,
+    22143,
+    22143110101,
+    30003,
+    81040
+   ],
+   "hero_skill": false,
+   "ability_type": 79,
+   "ability_type_code": "DEF_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_DEF_DE_RATE",
+   "template": "Defense Power: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    80
+   ],
+   "ability_type_codes": [
+    "DEF_DE_RATE"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    21034,
+    210341020100,
+    210341020110,
+    22144,
+    81039
+   ],
+   "hero_skill": true,
+   "ability_type": 80,
+   "ability_type_code": "DEF_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_FIRE_DEF_DE",
+   "template": "Fire Damage Resistance: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    95
+   ],
+   "ability_type_codes": [
+    "FIRE_DEF_DE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22183,
+    221831010110
+   ],
+   "hero_skill": false,
+   "ability_type": 95,
+   "ability_type_code": "FIRE_DEF_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_FIRE_DEF_DE_RATE",
+   "template": "Fire Damage Resistance: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    96
+   ],
+   "ability_type_codes": [
+    "FIRE_DEF_DE_RATE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22184,
+    221841010110
+   ],
+   "hero_skill": false,
+   "ability_type": 96,
+   "ability_type_code": "FIRE_DEF_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_FIRE_ATK_DE",
+   "template": "Fire Damage: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    35
+   ],
+   "ability_type_codes": [
+    "FIRE_ATK_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22003
+   ],
+   "hero_skill": false,
+   "ability_type": 35,
+   "ability_type_code": "FIRE_ATK_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_FIRE_ATK_DE_RATE",
+   "template": "Fire Damage: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    36
+   ],
+   "ability_type_codes": [
+    "FIRE_ATK_DE_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22004
+   ],
+   "hero_skill": false,
+   "ability_type": 36,
+   "ability_type_code": "FIRE_ATK_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_HP_HEAL_POTION_DE",
+   "template": "HP Potion Recovery -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    135
+   ],
+   "ability_type_codes": [
+    "HP_HEAL_POTION_RATE_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    70033
+   ],
+   "hero_skill": false,
+   "ability_type": 135,
+   "ability_type_code": "HP_HEAL_POTION_RATE_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_HP_HEAL_POTION_DE_RATE",
+   "template": "HP Potion Recovery -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    136
+   ],
+   "ability_type_codes": [
+    "HP_HEAL_POTION_RATE_DE_RATE"
+   ],
+   "ability_rows_total": 3,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    70034,
+    700341010100,
+    700341010110
+   ],
+   "hero_skill": false,
+   "ability_type": 136,
+   "ability_type_code": "HP_HEAL_POTION_RATE_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_HP_REGEN_DE",
+   "template": "HP Recovery: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    11
+   ],
+   "ability_type_codes": [
+    "HP_REGEN_DE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    21093,
+    22293
+   ],
+   "hero_skill": false,
+   "ability_type": 11,
+   "ability_type_code": "HP_REGEN_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_HP_REGEN_DE_RATE",
+   "template": "HP Recovery: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    12
+   ],
+   "ability_type_codes": [
+    "HP_REGEN_DE_RATE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    21094,
+    22294
+   ],
+   "hero_skill": false,
+   "ability_type": 12,
+   "ability_type_code": "HP_REGEN_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_ICE_DEF_DE",
+   "template": "Ice Damage Resistance: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    99
+   ],
+   "ability_type_codes": [
+    "ICE_DEF_DE"
+   ],
+   "ability_rows_total": 3,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22193,
+    221931010100,
+    221931010110
+   ],
+   "hero_skill": true,
+   "ability_type": 99,
+   "ability_type_code": "ICE_DEF_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_ICE_DEF_DE_RATE",
+   "template": "Ice Damage Resistance: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    100
+   ],
+   "ability_type_codes": [
+    "ICE_DEF_DE_RATE"
+   ],
+   "ability_rows_total": 3,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22194,
+    221941010110,
+    221941010120
+   ],
+   "hero_skill": true,
+   "ability_type": 100,
+   "ability_type_code": "ICE_DEF_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_ICE_ATK_DE",
+   "template": "Ice Damage: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    39
+   ],
+   "ability_type_codes": [
+    "ICE_ATK_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22013
+   ],
+   "hero_skill": false,
+   "ability_type": 39,
+   "ability_type_code": "ICE_ATK_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_ICE_ATK_DE_RATE",
+   "template": "Ice Damage: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    40
+   ],
+   "ability_type_codes": [
+    "ICE_ATK_DE_RATE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22014,
+    220141010100
+   ],
+   "hero_skill": false,
+   "ability_type": 40,
+   "ability_type_code": "ICE_ATK_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_LIGHT_DEF_DE",
+   "template": "Lightning Damage Resistance: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    103
+   ],
+   "ability_type_codes": [
+    "LIGHT_DEF_DE"
+   ],
+   "ability_rows_total": 3,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22203,
+    222031010100,
+    222031010110
+   ],
+   "hero_skill": true,
+   "ability_type": 103,
+   "ability_type_code": "LIGHT_DEF_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_LIGHT_DEF_DE_RATE",
+   "template": "Lightning Damage Resistance: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    104
+   ],
+   "ability_type_codes": [
+    "LIGHT_DEF_DE_RATE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22204,
+    222041010110
+   ],
+   "hero_skill": false,
+   "ability_type": 104,
+   "ability_type_code": "LIGHT_DEF_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_LIGHT_ATK_DE",
+   "template": "Lightning Damage: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    43
+   ],
+   "ability_type_codes": [
+    "LIGHT_ATK_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22023
+   ],
+   "hero_skill": false,
+   "ability_type": 43,
+   "ability_type_code": "LIGHT_ATK_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_LIGHT_ATK_DE_RATE",
+   "template": "Lightning Damage: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    44
+   ],
+   "ability_type_codes": [
+    "LIGHT_ATK_DE_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22024
+   ],
+   "hero_skill": false,
+   "ability_type": 44,
+   "ability_type_code": "LIGHT_ATK_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_LINK_DMG_RATE",
+   "template": "Link Status: Damage Sharing",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    10036
+   ],
+   "ability_type_codes": [
+    "LINK_DMG_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22416
+   ],
+   "hero_skill": true,
+   "ability_type": 10036,
+   "ability_type_code": "LINK_DMG_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_MAGIC_ATK_DE",
+   "template": "Magic Attack Power: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    179
+   ],
+   "ability_type_codes": [
+    "MAGIC_ATK_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22381
+   ],
+   "hero_skill": false,
+   "ability_type": 179,
+   "ability_type_code": "MAGIC_ATK_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_MAGIC_ATK_DE_RATE",
+   "template": "Magic Attack Power: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    180
+   ],
+   "ability_type_codes": [
+    "MAGIC_ATK_DE_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22382
+   ],
+   "hero_skill": false,
+   "ability_type": 180,
+   "ability_type_code": "MAGIC_ATK_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_MAGIC_DEF_DE",
+   "template": "Magic Defense: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    191
+   ],
+   "ability_type_codes": [
+    "MAGIC_DEF_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22401
+   ],
+   "hero_skill": false,
+   "ability_type": 191,
+   "ability_type_code": "MAGIC_DEF_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_MAGIC_DEF_DE_RATE",
+   "template": "Magic Defense: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    192
+   ],
+   "ability_type_codes": [
+    "MAGIC_DEF_DE_RATE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22402,
+    224021010100
+   ],
+   "hero_skill": true,
+   "ability_type": 192,
+   "ability_type_code": "MAGIC_DEF_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MHP_DE",
+   "template": "Max HP: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    3
+   ],
+   "ability_type_codes": [
+    "MHP_DE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    21073,
+    22273
+   ],
+   "hero_skill": false,
+   "ability_type": 3,
+   "ability_type_code": "MHP_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MHP_DE_RATE",
+   "template": "Max HP: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    4
+   ],
+   "ability_type_codes": [
+    "MHP_DE_RATE"
+   ],
+   "ability_rows_total": 5,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    21074,
+    210741010100,
+    210741010110,
+    22274,
+    22274101000
+   ],
+   "hero_skill": false,
+   "ability_type": 4,
+   "ability_type_code": "MHP_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MSP_DE",
+   "template": "Max SP: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    7
+   ],
+   "ability_type_codes": [
+    "MSP_DE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    21083,
+    22283
+   ],
+   "hero_skill": false,
+   "ability_type": 7,
+   "ability_type_code": "MSP_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MSP_DE_RATE",
+   "template": "Max SP: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    8
+   ],
+   "ability_type_codes": [
+    "MSP_DE_RATE"
+   ],
+   "ability_rows_total": 3,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    21084,
+    210841010100,
+    22284
+   ],
+   "hero_skill": false,
+   "ability_type": 8,
+   "ability_type_code": "MSP_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_MELEE_ATK_DE",
+   "template": "Melee Attack Power: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    171
+   ],
+   "ability_type_codes": [
+    "MELEE_ATK_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22373
+   ],
+   "hero_skill": false,
+   "ability_type": 171,
+   "ability_type_code": "MELEE_ATK_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_MELEE_ATK_DE_RATE",
+   "template": "Melee Attack Power: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    172
+   ],
+   "ability_type_codes": [
+    "MELEE_ATK_DE_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22374
+   ],
+   "hero_skill": false,
+   "ability_type": 172,
+   "ability_type_code": "MELEE_ATK_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_MELEE_DEF_DE",
+   "template": "Melee Defense: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    183
+   ],
+   "ability_type_codes": [
+    "MELEE_DEF_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22393
+   ],
+   "hero_skill": false,
+   "ability_type": 183,
+   "ability_type_code": "MELEE_DEF_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_MELEE_DEF_DE_RATE",
+   "template": "Melee Defense: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    184
+   ],
+   "ability_type_codes": [
+    "MELEE_DEF_DE_RATE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22394,
+    223941010100
+   ],
+   "hero_skill": true,
+   "ability_type": 184,
+   "ability_type_code": "MELEE_DEF_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MSPD_DE",
+   "template": "Movement Speed: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    19
+   ],
+   "ability_type_codes": [
+    "MSPD_DE"
+   ],
+   "ability_rows_total": 4,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    21063,
+    210631010100,
+    22263,
+    30001
+   ],
+   "hero_skill": false,
+   "ability_type": 19,
+   "ability_type_code": "MSPD_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_MSPD_DE_RATE",
+   "template": "Movement Speed: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    20
+   ],
+   "ability_type_codes": [
+    "MSPD_DE_RATE"
+   ],
+   "ability_rows_total": 8,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    21064,
+    210641010100,
+    210641010110,
+    2106410103,
+    2106411000,
+    22264,
+    100000001,
+    100000002
+   ],
+   "hero_skill": true,
+   "ability_type": 20,
+   "ability_type_code": "MSPD_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_PSY_DEF_DE",
+   "template": "Psychic Damage Resistance: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    107
+   ],
+   "ability_type_codes": [
+    "PSY_DEF_DE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22213,
+    222131010110
+   ],
+   "hero_skill": false,
+   "ability_type": 107,
+   "ability_type_code": "PSY_DEF_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_PSY_DEF_DE_RATE",
+   "template": "Psychic Damage Resistance: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    108
+   ],
+   "ability_type_codes": [
+    "PSY_DEF_DE_RATE"
+   ],
+   "ability_rows_total": 3,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22214,
+    222141010100,
+    222141010110
+   ],
+   "hero_skill": false,
+   "ability_type": 108,
+   "ability_type_code": "PSY_DEF_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_PSY_ATK_DE",
+   "template": "Psychic Damage: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    47
+   ],
+   "ability_type_codes": [
+    "PSY_ATK_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22033
+   ],
+   "hero_skill": false,
+   "ability_type": 47,
+   "ability_type_code": "PSY_ATK_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_PSY_ATK_DE_RATE",
+   "template": "Psychic Damage: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    48
+   ],
+   "ability_type_codes": [
+    "PSY_ATK_DE_RATE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22034,
+    220341010100
+   ],
+   "hero_skill": true,
+   "ability_type": 48,
+   "ability_type_code": "PSY_ATK_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_PVP_ATK_DE",
+   "template": "PvP Damage: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    71
+   ],
+   "ability_type_codes": [
+    "PVP_ATK_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22123
+   ],
+   "hero_skill": false,
+   "ability_type": 71,
+   "ability_type_code": "PVP_ATK_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_PVP_ATK_DE_RATE",
+   "template": "PvP Damage: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    72
+   ],
+   "ability_type_codes": [
+    "PVP_ATK_DE_RATE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22124,
+    221241010100
+   ],
+   "hero_skill": true,
+   "ability_type": 72,
+   "ability_type_code": "PVP_ATK_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_PVP_DEF_DE",
+   "template": "PVP DMG RES: {0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    119
+   ],
+   "ability_type_codes": [
+    "PVP_DEF_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22243
+   ],
+   "hero_skill": false,
+   "ability_type": 119,
+   "ability_type_code": "PVP_DEF_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_PVP_DEF_DE_RATE",
+   "template": "PVP DMG RES: {0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    120
+   ],
+   "ability_type_codes": [
+    "PVP_DEF_DE_RATE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22244,
+    222441010110
+   ],
+   "hero_skill": true,
+   "ability_type": 120,
+   "ability_type_code": "PVP_DEF_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_PVP_SKILL_DEF_DE",
+   "template": "PVP Skill Damage Resistance: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    159
+   ],
+   "ability_type_codes": [
+    "PVP_SKILL_DEF_DE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22317,
+    22423
+   ],
+   "hero_skill": false,
+   "ability_type": 159,
+   "ability_type_code": "PVP_SKILL_DEF_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_PVP_SKILL_DEF_DE_RATE",
+   "template": "PVP Skill Damage Resistance: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    160
+   ],
+   "ability_type_codes": [
+    "PVP_SKILL_DEF_DE_RATE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22318,
+    22424
+   ],
+   "hero_skill": false,
+   "ability_type": 160,
+   "ability_type_code": "PVP_SKILL_DEF_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_PVP_SKILL_ATK_DE",
+   "template": "PvP Skill Damage: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    155
+   ],
+   "ability_type_codes": [
+    "PVP_SKILL_ATK_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22419
+   ],
+   "hero_skill": false,
+   "ability_type": 155,
+   "ability_type_code": "PVP_SKILL_ATK_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_PVP_SKILL_ATK_DE_RATE",
+   "template": "PvP Skill Damage: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    156
+   ],
+   "ability_type_codes": [
+    "PVP_SKILL_ATK_DE_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22420
+   ],
+   "hero_skill": false,
+   "ability_type": 156,
+   "ability_type_code": "PVP_SKILL_ATK_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_RANGE_ATK_DE",
+   "template": "Ranged Attack Power: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    175
+   ],
+   "ability_type_codes": [
+    "RANGE_ATK_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22377
+   ],
+   "hero_skill": false,
+   "ability_type": 175,
+   "ability_type_code": "RANGE_ATK_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_RANGE_ATK_DE_RATE",
+   "template": "Ranged Attack Power: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    176
+   ],
+   "ability_type_codes": [
+    "RANGE_ATK_DE_RATE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22378,
+    223781010100
+   ],
+   "hero_skill": false,
+   "ability_type": 176,
+   "ability_type_code": "RANGE_ATK_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_RANGE_DEF_DE",
+   "template": "Ranged Defense: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    187
+   ],
+   "ability_type_codes": [
+    "RANGE_DEF_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22397
+   ],
+   "hero_skill": false,
+   "ability_type": 187,
+   "ability_type_code": "RANGE_DEF_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_RANGE_DEF_DE_RATE",
+   "template": "Ranged Defense: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    188
+   ],
+   "ability_type_codes": [
+    "RANGE_DEF_DE_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22398
+   ],
+   "hero_skill": false,
+   "ability_type": 188,
+   "ability_type_code": "RANGE_DEF_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_BOSS_DEF_DE",
+   "template": "Receiving Boss Damage Resistance: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    115
+   ],
+   "ability_type_codes": [
+    "BOSS_DEF_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22233
+   ],
+   "hero_skill": false,
+   "ability_type": 115,
+   "ability_type_code": "BOSS_DEF_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_BOSS_DEF_DE_RATE",
+   "template": "Receiving Boss Damage Resistance: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    116
+   ],
+   "ability_type_codes": [
+    "BOSS_DEF_DE_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22234
+   ],
+   "hero_skill": false,
+   "ability_type": 116,
+   "ability_type_code": "BOSS_DEF_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_PVP_DEF_DE_RATE",
+   "template": "Receiving PvP Damage: +{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    120
+   ],
+   "ability_type_codes": [
+    "PVP_DEF_DE_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    70030
+   ],
+   "hero_skill": false,
+   "ability_type": 120,
+   "ability_type_code": "PVP_DEF_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_CSPD_DE",
+   "template": "Skill Casting Speed: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    211
+   ],
+   "ability_type_codes": [
+    "CSPD_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22389
+   ],
+   "hero_skill": false,
+   "ability_type": 211,
+   "ability_type_code": "CSPD_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_CSPD_DE_RATE",
+   "template": "Skill Casting Speed: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    212
+   ],
+   "ability_type_codes": [
+    "CSPD_DE_RATE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    22390,
+    223901010100
+   ],
+   "hero_skill": true,
+   "ability_type": 212,
+   "ability_type_code": "CSPD_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_SKILL_DEF_DE",
+   "template": "Skill Damage Resistance: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    219
+   ],
+   "ability_type_codes": [
+    "SKILL_DEF_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22431
+   ],
+   "hero_skill": false,
+   "ability_type": 219,
+   "ability_type_code": "SKILL_DEF_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_SKILL_DEF_DE_RATE",
+   "template": "Skill Damage Resistance: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    220
+   ],
+   "ability_type_codes": [
+    "SKILL_DEF_DE_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22432
+   ],
+   "hero_skill": false,
+   "ability_type": 220,
+   "ability_type_code": "SKILL_DEF_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_SKILL_ATK_DE",
+   "template": "Skill Damage: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    215
+   ],
+   "ability_type_codes": [
+    "SKILL_ATK_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22427
+   ],
+   "hero_skill": false,
+   "ability_type": 215,
+   "ability_type_code": "SKILL_ATK_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_SKILL_ATK_DE_RATE",
+   "template": "Skill Damage: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    216
+   ],
+   "ability_type_codes": [
+    "SKILL_ATK_DE_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22428
+   ],
+   "hero_skill": false,
+   "ability_type": 216,
+   "ability_type_code": "SKILL_ATK_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_SP_HEAL_POTION_DE",
+   "template": "SP Potion Recovery -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    139
+   ],
+   "ability_type_codes": [
+    "SP_HEAL_POTION_RATE_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    70037
+   ],
+   "hero_skill": false,
+   "ability_type": 139,
+   "ability_type_code": "SP_HEAL_POTION_RATE_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_SP_HEAL_POTION_DE_RATE",
+   "template": "SP Potion Recovery -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    140
+   ],
+   "ability_type_codes": [
+    "SP_HEAL_POTION_RATE_DE_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    70038
+   ],
+   "hero_skill": false,
+   "ability_type": 140,
+   "ability_type_code": "SP_HEAL_POTION_RATE_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_SP_REGEN_DE",
+   "template": "SP Recovery: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    15
+   ],
+   "ability_type_codes": [
+    "SP_REGEN_DE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    21103,
+    22303
+   ],
+   "hero_skill": false,
+   "ability_type": 15,
+   "ability_type_code": "SP_REGEN_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_SP_REGEN_DE_RATE",
+   "template": "SP Recovery: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    16
+   ],
+   "ability_type_codes": [
+    "SP_REGEN_DE_RATE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    21104,
+    22304
+   ],
+   "hero_skill": false,
+   "ability_type": 16,
+   "ability_type_code": "SP_REGEN_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CC_HIT_PROB_DE_RATE",
+   "template": "Status Effect Chance: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    76
+   ],
+   "ability_type_codes": [
+    "CC_HIT_PROB_DE_RATE"
+   ],
+   "ability_rows_total": 2,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22414,
+    22414101000
+   ],
+   "hero_skill": false,
+   "ability_type": 76,
+   "ability_type_code": "CC_HIT_PROB_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_BUFF_CC_RES_PROB_DE_RATE",
+   "template": "Status Effect Resistance: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    124
+   ],
+   "ability_type_codes": [
+    "CC_RES_PROB_DE_RATE"
+   ],
+   "ability_rows_total": 3,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22413,
+    22413101000,
+    22413101100
+   ],
+   "hero_skill": false,
+   "ability_type": 124,
+   "ability_type_code": "CC_RES_PROB_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_THORNS_DMG_PROB_DE",
+   "template": "Thorn Damage Chance: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    163
+   ],
+   "ability_type_codes": [
+    "THORNS_DMG_PROB_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22329
+   ],
+   "hero_skill": false,
+   "ability_type": 163,
+   "ability_type_code": "THORNS_DMG_PROB_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_THORNS_DMG_PROB_DE_RATE",
+   "template": "Thorn Damage Chance: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    164
+   ],
+   "ability_type_codes": [
+    "THORNS_DMG_PROB_DE_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22330
+   ],
+   "hero_skill": false,
+   "ability_type": 164,
+   "ability_type_code": "THORNS_DMG_PROB_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_THORNS_DMG_RATE_DE",
+   "template": "Thorn Damage: -{0}",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    167
+   ],
+   "ability_type_codes": [
+    "THORNS_DMG_RATE_DE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22325
+   ],
+   "hero_skill": false,
+   "ability_type": 167,
+   "ability_type_code": "THORNS_DMG_RATE_DE"
+  },
+  {
+   "hud_key": "SKILL_HUD_DEBUFF_THORNS_DMG_RATE_DE_RATE",
+   "template": "Thorn Damage: -{0}%",
+   "category": "debuff",
+   "category_label": "Debuff",
+   "buff_type": 3,
+   "ability_types": [
+    168
+   ],
+   "ability_type_codes": [
+    "THORNS_DMG_RATE_DE_RATE"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 0,
+   "ability_row_ids": [
+    22326
+   ],
+   "hero_skill": false,
+   "ability_type": 168,
+   "ability_type_code": "THORNS_DMG_RATE_DE_RATE"
+  },
+  {
+   "hud_key": "SKILL_HUD_MEZ_KNOCKBACK",
+   "template": "Knockback",
+   "category": "crowd_control",
+   "category_label": "Crowd control",
+   "buff_type": 6,
+   "ability_types": [
+    15000
+   ],
+   "ability_type_codes": [
+    "KNOCKBACK"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    40002
+   ],
+   "hero_skill": true,
+   "ability_type": 15000,
+   "ability_type_code": "KNOCKBACK"
+  },
+  {
+   "hud_key": "SKILL_HUD_MEZ_KNOCKDOWN",
+   "template": "Knockdown",
+   "category": "crowd_control",
+   "category_label": "Crowd control",
+   "buff_type": 6,
+   "ability_types": [
+    15001
+   ],
+   "ability_type_codes": [
+    "KNOCKDOWN"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    40004
+   ],
+   "hero_skill": true,
+   "ability_type": 15001,
+   "ability_type_code": "KNOCKDOWN"
+  },
+  {
+   "hud_key": "SKILL_HUD_MEZ_STUN",
+   "template": "Stun",
+   "category": "crowd_control",
+   "category_label": "Crowd control",
+   "buff_type": 6,
+   "ability_types": [
+    15002
+   ],
+   "ability_type_codes": [
+    "STUN"
+   ],
+   "ability_rows_total": 8,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    40001,
+    81027,
+    81028,
+    81029,
+    81030,
+    81031,
+    81032,
+    81033
+   ],
+   "hero_skill": true,
+   "ability_type": 15002,
+   "ability_type_code": "STUN"
+  },
+  {
+   "hud_key": "SKILL_HUD_MEZ_TAUNT",
+   "template": "Taunt",
+   "category": "crowd_control",
+   "category_label": "Crowd control",
+   "buff_type": 6,
+   "ability_types": [
+    15003
+   ],
+   "ability_type_codes": [
+    "TAUNT"
+   ],
+   "ability_rows_total": 1,
+   "ability_rows_hero_skill": 1,
+   "ability_row_ids": [
+    40003
+   ],
+   "hero_skill": true,
+   "ability_type": 15003,
+   "ability_type_code": "TAUNT"
+  }
+ ],
+ "cc_immunity": [
+  {
+   "enum": "KNOCKBACK",
+   "name": "Knockback",
+   "bit": 1,
+   "hud_key": "SKILL_HUD_MEZ_KNOCKBACK",
+   "ability_type": 15000,
+   "ability_type_code": "KNOCKBACK"
+  },
+  {
+   "enum": "KNOCKDOWN",
+   "name": "Knockdown",
+   "bit": 2,
+   "hud_key": "SKILL_HUD_MEZ_KNOCKDOWN",
+   "ability_type": 15001,
+   "ability_type_code": "KNOCKDOWN"
+  },
+  {
+   "enum": "STUN",
+   "name": "Stun",
+   "bit": 4,
+   "hud_key": "SKILL_HUD_MEZ_STUN",
+   "ability_type": 15002,
+   "ability_type_code": "STUN"
+  },
+  {
+   "enum": "TAUNT",
+   "name": "Taunt",
+   "bit": 8,
+   "hud_key": "SKILL_HUD_MEZ_TAUNT",
+   "ability_type": 15003,
+   "ability_type_code": "TAUNT"
+  },
+  {
+   "enum": "HOLD",
+   "name": "Hold",
+   "bit": 16,
+   "hud_key": "",
+   "ability_type": 15004,
+   "ability_type_code": "HOLD"
+  },
+  {
+   "enum": "FROZEN",
+   "name": "Frozen",
+   "bit": 32,
+   "hud_key": "",
+   "ability_type": 15005,
+   "ability_type_code": "FROZEN"
+  },
+  {
+   "enum": "STONE",
+   "name": "Stone",
+   "bit": 64,
+   "hud_key": "",
+   "ability_type": 15006,
+   "ability_type_code": "STONE"
+  },
+  {
+   "enum": "SLEEP",
+   "name": "Sleep",
+   "bit": 128,
+   "hud_key": "",
+   "ability_type": 15007,
+   "ability_type_code": "SLEEP"
+  },
+  {
+   "enum": "PARALYZED",
+   "name": "Paralyzed",
+   "bit": 256,
+   "hud_key": "",
+   "ability_type": 15008,
+   "ability_type_code": "PARALYZED"
+  },
+  {
+   "enum": "FEAR",
+   "name": "Fear",
+   "bit": 512,
+   "hud_key": "",
+   "ability_type": 15009,
+   "ability_type_code": "FEAR"
+  },
+  {
+   "enum": "GRAB",
+   "name": "Grab",
+   "bit": 1024,
+   "hud_key": "",
+   "ability_type": 20000,
+   "ability_type_code": "GRAB"
+  },
+  {
+   "enum": "TAMING",
+   "name": "Taming",
+   "bit": 2048,
+   "hud_key": "",
+   "ability_type": 20008,
+   "ability_type_code": "TAMING"
+  }
+ ],
+ "family_traits": [
+  {
+   "index": 101001,
+   "name": "Attack Power Increase",
+   "category": "attack",
+   "category_label": "Attack",
+   "step": 1,
+   "skill_ability_index": 22041,
+   "name_strkey": "FAMILY_ABILITY_NAME_01",
+   "desc_strkey": "FAMILY_ABILITY_DESC_01",
+   "description_template": "Attack Power +{0}",
+   "require_strkey": "",
+   "require_template": "",
+   "assetkey": "FAMILY_ABILITY_ATTACK_01",
+   "levels": [
+    {
+     "level": 1,
+     "value": 2.0,
+     "value_text": "2",
+     "require_point": 1,
+     "text": "Attack Power +2"
+    },
+    {
+     "level": 2,
+     "value": 4.0,
+     "value_text": "4",
+     "require_point": 1,
+     "text": "Attack Power +4"
+    },
+    {
+     "level": 3,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 1,
+     "text": "Attack Power +6"
+    },
+    {
+     "level": 4,
+     "value": 8.0,
+     "value_text": "8",
+     "require_point": 1,
+     "text": "Attack Power +8"
+    },
+    {
+     "level": 5,
+     "value": 10.0,
+     "value_text": "10",
+     "require_point": 1,
+     "text": "Attack Power +10"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 102001,
+   "name": "Critical Chance Increase",
+   "category": "attack",
+   "category_label": "Attack",
+   "step": 2,
+   "skill_ability_index": 22071,
+   "name_strkey": "FAMILY_ABILITY_NAME_03",
+   "desc_strkey": "FAMILY_ABILITY_DESC_03",
+   "description_template": "Critical +{0}",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_ATTACK_03",
+   "levels": [
+    {
+     "level": 1,
+     "value": 50.0,
+     "value_text": "50",
+     "require_point": 1,
+     "text": "Critical +50"
+    },
+    {
+     "level": 2,
+     "value": 100.0,
+     "value_text": "100",
+     "require_point": 1,
+     "text": "Critical +100"
+    },
+    {
+     "level": 3,
+     "value": 150.0,
+     "value_text": "150",
+     "require_point": 1,
+     "text": "Critical +150"
+    },
+    {
+     "level": 4,
+     "value": 200.0,
+     "value_text": "200",
+     "require_point": 1,
+     "text": "Critical +200"
+    },
+    {
+     "level": 5,
+     "value": 300.0,
+     "value_text": "300",
+     "require_point": 1,
+     "text": "Critical +300"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 102002,
+   "name": "Critical Damage Increase",
+   "category": "attack",
+   "category_label": "Attack",
+   "step": 2,
+   "skill_ability_index": 22082,
+   "name_strkey": "FAMILY_ABILITY_NAME_05",
+   "desc_strkey": "FAMILY_ABILITY_DESC_05",
+   "description_template": "Critical Damage +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_ATTACK_05",
+   "levels": [
+    {
+     "level": 1,
+     "value": 4.0,
+     "value_text": "4",
+     "require_point": 1,
+     "text": "Critical Damage +4%"
+    },
+    {
+     "level": 2,
+     "value": 8.0,
+     "value_text": "8",
+     "require_point": 1,
+     "text": "Critical Damage +8%"
+    },
+    {
+     "level": 3,
+     "value": 12.0,
+     "value_text": "12",
+     "require_point": 1,
+     "text": "Critical Damage +12%"
+    },
+    {
+     "level": 4,
+     "value": 16.0,
+     "value_text": "16",
+     "require_point": 1,
+     "text": "Critical Damage +16%"
+    },
+    {
+     "level": 5,
+     "value": 20.0,
+     "value_text": "20",
+     "require_point": 1,
+     "text": "Critical Damage +20%"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 103001,
+   "name": "Accuracy Increase",
+   "category": "attack",
+   "category_label": "Attack",
+   "step": 3,
+   "skill_ability_index": 22052,
+   "name_strkey": "FAMILY_ABILITY_NAME_04",
+   "desc_strkey": "FAMILY_ABILITY_DESC_04",
+   "description_template": "Accuracy +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_ATTACK_04",
+   "levels": [
+    {
+     "level": 1,
+     "value": 0.6,
+     "value_text": "0.6",
+     "require_point": 1,
+     "text": "Accuracy +0.6%"
+    },
+    {
+     "level": 2,
+     "value": 1.2,
+     "value_text": "1.2",
+     "require_point": 1,
+     "text": "Accuracy +1.2%"
+    },
+    {
+     "level": 3,
+     "value": 1.8,
+     "value_text": "1.8",
+     "require_point": 1,
+     "text": "Accuracy +1.8%"
+    },
+    {
+     "level": 4,
+     "value": 2.4,
+     "value_text": "2.4",
+     "require_point": 1,
+     "text": "Accuracy +2.4%"
+    },
+    {
+     "level": 5,
+     "value": 3.0,
+     "value_text": "3",
+     "require_point": 1,
+     "text": "Accuracy +3%"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 103002,
+   "name": "Defense Negation Increase",
+   "category": "attack",
+   "category_label": "Attack",
+   "step": 3,
+   "skill_ability_index": 22062,
+   "name_strkey": "FAMILY_ABILITY_NAME_13",
+   "desc_strkey": "FAMILY_ABILITY_DESC_13",
+   "description_template": "Defense Negation +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_ATTACK_13",
+   "levels": [
+    {
+     "level": 1,
+     "value": 2.0,
+     "value_text": "2",
+     "require_point": 1,
+     "text": "Defense Negation +2%"
+    },
+    {
+     "level": 2,
+     "value": 4.0,
+     "value_text": "4",
+     "require_point": 1,
+     "text": "Defense Negation +4%"
+    },
+    {
+     "level": 3,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 1,
+     "text": "Defense Negation +6%"
+    },
+    {
+     "level": 4,
+     "value": 8.0,
+     "value_text": "8",
+     "require_point": 1,
+     "text": "Defense Negation +8%"
+    },
+    {
+     "level": 5,
+     "value": 10.0,
+     "value_text": "10",
+     "require_point": 1,
+     "text": "Defense Negation +10%"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 104001,
+   "name": "Psychic Damage Increase",
+   "category": "attack",
+   "category_label": "Attack",
+   "step": 4,
+   "skill_ability_index": 22032,
+   "name_strkey": "FAMILY_ABILITY_NAME_06",
+   "desc_strkey": "FAMILY_ABILITY_DESC_06",
+   "description_template": "Psychic Damage +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_ATTACK_06",
+   "levels": [
+    {
+     "level": 1,
+     "value": 2.0,
+     "value_text": "2",
+     "require_point": 1,
+     "text": "Psychic Damage +2%"
+    },
+    {
+     "level": 2,
+     "value": 4.0,
+     "value_text": "4",
+     "require_point": 1,
+     "text": "Psychic Damage +4%"
+    },
+    {
+     "level": 3,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 1,
+     "text": "Psychic Damage +6%"
+    },
+    {
+     "level": 4,
+     "value": 8.0,
+     "value_text": "8",
+     "require_point": 1,
+     "text": "Psychic Damage +8%"
+    },
+    {
+     "level": 5,
+     "value": 10.0,
+     "value_text": "10",
+     "require_point": 1,
+     "text": "Psychic Damage +10%"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 104002,
+   "name": "Lightning Damage Increase",
+   "category": "attack",
+   "category_label": "Attack",
+   "step": 4,
+   "skill_ability_index": 22022,
+   "name_strkey": "FAMILY_ABILITY_NAME_07",
+   "desc_strkey": "FAMILY_ABILITY_DESC_07",
+   "description_template": "Lightning Damage +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_ATTACK_07",
+   "levels": [
+    {
+     "level": 1,
+     "value": 2.0,
+     "value_text": "2",
+     "require_point": 1,
+     "text": "Lightning Damage +2%"
+    },
+    {
+     "level": 2,
+     "value": 4.0,
+     "value_text": "4",
+     "require_point": 1,
+     "text": "Lightning Damage +4%"
+    },
+    {
+     "level": 3,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 1,
+     "text": "Lightning Damage +6%"
+    },
+    {
+     "level": 4,
+     "value": 8.0,
+     "value_text": "8",
+     "require_point": 1,
+     "text": "Lightning Damage +8%"
+    },
+    {
+     "level": 5,
+     "value": 10.0,
+     "value_text": "10",
+     "require_point": 1,
+     "text": "Lightning Damage +10%"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 105001,
+   "name": "Ice Damage Increase",
+   "category": "attack",
+   "category_label": "Attack",
+   "step": 5,
+   "skill_ability_index": 22012,
+   "name_strkey": "FAMILY_ABILITY_NAME_08",
+   "desc_strkey": "FAMILY_ABILITY_DESC_08",
+   "description_template": "Ice Damage +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_ATTACK_08",
+   "levels": [
+    {
+     "level": 1,
+     "value": 2.0,
+     "value_text": "2",
+     "require_point": 1,
+     "text": "Ice Damage +2%"
+    },
+    {
+     "level": 2,
+     "value": 4.0,
+     "value_text": "4",
+     "require_point": 1,
+     "text": "Ice Damage +4%"
+    },
+    {
+     "level": 3,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 1,
+     "text": "Ice Damage +6%"
+    },
+    {
+     "level": 4,
+     "value": 8.0,
+     "value_text": "8",
+     "require_point": 1,
+     "text": "Ice Damage +8%"
+    },
+    {
+     "level": 5,
+     "value": 10.0,
+     "value_text": "10",
+     "require_point": 1,
+     "text": "Ice Damage +10%"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 105002,
+   "name": "Fire Damage Increase",
+   "category": "attack",
+   "category_label": "Attack",
+   "step": 5,
+   "skill_ability_index": 22002,
+   "name_strkey": "FAMILY_ABILITY_NAME_09",
+   "desc_strkey": "FAMILY_ABILITY_DESC_09",
+   "description_template": "Fire Damage +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_ATTACK_09",
+   "levels": [
+    {
+     "level": 1,
+     "value": 2.0,
+     "value_text": "2",
+     "require_point": 1,
+     "text": "Fire Damage +2%"
+    },
+    {
+     "level": 2,
+     "value": 4.0,
+     "value_text": "4",
+     "require_point": 1,
+     "text": "Fire Damage +4%"
+    },
+    {
+     "level": 3,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 1,
+     "text": "Fire Damage +6%"
+    },
+    {
+     "level": 4,
+     "value": 8.0,
+     "value_text": "8",
+     "require_point": 1,
+     "text": "Fire Damage +8%"
+    },
+    {
+     "level": 5,
+     "value": 10.0,
+     "value_text": "10",
+     "require_point": 1,
+     "text": "Fire Damage +10%"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 106001,
+   "name": "Increased Melee Attack Power",
+   "category": "attack",
+   "category_label": "Attack",
+   "step": 6,
+   "skill_ability_index": 22371,
+   "name_strkey": "FAMILY_ABILITY_NAME_51",
+   "desc_strkey": "FAMILY_ABILITY_DESC_51",
+   "description_template": "Melee Attack Power +{0}",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_ATTACK_17",
+   "levels": [
+    {
+     "level": 1,
+     "value": 3.0,
+     "value_text": "3",
+     "require_point": 2,
+     "text": "Melee Attack Power +3"
+    },
+    {
+     "level": 2,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 2,
+     "text": "Melee Attack Power +6"
+    },
+    {
+     "level": 3,
+     "value": 9.0,
+     "value_text": "9",
+     "require_point": 2,
+     "text": "Melee Attack Power +9"
+    },
+    {
+     "level": 4,
+     "value": 12.0,
+     "value_text": "12",
+     "require_point": 2,
+     "text": "Melee Attack Power +12"
+    },
+    {
+     "level": 5,
+     "value": 15.0,
+     "value_text": "15",
+     "require_point": 2,
+     "text": "Melee Attack Power +15"
+    }
+   ],
+   "points_to_max": 10,
+   "point_per_level": 2
+  },
+  {
+   "index": 106002,
+   "name": "Increased Ranged Attack Power",
+   "category": "attack",
+   "category_label": "Attack",
+   "step": 6,
+   "skill_ability_index": 22375,
+   "name_strkey": "FAMILY_ABILITY_NAME_52",
+   "desc_strkey": "FAMILY_ABILITY_DESC_52",
+   "description_template": "Ranged Attack Power +{0}",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_ATTACK_18",
+   "levels": [
+    {
+     "level": 1,
+     "value": 3.0,
+     "value_text": "3",
+     "require_point": 2,
+     "text": "Ranged Attack Power +3"
+    },
+    {
+     "level": 2,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 2,
+     "text": "Ranged Attack Power +6"
+    },
+    {
+     "level": 3,
+     "value": 9.0,
+     "value_text": "9",
+     "require_point": 2,
+     "text": "Ranged Attack Power +9"
+    },
+    {
+     "level": 4,
+     "value": 12.0,
+     "value_text": "12",
+     "require_point": 2,
+     "text": "Ranged Attack Power +12"
+    },
+    {
+     "level": 5,
+     "value": 15.0,
+     "value_text": "15",
+     "require_point": 2,
+     "text": "Ranged Attack Power +15"
+    }
+   ],
+   "points_to_max": 10,
+   "point_per_level": 2
+  },
+  {
+   "index": 106003,
+   "name": "Increased Magic Attack Power",
+   "category": "attack",
+   "category_label": "Attack",
+   "step": 6,
+   "skill_ability_index": 22379,
+   "name_strkey": "FAMILY_ABILITY_NAME_53",
+   "desc_strkey": "FAMILY_ABILITY_DESC_53",
+   "description_template": "Magic Attack Power +{0}",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_ATTACK_19",
+   "levels": [
+    {
+     "level": 1,
+     "value": 3.0,
+     "value_text": "3",
+     "require_point": 2,
+     "text": "Magic Attack Power +3"
+    },
+    {
+     "level": 2,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 2,
+     "text": "Magic Attack Power +6"
+    },
+    {
+     "level": 3,
+     "value": 9.0,
+     "value_text": "9",
+     "require_point": 2,
+     "text": "Magic Attack Power +9"
+    },
+    {
+     "level": 4,
+     "value": 12.0,
+     "value_text": "12",
+     "require_point": 2,
+     "text": "Magic Attack Power +12"
+    },
+    {
+     "level": 5,
+     "value": 15.0,
+     "value_text": "15",
+     "require_point": 2,
+     "text": "Magic Attack Power +15"
+    }
+   ],
+   "points_to_max": 10,
+   "point_per_level": 2
+  },
+  {
+   "index": 107001,
+   "name": "Damage to Bosses Increase",
+   "category": "attack",
+   "category_label": "Attack",
+   "step": 7,
+   "skill_ability_index": 22112,
+   "name_strkey": "FAMILY_ABILITY_NAME_12",
+   "desc_strkey": "FAMILY_ABILITY_DESC_12",
+   "description_template": "Damage to Boss +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_ATTACK_12",
+   "levels": [
+    {
+     "level": 1,
+     "value": 3.0,
+     "value_text": "3",
+     "require_point": 3,
+     "text": "Damage to Boss +3%"
+    },
+    {
+     "level": 2,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 3,
+     "text": "Damage to Boss +6%"
+    },
+    {
+     "level": 3,
+     "value": 9.0,
+     "value_text": "9",
+     "require_point": 3,
+     "text": "Damage to Boss +9%"
+    },
+    {
+     "level": 4,
+     "value": 12.0,
+     "value_text": "12",
+     "require_point": 3,
+     "text": "Damage to Boss +12%"
+    },
+    {
+     "level": 5,
+     "value": 15.0,
+     "value_text": "15",
+     "require_point": 3,
+     "text": "Damage to Boss +15%"
+    }
+   ],
+   "points_to_max": 15,
+   "point_per_level": 3
+  },
+  {
+   "index": 107002,
+   "name": "PvP Damage Increase",
+   "category": "attack",
+   "category_label": "Attack",
+   "step": 7,
+   "skill_ability_index": 22122,
+   "name_strkey": "FAMILY_ABILITY_NAME_11",
+   "desc_strkey": "FAMILY_ABILITY_DESC_11",
+   "description_template": "PvP Damage +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_ATTACK_11",
+   "levels": [
+    {
+     "level": 1,
+     "value": 3.0,
+     "value_text": "3",
+     "require_point": 3,
+     "text": "PvP Damage +3%"
+    },
+    {
+     "level": 2,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 3,
+     "text": "PvP Damage +6%"
+    },
+    {
+     "level": 3,
+     "value": 9.0,
+     "value_text": "9",
+     "require_point": 3,
+     "text": "PvP Damage +9%"
+    },
+    {
+     "level": 4,
+     "value": 12.0,
+     "value_text": "12",
+     "require_point": 3,
+     "text": "PvP Damage +12%"
+    },
+    {
+     "level": 5,
+     "value": 15.0,
+     "value_text": "15",
+     "require_point": 3,
+     "text": "PvP Damage +15%"
+    }
+   ],
+   "points_to_max": 15,
+   "point_per_level": 3
+  },
+  {
+   "index": 201001,
+   "name": "Defense Power Increase",
+   "category": "defense",
+   "category_label": "Defense",
+   "step": 1,
+   "skill_ability_index": 22141,
+   "name_strkey": "FAMILY_ABILITY_NAME_17",
+   "desc_strkey": "FAMILY_ABILITY_DESC_17",
+   "description_template": "Defense Power +{0}",
+   "require_strkey": "",
+   "require_template": "",
+   "assetkey": "FAMILY_ABILITY_DEFENSE_01",
+   "levels": [
+    {
+     "level": 1,
+     "value": 8.0,
+     "value_text": "8",
+     "require_point": 1,
+     "text": "Defense Power +8"
+    },
+    {
+     "level": 2,
+     "value": 16.0,
+     "value_text": "16",
+     "require_point": 1,
+     "text": "Defense Power +16"
+    },
+    {
+     "level": 3,
+     "value": 24.0,
+     "value_text": "24",
+     "require_point": 1,
+     "text": "Defense Power +24"
+    },
+    {
+     "level": 4,
+     "value": 32.0,
+     "value_text": "32",
+     "require_point": 1,
+     "text": "Defense Power +32"
+    },
+    {
+     "level": 5,
+     "value": 40.0,
+     "value_text": "40",
+     "require_point": 1,
+     "text": "Defense Power +40"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 202001,
+   "name": "Critical Resistance Increase",
+   "category": "defense",
+   "category_label": "Defense",
+   "step": 2,
+   "skill_ability_index": 22221,
+   "name_strkey": "FAMILY_ABILITY_NAME_20",
+   "desc_strkey": "FAMILY_ABILITY_DESC_20",
+   "description_template": "Critical Resistance +{0}",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_DEFENSE_04",
+   "levels": [
+    {
+     "level": 1,
+     "value": 25.0,
+     "value_text": "25",
+     "require_point": 1,
+     "text": "Critical Resistance +25"
+    },
+    {
+     "level": 2,
+     "value": 50.0,
+     "value_text": "50",
+     "require_point": 1,
+     "text": "Critical Resistance +50"
+    },
+    {
+     "level": 3,
+     "value": 75.0,
+     "value_text": "75",
+     "require_point": 1,
+     "text": "Critical Resistance +75"
+    },
+    {
+     "level": 4,
+     "value": 100.0,
+     "value_text": "100",
+     "require_point": 1,
+     "text": "Critical Resistance +100"
+    },
+    {
+     "level": 5,
+     "value": 150.0,
+     "value_text": "150",
+     "require_point": 1,
+     "text": "Critical Resistance +150"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 202002,
+   "name": "Receiving Critical Damage Resistance",
+   "category": "defense",
+   "category_label": "Defense",
+   "step": 2,
+   "skill_ability_index": 22408,
+   "name_strkey": "FAMILY_ABILITY_NAME_21",
+   "desc_strkey": "FAMILY_ABILITY_DESC_21",
+   "description_template": "Critical Damage Reduction +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_DEFENSE_05",
+   "levels": [
+    {
+     "level": 1,
+     "value": 4.0,
+     "value_text": "4",
+     "require_point": 1,
+     "text": "Critical Damage Reduction +4%"
+    },
+    {
+     "level": 2,
+     "value": 8.0,
+     "value_text": "8",
+     "require_point": 1,
+     "text": "Critical Damage Reduction +8%"
+    },
+    {
+     "level": 3,
+     "value": 12.0,
+     "value_text": "12",
+     "require_point": 1,
+     "text": "Critical Damage Reduction +12%"
+    },
+    {
+     "level": 4,
+     "value": 16.0,
+     "value_text": "16",
+     "require_point": 1,
+     "text": "Critical Damage Reduction +16%"
+    },
+    {
+     "level": 5,
+     "value": 20.0,
+     "value_text": "20",
+     "require_point": 1,
+     "text": "Critical Damage Reduction +20%"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 203001,
+   "name": "Evasion Increase",
+   "category": "defense",
+   "category_label": "Defense",
+   "step": 3,
+   "skill_ability_index": 22152,
+   "name_strkey": "FAMILY_ABILITY_NAME_19",
+   "desc_strkey": "FAMILY_ABILITY_DESC_19",
+   "description_template": "Chance of Evasion +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_DEFENSE_03",
+   "levels": [
+    {
+     "level": 1,
+     "value": 0.6,
+     "value_text": "0.6",
+     "require_point": 1,
+     "text": "Chance of Evasion +0.6%"
+    },
+    {
+     "level": 2,
+     "value": 1.2,
+     "value_text": "1.2",
+     "require_point": 1,
+     "text": "Chance of Evasion +1.2%"
+    },
+    {
+     "level": 3,
+     "value": 1.8,
+     "value_text": "1.8",
+     "require_point": 1,
+     "text": "Chance of Evasion +1.8%"
+    },
+    {
+     "level": 4,
+     "value": 2.4,
+     "value_text": "2.4",
+     "require_point": 1,
+     "text": "Chance of Evasion +2.4%"
+    },
+    {
+     "level": 5,
+     "value": 3.0,
+     "value_text": "3",
+     "require_point": 1,
+     "text": "Chance of Evasion +3%"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 203002,
+   "name": "Defense Negation Resistance",
+   "category": "defense",
+   "category_label": "Defense",
+   "step": 3,
+   "skill_ability_index": 22162,
+   "name_strkey": "FAMILY_ABILITY_NAME_29",
+   "desc_strkey": "FAMILY_ABILITY_DESC_29",
+   "description_template": "Defense Negation Resistance +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_DEFENSE_13",
+   "levels": [
+    {
+     "level": 1,
+     "value": 2.0,
+     "value_text": "2",
+     "require_point": 1,
+     "text": "Defense Negation Resistance +2%"
+    },
+    {
+     "level": 2,
+     "value": 4.0,
+     "value_text": "4",
+     "require_point": 1,
+     "text": "Defense Negation Resistance +4%"
+    },
+    {
+     "level": 3,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 1,
+     "text": "Defense Negation Resistance +6%"
+    },
+    {
+     "level": 4,
+     "value": 8.0,
+     "value_text": "8",
+     "require_point": 1,
+     "text": "Defense Negation Resistance +8%"
+    },
+    {
+     "level": 5,
+     "value": 10.0,
+     "value_text": "10",
+     "require_point": 1,
+     "text": "Defense Negation Resistance +10%"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 204001,
+   "name": "Psychic Damage Resistance",
+   "category": "defense",
+   "category_label": "Defense",
+   "step": 4,
+   "skill_ability_index": 22212,
+   "name_strkey": "FAMILY_ABILITY_NAME_22",
+   "desc_strkey": "FAMILY_ABILITY_DESC_22",
+   "description_template": "Psychic Damage Resistance +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_DEFENSE_06",
+   "levels": [
+    {
+     "level": 1,
+     "value": 2.0,
+     "value_text": "2",
+     "require_point": 1,
+     "text": "Psychic Damage Resistance +2%"
+    },
+    {
+     "level": 2,
+     "value": 4.0,
+     "value_text": "4",
+     "require_point": 1,
+     "text": "Psychic Damage Resistance +4%"
+    },
+    {
+     "level": 3,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 1,
+     "text": "Psychic Damage Resistance +6%"
+    },
+    {
+     "level": 4,
+     "value": 8.0,
+     "value_text": "8",
+     "require_point": 1,
+     "text": "Psychic Damage Resistance +8%"
+    },
+    {
+     "level": 5,
+     "value": 10.0,
+     "value_text": "10",
+     "require_point": 1,
+     "text": "Psychic Damage Resistance +10%"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 204002,
+   "name": "Lightning Damage Resistance",
+   "category": "defense",
+   "category_label": "Defense",
+   "step": 4,
+   "skill_ability_index": 22202,
+   "name_strkey": "FAMILY_ABILITY_NAME_23",
+   "desc_strkey": "FAMILY_ABILITY_DESC_23",
+   "description_template": "Lightning Damage Resistance +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_DEFENSE_07",
+   "levels": [
+    {
+     "level": 1,
+     "value": 2.0,
+     "value_text": "2",
+     "require_point": 1,
+     "text": "Lightning Damage Resistance +2%"
+    },
+    {
+     "level": 2,
+     "value": 4.0,
+     "value_text": "4",
+     "require_point": 1,
+     "text": "Lightning Damage Resistance +4%"
+    },
+    {
+     "level": 3,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 1,
+     "text": "Lightning Damage Resistance +6%"
+    },
+    {
+     "level": 4,
+     "value": 8.0,
+     "value_text": "8",
+     "require_point": 1,
+     "text": "Lightning Damage Resistance +8%"
+    },
+    {
+     "level": 5,
+     "value": 10.0,
+     "value_text": "10",
+     "require_point": 1,
+     "text": "Lightning Damage Resistance +10%"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 205001,
+   "name": "Ice Damage Resistance",
+   "category": "defense",
+   "category_label": "Defense",
+   "step": 5,
+   "skill_ability_index": 22192,
+   "name_strkey": "FAMILY_ABILITY_NAME_24",
+   "desc_strkey": "FAMILY_ABILITY_DESC_24",
+   "description_template": "Ice Damage Resistance +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_DEFENSE_08",
+   "levels": [
+    {
+     "level": 1,
+     "value": 2.0,
+     "value_text": "2",
+     "require_point": 1,
+     "text": "Ice Damage Resistance +2%"
+    },
+    {
+     "level": 2,
+     "value": 4.0,
+     "value_text": "4",
+     "require_point": 1,
+     "text": "Ice Damage Resistance +4%"
+    },
+    {
+     "level": 3,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 1,
+     "text": "Ice Damage Resistance +6%"
+    },
+    {
+     "level": 4,
+     "value": 8.0,
+     "value_text": "8",
+     "require_point": 1,
+     "text": "Ice Damage Resistance +8%"
+    },
+    {
+     "level": 5,
+     "value": 10.0,
+     "value_text": "10",
+     "require_point": 1,
+     "text": "Ice Damage Resistance +10%"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 205002,
+   "name": "Fire Damage Resistance",
+   "category": "defense",
+   "category_label": "Defense",
+   "step": 5,
+   "skill_ability_index": 22182,
+   "name_strkey": "FAMILY_ABILITY_NAME_25",
+   "desc_strkey": "FAMILY_ABILITY_DESC_25",
+   "description_template": "Fire Damage Resistance +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_DEFENSE_09",
+   "levels": [
+    {
+     "level": 1,
+     "value": 2.0,
+     "value_text": "2",
+     "require_point": 1,
+     "text": "Fire Damage Resistance +2%"
+    },
+    {
+     "level": 2,
+     "value": 4.0,
+     "value_text": "4",
+     "require_point": 1,
+     "text": "Fire Damage Resistance +4%"
+    },
+    {
+     "level": 3,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 1,
+     "text": "Fire Damage Resistance +6%"
+    },
+    {
+     "level": 4,
+     "value": 8.0,
+     "value_text": "8",
+     "require_point": 1,
+     "text": "Fire Damage Resistance +8%"
+    },
+    {
+     "level": 5,
+     "value": 10.0,
+     "value_text": "10",
+     "require_point": 1,
+     "text": "Fire Damage Resistance +10%"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 206001,
+   "name": "Increased Melee Defense",
+   "category": "defense",
+   "category_label": "Defense",
+   "step": 6,
+   "skill_ability_index": 22391,
+   "name_strkey": "FAMILY_ABILITY_NAME_54",
+   "desc_strkey": "FAMILY_ABILITY_DESC_54",
+   "description_template": "Melee Defense +{0}",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_DEFENSE_17",
+   "levels": [
+    {
+     "level": 1,
+     "value": 3.0,
+     "value_text": "3",
+     "require_point": 2,
+     "text": "Melee Defense +3"
+    },
+    {
+     "level": 2,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 2,
+     "text": "Melee Defense +6"
+    },
+    {
+     "level": 3,
+     "value": 9.0,
+     "value_text": "9",
+     "require_point": 2,
+     "text": "Melee Defense +9"
+    },
+    {
+     "level": 4,
+     "value": 12.0,
+     "value_text": "12",
+     "require_point": 2,
+     "text": "Melee Defense +12"
+    },
+    {
+     "level": 5,
+     "value": 15.0,
+     "value_text": "15",
+     "require_point": 2,
+     "text": "Melee Defense +15"
+    }
+   ],
+   "points_to_max": 10,
+   "point_per_level": 2
+  },
+  {
+   "index": 206002,
+   "name": "Increased Ranged Defense",
+   "category": "defense",
+   "category_label": "Defense",
+   "step": 6,
+   "skill_ability_index": 22395,
+   "name_strkey": "FAMILY_ABILITY_NAME_55",
+   "desc_strkey": "FAMILY_ABILITY_DESC_55",
+   "description_template": "Ranged Defense +{0}",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_DEFENSE_18",
+   "levels": [
+    {
+     "level": 1,
+     "value": 3.0,
+     "value_text": "3",
+     "require_point": 2,
+     "text": "Ranged Defense +3"
+    },
+    {
+     "level": 2,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 2,
+     "text": "Ranged Defense +6"
+    },
+    {
+     "level": 3,
+     "value": 9.0,
+     "value_text": "9",
+     "require_point": 2,
+     "text": "Ranged Defense +9"
+    },
+    {
+     "level": 4,
+     "value": 12.0,
+     "value_text": "12",
+     "require_point": 2,
+     "text": "Ranged Defense +12"
+    },
+    {
+     "level": 5,
+     "value": 15.0,
+     "value_text": "15",
+     "require_point": 2,
+     "text": "Ranged Defense +15"
+    }
+   ],
+   "points_to_max": 10,
+   "point_per_level": 2
+  },
+  {
+   "index": 206003,
+   "name": "Increased Magic Defense",
+   "category": "defense",
+   "category_label": "Defense",
+   "step": 6,
+   "skill_ability_index": 22399,
+   "name_strkey": "FAMILY_ABILITY_NAME_56",
+   "desc_strkey": "FAMILY_ABILITY_DESC_56",
+   "description_template": "Magic Defense +{0}",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_DEFENSE_19",
+   "levels": [
+    {
+     "level": 1,
+     "value": 3.0,
+     "value_text": "3",
+     "require_point": 2,
+     "text": "Magic Defense +3"
+    },
+    {
+     "level": 2,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 2,
+     "text": "Magic Defense +6"
+    },
+    {
+     "level": 3,
+     "value": 9.0,
+     "value_text": "9",
+     "require_point": 2,
+     "text": "Magic Defense +9"
+    },
+    {
+     "level": 4,
+     "value": 12.0,
+     "value_text": "12",
+     "require_point": 2,
+     "text": "Magic Defense +12"
+    },
+    {
+     "level": 5,
+     "value": 15.0,
+     "value_text": "15",
+     "require_point": 2,
+     "text": "Magic Defense +15"
+    }
+   ],
+   "points_to_max": 10,
+   "point_per_level": 2
+  },
+  {
+   "index": 207001,
+   "name": "Receiving Boss Damage Resistance",
+   "category": "defense",
+   "category_label": "Defense",
+   "step": 7,
+   "skill_ability_index": 22232,
+   "name_strkey": "FAMILY_ABILITY_NAME_28",
+   "desc_strkey": "FAMILY_ABILITY_DESC_28",
+   "description_template": "Receiving Boss Damage Resistance +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_DEFENSE_12",
+   "levels": [
+    {
+     "level": 1,
+     "value": 3.0,
+     "value_text": "3",
+     "require_point": 3,
+     "text": "Receiving Boss Damage Resistance +3%"
+    },
+    {
+     "level": 2,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 3,
+     "text": "Receiving Boss Damage Resistance +6%"
+    },
+    {
+     "level": 3,
+     "value": 9.0,
+     "value_text": "9",
+     "require_point": 3,
+     "text": "Receiving Boss Damage Resistance +9%"
+    },
+    {
+     "level": 4,
+     "value": 12.0,
+     "value_text": "12",
+     "require_point": 3,
+     "text": "Receiving Boss Damage Resistance +12%"
+    },
+    {
+     "level": 5,
+     "value": 15.0,
+     "value_text": "15",
+     "require_point": 3,
+     "text": "Receiving Boss Damage Resistance +15%"
+    }
+   ],
+   "points_to_max": 15,
+   "point_per_level": 3
+  },
+  {
+   "index": 207002,
+   "name": "Receiving PvP Damage Resistance",
+   "category": "defense",
+   "category_label": "Defense",
+   "step": 7,
+   "skill_ability_index": 22242,
+   "name_strkey": "FAMILY_ABILITY_NAME_27",
+   "desc_strkey": "FAMILY_ABILITY_DESC_27",
+   "description_template": "Receiving PvP Damage Resistance +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_DEFENSE_11",
+   "levels": [
+    {
+     "level": 1,
+     "value": 3.0,
+     "value_text": "3",
+     "require_point": 3,
+     "text": "Receiving PvP Damage Resistance +3%"
+    },
+    {
+     "level": 2,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 3,
+     "text": "Receiving PvP Damage Resistance +6%"
+    },
+    {
+     "level": 3,
+     "value": 9.0,
+     "value_text": "9",
+     "require_point": 3,
+     "text": "Receiving PvP Damage Resistance +9%"
+    },
+    {
+     "level": 4,
+     "value": 12.0,
+     "value_text": "12",
+     "require_point": 3,
+     "text": "Receiving PvP Damage Resistance +12%"
+    },
+    {
+     "level": 5,
+     "value": 15.0,
+     "value_text": "15",
+     "require_point": 3,
+     "text": "Receiving PvP Damage Resistance +15%"
+    }
+   ],
+   "points_to_max": 15,
+   "point_per_level": 3
+  },
+  {
+   "index": 301001,
+   "name": "Increased Max Number of HP Potions",
+   "category": "utility",
+   "category_label": "Utility",
+   "step": 1,
+   "skill_ability_index": 10015,
+   "name_strkey": "FAMILY_ABILITY_NAME_47",
+   "desc_strkey": "FAMILY_ABILITY_DESC_47",
+   "description_template": "Increased Max Number of HP Potions +{0}",
+   "require_strkey": "",
+   "require_template": "",
+   "assetkey": "FAMILY_ABILITY_UITILITY_15",
+   "levels": [
+    {
+     "level": 1,
+     "value": 20.0,
+     "value_text": "20",
+     "require_point": 1,
+     "text": "Increased Max Number of HP Potions +20"
+    },
+    {
+     "level": 2,
+     "value": 40.0,
+     "value_text": "40",
+     "require_point": 1,
+     "text": "Increased Max Number of HP Potions +40"
+    },
+    {
+     "level": 3,
+     "value": 60.0,
+     "value_text": "60",
+     "require_point": 1,
+     "text": "Increased Max Number of HP Potions +60"
+    },
+    {
+     "level": 4,
+     "value": 80.0,
+     "value_text": "80",
+     "require_point": 1,
+     "text": "Increased Max Number of HP Potions +80"
+    },
+    {
+     "level": 5,
+     "value": 100.0,
+     "value_text": "100",
+     "require_point": 1,
+     "text": "Increased Max Number of HP Potions +100"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 302001,
+   "name": "Movement Speed Increase",
+   "category": "utility",
+   "category_label": "Utility",
+   "step": 2,
+   "skill_ability_index": 22262,
+   "name_strkey": "FAMILY_ABILITY_NAME_37",
+   "desc_strkey": "FAMILY_ABILITY_DESC_37",
+   "description_template": "Movement Speed Increase +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_UITILITY_05",
+   "levels": [
+    {
+     "level": 1,
+     "value": 0.5,
+     "value_text": "0.5",
+     "require_point": 1,
+     "text": "Movement Speed Increase +0.5%"
+    },
+    {
+     "level": 2,
+     "value": 1.0,
+     "value_text": "1",
+     "require_point": 1,
+     "text": "Movement Speed Increase +1%"
+    },
+    {
+     "level": 3,
+     "value": 1.5,
+     "value_text": "1.5",
+     "require_point": 1,
+     "text": "Movement Speed Increase +1.5%"
+    },
+    {
+     "level": 4,
+     "value": 2.0,
+     "value_text": "2",
+     "require_point": 1,
+     "text": "Movement Speed Increase +2%"
+    },
+    {
+     "level": 5,
+     "value": 2.5,
+     "value_text": "2.5",
+     "require_point": 1,
+     "text": "Movement Speed Increase +2.5%"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 303001,
+   "name": "HP Recovery Increase",
+   "category": "utility",
+   "category_label": "Utility",
+   "step": 3,
+   "skill_ability_index": 22291,
+   "name_strkey": "FAMILY_ABILITY_NAME_35",
+   "desc_strkey": "FAMILY_ABILITY_DESC_35",
+   "description_template": "HP Recovery +{0}",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_UITILITY_03",
+   "levels": [
+    {
+     "level": 1,
+     "value": 1.0,
+     "value_text": "1",
+     "require_point": 1,
+     "text": "HP Recovery +1"
+    },
+    {
+     "level": 2,
+     "value": 2.0,
+     "value_text": "2",
+     "require_point": 1,
+     "text": "HP Recovery +2"
+    },
+    {
+     "level": 3,
+     "value": 3.0,
+     "value_text": "3",
+     "require_point": 1,
+     "text": "HP Recovery +3"
+    },
+    {
+     "level": 4,
+     "value": 4.0,
+     "value_text": "4",
+     "require_point": 1,
+     "text": "HP Recovery +4"
+    },
+    {
+     "level": 5,
+     "value": 5.0,
+     "value_text": "5",
+     "require_point": 1,
+     "text": "HP Recovery +5"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 303002,
+   "name": "SP Recovery Increase",
+   "category": "utility",
+   "category_label": "Utility",
+   "step": 3,
+   "skill_ability_index": 22301,
+   "name_strkey": "FAMILY_ABILITY_NAME_36",
+   "desc_strkey": "FAMILY_ABILITY_DESC_36",
+   "description_template": "SP Recovery +{0}",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_UITILITY_04",
+   "levels": [
+    {
+     "level": 1,
+     "value": 1.0,
+     "value_text": "1",
+     "require_point": 1,
+     "text": "SP Recovery +1"
+    },
+    {
+     "level": 2,
+     "value": 2.0,
+     "value_text": "2",
+     "require_point": 1,
+     "text": "SP Recovery +2"
+    },
+    {
+     "level": 3,
+     "value": 3.0,
+     "value_text": "3",
+     "require_point": 1,
+     "text": "SP Recovery +3"
+    },
+    {
+     "level": 4,
+     "value": 4.0,
+     "value_text": "4",
+     "require_point": 1,
+     "text": "SP Recovery +4"
+    },
+    {
+     "level": 5,
+     "value": 5.0,
+     "value_text": "5",
+     "require_point": 1,
+     "text": "SP Recovery +5"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 304001,
+   "name": "Attack Speed Increase",
+   "category": "utility",
+   "category_label": "Utility",
+   "step": 4,
+   "skill_ability_index": 21022,
+   "name_strkey": "FAMILY_ABILITY_NAME_02",
+   "desc_strkey": "FAMILY_ABILITY_DESC_02",
+   "description_template": "Attack Speed +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_ATTACK_02",
+   "levels": [
+    {
+     "level": 1,
+     "value": 0.6,
+     "value_text": "0.6",
+     "require_point": 1,
+     "text": "Attack Speed +0.6%"
+    },
+    {
+     "level": 2,
+     "value": 1.2,
+     "value_text": "1.2",
+     "require_point": 1,
+     "text": "Attack Speed +1.2%"
+    },
+    {
+     "level": 3,
+     "value": 1.8,
+     "value_text": "1.8",
+     "require_point": 1,
+     "text": "Attack Speed +1.8%"
+    },
+    {
+     "level": 4,
+     "value": 2.4,
+     "value_text": "2.4",
+     "require_point": 1,
+     "text": "Attack Speed +2.4%"
+    },
+    {
+     "level": 5,
+     "value": 3.0,
+     "value_text": "3",
+     "require_point": 1,
+     "text": "Attack Speed +3%"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 304002,
+   "name": "Skill Casting Speed Increase",
+   "category": "utility",
+   "category_label": "Utility",
+   "step": 4,
+   "skill_ability_index": 22388,
+   "name_strkey": "FAMILY_ABILITY_NAME_38",
+   "desc_strkey": "FAMILY_ABILITY_DESC_38",
+   "description_template": "Skill Casting Speed Increase +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_UITILITY_06",
+   "levels": [
+    {
+     "level": 1,
+     "value": 1.0,
+     "value_text": "1",
+     "require_point": 1,
+     "text": "Skill Casting Speed Increase +1%"
+    },
+    {
+     "level": 2,
+     "value": 2.0,
+     "value_text": "2",
+     "require_point": 1,
+     "text": "Skill Casting Speed Increase +2%"
+    },
+    {
+     "level": 3,
+     "value": 3.0,
+     "value_text": "3",
+     "require_point": 1,
+     "text": "Skill Casting Speed Increase +3%"
+    },
+    {
+     "level": 4,
+     "value": 4.0,
+     "value_text": "4",
+     "require_point": 1,
+     "text": "Skill Casting Speed Increase +4%"
+    },
+    {
+     "level": 5,
+     "value": 5.0,
+     "value_text": "5",
+     "require_point": 1,
+     "text": "Skill Casting Speed Increase +5%"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 305001,
+   "name": "Max HP Increase",
+   "category": "utility",
+   "category_label": "Utility",
+   "step": 5,
+   "skill_ability_index": 22272,
+   "name_strkey": "FAMILY_ABILITY_NAME_33",
+   "desc_strkey": "FAMILY_ABILITY_DESC_33",
+   "description_template": "Max HP +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_UITILITY_01",
+   "levels": [
+    {
+     "level": 1,
+     "value": 2.0,
+     "value_text": "2",
+     "require_point": 1,
+     "text": "Max HP +2%"
+    },
+    {
+     "level": 2,
+     "value": 4.0,
+     "value_text": "4",
+     "require_point": 1,
+     "text": "Max HP +4%"
+    },
+    {
+     "level": 3,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 1,
+     "text": "Max HP +6%"
+    },
+    {
+     "level": 4,
+     "value": 8.0,
+     "value_text": "8",
+     "require_point": 1,
+     "text": "Max HP +8%"
+    },
+    {
+     "level": 5,
+     "value": 10.0,
+     "value_text": "10",
+     "require_point": 1,
+     "text": "Max HP +10%"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 305002,
+   "name": "Potion Recovery Amount Increase",
+   "category": "utility",
+   "category_label": "Utility",
+   "step": 5,
+   "skill_ability_index": 70032,
+   "name_strkey": "FAMILY_ABILITY_NAME_40",
+   "desc_strkey": "FAMILY_ABILITY_DESC_40",
+   "description_template": "Potion Recovery Amount Increase +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_UITILITY_08",
+   "levels": [
+    {
+     "level": 1,
+     "value": 2.0,
+     "value_text": "2",
+     "require_point": 1,
+     "text": "Potion Recovery Amount Increase +2%"
+    },
+    {
+     "level": 2,
+     "value": 4.0,
+     "value_text": "4",
+     "require_point": 1,
+     "text": "Potion Recovery Amount Increase +4%"
+    },
+    {
+     "level": 3,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 1,
+     "text": "Potion Recovery Amount Increase +6%"
+    },
+    {
+     "level": 4,
+     "value": 8.0,
+     "value_text": "8",
+     "require_point": 1,
+     "text": "Potion Recovery Amount Increase +8%"
+    },
+    {
+     "level": 5,
+     "value": 10.0,
+     "value_text": "10",
+     "require_point": 1,
+     "text": "Potion Recovery Amount Increase +10%"
+    }
+   ],
+   "points_to_max": 5,
+   "point_per_level": 1
+  },
+  {
+   "index": 306001,
+   "name": "Cooldown Reduction",
+   "category": "utility",
+   "category_label": "Utility",
+   "step": 6,
+   "skill_ability_index": 22102,
+   "name_strkey": "FAMILY_ABILITY_NAME_46",
+   "desc_strkey": "FAMILY_ABILITY_DESC_46",
+   "description_template": "Cooldown Reduction +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_UITILITY_14",
+   "levels": [
+    {
+     "level": 1,
+     "value": 1.0,
+     "value_text": "1",
+     "require_point": 2,
+     "text": "Cooldown Reduction +1%"
+    },
+    {
+     "level": 2,
+     "value": 2.0,
+     "value_text": "2",
+     "require_point": 2,
+     "text": "Cooldown Reduction +2%"
+    },
+    {
+     "level": 3,
+     "value": 3.0,
+     "value_text": "3",
+     "require_point": 2,
+     "text": "Cooldown Reduction +3%"
+    },
+    {
+     "level": 4,
+     "value": 4.0,
+     "value_text": "4",
+     "require_point": 2,
+     "text": "Cooldown Reduction +4%"
+    },
+    {
+     "level": 5,
+     "value": 5.0,
+     "value_text": "5",
+     "require_point": 2,
+     "text": "Cooldown Reduction +5%"
+    }
+   ],
+   "points_to_max": 10,
+   "point_per_level": 2
+  },
+  {
+   "index": 307001,
+   "name": "Hero EXP Gain Boost When Defeating Monsters",
+   "category": "utility",
+   "category_label": "Utility",
+   "step": 7,
+   "skill_ability_index": 10013,
+   "name_strkey": "FAMILY_ABILITY_NAME_43",
+   "desc_strkey": "FAMILY_ABILITY_DESC_43",
+   "description_template": "Hero EXP Gain Boost When Defeating Monsters +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_UITILITY_11",
+   "levels": [
+    {
+     "level": 1,
+     "value": 3.0,
+     "value_text": "3",
+     "require_point": 3,
+     "text": "Hero EXP Gain Boost When Defeating Monsters +3%"
+    },
+    {
+     "level": 2,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 3,
+     "text": "Hero EXP Gain Boost When Defeating Monsters +6%"
+    },
+    {
+     "level": 3,
+     "value": 9.0,
+     "value_text": "9",
+     "require_point": 3,
+     "text": "Hero EXP Gain Boost When Defeating Monsters +9%"
+    },
+    {
+     "level": 4,
+     "value": 12.0,
+     "value_text": "12",
+     "require_point": 3,
+     "text": "Hero EXP Gain Boost When Defeating Monsters +12%"
+    },
+    {
+     "level": 5,
+     "value": 15.0,
+     "value_text": "15",
+     "require_point": 3,
+     "text": "Hero EXP Gain Boost When Defeating Monsters +15%"
+    }
+   ],
+   "points_to_max": 15,
+   "point_per_level": 3
+  },
+  {
+   "index": 307002,
+   "name": "Increased Vis Acquired After Slaying Monster",
+   "category": "utility",
+   "category_label": "Utility",
+   "step": 7,
+   "skill_ability_index": 10014,
+   "name_strkey": "FAMILY_ABILITY_NAME_44",
+   "desc_strkey": "FAMILY_ABILITY_DESC_44",
+   "description_template": "Increased Vis Acquired After Slaying Monster +{0}%",
+   "require_strkey": "FAMILY_ABILITY_REQUIRE_DESC_01",
+   "require_template": "Lv. MAX of Family Attribute Stage {0} is required.",
+   "assetkey": "FAMILY_ABILITY_UITILITY_12",
+   "levels": [
+    {
+     "level": 1,
+     "value": 2.0,
+     "value_text": "2",
+     "require_point": 3,
+     "text": "Increased Vis Acquired After Slaying Monster +2%"
+    },
+    {
+     "level": 2,
+     "value": 4.0,
+     "value_text": "4",
+     "require_point": 3,
+     "text": "Increased Vis Acquired After Slaying Monster +4%"
+    },
+    {
+     "level": 3,
+     "value": 6.0,
+     "value_text": "6",
+     "require_point": 3,
+     "text": "Increased Vis Acquired After Slaying Monster +6%"
+    },
+    {
+     "level": 4,
+     "value": 8.0,
+     "value_text": "8",
+     "require_point": 3,
+     "text": "Increased Vis Acquired After Slaying Monster +8%"
+    },
+    {
+     "level": 5,
+     "value": 10.0,
+     "value_text": "10",
+     "require_point": 3,
+     "text": "Increased Vis Acquired After Slaying Monster +10%"
+    }
+   ],
+   "points_to_max": 15,
+   "point_per_level": 3
+  }
+ ],
+ "damage_types": [
+  {
+   "key": "melee",
+   "name": "Melee",
+   "group": "attack_style",
+   "group_label": "Attack style",
+   "attack_flat": "Melee Attack Power +{0}",
+   "attack_rate": "Melee Attack Power +{0}%",
+   "resistance_flat": "Melee Defense +{0}",
+   "resistance_rate": "Melee Defense +{0}%",
+   "ability_types": {
+    "attack_flat": 169,
+    "attack_rate": 170,
+    "resistance_flat": 181,
+    "resistance_rate": 182
+   },
+   "ability_type_codes": {
+    "attack_flat": "MELEE_ATK_IN",
+    "attack_rate": "MELEE_ATK_IN_RATE",
+    "resistance_flat": "MELEE_DEF_IN",
+    "resistance_rate": "MELEE_DEF_IN_RATE"
+   }
+  },
+  {
+   "key": "ranged",
+   "name": "Ranged",
+   "group": "attack_style",
+   "group_label": "Attack style",
+   "attack_flat": "Ranged Attack Power +{0}",
+   "attack_rate": "Ranged Attack Power +{0}%",
+   "resistance_flat": "Ranged Defense +{0}",
+   "resistance_rate": "Ranged Defense +{0}%",
+   "ability_types": {
+    "attack_flat": 173,
+    "attack_rate": 174,
+    "resistance_flat": 185,
+    "resistance_rate": 186
+   },
+   "ability_type_codes": {
+    "attack_flat": "RANGE_ATK_IN",
+    "attack_rate": "RANGE_ATK_IN_RATE",
+    "resistance_flat": "RANGE_DEF_IN",
+    "resistance_rate": "RANGE_DEF_IN_RATE"
+   }
+  },
+  {
+   "key": "magic",
+   "name": "Magic",
+   "group": "attack_style",
+   "group_label": "Attack style",
+   "attack_flat": "Magic Attack Power +{0}",
+   "attack_rate": "Magic Attack Power +{0}%",
+   "resistance_flat": "Magic Defense +{0}",
+   "resistance_rate": "Magic Defense +{0}%",
+   "ability_types": {
+    "attack_flat": 177,
+    "attack_rate": 178,
+    "resistance_flat": 189,
+    "resistance_rate": 190
+   },
+   "ability_type_codes": {
+    "attack_flat": "MAGIC_ATK_IN",
+    "attack_rate": "MAGIC_ATK_IN_RATE",
+    "resistance_flat": "MAGIC_DEF_IN",
+    "resistance_rate": "MAGIC_DEF_IN_RATE"
+   }
+  },
+  {
+   "key": "fire",
+   "name": "Fire",
+   "group": "element",
+   "group_label": "Element",
+   "attack_flat": "Fire Damage +{0}",
+   "attack_rate": "Fire Damage +{0}%",
+   "resistance_flat": "Fire Damage Resistance +{0}",
+   "resistance_rate": "Fire Damage Resistance +{0}%",
+   "ability_types": {
+    "attack_flat": 33,
+    "attack_rate": 34,
+    "resistance_flat": 93,
+    "resistance_rate": 94
+   },
+   "ability_type_codes": {
+    "attack_flat": "FIRE_ATK_IN",
+    "attack_rate": "FIRE_ATK_IN_RATE",
+    "resistance_flat": "FIRE_DEF_IN",
+    "resistance_rate": "FIRE_DEF_IN_RATE"
+   }
+  },
+  {
+   "key": "ice",
+   "name": "Ice",
+   "group": "element",
+   "group_label": "Element",
+   "attack_flat": "Ice Damage +{0}",
+   "attack_rate": "Ice Damage +{0}%",
+   "resistance_flat": "Ice Damage Resistance +{0}",
+   "resistance_rate": "Ice Damage Resistance +{0}%",
+   "ability_types": {
+    "attack_flat": 37,
+    "attack_rate": 38,
+    "resistance_flat": 97,
+    "resistance_rate": 98
+   },
+   "ability_type_codes": {
+    "attack_flat": "ICE_ATK_IN",
+    "attack_rate": "ICE_ATK_IN_RATE",
+    "resistance_flat": "ICE_DEF_IN",
+    "resistance_rate": "ICE_DEF_IN_RATE"
+   }
+  },
+  {
+   "key": "lightning",
+   "name": "Lightning",
+   "group": "element",
+   "group_label": "Element",
+   "attack_flat": "Lightning Damage +{0}",
+   "attack_rate": "Lightning Damage +{0}%",
+   "resistance_flat": "Lightning Damage Resistance +{0}",
+   "resistance_rate": "Lightning Damage Resistance +{0}%",
+   "ability_types": {
+    "attack_flat": 41,
+    "attack_rate": 42,
+    "resistance_flat": 101,
+    "resistance_rate": 102
+   },
+   "ability_type_codes": {
+    "attack_flat": "LIGHT_ATK_IN",
+    "attack_rate": "LIGHT_ATK_IN_RATE",
+    "resistance_flat": "LIGHT_DEF_IN",
+    "resistance_rate": "LIGHT_DEF_IN_RATE"
+   }
+  },
+  {
+   "key": "psychic",
+   "name": "Psychic",
+   "group": "element",
+   "group_label": "Element",
+   "attack_flat": "Psychic Damage +{0}",
+   "attack_rate": "Psychic Damage +{0}%",
+   "resistance_flat": "Psychic Damage Resistance +{0}",
+   "resistance_rate": "Psychic Damage Resistance +{0}%",
+   "ability_types": {
+    "attack_flat": 45,
+    "attack_rate": 46,
+    "resistance_flat": 105,
+    "resistance_rate": 106
+   },
+   "ability_type_codes": {
+    "attack_flat": "PSY_ATK_IN",
+    "attack_rate": "PSY_ATK_IN_RATE",
+    "resistance_flat": "PSY_DEF_IN",
+    "resistance_rate": "PSY_DEF_IN_RATE"
+   }
+  },
+  {
+   "key": "boss",
+   "name": "Boss",
+   "group": "modifier",
+   "group_label": "Target or source",
+   "attack_flat": "Damage to Boss +{0}",
+   "attack_rate": "Damage to Boss +{0}%",
+   "resistance_flat": "Receiving Boss Damage Resistance +{0}",
+   "resistance_rate": "Receiving Boss Damage Resistance +{0}%",
+   "ability_types": {
+    "attack_flat": 65,
+    "attack_rate": 66,
+    "resistance_flat": 113,
+    "resistance_rate": 114
+   },
+   "ability_type_codes": {
+    "attack_flat": "BOSS_ATK_IN",
+    "attack_rate": "BOSS_ATK_IN_RATE",
+    "resistance_flat": "BOSS_DEF_IN",
+    "resistance_rate": "BOSS_DEF_IN_RATE"
+   }
+  },
+  {
+   "key": "pvp",
+   "name": "PvP",
+   "group": "modifier",
+   "group_label": "Target or source",
+   "attack_flat": "PvP Damage +{0}",
+   "attack_rate": "PvP Damage +{0}%",
+   "resistance_flat": "Receiving PvP Damage Resistance +{0}",
+   "resistance_rate": "Receiving PvP Damage Resistance +{0}%",
+   "ability_types": {
+    "attack_flat": 69,
+    "attack_rate": 70,
+    "resistance_flat": 117,
+    "resistance_rate": 118
+   },
+   "ability_type_codes": {
+    "attack_flat": "PVP_ATK_IN",
+    "attack_rate": "PVP_ATK_IN_RATE",
+    "resistance_flat": "PVP_DEF_IN",
+    "resistance_rate": "PVP_DEF_IN_RATE"
+   }
+  },
+  {
+   "key": "pvp_skill",
+   "name": "PvP Skill",
+   "group": "modifier",
+   "group_label": "Target or source",
+   "attack_flat": "PvP Skill Damage +{0}",
+   "attack_rate": "PvP Skill Damage +{0}%",
+   "resistance_flat": "PvP Skill Damage Resistance +{0}",
+   "resistance_rate": "PvP Skill Damage Resistance +{0}%",
+   "ability_types": {
+    "attack_flat": 153,
+    "attack_rate": 154,
+    "resistance_flat": 157,
+    "resistance_rate": 158
+   },
+   "ability_type_codes": {
+    "attack_flat": "PVP_SKILL_ATK_IN",
+    "attack_rate": "PVP_SKILL_ATK_IN_RATE",
+    "resistance_flat": "PVP_SKILL_DEF_IN",
+    "resistance_rate": "PVP_SKILL_DEF_IN_RATE"
+   }
+  },
+  {
+   "key": "skill",
+   "name": "Skill",
+   "group": "modifier",
+   "group_label": "Target or source",
+   "attack_flat": "Skill Damage +{0}",
+   "attack_rate": "Skill Damage +{0}%",
+   "resistance_flat": "Skill Damage Resistance +{0}",
+   "resistance_rate": "Skill Damage Resistance +{0}%",
+   "ability_types": {
+    "attack_flat": 213,
+    "attack_rate": 214,
+    "resistance_flat": 217,
+    "resistance_rate": 218
+   },
+   "ability_type_codes": {
+    "attack_flat": "SKILL_ATK_IN",
+    "attack_rate": "SKILL_ATK_IN_RATE",
+    "resistance_flat": "SKILL_DEF_IN",
+    "resistance_rate": "SKILL_DEF_IN_RATE"
+   }
+  }
+ ],
+ "attack_type_enums": [
+  {
+   "key": "character",
+   "label": "Character attack type",
+   "enum": "eAttackType",
+   "values": [
+    {
+     "enum": "MELEE",
+     "name": "Melee",
+     "value": 1
+    },
+    {
+     "enum": "MAGIC",
+     "name": "Magic",
+     "value": 2
+    },
+    {
+     "enum": "RANGE",
+     "name": "Ranged",
+     "value": 3
+    },
+    {
+     "enum": "HEAL",
+     "name": "Heal",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "key": "monster",
+   "label": "Monster attack type",
+   "enum": "eMonsterAttackType",
+   "values": [
+    {
+     "enum": "MELEE",
+     "name": "Melee",
+     "value": 0
+    },
+    {
+     "enum": "MAGIC",
+     "name": "Magic",
+     "value": 1
+    },
+    {
+     "enum": "RANGE",
+     "name": "Ranged",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "key": "skill",
+   "label": "Skill attack type",
+   "enum": "eNetSkillAttackType",
+   "values": [
+    {
+     "enum": "NORMAL",
+     "name": "Normal",
+     "value": 1
+    },
+    {
+     "enum": "SKILL",
+     "name": "Skill",
+     "value": 2
+    }
+   ]
+  }
+ ],
+ "validation": {
+  "schema": "k90.reference.validation.v1",
+  "all_checks_pass": true,
+  "checks": [
+   {
+    "name": "patchtable_sha256_matches_reference",
+    "ok": true,
+    "detail": {
+     "sha256": "d37ebf8a3c9af1bc25e901eea70602a86b3f521faea891382b236ebed37a3959"
+    }
+   },
+   {
+    "name": "skill_ability_table_count_716",
+    "ok": true,
+    "detail": {
+     "count": 716
+    }
+   },
+   {
+    "name": "family_ability_table_count_39",
+    "ok": true,
+    "detail": {
+     "count": 39
+    }
+   },
+   {
+    "name": "family_ability_level_table_count_195",
+    "ok": true,
+    "detail": {
+     "count": 195
+    }
+   },
+   {
+    "name": "family_traits_have_5_levels",
+    "ok": true
+   },
+   {
+    "name": "family_trait_names_and_descs_present",
+    "ok": true
+   },
+   {
+    "name": "family_trait_level_texts_rendered",
+    "ok": true
+   },
+   {
+    "name": "family_categories_complete",
+    "ok": true,
+    "detail": {
+     "counts": {
+      "attack": 14,
+      "defense": 14,
+      "utility": 11
+     }
+    }
+   },
+   {
+    "name": "family_traits_join_skill_ability_table",
+    "ok": true,
+    "detail": {
+     "missing": []
+    }
+   },
+   {
+    "name": "family_traits_14_14_11",
+    "ok": true,
+    "detail": {
+     "counts": {
+      "attack": 14,
+      "defense": 14,
+      "utility": 11
+     }
+    }
+   },
+   {
+    "name": "family_steps_1_to_7",
+    "ok": true
+   },
+   {
+    "name": "family_points_to_max_all_290",
+    "ok": true,
+    "detail": {
+     "total": 290
+    }
+   },
+   {
+    "name": "family_max_points_config_150",
+    "ok": true,
+    "detail": {
+     "max_points": 150
+    }
+   },
+   {
+    "name": "status_used_ability_refs_exist",
+    "ok": true,
+    "detail": {
+     "missing": []
+    }
+   },
+   {
+    "name": "status_missing_english_keys_5",
+    "ok": true,
+    "detail": {
+     "keys": [
+      "SKILL_HUD_BUFF_IBLK_IN",
+      "SKILL_HUD_BUFF_IBLK_IN_RATE",
+      "SKILL_HUD_DEBUFF_DMG_RATE_TICK",
+      "SKILL_HUD_DEBUFF_IBLK_DE",
+      "SKILL_HUD_DEBUFF_IBLK_DE_RATE"
+     ]
+    }
+   },
+   {
+    "name": "status_effect_count_225",
+    "ok": true,
+    "detail": {
+     "count": 225
+    }
+   },
+   {
+    "name": "status_hero_skill_rows_161",
+    "ok": true,
+    "detail": {
+     "count": 161
+    }
+   },
+   {
+    "name": "status_hero_skill_keys_95",
+    "ok": true,
+    "detail": {
+     "count": 95
+    }
+   },
+   {
+    "name": "status_by_category_114_107_4",
+    "ok": true,
+    "detail": {
+     "counts": {
+      "buff": 114,
+      "crowd_control": 4,
+      "debuff": 107
+     }
+    }
+   },
+   {
+    "name": "status_hud_keys_unique_categories",
+    "ok": true,
+    "detail": {
+     "mixed": []
+    }
+   },
+   {
+    "name": "status_ability_types_known",
+    "ok": true
+   },
+   {
+    "name": "cc_immunity_12_bits",
+    "ok": true,
+    "detail": {
+     "count": 12,
+     "all_mask": 4095
+    }
+   },
+   {
+    "name": "cc_labels_present",
+    "ok": true
+   },
+   {
+    "name": "damage_types_11_x_4_labels",
+    "ok": true,
+    "detail": {
+     "count": 11
+    }
+   },
+   {
+    "name": "damage_ability_codes_unique",
+    "ok": true,
+    "detail": {
+     "count": 44
+    }
+   },
+   {
+    "name": "attack_type_enum_rows",
+    "ok": true,
+    "detail": {
+     "counts": [
+      4,
+      3,
+      2
+     ]
+    }
+   },
+   {
+    "name": "enum_sources_used",
+    "ok": true,
+    "detail": {
+     "buff_types": {
+      "buff": 1,
+      "debuff": 3,
+      "crowd_control": 6
+     },
+     "family_categories": {
+      "attack": 0,
+      "defense": 1,
+      "utility": 2
+     }
+    }
+   }
+  ]
+ }
+}

@@ -24,6 +24,7 @@ Read-only: does not modify any canonical game data.
 
 from __future__ import annotations
 
+import csv
 import json
 import unittest
 from pathlib import Path
@@ -36,6 +37,10 @@ MONSTER_MAP_COMPLETE_PATH = DATA_ROOT / "monster_map_complete.json"
 MONSTER_MAP_EXACT_PATH = DATA_ROOT / "monster_map_exact.json"
 ENTITIES_PATH = ROOT / "gem_entities.json"
 SPAWN_RECORDS_PATH = DATA_ROOT / "patchtable_records_full.json"
+HISTORICAL_DROPS_CSV_PATH = ROOT / "GEM_monster_drops(Monster drops).csv"
+FULL_DROPS_CSV_PATH = ROOT / "GEM_monster_drops_full.csv"
+DROP_COVERAGE_AUDIT_PATH = DATA_ROOT / "monster_drop_coverage_audit.json"
+NATIVE_DROP_RECORDS_PATH = DATA_ROOT / "research" / "native_drop_pipeline" / "native_drop_records.json"
 
 
 def load_json(path: Path):
@@ -52,6 +57,14 @@ class K53GameplayRosterAccuracyTests(unittest.TestCase):
         cls.mm_exact = load_json(MONSTER_MAP_EXACT_PATH)
         cls.entities = load_json(ENTITIES_PATH)
         cls.spawn_records = load_json(SPAWN_RECORDS_PATH)["records"]
+        cls.full_drop_rates = cls._load_drop_csv(FULL_DROPS_CSV_PATH)
+        cls.historical_drop_rates = cls._load_drop_csv(HISTORICAL_DROPS_CSV_PATH)
+        cls.entities_by_id = {
+            m.get("Monster_ID"): m
+            for m in cls.entities.get("monsters", [])
+            if isinstance(m.get("Monster_ID"), int)
+        }
+        cls._load_alias_provenance()
 
         cls.loot_monsters = cls.loot.get("monsters", [])
         cls.loot_items = cls.loot.get("items", [])
@@ -94,6 +107,137 @@ class K53GameplayRosterAccuracyTests(unittest.TestCase):
             cls.mm_maps.get(cls.reboldoeux_wk, {}).get("monster_ids", [])
         )
         cls.reboldoeux_inferred_ids = cls.reboldoeux_all_ids - cls.reboldoeux_base_ids
+
+    @staticmethod
+    def _load_drop_csv(path):
+        """Item -> drop rate (%) rows keyed by integer monster ID."""
+        rates = {}
+        with path.open("r", encoding="cp1252", newline="") as handle:
+            for row in csv.DictReader(handle):
+                mid = (row.get("Monster ID") or "").strip().lstrip("m")
+                item_id = (row.get("Item ID") or "").strip()
+                try:
+                    rate = float(row.get("Drop rate %") or "")
+                except ValueError:
+                    continue
+                if not (mid.isdigit() and item_id.isdigit()):
+                    continue
+                rates.setdefault(int(mid), {})[item_id] = rate
+        return rates
+
+    @classmethod
+    def _load_alias_provenance(cls):
+        audit = load_json(DROP_COVERAGE_AUDIT_PATH)
+        native = load_json(NATIVE_DROP_RECORDS_PATH)
+        cls.alias_details = {
+            int(detail["native_monster_id"]): detail
+            for detail in audit.get("alias_summary", {}).get("alias_details", [])
+        }
+        cls.native_records = {
+            int(record["native_monster_index_mid"]): record
+            for record in native.get("monster_records", [])
+        }
+        cls.native_blocks = {}
+        for block in native.get("codex_monster_block_mappings", []):
+            for native_mid in block.get("native_mids") or []:
+                cls.native_blocks[int(native_mid)] = block
+
+    def _alias_source_id(self, mid):
+        """Return the codex source ID only for an exact documented native alias."""
+        detail = self.alias_details.get(mid)
+        if not detail:
+            return None
+        codex_id = str(detail.get("codex_monster_id") or "").strip()
+        codex_num = codex_id[1:] if codex_id.startswith("m") else codex_id
+        if not codex_num.isdigit():
+            return None
+        source_mid = int(codex_num)
+        if source_mid == mid:
+            return None
+        record = self.native_records.get(mid) or {}
+        block = self.native_blocks.get(mid) or {}
+        entity = self.entities_by_id.get(mid) or {}
+        if int(record.get("drop_index") or 0) <= 0:
+            return None
+        if block.get("codex_monster_id") != codex_id:
+            return None
+        if block.get("match_method") != "EXACT_NAME_LEVEL_GRADE_JOIN_TO_LIVE_CSV":
+            return None
+        if not record.get("name_resolved"):
+            return None
+        if not (
+            record.get("name_en") == detail.get("name")
+            == block.get("codex_monster_name") == entity.get("Monster_Name_EN")
+        ):
+            return None
+        if not (
+            record.get("level") == detail.get("level")
+            == block.get("level") == entity.get("Level")
+        ):
+            return None
+        if not (
+            record.get("grade_label") == detail.get("grade") == block.get("grade")
+        ):
+            return None
+        if self.historical_drop_rates.get(source_mid) != self.full_drop_rates.get(mid):
+            return None
+        return source_mid
+
+    def _source_rates_for(self, mid):
+        """Historical CSV rates for a direct ID or its exact documented alias."""
+        if mid in self.historical_drop_rates:
+            if self.historical_drop_rates[mid] != self.full_drop_rates.get(mid):
+                return None
+            return self.historical_drop_rates[mid]
+        source_mid = self._alias_source_id(mid)
+        if source_mid is None:
+            return None
+        return self.historical_drop_rates.get(source_mid)
+
+    def _assert_loot_backed_by_source(self, context, mid):
+        loot_rates = {
+            str(item_id): float(rate)
+            for item_id, rate in self.loot_by_id[mid].get("drop_rates", {}).items()
+        }
+        source_rates = self._source_rates_for(mid)
+        self.assertIsNotNone(
+            source_rates,
+            f"{context}: monster {mid} has no direct CSV row or exact documented native alias",
+        )
+        self.assertTrue(loot_rates, f"{context}: monster {mid} has no loot rates")
+        for item_id, rate in loot_rates.items():
+            self.assertIn(
+                item_id, source_rates,
+                f"{context}: monster {mid} drop {item_id} has no source CSV row",
+            )
+            self.assertAlmostEqual(
+                source_rates[item_id], rate, places=9,
+                msg=f"{context}: monster {mid} drop {item_id} rate differs from source CSV",
+            )
+
+    def _assert_duplicate_groups_backed(self, label, ids):
+        """Validate every equal-drop/equal-rate group in the given IDs."""
+        buckets = {}
+        for mid in ids:
+            m = self.loot_by_id.get(mid)
+            if not m:
+                continue
+            drops = set(m.get("drops", []))
+            rates = m.get("drop_rates", {})
+            if not drops or not rates:
+                continue
+            signature = (
+                tuple(sorted(drops)),
+                tuple(sorted((str(item_id), float(rate)) for item_id, rate in rates.items())),
+            )
+            buckets.setdefault(signature, []).append(mid)
+        for dup_ids in buckets.values():
+            if len(dup_ids) > 1:
+                ordered = sorted(dup_ids)
+                for mid in ordered:
+                    self._assert_loot_backed_by_source(
+                        f"{label}: identical drop/rate group {ordered}", mid
+                    )
 
     # ------------------------------------------------------------------
     # 1. Exact monster ID preservation
@@ -320,25 +464,9 @@ class K53GameplayRosterAccuracyTests(unittest.TestCase):
                 name_to_ids.setdefault(name, set()).add(mid)
         for name, ids in name_to_ids.items():
             if len(ids) > 1:
-                ids_list = sorted(ids)
-                for i in range(len(ids_list)):
-                    for j in range(i + 1, len(ids_list)):
-                        id1, id2 = ids_list[i], ids_list[j]
-                        m1 = self.loot_by_id.get(id1)
-                        m2 = self.loot_by_id.get(id2)
-                        if m1 and m2:
-                            drops1 = set(m1.get("drops", []))
-                            drops2 = set(m2.get("drops", []))
-                            # They may share drops but should not be identical copies
-                            # unless genuinely the case in source data (CSV-derived)
-                            if drops1 == drops2 and len(drops1) > 0:
-                                # Verify they have different drop rates (not copied)
-                                rates1 = m1.get("drop_rates", {})
-                                rates2 = m2.get("drop_rates", {})
-                                if rates1 and rates2:
-                                    self.assertNotEqual(rates1, rates2,
-                                                        f"Same-name monsters {id1} and {id2} ('{name}') "
-                                                        f"have identical drops and rates — possible name-based loot copying")
+                self._assert_duplicate_groups_backed(
+                    f"Same-name monsters {sorted(ids)} ('{name}')", sorted(ids)
+                )
 
     # ------------------------------------------------------------------
     # 10. No Drop_Group_ID loot inheritance
@@ -353,18 +481,16 @@ class K53GameplayRosterAccuracyTests(unittest.TestCase):
                 dgi_to_monsters.setdefault(dgi, []).append(m.get("id"))
         for dgi, ids in dgi_to_monsters.items():
             if len(ids) > 1:
-                first_drops = set(self.loot_by_id.get(ids[0], {}).get("drops", []))
-                for mid in ids[1:]:
-                    other_drops = set(self.loot_by_id.get(mid, {}).get("drops", []))
-                    # Different monsters with same DGI should not have identical drops
-                    # unless that's genuinely the case in source data
-                    if first_drops == other_drops and len(first_drops) > 0:
-                        # Check drop rates differ
-                        rates1 = self.loot_by_id.get(ids[0], {}).get("drop_rates", {})
-                        rates2 = self.loot_by_id.get(mid, {}).get("drop_rates", {})
-                        self.assertNotEqual(rates1, rates2,
-                                            f"Monsters {ids[0]} and {mid} share DGI {dgi} "
-                                            f"with identical drops and rates — possible DGI loot inheritance")
+                self._assert_duplicate_groups_backed(
+                    f"Monsters sharing DGI {dgi}", ids
+                )
+
+    def test_known_alias_pair_has_exact_native_provenance(self):
+        """10190 shares 10115 drops only through an exact documented native alias."""
+        self.assertNotIn(10190, self.historical_drop_rates)
+        self.assertIn(10115, self.historical_drop_rates)
+        self.assertEqual(self._alias_source_id(10190), 10115)
+        self.assertEqual(self._source_rates_for(10190), self.historical_drop_rates[10115])
 
     # ------------------------------------------------------------------
     # 11. CSV drop-rate provenance retained

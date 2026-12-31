@@ -2,12 +2,13 @@
 """Focused checks for the K78 hero data used by the GEM Index web UI."""
 from __future__ import annotations
 
+import copy
 import hashlib
 import importlib.util
 import json
 import re
-import struct
 import sys
+import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
@@ -124,7 +125,7 @@ class K78WebHeroTests(unittest.TestCase):
             "A melee stance focused on close-range combat, where Irawan delivers fast and powerful punches.",
         )
         self.assertTrue(earth["icon_missing"] is False)
-        self.assertEqual(earth["icon"], "/static/images/characters/stances/SPR_Icon_Stance_MartialArtsEarth.png")
+        self.assertEqual(earth["icon"], "/static/images/characters/stances/SPR_Icon_Stance_MartialArtsEarth.webp")
         self.assertTrue((ROOT / earth["icon"].lstrip("/")).is_file())
         self.assertTrue(earth["resource_missing"] is True)
         self.assertEqual(earth["cooldown"], 20)
@@ -142,7 +143,7 @@ class K78WebHeroTests(unittest.TestCase):
         self.assertTrue(fire["desc_missing"] is False)
         self.assertIn("physical resilience", fire["desc"])
         self.assertTrue(fire["icon_missing"] is False)
-        self.assertEqual(fire["icon"], "/static/images/characters/stances/SPR_Icon_Stance_MartialArtsFire.png")
+        self.assertEqual(fire["icon"], "/static/images/characters/stances/SPR_Icon_Stance_MartialArtsFire.webp")
         self.assertEqual(fire["skills"][0]["abilities"], ["Active_Hit [v1=65, v2=65]"])
 
     def test_canabel_profile_and_stances(self):
@@ -159,8 +160,8 @@ class K78WebHeroTests(unittest.TestCase):
         self.assertEqual(
             [st["icon"] for st in h["stances"]],
             [
-                "/static/images/characters/stances/SPR_Icon_Stance_Psychokinesis.png",
-                "/static/images/characters/stances/SPR_Icon_Stance_Levitation.png",
+                "/static/images/characters/stances/SPR_Icon_Stance_Psychokinesis.webp",
+                "/static/images/characters/stances/SPR_Icon_Stance_Levitation.webp",
             ],
         )
         self.assertTrue(all(st["icon_missing"] is False for st in h["stances"]))
@@ -189,7 +190,7 @@ class K78WebHeroTests(unittest.TestCase):
         self.assertEqual(hellgate["progression"], {"max_levels": [60, 80], "awakening_group": 3})
         self.assertEqual(
             hellgate["portrait"],
-            "/static/images/characters/portraits/IMG_Portrait_PC_HellgateHunter_01.png",
+            "/static/images/characters/portraits/IMG_Portrait_PC_HellgateHunter_01.webp",
         )
         self.assertFalse(hellgate["portrait_missing"])
         self.assertEqual([st["name"] for st in hellgate["stances"]], ["Marksman", ""])
@@ -217,7 +218,7 @@ class K78WebHeroTests(unittest.TestCase):
         self.assertIsNone(grandies["progression"])
         self.assertEqual(
             grandies["portrait"],
-            "/static/images/characters/portraits/IMG_Portrait_PC_Grandies2_01.png",
+            "/static/images/characters/portraits/IMG_Portrait_PC_Grandies2_01.webp",
         )
         self.assertEqual([st["name"] for st in grandies["stances"]], ["Soulbringer", ""])
         self.assertEqual(
@@ -259,20 +260,20 @@ class K78WebHeroTests(unittest.TestCase):
         self.assertIsNone(wanida["preview_name"])
         self.assertEqual((wanida["roster_label"], wanida["category"]), ("#103", "Scout"))
         self.assertTrue(wanida["bio"])
-        self.assertEqual(wanida["portrait"], "/static/images/characters/portraits/IMG_Portrait_PC_Wanida_01.png")
+        self.assertEqual(wanida["portrait"], "/static/images/characters/portraits/IMG_Portrait_PC_Wanida_01.webp")
         self.assertEqual(wanida["portrait_asset_key"], "IMG_Portrait_PC_Wanida_01")
         self.assertTrue(wanida["portrait_missing"] is False)
         self.assertEqual(len(wanida["stances"]), 1)
         self.assertEqual(len(wanida["stances"][0]["skills"]), 4)
         self.assertEqual(
             wanida["stances"][0]["icon"],
-            "/static/images/characters/stances/SPR_Icon_Stance_MysticBird.png",
+            "/static/images/characters/stances/SPR_Icon_Stance_MysticBird.webp",
         )
         self.assertEqual(wanida["gaps"]["stance_resource"], 0)
         self.assertEqual(wanida["gaps"]["stance_icon"], 0)
 
         ion = self.heroes["ION"]
-        self.assertEqual(ion["portrait"], "/static/images/characters/portraits/IMG_Portrait_PC_Ion_01.png")
+        self.assertEqual(ion["portrait"], "/static/images/characters/portraits/IMG_Portrait_PC_Ion_01.webp")
         self.assertEqual(ion["portrait_asset_key"], "IMG_Portrait_PC_Ion_01")
         self.assertEqual(ion["portrait_size"], [512, 512])
         self.assertFalse(ion["portrait_missing"])
@@ -331,8 +332,8 @@ class K78WebHeroTests(unittest.TestCase):
         self.assertEqual(manifest["count"], 149)
         self.assertEqual(manifest["missing_roster_codes"], [])
         self.assertEqual(len(manifest["portraits"]), 149)
-        self.assertEqual(len(list(PORTRAIT_DIR.glob("*.png"))), 149)
-        self.assertEqual(len(list(STANCE_ICON_DIR.glob("SPR_Icon_Stance_*.png"))), 187)
+        self.assertEqual(len(list(PORTRAIT_DIR.glob("*.webp"))), 149)
+        self.assertEqual(len(list(STANCE_ICON_DIR.glob("SPR_Icon_Stance_*.webp"))), 187)
         fallback = manifest["fallback_scan"]
         self.assertTrue(fallback["triggered"])
         self.assertEqual(fallback["missing_codes_before"], ["ION"])
@@ -346,20 +347,22 @@ class K78WebHeroTests(unittest.TestCase):
         self.assertEqual(ion_entry["sprite_name"], "IMG_Portrait_PC_Ion_01")
         self.assertEqual(ion_entry["ui_image_key"], "UI_IMAGE_PC_ION_01")
         self.assertGreater(ion_entry["source_size"], 10_000_000)
+        from PIL import Image
         for entry in manifest["portraits"]:
             self.assertEqual((entry["width"], entry["height"]), (512, 512), entry["hero_code"])
+            self.assertTrue(entry["output_path"].endswith(".webp"), entry["hero_code"])
             path = ROOT / entry["output_path"]
             self.assertTrue(path.is_file(), entry["hero_code"])
             data = path.read_bytes()
-            self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n", entry["hero_code"])
-            width, height = struct.unpack(">II", data[16:24])
-            self.assertEqual((width, height), (512, 512), entry["hero_code"])
-            self.assertEqual((data[24], data[25]), (8, 6), entry["hero_code"])
+            self.assertEqual(data[:4], b"RIFF", entry["hero_code"])
+            self.assertEqual(data[8:12], b"WEBP", entry["hero_code"])
+            with Image.open(path) as image:
+                self.assertEqual(image.size, (512, 512), entry["hero_code"])
             self.assertEqual(hashlib.sha256(data).hexdigest(), entry["sha256"], entry["hero_code"])
             self.assertIn(entry["sprite_name"], self.heroes[entry["hero_code"]]["portrait"])
 
     def test_app_server_and_styles_are_wired(self):
-        js = APP_JS.read_text(encoding="utf-8")
+        js = APP_JS.read_text(encoding="utf-8") + (APP_JS.parent / "search.js").read_text(encoding="utf-8")
         server = SERVER_PY.read_text(encoding="utf-8")
         css = STYLES_CSS.read_text(encoding="utf-8")
         self.assertIn('fetch("/data/k78_heroes.json")', js)
@@ -378,12 +381,12 @@ class K78WebHeroTests(unittest.TestCase):
         self.assertIn("Number(gaps.stance_icon ?? 0)", js)
         self.assertIn("Number(gaps.stance_resource ?? 0)", js)
         self.assertNotIn("gaps.stance_icon ?? gaps.stance_resource", js)
-        self.assertIn("Stance resource row missing", js)
+        self.assertIn("Resource data missing", js)
         self.assertIn("role_ratings", js)
         self.assertIn("Portrait asset (512×512 local texture)", js)
         self.assertIn("k78-stance-glyph--img", js)
         self.assertIn("stance.icon", js)
-        self.assertIn("Stance icon missing", js)
+        self.assertIn("Icon missing", js)
         self.assertIn(".k78-character-card .portrait", css)
         self.assertIn(".k78-character-card .portrait { object-fit: cover; object-position: center bottom; }", css)
         self.assertIn(".k78-stance-glyph--img", css)
@@ -410,6 +413,23 @@ class K78WebHeroTests(unittest.TestCase):
         response = TestClient(server.app).get("/data/k78_heroes.json")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["hero_count"], 149)
+
+    def test_allow_content_drift_accepts_extra_hero_and_group(self):
+        builder = load_builder()
+        source = json.loads((PIPELINE / "outputs" / "k78_heroes.json").read_text(encoding="utf-8"))
+        extra = copy.deepcopy(source["heroes"][0])
+        extra["code"] = "NEWHERO"
+        extra["name"] = "New Hero"
+        source["heroes"].append(extra)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "k78_heroes.json"
+            path.write_text(json.dumps(source), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                builder.build_payload(path, PREVIEW_FILE)
+            payload = builder.build_payload(path, PREVIEW_FILE, allow_content_drift=True)
+        self.assertEqual(payload["hero_count"], 150)
+        self.assertEqual(payload["group_count"], 117)
+        self.assertIn("NEWHERO", {hero["code"] for hero in payload["heroes"]})
 
 
 if __name__ == "__main__":

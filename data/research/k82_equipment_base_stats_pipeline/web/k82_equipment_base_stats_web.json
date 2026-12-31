@@ -3,7 +3,7 @@
   "source": {
     "file": "PatchTable_latest.bin",
     "sha256": "d37ebf8a3c9af1bc25e901eea70602a86b3f521faea891382b236ebed37a3959",
-    "source_output_sha256": "4d041cd37535a3c42542cb6730c2c4173a1905d98ce2b801d32e4254939ab81a"
+    "source_output_sha256": "74fb33dfa95937b9ad80e51e3d233604299e81503688b2dc5ea4f93195c09a61"
   },
   "labels": {
     "base_stats_title": "Base stats",

@@ -65,7 +65,7 @@ class K84PipelineTests(unittest.TestCase):
     def test_validation_and_counts(self):
         validation = self.full["validation"]
         self.assertTrue(validation["all_checks_pass"])
-        self.assertEqual(len(validation["checks"]), 36)
+        self.assertEqual(len(validation["checks"]), 38)
         self.assertTrue(all(check.get("pass") for check in validation["checks"]))
         counts = self.full["counts"]
         self.assertEqual(counts["heroes_total"], 149)
@@ -75,6 +75,8 @@ class K84PipelineTests(unittest.TestCase):
         self.assertEqual(counts["hero_promotion_rows"], 150)
         self.assertEqual(counts["hero_awakening_rows"], 750)
         self.assertEqual(counts["global_character_level_rows"], 150)
+        self.assertEqual(counts["skill_upgrade_cost_levels"], 15)
+        self.assertEqual(counts["hero_pieces_to_max_active_skill"], 23)
         self.assertEqual(counts["unattached_level_character_indexes"], [])
         self.assertEqual(counts["skills_total"], 1294)
         self.assertEqual(counts["active_skills"], 1028)
@@ -135,6 +137,21 @@ class K84PipelineTests(unittest.TestCase):
         self.assertEqual(len(hellgate["tiers"]), 2)
         self.assertEqual(hellgate["awakening_group"], 3)
         self.assertFalse(self.full["hero_stats"]["GRANDIES2"]["has_stats"])
+
+    def test_skill_upgrade_hero_piece_costs(self):
+        costs = self.full["skill_upgrade_costs"]
+        self.assertEqual([c["level"] for c in costs], list(range(1, 16)))
+        self.assertEqual(
+            {c["level"]: c["hero_pieces"] for c in costs},
+            {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 1, 7: 1, 8: 1, 9: 1, 10: 2, 11: 2, 12: 3, 13: 3, 14: 4, 15: 5},
+        )
+        self.assertEqual(sum(c["hero_pieces"] for c in costs if c["level"] >= 2), 23)
+        self.assertEqual(costs[0]["require_character_levels"], [1, 10, 20, 30])
+        self.assertEqual(costs[5]["require_character_levels"], [25, 35, 45, 55])
+        self.assertEqual(costs[0]["items"], [{"item_ids": [4070110051, 4070115051], "count": 1}])
+        self.assertEqual(costs[0]["money"], 1000)
+        self.assertEqual(costs[0]["money_type"], 103)
+        self.assertEqual(self.web["skill_upgrade_costs"], costs)
 
     def test_readable_skills_and_unresolved_placeholders(self):
         skills = self.full["skills"].values()

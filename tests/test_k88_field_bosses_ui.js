@@ -176,6 +176,10 @@ assertEqual(run("isUnreleasedMonster(DB.monsters.find((m) => m.id === 10452))"),
 assertEqual(run("isUnreleasedItem(DB.items.find((it) => String(it.id) === '4070720021'))"), false, "Muertos Chief monster piece is not tagged Future Update");
 assertEqual(run("isUnreleasedItem(DB.items.find((it) => String(it.id) === '4010150005'))"), true, "Fiat Lux from legacy Field Bosses keeps Future Update");
 assertEqual(run("isUnreleasedItem(DB.items.find((it) => String(it.id) === '4010440008'))"), false, "Blue Serpent Gloves from Hollow Footman Captain are not Future Update");
+const unreleasedItemRow = run("itemRow(DB.items.find((it) => String(it.id) === '4010150005'))");
+assert(unreleasedItemRow.includes('c-status--future') && unreleasedItemRow.includes('>Future</span>') && unreleasedItemRow.includes('aria-label="Future update (Lv.80+ content)"') && !unreleasedItemRow.includes('>Future update</span>'), "unreleased item row uses a compact Future badge with the full label");
+const unreleasedMonsterRow = run("monsterRow(DB.monsters.find((m) => m.id === 220014))");
+assert(unreleasedMonsterRow.includes('>Future</span>') && unreleasedMonsterRow.includes('aria-label="Future update (Lv.80+ content)"') && !unreleasedMonsterRow.includes('>Future update</span>'), "unreleased monster row uses a compact Future badge with the full label");
 run("openMonster(10452);");
 modal = run("__modalHtml");
 text = plain(modal);
@@ -205,6 +209,27 @@ assert(modal.includes("k88-immunity--profile") && text.includes("Not immune to T
 // ---- subFor / static wiring ----
 run('currentSection = "monsters"; monsterSubView = "bosses";');
 assert(run('subFor("monsters", 18, [])').includes("18 Field Bosses · native map, spawn point, loot and stats"), "boss subFor text");
+
+// ---- Field boss minimap icon markers on map pages ----
+const hillOverlay = run(`mapMarkerOverlayHtml("WORLD_REBOLDOEUXBATTLE4_01")`);
+assertEqual(hillOverlay.bossCount, 1, "Ferruccio Junction draws one Field boss marker");
+assertEqual(hillOverlay.count, 1, "the Field boss marker is counted in the marker overlay");
+assert(hillOverlay.html.includes('class="map-loc-marker map-loc-marker--fieldboss map-loc-marker--offland"'), "Hill Giant draws the off-land Field boss marker style");
+assert(hillOverlay.html.includes('src="static/images/maps/marker_field_boss.webp"'), "the Field boss marker uses the extracted minimap icon");
+assert(hillOverlay.html.includes('data-act="monster" data-id="220001"'), "the Field boss marker opens Hill Giant");
+assert(hillOverlay.html.includes('data-tip="Field boss: Hill Giant · Lv 13 · div 49 · projected position off visible map art"'), "the off-land marker label names the boss, level, division and off-map projection");
+const hillLegend = run(`mapMarkerLegendHtml(mapMarkerOverlayHtml("WORLD_REBOLDOEUXBATTLE4_01"))`);
+assert(hillLegend.includes("Field boss (1)") && hillLegend.includes("map-loc-legend-icon--fieldboss") && hillLegend.includes("Monster icon = Field boss spawn point."), "the map legend explains the Field boss monster icon");
+const muertosOverlay = run(`mapMarkerOverlayHtml("WORLD_LOSTOLDOSBATTLE_01")`);
+assert(muertosOverlay.html.includes('class="map-loc-marker map-loc-marker--fieldboss"') && !muertosOverlay.html.includes("map-loc-marker--offland"), "an on-land Field boss draws a solid marker");
+assert(muertosOverlay.html.includes('data-boss-id="220022"'), "the Field boss marker carries data-boss-id so map highlights can light the icon");
+assert(muertosOverlay.html.includes('data-tip="Field boss: Muertos Chief · Lv 90 · div 22"'), "the on-land marker label names Muertos Chief, level and division");
+const demonio3 = run(`mapMarkerOverlayHtml("WORLD_DEADMANGROUND_03", "map::WORLD_DEADMANGROUND_03")`);
+const demonio4 = run(`mapMarkerOverlayHtml("WORLD_DEADMANGROUND_04", "map::WORLD_DEADMANGROUND_04")`);
+assert(demonio3.bossCount === 1 && demonio3.html.includes('data-id="220024"') && demonio4.bossCount === 1 && demonio4.html.includes('data-id="220024"'), "Demonio Chief draws its marker on both night maps");
+assertEqual(run(`mapMarkerOverlayHtml("WORLD_AUCHCITY_01").count`), 0, "a map without a Field boss adds no marker");
+const totalBossMarkers = run(`(function(){ var seen = {}; (DB.fieldBosses.bosses || []).forEach(function(b){ (b.maps || []).forEach(function(e){ if (!seen[e.world_key]) seen[e.world_key] = mapMarkerOverlayHtml(e.world_key, e.app_map_id).bossCount; }); }); return Object.values(seen).reduce(function(a,b){ return a + b; }, 0); })()`);
+assertEqual(totalBossMarkers, 19, "all 19 native Field boss map entries draw one marker");
 
 console.log("\nK88 Field Boss UI tests: " + passed + " passed, " + failed + " failed");
 process.exit(failed > 0 ? 1 : 0);

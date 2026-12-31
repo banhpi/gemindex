@@ -37,6 +37,8 @@ import java.security.MessageDigest;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.regex.Pattern;
 
 public class MainActivity extends Activity {
     private static final String TAG = "GemIndexWeb";
@@ -44,6 +46,15 @@ public class MainActivity extends Activity {
     private static final String START_URL = "https://gemindex.local/index.html";
     private static final String PREFS = "gem_index_beta";
     private static final String KEY_STATE = "state";
+    private static final String KEY_STATE_CORRUPT_BACKUP = "state_corrupt_backup";
+    private static final String APP_VERSION_FALLBACK = "1.1.0";
+    private static final Pattern COLLECTION_OWNED_PATTERN = Pattern.compile("^(?:h:\\d+:\\d+|i:\\d+:\\d+|p:\\d+|m:\\d+:\\d+:\\d+)$");
+    private static final Pattern COLLECTION_BOOKMARK_PATTERN = Pattern.compile("^(?:hero-group:\\d+|item-group:\\d+|pet:\\d+|monster-group:\\d+|monster:\\d+:\\d+)$");
+    private static final Pattern COLLECTION_HERO_GROW_KEY_PATTERN = Pattern.compile("^(?:\\d+|h:\\d+):[012]$");
+    private static final int MAX_COLLECTION_OWNED = 12000;
+    private static final int MAX_COLLECTION_BOOKMARKS = 2000;
+    private static final int MAX_COLLECTION_HERO_GROW = 500;
+    private static final int MAX_COLLECTION_HERO_GROW_VALUE = 99999;
     private static final String UPDATE_API_URL = "https://api.github.com/repos/banhpi/gemindex/releases/latest";
     private static final String UPDATE_APK_PREFIX = "https://github.com/banhpi/gemindex/releases/download/";
     private static final int UPDATE_CONNECT_TIMEOUT_MS = 15000;
@@ -52,12 +63,15 @@ public class MainActivity extends Activity {
     private WebView webView;
     private AssetManager assets;
     private SharedPreferences prefs;
+    private final Map<String, String> imageAliases = new HashMap<String, String>();
     private final Object storeLock = new Object();
+    private final AtomicBoolean updateDownloadActive = new AtomicBoolean(false);
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         assets = getAssets();
+        loadImageAliases();
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
 
         getWindow().setStatusBarColor(Color.rgb(11, 15, 25));
@@ -106,7 +120,19 @@ public class MainActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
-                return uri == null || !APP_HOST.equals(uri.getHost());
+                if (uri == null) return true;
+                if (APP_HOST.equals(uri.getHost())) return false;
+                String scheme = uri.getScheme();
+                if ("http".equals(scheme) || "https".equals(scheme)) {
+                    try {
+                        Intent browserIntent = new Intent(Intent.ACTION_VIEW, uri);
+                        browserIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(browserIntent);
+                    } catch (Exception e) {
+                        Log.d(TAG, "External link launch failed");
+                    }
+                }
+                return true;
             }
 
             @Override
@@ -133,6 +159,39 @@ public class MainActivity extends Activity {
             });
     }
 
+    @Override
+    protected void onDestroy() {
+        if (webView != null) {
+            webView.stopLoading();
+            webView.destroy();
+            webView = null;
+        }
+        super.onDestroy();
+    }
+
+    private void loadImageAliases() {
+        try (InputStream in = assets.open("www/image_aliases.json")) {
+            java.io.ByteArrayOutputStream buffer = new java.io.ByteArrayOutputStream();
+            byte[] chunk = new byte[8192];
+            int read;
+            while ((read = in.read(chunk)) != -1) {
+                buffer.write(chunk, 0, read);
+            }
+            JSONObject map = new JSONObject(new String(buffer.toByteArray(), StandardCharsets.UTF_8));
+            java.util.Iterator<String> keys = map.keys();
+            while (keys.hasNext()) {
+                String key = keys.next();
+                String value = map.optString(key, "");
+                if (!key.isEmpty() && !value.isEmpty()) {
+                    imageAliases.put(key, value);
+                }
+            }
+            Log.d(TAG, "Loaded image aliases: " + imageAliases.size());
+        } catch (Exception e) {
+            Log.d(TAG, "No packaged image aliases");
+        }
+    }
+
     private WebResourceResponse serveAsset(String path) {
         String clean = path == null ? "" : path;
         if (clean.startsWith("/")) {
@@ -146,21 +205,50 @@ public class MainActivity extends Activity {
         }
         String assetPath = "www/" + clean;
         String mime = mimeTypeFor(clean);
+        InputStream stream;
+        try {
+            stream = assets.open(assetPath);
+        } catch (IOException first) {
+            InputStream fallback = null;
+            String servedName = clean;
+            String lookupName = clean;
+            if (clean.toLowerCase(Locale.US).endsWith(".png")) {
+                String webpClean = clean.substring(0, clean.length() - 4) + ".webp";
+                lookupName = webpClean;
+                try {
+                    fallback = assets.open("www/" + webpClean);
+                    servedName = webpClean;
+                } catch (IOException second) {
+                    fallback = null;
+                }
+            }
+            if (fallback == null) {
+                String aliased = imageAliases.get(lookupName);
+                if (aliased != null) {
+                    try {
+                        fallback = assets.open("www/" + aliased);
+                        servedName = aliased;
+                    } catch (IOException third) {
+                        fallback = null;
+                    }
+                }
+            }
+            if (fallback == null) {
+                Log.w(TAG, "Missing asset: " + assetPath);
+                return notFound();
+            }
+            stream = fallback;
+            mime = mimeTypeFor(servedName);
+        }
         boolean isText = mime.startsWith("text/")
             || "application/javascript".equals(mime)
             || "application/json".equals(mime)
             || "image/svg+xml".equals(mime);
-        try {
-            InputStream stream = assets.open(assetPath);
-            Map<String, String> headers = new HashMap<String, String>();
-            headers.put("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
-            headers.put("Pragma", "no-cache");
-            headers.put("Expires", "0");
-            return new WebResourceResponse(mime, isText ? "utf-8" : null, 200, "OK", headers, stream);
-        } catch (IOException e) {
-            Log.w(TAG, "Missing asset: " + assetPath);
-            return notFound();
-        }
+        Map<String, String> headers = new HashMap<String, String>();
+        headers.put("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+        headers.put("Pragma", "no-cache");
+        headers.put("Expires", "0");
+        return new WebResourceResponse(mime, isText ? "utf-8" : null, 200, "OK", headers, stream);
     }
 
     private WebResourceResponse notFound() {
@@ -201,6 +289,9 @@ public class MainActivity extends Activity {
         try {
             state.put("sets", new JSONArray());
             state.put("owned", new JSONArray());
+            state.put("collection_owned", new JSONArray());
+            state.put("collection_bookmarks", new JSONArray());
+            state.put("collection_hero_grow", new JSONArray());
         } catch (Exception ignored) {}
         return state;
     }
@@ -218,8 +309,20 @@ public class MainActivity extends Activity {
             if (!(state.opt("owned") instanceof JSONArray)) {
                 state.put("owned", new JSONArray());
             }
+            if (!(state.opt("collection_owned") instanceof JSONArray)) {
+                state.put("collection_owned", new JSONArray());
+            }
+            if (!(state.opt("collection_bookmarks") instanceof JSONArray)) {
+                state.put("collection_bookmarks", new JSONArray());
+            }
+            if (!(state.opt("collection_hero_grow") instanceof JSONArray)) {
+                state.put("collection_hero_grow", new JSONArray());
+            }
             return state;
         } catch (Exception e) {
+            try {
+                prefs.edit().putString(KEY_STATE_CORRUPT_BACKUP, raw).apply();
+            } catch (Exception ignored) {}
             return defaultState();
         }
     }
@@ -313,6 +416,111 @@ public class MainActivity extends Activity {
             }
         }
 
+        @JavascriptInterface
+        public String toggleCollection(String listName, String rawKey) {
+            synchronized (storeLock) {
+                String field;
+                Pattern pattern;
+                int limit;
+                String label;
+                if ("owned".equals(listName)) {
+                    field = "collection_owned";
+                    pattern = COLLECTION_OWNED_PATTERN;
+                    limit = MAX_COLLECTION_OWNED;
+                    label = "Collection progress";
+                } else if ("bookmarks".equals(listName)) {
+                    field = "collection_bookmarks";
+                    pattern = COLLECTION_BOOKMARK_PATTERN;
+                    limit = MAX_COLLECTION_BOOKMARKS;
+                    label = "Collection bookmarks";
+                } else {
+                    return errorJson("list must be 'owned' or 'bookmarks'");
+                }
+                String key = rawKey == null ? "" : rawKey.trim();
+                if (key.isEmpty() || key.length() > 80 || !pattern.matcher(key).matches()) {
+                    return errorJson("Invalid " + label.toLowerCase(Locale.US) + " key");
+                }
+                JSONObject state = loadState();
+                JSONArray values = state.optJSONArray(field);
+                if (values == null) values = new JSONArray();
+                JSONArray next = new JSONArray();
+                boolean removed = false;
+                for (int i = 0; i < values.length(); i++) {
+                    String existing = values.optString(i, null);
+                    if (existing == null) continue;
+                    if (existing.equals(key)) {
+                        removed = true;
+                        continue;
+                    }
+                    next.put(existing);
+                }
+                if (!removed) {
+                    if (values.length() >= limit) {
+                        return errorJson(label + " can hold at most " + limit + " entries");
+                    }
+                    next.put(key);
+                }
+                try {
+                    state.put(field, next);
+                } catch (Exception e) {
+                    return errorJson("Could not save collection state");
+                }
+                saveState(state);
+                return state.toString();
+            }
+        }
+
+        @JavascriptInterface
+        public String setCollectionHeroGrow(String rawKey, int value) {
+            synchronized (storeLock) {
+                String key = rawKey == null ? "" : rawKey.trim();
+                if (key.isEmpty() || key.length() > 80 || !COLLECTION_HERO_GROW_KEY_PATTERN.matcher(key).matches()) {
+                    return errorJson("Invalid hero growth key");
+                }
+                if (value < 0 || value > MAX_COLLECTION_HERO_GROW_VALUE) {
+                    return errorJson("Hero growth total must be from 0 to " + MAX_COLLECTION_HERO_GROW_VALUE);
+                }
+                JSONObject state = loadState();
+                JSONArray current = state.optJSONArray("collection_hero_grow");
+                if (current == null) current = new JSONArray();
+                JSONArray next = new JSONArray();
+                String prefix = key + ":";
+                for (int i = 0; i < current.length(); i++) {
+                    String existing = current.optString(i, null);
+                    if (existing == null || existing.startsWith(prefix)) continue;
+                    next.put(existing);
+                }
+                if (value > 0) {
+                    if (next.length() >= MAX_COLLECTION_HERO_GROW) {
+                        return errorJson("Hero growth totals can hold at most " + MAX_COLLECTION_HERO_GROW + " entries");
+                    }
+                    next.put(key + ":" + value);
+                }
+                try {
+                    state.put("collection_hero_grow", next);
+                } catch (Exception e) {
+                    return errorJson("Could not save collection state");
+                }
+                saveState(state);
+                return state.toString();
+            }
+        }
+
+        @JavascriptInterface
+        public String resetCollection() {
+            synchronized (storeLock) {
+                JSONObject state = loadState();
+                try {
+                    state.put("collection_owned", new JSONArray());
+                    state.put("collection_hero_grow", new JSONArray());
+                } catch (Exception e) {
+                    return errorJson("Could not save collection state");
+                }
+                saveState(state);
+                return state.toString();
+            }
+        }
+
         private String errorJson(String message) {
             try {
                 return new JSONObject().put("error", message).toString();
@@ -330,9 +538,9 @@ public class MainActivity extends Activity {
         public String getVersionName() {
             try {
                 String version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
-                return version != null ? version : "1.0.0";
+                return version != null ? version : APP_VERSION_FALLBACK;
             } catch (Exception e) {
-                return "1.0.0";
+                return APP_VERSION_FALLBACK;
             }
         }
 
@@ -384,7 +592,17 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void downloadUpdate(final String assetUrl, final String assetName, final String expectedSizeText, final String expectedDigest, final String callbackId) {
             Log.d(TAG, "Update download requested");
-            new Thread(new Runnable() {
+            if (!updateDownloadActive.compareAndSet(false, true)) {
+                JSONObject busy = new JSONObject();
+                try {
+                    busy.put("ok", false);
+                    busy.put("error", "An update is already downloading.");
+                } catch (Exception ignored) {}
+                notifyUpdateEvent(callbackId, busy);
+                return;
+            }
+            try {
+                new Thread(new Runnable() {
                 @Override
                 public void run() {
                     JSONObject payload = new JSONObject();
@@ -503,10 +721,20 @@ public class MainActivity extends Activity {
                             try { output.close(); } catch (Exception ignored) {}
                         }
                         if (connection != null) connection.disconnect();
+                        updateDownloadActive.set(false);
                     }
                     notifyUpdateEvent(callbackId, payload);
                 }
-            }).start();
+                }).start();
+            } catch (Exception e) {
+                updateDownloadActive.set(false);
+                JSONObject failed = new JSONObject();
+                try {
+                    failed.put("ok", false);
+                    failed.put("error", "Could not start the update download.");
+                } catch (Exception ignored) {}
+                notifyUpdateEvent(callbackId, failed);
+            }
         }
 
         @JavascriptInterface
@@ -540,6 +768,11 @@ public class MainActivity extends Activity {
                     Uri.parse("content://" + ApkProvider.AUTHORITY + "/" + ApkProvider.UPDATE_FILE),
                     "application/vnd.android.package-archive");
                 installIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                if (installIntent.resolveActivity(getPackageManager()) == null) {
+                    result.put("ok", false);
+                    result.put("message", "No Android installer app is available.");
+                    return result.toString();
+                }
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
