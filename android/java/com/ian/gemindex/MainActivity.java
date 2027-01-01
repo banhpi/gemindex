@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
     private static final String PREFS = "gem_index_beta";
     private static final String KEY_STATE = "state";
     private static final String KEY_STATE_CORRUPT_BACKUP = "state_corrupt_backup";
-    private static final String APP_VERSION_FALLBACK = "1.1.0";
+    private static final String APP_VERSION_FALLBACK = "1.2.0";
     private static final Pattern COLLECTION_OWNED_PATTERN = Pattern.compile("^(?:h:\\d+:\\d+|i:\\d+:\\d+|p:\\d+|m:\\d+:\\d+:\\d+)$");
     private static final Pattern COLLECTION_BOOKMARK_PATTERN = Pattern.compile("^(?:hero-group:\\d+|item-group:\\d+|pet:\\d+|monster-group:\\d+|monster:\\d+:\\d+)$");
     private static final Pattern COLLECTION_HERO_GROW_KEY_PATTERN = Pattern.compile("^(?:\\d+|h:\\d+):[012]$");

@@ -155,6 +155,7 @@ extracted/
 !/data/map_locations.json
 !/data/weekly_dungeons.json
 !/data/rion_dungeon_audit.json
+!/data/monster_live_drops.json
 !/data/map_pvp_tags.json
 !/data/map_monster_spawn_audit.json
 !/data/map_spawn_regions.json

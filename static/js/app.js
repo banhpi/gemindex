@@ -46,6 +46,8 @@ let itemPageSig = "";             // Query/filter signature that resets item pag
 const ITEM_PAGE_SIZE = 120;
 let ICON_AVAILABILITY = null;    // {items:Set, monsters:Set} from icon_availability.json
 let heroCompare = { a: null, b: null, mode: "base", picking: false, picked: [], level: 80 }; // compared hero ids, Base/Max/Level mode, level input, and compare-mode card selection
+let heroStancePick = {}; // hero code or id -> selected stance index, shared by the hero sheet and the compare tool
+let heroSkillLevelPick = {}; // skill index -> selected skill level, keeps the slider level across stance switches
 let heroExpCalc = { from: 1, to: 80 }; // Character EXP calculator input levels
 let referenceState = { tab: "status", filter: "all", query: "" }; // K90 reference modal state
 
@@ -58,6 +60,8 @@ const GEM_MAP_BY_WK = new Map(); // world_key -> gem_loot_finder map entry (coun
 const K68_BY_WORLD_KEY = {};     // world_key -> { map_index, authority, total_verified, spawns[] } (K68 PatchTable verified spawns)
 // Rion Dungeon audit overlay (K77 native rosters + cDropTable keys 151..153).
 const RION_DUNGEON_AUDIT = { schema: "", maps: {}, drop_items: {}, legacy_conflicts: [] };
+// Live cDropTable monster-drop overlay (tools/build_live_monster_drops.py).
+const LIVE_MONSTER_DROPS = { schema: "", monsters: {}, drop_items: {} };
 const NATIVE_EXTRA_MAPS = {};    // world_key -> native K77 map roster outside the 52 app-map regions
 // Native map Peace/PvP tags from cMapBasicTable PK_TYPE (tools/build_map_pvp_tags.py).
 const MAP_PVP_TAGS = { schema: "", maps: {}, pk_types: {} };
@@ -603,6 +607,133 @@ function k84StatFields() {
   ];
 }
 
+// ---- Skill elements, skill damage and stance selection (hero sheet + compare) ----
+const K78_ELEMENT_ORDER = ["fire", "ice", "lightning", "psychic"];
+const K78_ELEMENT_LABELS = { fire: "Fire", ice: "Ice", lightning: "Lightning", psychic: "Psychic" };
+// Element words only count when the local text ties them to an element, damage,
+// resistance, shield, spell or attribute. This keeps "rapid-fire", "covering fire"
+// and "like lightning" out, because those describe speed, not an element.
+const K78_ELEMENT_SCAN_RE = /(?<![\w-])(fireball|flames?|fiery|fire|frost|lightning|electric|psychic|ice|cold|cryo|icy)\b(?:[\s-]*(?:element(?:al)?|type|based)\b|[\s-]+(?:damage|resistance|shield|magic|spirit|energy|properties|projectile|spells?|attacks?|attribute)\b)/gi;
+function k78ElementKeyForWord(word) {
+  const w = String(word || "").toLowerCase();
+  if (w === "fire" || w === "flame" || w === "flames" || w === "fiery" || w === "fireball") return "fire";
+  if (w === "ice" || w === "icy" || w === "frost" || w === "cold" || w === "cryo") return "ice";
+  if (w === "lightning" || w === "electric") return "lightning";
+  if (w === "psychic") return "psychic";
+  return "";
+}
+function k78SkillElementKeys(text) {
+  const src = text == null ? "" : String(text);
+  const found = [];
+  const add = (key) => { if (key && found.indexOf(key) === -1) found.push(key); };
+  K78_ELEMENT_SCAN_RE.lastIndex = 0;
+  let m = K78_ELEMENT_SCAN_RE.exec(src);
+  while (m) {
+    add(k78ElementKeyForWord(m[1]));
+    m = K78_ELEMENT_SCAN_RE.exec(src);
+  }
+  if (/(?<![\w-])(?:flames?|fireball|fiery)\b/i.test(src)) add("fire");
+  if (/(?<![\w-])frost\b/i.test(src)) add("ice");
+  if (/(?<![\w-])psychic\b/i.test(src)) add("psychic");
+  return K78_ELEMENT_ORDER.filter((key) => found.indexOf(key) !== -1);
+}
+function k78NameElementKeys(name) {
+  const src = String(name || "");
+  const found = [];
+  if (/(?<![\w-])(?:fire|flame|flames|fiery|fireball)\b/i.test(src)) found.push("fire");
+  if (/(?<![\w-])(?:ice|icy|frost|cold|cryo)\b/i.test(src)) found.push("ice");
+  if (/(?<![\w-])(?:lightning|electric)\b/i.test(src)) found.push("lightning");
+  if (/(?<![\w-])psychic\b/i.test(src)) found.push("psychic");
+  return K78_ELEMENT_ORDER.filter((key) => found.indexOf(key) !== -1);
+}
+function k78SkillElementsFromDetail(detail) {
+  if (!detail) return [];
+  const readable = String(detail.readable || "");
+  const name = String(detail.name || detail.code || "");
+  if (!readable) return k78NameElementKeys(name);
+  return k78SkillElementKeys(`${name} ${readable}`);
+}
+function k78SkillElements(skill) {
+  if (!skill) return [];
+  const detail = k84SkillEntry(skill);
+  if (detail) return k78SkillElementsFromDetail(detail);
+  return k78NameElementKeys(skill.name || skill.code || "");
+}
+function k78StanceElements(stance) {
+  const found = [];
+  for (const sk of (stance && stance.skills) || []) {
+    k78SkillElements(sk).forEach((key) => { if (found.indexOf(key) === -1) found.push(key); });
+  }
+  if (stance && stance.passive) {
+    k78SkillElements(stance.passive).forEach((key) => { if (found.indexOf(key) === -1) found.push(key); });
+  }
+  return K78_ELEMENT_ORDER.filter((key) => found.indexOf(key) !== -1);
+}
+function k78HeroElements(character) {
+  const found = [];
+  for (const st of (character && character.stances) || []) {
+    k78StanceElements(st).forEach((key) => { if (found.indexOf(key) === -1) found.push(key); });
+  }
+  return K78_ELEMENT_ORDER.filter((key) => found.indexOf(key) !== -1);
+}
+function k78ElementTagsHtml(keys, opts) {
+  const list = K78_ELEMENT_ORDER.filter((key) => Array.isArray(keys) && keys.indexOf(key) !== -1);
+  if (!list.length) return "";
+  const note = (opts && opts.titleNote) || "element in the local skill text";
+  return `<span class="k78-elem-tags">${list.map((key) => `<span class="k78-elem-tag k78-elem-tag--${key}" title="${esc(K78_ELEMENT_LABELS[key])} ${esc(note)}">${esc(K78_ELEMENT_LABELS[key])}</span>`).join("")}</span>`;
+}
+function heroStanceKey(hero) {
+  return String((hero && (hero.code || hero.id)) || "");
+}
+function heroStanceIndex(hero, stances) {
+  const list = Array.isArray(stances) ? stances : [];
+  if (!list.length) return null;
+  const picked = heroStancePick[heroStanceKey(hero)];
+  const hit = list.find((st) => String(st.index) === String(picked));
+  return String((hit || list[0]).index);
+}
+// Extra skill damage from the local skill level rows. Active_Hit is the damage
+// ability in the local rows; the readable text shows the same value ("additional N
+// damage"). Returns null when a skill has no numeric damage at that level.
+function k84SkillDamageAtLevel(detail, level) {
+  if (!detail || !level) return null;
+  const subs = Array.isArray(level.substitutions) ? level.substitutions : [];
+  let total = 0;
+  let found = false;
+  subs.forEach((sub) => {
+    if (!sub || sub.ability_code !== "Active_Hit" || sub.conversion != null) return;
+    const raw = Number(sub.raw);
+    if (!Number.isFinite(raw)) return;
+    total += raw;
+    found = true;
+  });
+  return found ? total : null;
+}
+function k84SkillDamageSummary(detail) {
+  if (!detail || !Array.isArray(detail.levels) || !detail.levels.length) return null;
+  const levels = detail.levels;
+  const first = levels[0];
+  const last = levels[levels.length - 1];
+  const minDamage = k84SkillDamageAtLevel(detail, first);
+  const maxDamage = k84SkillDamageAtLevel(detail, last);
+  const cdRaw = Number(detail.cooldown_ms);
+  const cooldownMs = Number.isFinite(cdRaw) && cdRaw > 0 ? cdRaw : null;
+  const seconds = cooldownMs ? cooldownMs / 1000 : null;
+  const dpsMin = minDamage != null && seconds ? minDamage / seconds : null;
+  const dpsMax = maxDamage != null && seconds ? maxDamage / seconds : null;
+  return {
+    minLevel: Number(first.level),
+    maxLevel: Number(last.level),
+    minDamage,
+    maxDamage,
+    cooldownMs,
+    dpsMin,
+    dpsMax,
+    hasDamage: minDamage != null || maxDamage != null,
+    dpsApplicable: dpsMin != null || dpsMax != null,
+  };
+}
+
 function k84SkillEntry(skill) {
   const data = DB.heroDetails;
   if (!data || !data.skills || !skill || skill.index === null || skill.index === undefined) return null;
@@ -762,6 +893,8 @@ function k84LevelSliderHtml(detail, skillIndex) {
   const levels = detail.levels;
   const first = levels[0];
   const last = levels[levels.length - 1];
+  const pickedLevel = skillIndex != null ? Number(heroSkillLevelPick[String(skillIndex)]) : NaN;
+  const startRow = levels.find((row) => Number(row.level) === pickedLevel) || first;
   const firstAbilities = first.abilities || [];
   const costMap = k84SkillUpgradeCostMap();
   const piecesSummary = k84SkillPiecesToMax(detail, costMap);
@@ -778,7 +911,7 @@ function k84LevelSliderHtml(detail, skillIndex) {
       ? `Hero pieces for this skill at Lv ${lv.level}; costs start at Lv ${piecesSummary.firstPaidLevel} in local cSkillUpgradeTable`
       : `No hero pieces are needed at Lv ${lv.level} in local cSkillUpgradeTable`);
     const piecesFact = pieces === null ? "" : `\n        <span data-k84-level-pieces="${pieces}" title="${esc(piecesTitle)}">Hero pieces <b>${esc(fmtGrouped(pieces))}</b></span>`;
-    return `<div class="k84-level-pane" data-k84-level-pane="${esc(lv.level)}"${idx === 0 ? "" : " hidden"}>
+    return `<div class="k84-level-pane" data-k84-level-pane="${esc(lv.level)}"${Number(lv.level) === Number(startRow.level) ? "" : " hidden"}>
       <div class="k84-level-facts">
         <span>Level <b>${esc(lv.level)}</b></span>
         <span title="Character level needed to unlock this skill level">Gate Lv <b>${esc(lv.req)}</b>${k84FactDeltaHtml("Gate Lv", first.level, first.req, lv.req)}</span>
@@ -790,14 +923,14 @@ function k84LevelSliderHtml(detail, skillIndex) {
     </div>`;
   }).join("");
   const skillAttr = skillIndex !== null && skillIndex !== undefined ? ` data-skill-index="${esc(skillIndex)}"` : "";
-  const firstPieces = k84SkillPiecesAtLevel(first.level, costMap);
-  const firstAria = `Level ${first.level}, gate level ${first.req}, SP cost ${first.sp}, range ${first.range}, targets ${first.targets}${firstPieces === null ? "" : `, hero pieces ${firstPieces}`}`;
+  const firstPieces = k84SkillPiecesAtLevel(startRow.level, costMap);
+  const firstAria = `Level ${startRow.level}, gate level ${startRow.req}, SP cost ${startRow.sp}, range ${startRow.range}, targets ${startRow.targets}${firstPieces === null ? "" : `, hero pieces ${firstPieces}`}`;
   return `<div class="k84-levels k84-level-slider" data-k84-slider${skillAttr}>
     <div class="k84-slider-head">
       <span class="k84-slider-label" title="Move the slider to recalculate the readable values and level costs from local skill level rows">Skill level growth</span>
-      <b class="k84-slider-value" data-k84-value>Lv ${esc(first.level)}</b>
+      <b class="k84-slider-value" data-k84-value>Lv ${esc(startRow.level)}</b>
     </div>
-    <input class="k84-range" type="range" min="${esc(first.level)}" max="${esc(last.level)}" step="1" value="${esc(first.level)}" data-act="k84-slider" aria-label="Skill level from ${esc(first.level)} to ${esc(last.level)}" aria-valuetext="${esc(firstAria)}">
+    <input class="k84-range" type="range" min="${esc(first.level)}" max="${esc(last.level)}" step="1" value="${esc(startRow.level)}" data-act="k84-slider" aria-label="Skill level from ${esc(first.level)} to ${esc(last.level)}" aria-valuetext="${esc(firstAria)}">
     <div class="k84-range-scale" aria-hidden="true"><span>Lv ${esc(first.level)}</span><span>Lv ${esc(last.level)}</span></div>
     <div class="k84-level-panel">${panes}</div>
   </div>`;
@@ -1557,7 +1690,24 @@ function k84CompareLevelValue(raw) {
   return Number.isFinite(n) ? Math.max(1, Math.min(80, Math.round(n))) : 80;
 }
 
-function k84CompareStatsHtml(heroDetail, mode, level) {
+function k84CompareStatValues(heroDetail, mode, level) {
+  if (!DB.heroDetails || !heroDetail) return null;
+  const resolvedMode = k84CompareModeValue(mode);
+  const cur = resolvedMode === "level" ? k84HeroStatsAtLevel(heroDetail, level)
+    : (resolvedMode === "max" ? k84HeroMaxStats(heroDetail) : k84HeroBaseStats(heroDetail));
+  return cur && cur.stats ? cur.stats : null;
+}
+// = is blue (equal), ▲ is green (higher), ▼ is red (lower) than the other hero.
+function k84CompareStatMarkerHtml(val, otherVal, otherName) {
+  const a = k84CompareNum(val);
+  const b = k84CompareNum(otherVal);
+  if (a === null || b === null) return "";
+  const who = otherName ? String(otherName) : "the other hero";
+  if (a === b) return `<span class="k84-cmp-marker k84-cmp-eq" title="Equal to ${esc(who)}" aria-label="Equal to ${esc(who)}">=</span>`;
+  if (a > b) return `<span class="k84-cmp-marker k84-cmp-up" title="Higher than ${esc(who)}" aria-label="Higher than ${esc(who)}">▲</span>`;
+  return `<span class="k84-cmp-marker k84-cmp-down" title="Lower than ${esc(who)}" aria-label="Lower than ${esc(who)}">▼</span>`;
+}
+function k84CompareStatsHtml(heroDetail, mode, level, otherStats, otherName) {
   const resolvedMode = k84CompareModeValue(mode);
   if (!DB.heroDetails) {
     return '<div class="k84-missing-box"><strong>Hero details export not loaded.</strong> Stats are unavailable until the K84 builders run.</div>';
@@ -1582,7 +1732,7 @@ function k84CompareStatsHtml(heroDetail, mode, level) {
       const title = `${f.label || f.key}: ${fmtGrouped(baseVal)} base + ${fmtGrouped(grow)} × ${levels} levels`;
       return `<div class="k84-compare-stat" title="${esc(title)}">
         <span class="k84-compare-stat-label">${esc(f.label || f.key)}</span>
-        <b class="k84-compare-stat-value">${fmtGrouped(val)}</b>
+        <div class="k84-compare-stat-line"><b class="k84-compare-stat-value">${fmtGrouped(val)}</b>${k84CompareStatMarkerHtml(val, otherStats ? otherStats[f.key] : null, otherName)}</div>
         <span class="k84-compare-stat-sub">${esc(sub)}</span>
       </div>`;
     }).join("");
@@ -1615,7 +1765,7 @@ function k84CompareStatsHtml(heroDetail, mode, level) {
     }
     return `<div class="k84-compare-stat" title="${esc(title)}">
       <span class="k84-compare-stat-label">${esc(f.label || f.key)}</span>
-      <b class="k84-compare-stat-value">${fmtGrouped(val)}</b>
+      <div class="k84-compare-stat-line"><b class="k84-compare-stat-value">${fmtGrouped(val)}</b>${k84CompareStatMarkerHtml(val, otherStats ? otherStats[f.key] : null, otherName)}</div>
       <span class="k84-compare-stat-sub">${esc(sub)}</span>
     </div>`;
   }).join("");
@@ -1639,6 +1789,9 @@ function k84CompareCardHtml(hero, mode, side) {
   const resolvedMode = k84CompareModeValue(mode);
   const level = k84CompareLevelValue(heroCompare.level);
   const modeLabel = resolvedMode === "max" ? "Max" : (resolvedMode === "level" ? "Level" : "Base");
+  const otherHero = side === "A" ? k84CompareHeroById(heroCompare.b) : (side === "B" ? k84CompareHeroById(heroCompare.a) : null);
+  const otherStats = otherHero ? k84CompareStatValues(k84CompareDetailFor(otherHero), resolvedMode, level) : null;
+  const otherName = otherHero ? otherHero.name : "";
   return `<article class="k84-compare-card" data-compare-hero="${esc(hero.code)}" data-compare-mode="${esc(resolvedMode)}">
     <div class="k84-compare-card-head">
       <div class="k84-compare-portrait">${characterPortraitHtml(hero)}</div>
@@ -1653,7 +1806,7 @@ function k84CompareCardHtml(hero, mode, side) {
         <div class="k84-compare-role">${role ? esc(role) : "Profile data missing"}</div>
       </div>
     </div>
-    ${k84CompareStatsHtml(detail, resolvedMode, level)}
+    ${k84CompareStatsHtml(detail, resolvedMode, level, otherStats, otherName)}
   </article>`;
 }
 
@@ -1680,7 +1833,149 @@ function k84CompareModeButtonsHtml() {
 }
 
 function k84CompareNoteHtml() {
-  return "<strong>Base</strong> shows Lv 1 tier 1 base stats. <strong>Max</strong> includes tier 2 advancement, level growth to the promotion max level, and the highest awakening stat row. Awakening rows are treated as stored level totals and are not summed. <strong>Level</strong> shows calculated Lv 1–80 stats at the chosen level with no awakening. All levels use local K84 rows; the game's exact formula is not verified.";
+  return "<strong>Base</strong> shows Lv 1 tier 1 base stats. <strong>Max</strong> includes tier 2 advancement, level growth to the promotion max level, and the highest awakening stat row. Awakening rows are treated as stored level totals and are not summed. <strong>Level</strong> shows calculated Lv 1–80 stats at the chosen level with no awakening. All levels use local K84 rows; the game's exact formula is not verified. Stat markers compare each value with the other hero in the same mode: <strong class=\"k84-cmp-eq\">=</strong> equal (blue), <strong class=\"k84-cmp-up\">▲</strong> higher (green), <strong class=\"k84-cmp-down\">▼</strong> lower (red).";
+}
+
+/* ---- Compare skills and damage (one stance per hero, chosen in the sheet or here) ---- */
+function k84CompareStanceFor(hero, stances) {
+  const list = Array.isArray(stances) ? stances : [];
+  if (!list.length) return null;
+  const sel = heroStanceIndex(hero, list);
+  return list.find((st) => String(st.index) === String(sel)) || list[0];
+}
+function k84CompareSkillRows(stance) {
+  return ((stance && stance.skills) || []).map((sk) => ({
+    skill: sk,
+    detail: k84SkillEntry(sk),
+    elements: k78SkillElements(sk),
+    dmg: k84SkillDamageSummary(k84SkillEntry(sk)),
+  }));
+}
+function k84CompareSkillTotals(rows) {
+  const totals = { minDamage: null, maxDamage: null, dpsMin: null, dpsMax: null, damaging: 0 };
+  (rows || []).forEach((row) => {
+    const dmg = row && row.dmg;
+    if (!dmg) return;
+    if (dmg.minDamage != null) totals.minDamage = (totals.minDamage == null ? 0 : totals.minDamage) + dmg.minDamage;
+    if (dmg.maxDamage != null) totals.maxDamage = (totals.maxDamage == null ? 0 : totals.maxDamage) + dmg.maxDamage;
+    if (dmg.dpsMin != null) totals.dpsMin = (totals.dpsMin == null ? 0 : totals.dpsMin) + dmg.dpsMin;
+    if (dmg.dpsMax != null) totals.dpsMax = (totals.dpsMax == null ? 0 : totals.dpsMax) + dmg.dpsMax;
+    if (dmg.hasDamage) totals.damaging += 1;
+  });
+  return totals;
+}
+function k84CompareRoundDamage(value) {
+  return value == null ? null : Math.round(value);
+}
+function k84CompareRoundDps(value) {
+  return value == null ? null : Math.round(value * 10) / 10;
+}
+// Slot keys compare as numbers, so "01", "1" and 1 all match the same slot.
+function k84CompareSlotKey(slot) {
+  if (slot === null || slot === undefined) return "";
+  const text = String(slot).trim();
+  if (!text) return "";
+  const num = Number(text);
+  return Number.isFinite(num) ? String(num) : text;
+}
+function k84CompareSkillDamageText(value) {
+  return value == null ? "—" : fmtGrouped(Math.round(value));
+}
+function k84CompareDpsText(value) {
+  if (value == null) return "—";
+  return fmtGrouped(Number(Number(value).toFixed(1)));
+}
+function k84CompareSkillColumnHtml(hero, slot, otherHero) {
+  const side = slot === "a" ? "A" : "B";
+  const stances = Array.isArray(hero && hero.stances) ? hero.stances : [];
+  const otherStances = Array.isArray(otherHero && otherHero.stances) ? otherHero.stances : [];
+  const stance = k84CompareStanceFor(hero, stances);
+  const rows = k84CompareSkillRows(stance);
+  const otherRows = k84CompareSkillRows(k84CompareStanceFor(otherHero, otherStances));
+  const totals = k84CompareSkillTotals(rows);
+  const otherTotals = k84CompareSkillTotals(otherRows);
+  const otherName = otherHero ? otherHero.name : "";
+  const heroElems = k78HeroElements(hero);
+  // Skill rows are matched to the other hero's skill in the same slot, not by name.
+  const otherBySlot = {};
+  otherRows.forEach((row) => {
+    const key = k84CompareSlotKey(row.skill ? row.skill.slot : null);
+    if (key) otherBySlot[key] = row;
+  });
+  const chips = stances.length > 1 ? `<div class="k84-cmp-stances" role="group" aria-label="Stance for Hero ${side}">${stances.map((st) => {
+    const on = stance && String(st.index) === String(stance.index);
+    const label = st.name ? esc(st.name) : `Unnamed stance — ${esc(st.code || st.index || "?")}`;
+    return `<button type="button" class="k84-cmp-stance-btn${on ? " active" : ""}" data-act="hero-compare-stance" data-slot="${slot}" data-index="${esc(st.index)}" aria-pressed="${on ? "true" : "false"}" title="Compare ${esc(hero.name)} in ${label}">${label}${k78ElementTagsHtml(k78StanceElements(st), { titleNote: "element in this stance's local skill text" })}</button>`;
+  }).join("")}</div>` : (stances.length === 1 && stance && stance.name ? `<div class="k84-cmp-stance-single" title="Stance">Stance <b>${esc(stance.name)}</b></div>` : "");
+  const skillsHtml = rows.length ? rows.map((row) => {
+    const sk = row.skill || {};
+    const dmg = row.dmg;
+    const slotKey = k84CompareSlotKey(sk.slot);
+    const otherRow = slotKey ? otherBySlot[slotKey] || null : null;
+    const otherDmg = otherRow && otherRow.dmg && otherRow.dmg.hasDamage ? otherRow.dmg : null;
+    const cd = dmg && dmg.cooldownMs ? fmtK78Cooldown(dmg.cooldownMs) : (sk.cooldown_ms ? fmtK78Cooldown(sk.cooldown_ms) : "—");
+    const name = sk.name || (row.detail && row.detail.name) || `Unnamed skill — ${sk.code || sk.index || "?"}`;
+    const minLv = dmg && dmg.minLevel != null ? dmg.minLevel : 1;
+    const maxLv = dmg && dmg.maxLevel != null ? dmg.maxLevel : (sk.level_count || "max");
+    const skillMark = (value, otherValue, isDps) => {
+      const shown = isDps ? k84CompareRoundDps(value) : k84CompareRoundDamage(value);
+      const otherShown = isDps ? k84CompareRoundDps(otherValue) : k84CompareRoundDamage(otherValue);
+      return k84CompareStatMarkerHtml(shown, otherShown, otherName);
+    };
+    const nums = dmg && dmg.hasDamage
+      ? `<div class="k84-cmp-skill-nums"><span>Lv ${esc(minLv)} (min): <b>${esc(k84CompareSkillDamageText(dmg.minDamage))}</b>${skillMark(dmg.minDamage, otherDmg ? otherDmg.minDamage : null, false)} dmg · <b>${esc(k84CompareDpsText(dmg.dpsMin))}</b>${skillMark(dmg.dpsMin, otherDmg ? otherDmg.dpsMin : null, true)} DPS</span><span>Lv ${esc(maxLv)} (max): <b>${esc(k84CompareSkillDamageText(dmg.maxDamage))}</b>${skillMark(dmg.maxDamage, otherDmg ? otherDmg.maxDamage : null, false)} dmg · <b>${esc(k84CompareDpsText(dmg.dpsMax))}</b>${skillMark(dmg.dpsMax, otherDmg ? otherDmg.dpsMax : null, true)} DPS</span></div>`
+      : `<div class="k84-cmp-skill-nums k84-cmp-nodmg">No damage number in local skill rows — DPS not applicable</div>`;
+    return `<div class="k84-cmp-skill-row">
+      <div class="k84-cmp-skill-head">
+        <span class="k78-skill-slot" aria-hidden="true">${esc(sk.slot != null ? sk.slot : "—")}</span>
+        <span class="k84-cmp-skill-name">${esc(name)}</span>
+        ${k78ElementTagsHtml(row.elements, { titleNote: "element in this skill's local text" })}
+        <span class="k84-cmp-skill-cd" title="Cooldown">${esc(cd)}</span>
+      </div>
+      ${nums}
+    </div>`;
+  }).join("") : `<div class="k84-cmp-skill-empty">${stances.length ? "No active skills are listed for this stance." : "No stances or skills are available for this hero."}</div>`;
+  const totalRow = (label, value, otherValue, isDps) => {
+    const shown = isDps ? k84CompareRoundDps(value) : k84CompareRoundDamage(value);
+    const otherShown = isDps ? k84CompareRoundDps(otherValue) : k84CompareRoundDamage(otherValue);
+    return `<div class="k84-cmp-total-row"><span>${esc(label)}</span><b>${esc(isDps ? k84CompareDpsText(value) : k84CompareSkillDamageText(value))}</b>${k84CompareStatMarkerHtml(shown, otherShown, otherName)}</div>`;
+  };
+  const totalsHtml = rows.length ? `<div class="k84-cmp-totals">${totalRow("Stance min damage (Lv 1)", totals.minDamage, otherTotals.minDamage, false)}${totalRow("Stance max damage (max Lv)", totals.maxDamage, otherTotals.maxDamage, false)}${totalRow("Stance min DPS", totals.dpsMin, otherTotals.dpsMin, true)}${totalRow("Stance max DPS", totals.dpsMax, otherTotals.dpsMax, true)}</div>` : "";
+  return `<div class="k84-cmp-skill-col" data-compare-slot="${slot}" data-stance-index="${esc(stance ? stance.index : "")}">
+    <div class="k84-cmp-skill-col-head">
+      <span class="k84-compare-side">Hero ${side}</span>
+      <b class="k84-cmp-skill-hero">${esc(hero ? hero.name : "")}</b>
+      ${k78ElementTagsHtml(heroElems, { titleNote: "element in this hero's local skill text" })}
+    </div>
+    ${chips}
+    <div class="k84-cmp-skill-list">${skillsHtml}</div>
+    ${totalsHtml}
+  </div>`;
+}
+function k84CompareSkillsHtml() {
+  const sel = k84CompareEnsureSelection();
+  if (!sel.a && !sel.b) return "";
+  const colA = sel.a ? k84CompareSkillColumnHtml(sel.a, "a", sel.b) : '<div class="k84-cmp-skill-col k84-cmp-skill-col--empty"><div class="k84-missing-box">Choose a hero for slot A.</div></div>';
+  const colB = sel.b ? k84CompareSkillColumnHtml(sel.b, "b", sel.a) : '<div class="k84-cmp-skill-col k84-cmp-skill-col--empty"><div class="k84-missing-box">Choose a hero for slot B.</div></div>';
+  return `<div class="k84-compare-skills-head">
+      <h3 class="k78-section-heading">Skills &amp; damage</h3>
+      <span class="k78-main-meta">One stance per hero · Lv 1 (min) to max skill level · DPS from cooldown</span>
+      <span class="k84-cmp-slot-note" data-k84-compare-slot-note>Each skill's min/max damage and DPS are marked against the other hero's skill in the same slot, not by name.</span>
+    </div>
+    <div class="k84-cmp-skills-grid">${colA}${colB}</div>
+    <div class="k84-compare-skills-note" data-k84-compare-skills-note><strong>Skill damage</strong> is the extra damage written in the local skill level rows (Lv 1 = min, highest skill level = max). The basic attack part of each hit is not included. <strong>DPS = skill damage ÷ cooldown (seconds)</strong> and assumes the skill is used as soon as its cooldown ends, with <strong>no bonuses, no cooldown reductions, no buffs, no critical hits, no cast time and no extra hits</strong>. Skills without a number in the local rows show — and no DPS. Element tags come from element words in the local skill text; one skill can name more than one element (for example a resistance buff). Skill markers match by slot (slot 1 vs slot 1, and so on), not by name; a marker shows only when both skills have a value. Stance totals use the same = / ▲ / ▼ markers against the other hero's chosen stance.</div>`;
+}
+function setHeroCompareStance(slot, index) {
+  if (slot !== "a" && slot !== "b") return;
+  const sel = k84CompareEnsureSelection();
+  const hero = slot === "a" ? sel.a : sel.b;
+  if (!hero || !Array.isArray(hero.stances) || !hero.stances.some((st) => String(st.index) === String(index))) return;
+  heroStancePick[heroStanceKey(hero)] = String(index);
+  refreshHeroCompareModal();
+  if (typeof document !== "undefined" && typeof document.querySelector === "function") {
+    const btn = document.querySelector(`[data-act="hero-compare-stance"][data-slot="${slot}"][data-index="${String(index).replace(/"/g, "\\\"")}"]`);
+    if (btn && btn.focus) btn.focus();
+  }
 }
 
 function openHeroCompare() {
@@ -1707,6 +2002,7 @@ function openHeroCompare() {
       </div>
       <div class="k84-compare-note" data-k84-compare-note>${k84CompareNoteHtml()}</div>
       <div class="k84-compare-grid" data-k84-compare-grid>${k84CompareGridHtml()}</div>
+      <div class="k84-compare-skills" data-k84-compare-skills>${k84CompareSkillsHtml()}</div>
       <div class="k78-source-note">Stats use local K84 tier/growth, promotion and awakening rows. Missing values mean no local row exists; they are not invented zeros. Hero portraits come from local assets.</div>
     </div>`;
   openModal(html, "modal-panel--hero-compare");
@@ -1737,6 +2033,8 @@ function refreshHeroCompareModal() {
   const mode = k84CompareModeValue(heroCompare.mode);
   const level = k84CompareLevelValue(heroCompare.level);
   grid.innerHTML = k84CompareGridHtml();
+  const skills = panel.querySelector("[data-k84-compare-skills]");
+  if (skills) skills.innerHTML = k84CompareSkillsHtml();
   const note = panel.querySelector("[data-k84-compare-note]");
   if (note) note.innerHTML = k84CompareNoteHtml();
   const levelWrap = panel.querySelector("[data-k84-compare-level-wrap]");
@@ -2955,6 +3253,22 @@ async function boot() {
       }
     } catch (e) { /* map location data unavailable — connections section stays hidden */ }
 
+    // Live cDropTable monster-drop overlay: replaces the old historical-CSV
+    // drops for monsters that have a live drop pool (best-effort; the legacy
+    // drops stay when the overlay file is missing). Runs before the weekly
+    // and Rion overlays so their own halls keep their native pools.
+    try {
+      const ldr = await fetch("/data/monster_live_drops.json");
+      if (ldr.ok) {
+        const ldd = await ldr.json();
+        if (ldd && ldd.monsters && Object.keys(ldd.monsters).length) {
+          Object.assign(LIVE_MONSTER_DROPS, ldd);
+          applyLiveMonsterDrops();
+          monsterView = dedupeMonsters();
+        }
+      }
+    } catch (e) { /* live monster drop overlay unavailable — legacy drops remain */ }
+
     // Hero Trials weekly dungeon schedule and allowed heroes (best-effort).
     // Missing data hides the weekly dungeon section on map pages.
     try {
@@ -2985,7 +3299,10 @@ async function boot() {
           MONSTER_MAP_LOOKUP[Number(idStr)] = {
             verified_locations: normalizeLocationNames(m.verified_locations || []),
             inferred_locations: normalizeLocationNames(m.inferred_locations || []),
-            drops: m.drops || [],
+            drops: (() => {
+              const appMob = byId.monster.get(Number(idStr)) || byId.monster.get(String(idStr));
+              return appMob && Array.isArray(appMob.drops) ? appMob.drops.slice() : (m.drops || []);
+            })(),
             level: m.level,
             is_target: m.is_target,
             verified: m.verified,
@@ -3145,6 +3462,7 @@ async function boot() {
     _buildSearchIndexes();
     buildSearchIndex();
     navigate("home");
+    maybeShowChangelogOnOpen();
   } catch (err) {
     const loading = $("#loading"); if (loading) loading.hidden = true;
     const homeHub = $("#home-hub"); if (homeHub) homeHub.hidden = true;
@@ -4247,6 +4565,8 @@ function k78CharacterCard(g, rep) {
   const bioBadge = rep.bio_missing
     ? '<span class="badge k78-missing-badge" title="No English bio in the local data">Bio missing</span>'
     : "";
+  const cardElements = k78HeroElements(rep);
+  const cardElementsHtml = cardElements.length ? `<div class="k78-card-elems">${k78ElementTagsHtml(cardElements)}</div>` : "";
   const comparePicking = currentSection === "characters" && Boolean(heroCompare.picking);
   const pickedIndex = comparePicking && Array.isArray(heroCompare.picked)
     ? heroCompare.picked.findIndex((pid) => String(pid) === String(rep.id))
@@ -4260,6 +4580,7 @@ function k78CharacterCard(g, rep) {
     <div class="portrait-wrap">${characterPortraitHtml(rep)}</div>
     <div class="card-name" title="${esc(g.baseName)}">${esc(g.baseName)}</div>
     <div class="k78-card-role">${role ? esc(role) : '<span class="k78-role-missing">Profile data missing</span>'}</div>
+    ${cardElementsHtml}
     <div class="card-tags" style="margin-top:auto">
       <span class="badge k78-cat k78-cat--${catKey}">${esc(repCat.label || "Hero")}</span>
       ${rosterBadge}
@@ -7644,9 +7965,118 @@ function applyWeeklyDungeonDrops() {
   return { monsters: monsterCount, itemsAdded, days: days.length };
 }
 
+/* Live cDropTable monster-drop overlay (data/monster_live_drops.json).
+   Replaces the old historical-CSV drops for each monster that has a live drop
+   pool (e.g. Elite Muertos El Scout: 17 drops instead of 4). Missing drop
+   items are added to the item index, the monster -> item and item -> monster
+   links are rebuilt, and the provenance is native cDropTable. */
+function applyLiveMonsterDrops() {
+  const data = LIVE_MONSTER_DROPS || {};
+  const monsters = data.monsters || {};
+  const dropItems = data.drop_items || {};
+  const SOURCE_TYPE = "native_live_cDropTable";
+  const mobIds = Object.keys(monsters).map(Number)
+    .filter((id) => Number.isFinite(id) && byId.monster.has(id));
+  if (!mobIds.length) return { monsters: 0, itemsAdded: 0, links: 0, farmRows: 0 };
+  let itemsAdded = 0;
+  for (const [idStr, meta] of Object.entries(dropItems)) {
+    const id = Number(idStr);
+    if (!Number.isFinite(id) || byId.item.has(id)) continue;
+    const item = {
+      id, name_en: meta.name_en || `Item ${id}`, name_ko: "", type: meta.type || "Etc",
+      category: meta.category || "", rarity: meta.rarity || "Normal", stats: null,
+      main_ability: {}, minor_abilities: [], secondary_options: [], enchant: {},
+      set_index: null, set_key: null, set_bonuses: {}, set_note: "", refine: {}, exclusive: {},
+      skills: [], stat_provenance: {}, drops_from: [], source_type: SOURCE_TYPE,
+      source_verified: true, source_note: "Live cDropTable drop pool (data/monster_live_drops.json).",
+      total_sources: 0, is_codex_piece: (meta.category || "") === "Monster Piece",
+    };
+    item.name = item.name_en;
+    DB.items.push(item);
+    byId.item.set(id, item);
+    itemsAdded++;
+  }
+  const mobSet = new Set(mobIds);
+  // Remove the old links of every overlaid monster from every item first.
+  for (const item of DB.items) {
+    if (!Array.isArray(item.drops_from) || !item.drops_from.length) continue;
+    const before = item.drops_from.length;
+    item.drops_from = item.drops_from.filter((src) => !(src && src.id != null && mobSet.has(Number(src.id))));
+    if (item.drops_from.length !== before) item.total_sources = item.drops_from.length;
+  }
+  const links = new Map();
+  let monsterCount = 0;
+  let linkCount = 0;
+  for (const mobId of mobIds) {
+    const mob = byId.monster.get(mobId);
+    const entry = monsters[String(mobId)] || {};
+    const drops = Array.isArray(entry.drops) ? entry.drops : [];
+    const itemIds = [];
+    const rates = {};
+    drops.forEach((drop) => {
+      const itemId = Number(drop && drop.item_id);
+      if (!Number.isFinite(itemId) || !byId.item.has(itemId) || rates[String(itemId)] != null) return;
+      const rate = Number(drop.rate_pct);
+      const rateVal = Number.isFinite(rate) ? rate : null;
+      itemIds.push(itemId);
+      rates[String(itemId)] = rateVal;
+      if (!links.has(itemId)) links.set(itemId, []);
+      links.get(itemId).push({
+        id: mob.id, name: mob.name || mob.name_en || "", level: mob.level, grade: mob.grade,
+        rate: rateVal, source_type: SOURCE_TYPE,
+      });
+      linkCount++;
+    });
+    if (!itemIds.length) continue;
+    mob.drops = itemIds;
+    mob.drop_rates = rates;
+    mob.zero_loot = false;
+    mob.drop_source = SOURCE_TYPE;
+    mob.live_drop_source = entry.live_monster_id || null;
+    const lookup = MONSTER_MAP_LOOKUP[mob.id];
+    if (lookup) lookup.drops = itemIds.slice();
+    monsterCount++;
+  }
+  for (const [itemId, sources] of links.entries()) {
+    const item = byId.item.get(itemId);
+    if (!item) continue;
+    if (!Array.isArray(item.drops_from)) item.drops_from = [];
+    const seen = new Set(item.drops_from.map((src) => (src && src.id != null ? String(src.id) : "")));
+    sources.forEach((src) => {
+      if (seen.has(String(src.id))) return;
+      item.drops_from.push(src);
+      seen.add(String(src.id));
+    });
+    item.total_sources = item.drops_from.length;
+  }
+  // Farm Finder rows (when loaded) keep the same live drop list and count.
+  let farmRowsChanged = 0;
+  const farmData = DB.farmFinder;
+  if (farmData && Array.isArray(farmData.rows)) {
+    farmData.rows.forEach((row) => {
+      const mobId = Number(row && row.id);
+      if (!mobSet.has(mobId)) return;
+      const mob = byId.monster.get(mobId);
+      if (!mob) return;
+      row.drops = (mob.drops || []).map((itemId) => {
+        const it = byId.item.get(itemId) || {};
+        return {
+          id: Number(itemId),
+          name: it.name_en || it.name || `Item ${itemId}`,
+          rarity: it.rarity || "Normal",
+          rate: mob.drop_rates ? mob.drop_rates[String(itemId)] : null,
+        };
+      });
+      row.drop_count = row.drops.length;
+      farmRowsChanged++;
+    });
+  }
+  return { monsters: monsterCount, itemsAdded, links: linkCount, farmRows: farmRowsChanged };
+}
+
 /* Native cDropTable-backed drop sources carry this provenance badge. */
 function isNativeDropSource(sourceType) {
-  return sourceType === "native_weekly_cDropTable" || sourceType === "native_rion_cDropTable";
+  return sourceType === "native_weekly_cDropTable" || sourceType === "native_rion_cDropTable" || sourceType === "native_live_cDropTable";
 }
 
 /* Apply the Rion Dungeon native audit overlay.
@@ -9552,7 +9982,7 @@ function k78SkillHtml(skill, opts) {
     <div class="k78-skill-head">
       <span class="k78-skill-slot" aria-hidden="true">${esc(skill.slot || "—")}</span>
       <div class="k78-skill-title-wrap">
-        <div class="k78-skill-name">${name}${skill.name_missing ? ' <span class="k78-missing-inline">name missing</span>' : ""}</div>
+        <div class="k78-skill-name">${name}${skill.name_missing ? ' <span class="k78-missing-inline">name missing</span>' : ""}${k78ElementTagsHtml(k78SkillElements(skill))}</div>
         <div class="k78-id">${idText}${skill.level_count ? ` · ${esc(skill.level_count)} levels` : ""}</div>
       </div>
     </div>
@@ -9589,7 +10019,7 @@ function k78StanceHtml(stance) {
     ? `<div class="k84-passive-desc">${k84ReadableHtml(passiveDetail.readable)}</div>`
     : "";
   const passive = stance.passive
-    ? `<div class="k78-passive"><span>Passive skill</span> <strong>${esc(stance.passive.name || stance.passive.code || "Unnamed")}</strong>${stance.passive.index ? ` <span class="k78-id">(${esc(stance.passive.index)})</span>` : ""}${passiveReadable}</div>`
+    ? `<div class="k78-passive"><span>Passive skill</span> <strong>${esc(stance.passive.name || stance.passive.code || "Unnamed")}</strong>${stance.passive.index ? ` <span class="k78-id">(${esc(stance.passive.index)})</span>` : ""}${k78ElementTagsHtml(k78SkillElements(stance.passive))}${passiveReadable}</div>`
     : "";
   const skills = (stance.skills || []).length
     ? `<div class="k78-skill-list">${(stance.skills || []).map((s) => k78SkillHtml(s, { detail: k84SkillEntry(s) })).join("")}</div>`
@@ -9613,6 +10043,38 @@ function k78StanceHtml(stance) {
     ${passive}
     ${skills}
   </article>`;
+}
+
+// One stance card is shown at a time. The chosen stance is shared with the compare tool.
+function k78StanceBodyHtml(character, stances) {
+  const list = Array.isArray(stances) ? stances : [];
+  if (!list.length) {
+    return `<div class="k78-empty-note"><strong>No stances or skills are available for this hero.</strong> No stance or skill is shown for it.<details class="profile-source"><summary>Data note</summary>No stance or skill rows exist in local K78 data for hero code ${esc(character && character.code)}.</details></div>`;
+  }
+  const selectedIndex = heroStanceIndex(character, list);
+  const stance = list.find((st) => String(st.index) === String(selectedIndex)) || list[0];
+  const selector = list.length > 1
+    ? `<div class="k78-stance-tabs" role="group" aria-label="Choose a stance">${list.map((st) => {
+      const on = String(st.index) === String(selectedIndex);
+      const label = st.name ? esc(st.name) : `Unnamed stance — ${esc(st.code || st.index || "?")}`;
+      return `<button type="button" class="k78-stance-tab${on ? " active" : ""}" data-act="hero-stance" data-hero-id="${esc(character && character.id)}" data-stance-index="${esc(st.index)}" aria-pressed="${on ? "true" : "false"}" title="Show ${label} skills"><span class="k78-stance-tab-name">${label}</span>${k78ElementTagsHtml(k78StanceElements(st), { titleNote: "element in this stance's local skill text" })}</button>`;
+    }).join("")}</div>`
+    : "";
+  return `${selector}${k78StanceHtml(stance)}`;
+}
+function selectHeroStance(btn) {
+  if (!btn || typeof document === "undefined" || typeof document.querySelector !== "function") return;
+  const host = document.querySelector("[data-k78-stance-body]");
+  const heroId = btn.getAttribute("data-hero-id") || (host && host.getAttribute ? host.getAttribute("data-hero-id") : "");
+  const index = btn.getAttribute("data-stance-index");
+  const ch = (DB.characters || []).find((c) => String(c.id) === String(heroId));
+  if (!ch) return;
+  heroStancePick[heroStanceKey(ch)] = String(index);
+  if (host) {
+    host.innerHTML = k78StanceBodyHtml(ch, ch.stances || []);
+    const next = host.querySelector ? host.querySelector(`[data-act="hero-stance"][data-stance-index="${String(index).replace(/"/g, "\\\"")}"]`) : null;
+    if (next && next.focus) next.focus();
+  }
 }
 
 // aria-expanded owns the profile fold; CSS shows the toggle and hides the body only on phone portrait.
@@ -9706,9 +10168,7 @@ function openK78Character(character) {
       ? `Hero pieces to max all active skills (from Lv 1): <b>${esc(fmtGrouped(heroPieces.pieces))}</b> (${heroPieces.skills} unique active skill${heroPieces.skills === 1 ? "" : "s"}; passive skills need 0).`
       : "Hero pieces to max all active skills: unavailable."}${heroPieces.skipped ? ` Not counted: ${heroPieces.skipped} active skill${heroPieces.skipped === 1 ? "" : "s"} without local level rows.` : ""}</div>`
     : "";
-  const stanceHtml = stances.length
-    ? stances.map(k78StanceHtml).join("")
-    : `<div class="k78-empty-note"><strong>No stances or skills are available for this hero.</strong> No stance or skill is shown for it.<details class="profile-source"><summary>Data note</summary>No stance or skill rows exist in local K78 data for hero code ${esc(active.code)}.</details></div>`;
+  const stanceHtml = k78StanceBodyHtml(active, stances);
   const hasArt = Boolean(active.portrait || active.icon);
   const artKey = active.portrait ? active.portrait_asset_key : active.asset_key;
   const artLabel = active.portrait ? "Portrait asset (512×512 local texture)" : "Preview icon asset";
@@ -9727,6 +10187,7 @@ function openK78Character(character) {
               ${rosterBadge}
               <span class="badge char-code">${esc(active.code)}</span>
               ${scoutVariantBadgeHtml(variants)}
+              ${k78ElementTagsHtml(k78HeroElements(active), { titleNote: "element in this hero's local skill text" })}
             </div>
             <h2 class="k78-hero-name">${esc(active.name)}</h2>
             <div class="k78-hero-lede">${esc(lede)}</div>
@@ -9766,7 +10227,7 @@ function openK78Character(character) {
           </div>
           ${heroPiecesHtml}
           ${gapBanner}
-          ${stanceHtml}
+          <div class="k78-stance-body" data-k78-stance-body data-hero-id="${esc(active.id)}">${stanceHtml}</div>
         </div>
         ${heroCostumes ? `<div class="k84-panel" data-panel="costumes" role="tabpanel"${defaultHeroTab === "costumes" ? "" : " hidden"}>
           ${k91CostumesPanelHtml(heroCostumes)}
@@ -9777,6 +10238,7 @@ function openK78Character(character) {
         Stats, growth, promotion and awakening rows come from local K78/K84 outputs; readable text uses Lv 1 values by default, replaces them with that level's raw local values when the slider moves, and converts ms to seconds only when the template says "seconds". No damage formula is added.
         Hero portraits use local 512×512 <code>IMG_Portrait_PC_*</code> textures; stance icons use exact stance-code matches from local atlas exports. Costume outfits, portrait images and ticket costs come from local K91 outputs when the Costumes tab is shown.
         Full skill levels remain in <code>outputs/k84_hero_details.json</code> and <code>outputs/k78_heroes.json</code>. Missing items mean absent from this local data or asset set, not proof the game has none.
+        Element tags come from element words in the local skill text (Fire, Ice, Lightning, Psychic), not from a separate element table. Stance tabs show one stance at a time; the chosen stance also opens in the hero compare tool.
         Source code: <code>${esc(active.code)}</code>.
       </div>
     </div>`;
@@ -9967,7 +10429,7 @@ function updateWebAppVersion() {
     ? document.querySelector('meta[name="app-version"]')
     : null;
   const text = meta && typeof meta.getAttribute === "function" ? meta.getAttribute("content") : "";
-  return String(text || "1.1.0").trim();
+  return String(text || "1.2.0").trim();
 }
 
 function detectUpdateRuntime() {
@@ -10403,6 +10865,39 @@ function updateModalHtml() {
   return html;
 }
 
+/* ---------------- Changelog (shown one time per app open) ---------------- */
+const APP_CHANGELOG = {
+  date: "1 Jan 2027",
+  title: "What's new in GEM Index",
+  items: [
+    "<strong>Hero compare tool:</strong> each stat now shows <span class=\"k84-cmp-eq\">=</span> (blue, equal), <span class=\"k84-cmp-up\">▲</span> (green, higher) or <span class=\"k84-cmp-down\">▼</span> (red, lower) against the other hero. The new Skills &amp; damage section compares one stance per hero, with min and max damage, DPS and slot-by-slot markers.",
+    "<strong>DPS footnote:</strong> compare DPS is skill damage ÷ cooldown seconds, with no bonuses, no cooldown reductions, no buffs, no critical hits, no cast time and no extra hits. Skills without a local damage number show a dash.",
+    "<strong>Hero sheet and element tags:</strong> stance tabs show one stance at a time, the chosen stance opens in the compare tool, skill level sliders keep their level across stance switches, and Fire, Ice, Lightning and Psychic tags mark elemental skills on cards, sheets and compare.",
+    "<strong>Live monster drops:</strong> 537 monsters now use live PatchTable drop pools: 12,808 drop rows across 702 items, and 28 missing drops are added when the app opens.",
+    "<strong>Gear rarity colors:</strong> item and gear badges now use six rarity colors: Normal, Magic, Rare, Epic, Legendary and Mythic.",
+  ],
+  note: "This notice opens one time each time the app opens. Open it again with What's new on the home screen.",
+};
+let changelogShownThisOpen = false;
+function changelogModalHtml() {
+  return `<button class="btn sm modal-close" data-close aria-label="Close changelog">×</button>
+    <div class="m-title">${esc(APP_CHANGELOG.title)}</div>
+    <div class="m-sub">GEM Index ${esc(appVersionLabel())} · ${esc(APP_CHANGELOG.date)}</div>
+    <ul class="changelog-list">${APP_CHANGELOG.items.map((item) => `<li>${item}</li>`).join("")}</ul>
+    <p class="changelog-note">${esc(APP_CHANGELOG.note)}</p>
+    <div class="changelog-actions"><button type="button" class="btn sm" data-close>Close</button></div>`;
+}
+function openChangelog() {
+  if (typeof closeShellPanels === "function") closeShellPanels();
+  openModal(changelogModalHtml(), "modal-panel--changelog");
+}
+// The flag lives in memory only, so the changelog shows again on the next app open.
+function maybeShowChangelogOnOpen() {
+  if (changelogShownThisOpen) return;
+  changelogShownThisOpen = true;
+  openChangelog();
+}
+
 /* ---------------- Global click and keyboard delegation ---------------- */
 function closeFavoritesForModal() {
   closeShellPanels();
@@ -10458,6 +10953,7 @@ function onClickDelegate(e) {
   const kind = act.getAttribute("data-act");
   if (kind === "close-global-search") { closeGlobalSearch(); return; }
   if (kind === "open-tools") { openToolsModal(); return; }
+  if (kind === "open-changelog") { openChangelog(); return; }
   if (kind === "check-update") { openUpdateModal(); return; }
   if (kind === "update-download") { startUpdateDownload(); return; }
   if (kind === "update-install") { startUpdateInstall(); return; }
@@ -10571,6 +11067,8 @@ function onClickDelegate(e) {
   else if (kind === "hero-compare-option") chooseHeroCompareOption(act);
   else if (kind === "hero-compare-mode") setHeroCompareMode(act.getAttribute("data-mode"));
   else if (kind === "hero-compare-swap") swapHeroCompare();
+  else if (kind === "hero-compare-stance") setHeroCompareStance(act.getAttribute("data-slot"), act.getAttribute("data-index"));
+  else if (kind === "hero-stance") selectHeroStance(act);
   else if (kind === "hero-profile-toggle") toggleHeroProfileMore(act);
   else if (kind === "hero-tab") switchHeroTab(act);
   else if (kind === "toggle-ladder") toggleK85Ladder(act);
@@ -10696,6 +11194,7 @@ function updateK84Slider(input) {
     pane.hidden = Number(pane.getAttribute("data-k84-level-pane")) !== level;
   });
   const skillIndex = wrap.getAttribute ? wrap.getAttribute("data-skill-index") : null;
+  if (skillIndex) heroSkillLevelPick[String(skillIndex)] = level;
   const detail = skillIndex ? k84SkillEntry({ index: skillIndex }) : null;
   const lv = detail ? k84LevelByNumber(detail, level) : null;
   const first = detail && Array.isArray(detail.levels) && detail.levels.length ? detail.levels[0] : null;

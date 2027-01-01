@@ -33,6 +33,7 @@ DATA_SOURCES = {
     "data/map_locations.json": "data/map_locations.json",
     "data/weekly_dungeons.json": "data/weekly_dungeons.json",
     "data/rion_dungeon_audit.json": "data/rion_dungeon_audit.json",
+    "data/monster_live_drops.json": "data/monster_live_drops.json",
     "data/map_pvp_tags.json": "data/map_pvp_tags.json",
     "data/collection_data.json": "data/collection_data.json",
     "data/k68_spawn_drop_verified.json": "data/monster_map_spawn_drop_verified.json",

@@ -308,6 +308,16 @@ def get_rion_dungeon_audit():
     return FileResponse(RION_DUNGEON_AUDIT_FILE, media_type="application/json")
 
 
+LIVE_MONSTER_DROPS_FILE = ROOT / "data" / "monster_live_drops.json"
+
+
+@app.get("/data/monster_live_drops.json")
+def get_live_monster_drops():
+    if not LIVE_MONSTER_DROPS_FILE.exists():
+        raise HTTPException(404, "monster_live_drops.json not found - run tools/build_live_monster_drops.py")
+    return FileResponse(LIVE_MONSTER_DROPS_FILE, media_type="application/json")
+
+
 MAP_PVP_TAGS_FILE = ROOT / "data" / "map_pvp_tags.json"
 
 
