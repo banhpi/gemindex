@@ -1,7 +1,7 @@
 {
   "name": "gemminer-companion",
   "productName": "GemMiner Companion",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Granado Espada M - Loot Finder & Guild Companion (local, offline desktop app)",
   "main": "electron/main.js",
   "author": "Ian",

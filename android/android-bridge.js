@@ -69,6 +69,13 @@
         return jsonResponse(state);
       }
 
+      if (path === "/api/state/changelog-seen" && method === "POST") {
+        if (typeof bridge.setChangelogSeen !== "function") return jsonResponse({ detail: "Not available in the offline beta" }, 404);
+        var changelogState = JSON.parse(bridge.setChangelogSeen());
+        if (changelogState && changelogState.error) return jsonResponse({ detail: changelogState.error }, 400);
+        return jsonResponse(changelogState);
+      }
+
       if (path === "/api/state/collection/toggle" && method === "POST") {
         if (typeof bridge.toggleCollection !== "function") return jsonResponse({ detail: "Not available in the offline beta" }, 404);
         var payload = {};

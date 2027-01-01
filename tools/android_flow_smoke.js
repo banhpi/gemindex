@@ -42,6 +42,7 @@ let stored = {
   collection_owned: [],
   collection_bookmarks: [],
   collection_hero_grow: [],
+  changelog_seen: false,
 };
 const nativeCalls = [];
 let activeUpdateId = null;
@@ -108,6 +109,11 @@ const nativeBridge = {
     nativeCalls.push("resetCollection");
     stored.collection_owned = [];
     stored.collection_hero_grow = [];
+    return JSON.stringify(stored);
+  },
+  setChangelogSeen() {
+    nativeCalls.push("setChangelogSeen");
+    stored.changelog_seen = true;
     return JSON.stringify(stored);
   },
   getPlatform() {
@@ -225,6 +231,7 @@ async function api(pathname, init) {
   let response = await api("/api/state");
   checkEqual(response.status, 200, "GET /api/state returns 200");
   check(Array.isArray(response.body && response.body.owned), "Default state has an owned list");
+  check(response.body && response.body.changelog_seen === false, "Default state has the changelog flag unseen");
 
   response = await api("/api/state/owned/4010610010/toggle", { method: "POST" });
   checkEqual(response.status, 200, "Owned toggle returns 200");
@@ -260,8 +267,13 @@ async function api(pathname, init) {
     "Hero growth saves the value"
   );
 
+  response = await api("/api/state/changelog-seen", { method: "POST" });
+  checkEqual(response.status, 200, "Changelog seen update returns 200");
+  check(response.body && response.body.changelog_seen === true, "Changelog seen update saves the flag");
+
   response = await api("/api/state/collection/reset", { method: "POST" });
   checkEqual(response.status, 200, "Collection reset returns 200");
+  check(response.body.changelog_seen === true, "Reset keeps the changelog seen flag");
   check(Array.isArray(response.body.collection_owned) && response.body.collection_owned.length === 0, "Reset clears collection progress");
   check(Array.isArray(response.body.collection_hero_grow) && response.body.collection_hero_grow.length === 0, "Reset clears hero growth");
   check(response.body.owned.includes(4010610010), "Reset keeps owned items");

@@ -61,6 +61,7 @@ class CollectionStateTests(unittest.TestCase):
         self.assertEqual(body["collection_owned"], [])
         self.assertEqual(body["collection_bookmarks"], [])
         self.assertEqual(body["collection_hero_grow"], [])
+        self.assertIs(body["changelog_seen"], False)
 
     def test_legacy_state_file_loads_with_empty_collection_arrays(self):
         self.state_file.write_text(json.dumps({"sets": [], "owned": [4010610010]}), encoding="utf-8")
@@ -71,6 +72,34 @@ class CollectionStateTests(unittest.TestCase):
         self.assertEqual(body["collection_owned"], [])
         self.assertEqual(body["collection_bookmarks"], [])
         self.assertEqual(body["collection_hero_grow"], [])
+        self.assertIs(body["changelog_seen"], False)
+
+    def test_changelog_seen_round_trip_and_reset_keeps_it(self):
+        url = "/api/state/changelog-seen"
+        response = self.client.post(url)
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertIs(response.json()["changelog_seen"], True)
+        saved = json.loads(self.state_file.read_text(encoding="utf-8"))
+        self.assertIs(saved["changelog_seen"], True)
+        again = self.client.post(url)
+        self.assertEqual(again.status_code, 200, again.text)
+        self.assertIs(again.json()["changelog_seen"], True)
+        reset = self.client.post("/api/state/collection/reset")
+        self.assertEqual(reset.status_code, 200, reset.text)
+        self.assertIs(reset.json()["changelog_seen"], True)
+        self.assertIs(self.client.get("/api/state").json()["changelog_seen"], True)
+        normalized = self.server._normalize_import_state({"sets": [], "owned": [], "changelog_seen": True})
+        self.assertIs(normalized["changelog_seen"], True)
+        with self.assertRaises(ValueError):
+            self.server._normalize_import_state({"sets": [], "owned": [], "changelog_seen": "yes"})
+
+    def test_invalid_changelog_seen_is_reported(self):
+        self.state_file.write_text(json.dumps({"sets": [], "owned": [], "changelog_seen": "yes"}), encoding="utf-8")
+        response = self.client.get("/api/state")
+        self.assertEqual(response.status_code, 500)
+        self.assertIn("unreadable", response.json()["detail"])
+        backups = list(Path(self.tmp.name).glob("user_state.json.corrupt-*.bak"))
+        self.assertEqual(len(backups), 1)
 
     def test_hero_grow_round_trip_and_validation(self):
         url = "/api/state/collection/hero-grow"
@@ -188,6 +217,7 @@ class CollectionStateTests(unittest.TestCase):
             "collection_owned": ["h:11111:1000100100", "p:3"],
             "collection_bookmarks": ["hero-group:1111", "pet:3"],
             "collection_hero_grow": ["11111:0:30", "11111:2:4"],
+            "changelog_seen": True,
         }
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
@@ -203,6 +233,7 @@ class CollectionStateTests(unittest.TestCase):
         self.assertEqual(current["collection_bookmarks"], ["hero-group:1111", "pet:3"])
         self.assertEqual(current["collection_hero_grow"], ["11111:0:30", "11111:2:4"])
         self.assertEqual(current["owned"], [4010610010])
+        self.assertIs(current["changelog_seen"], True)
         # Invalid key in an imported pack is rejected without changing current state.
         bad_state = {**state, "collection_owned": ["not-a-key"]}
         buf = io.BytesIO()
@@ -218,6 +249,7 @@ class CollectionStateTests(unittest.TestCase):
         self.assertEqual(normalized["collection_owned"], [])
         self.assertEqual(normalized["collection_bookmarks"], [])
         self.assertEqual(normalized["collection_hero_grow"], [])
+        self.assertIs(normalized["changelog_seen"], False)
         normalized = self.server._normalize_import_state({
             "sets": [], "owned": [],
             "collection_owned": ["p:3", "p:3"],

@@ -108,6 +108,7 @@ def _default_state() -> dict:
     return {
         "sets": [], "owned": [], "collection_owned": [],
         "collection_bookmarks": [], "collection_hero_grow": [],
+        "changelog_seen": False,
     }
 
 
@@ -163,6 +164,10 @@ def load_state() -> dict:
             raise ValueError("user_state.json owned must be a list of integer item IDs")
         data["sets"] = sets_value
         data["owned"] = owned_value
+        changelog_seen = data.get("changelog_seen", False)
+        if not isinstance(changelog_seen, bool):
+            raise ValueError("user_state.json changelog_seen must be true or false")
+        data["changelog_seen"] = changelog_seen
         try:
             data["collection_owned"] = _collection_key_list(
                 data.get("collection_owned", []), COLLECTION_OWNED_RE, "collection_owned", MAX_COLLECTION_OWNED
@@ -698,6 +703,16 @@ def toggle_owned(item_id: int):
         return state
 
 
+@app.post("/api/state/changelog-seen")
+def mark_changelog_seen():
+    with _STATE_LOCK:
+        state = load_state()
+        if state.get("changelog_seen") is not True:
+            state["changelog_seen"] = True
+            save_state(state)
+        return state
+
+
 @app.post("/api/state/collection/toggle")
 def toggle_collection(payload: CollectionToggleModel):
     list_name = (payload.list or "").strip()
@@ -941,12 +956,16 @@ def _normalize_import_state(found: dict) -> dict:
         found.get("collection_bookmarks", []), COLLECTION_BOOKMARK_RE, "collection_bookmarks", MAX_COLLECTION_BOOKMARKS
     )
     collection_hero_grow = _hero_grow_list(found.get("collection_hero_grow", []))
+    changelog_seen = found.get("changelog_seen", False)
+    if not isinstance(changelog_seen, bool):
+        raise ValueError("changelog_seen must be true or false")
     return {
         "sets": sets,
         "owned": owned,
         "collection_owned": collection_owned,
         "collection_bookmarks": collection_bookmarks,
         "collection_hero_grow": collection_hero_grow,
+        "changelog_seen": changelog_seen,
     }
 
 

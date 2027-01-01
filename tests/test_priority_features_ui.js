@@ -509,7 +509,7 @@ assert(!CSS.includes(".backup-panel") && !CSS.includes(".backup-chip") && !CSS.i
 
 const bridgeFile = fs.readFileSync(path.join(ROOT, "android/android-bridge.js"), "utf8");
 const mainJavaFile = fs.readFileSync(path.join(ROOT, "android/java/com/ian/gemindex/MainActivity.java"), "utf8");
-const nativeState = { sets: [], owned: [], collection_owned: [], collection_bookmarks: [], collection_hero_grow: [] };
+const nativeState = { sets: [], owned: [], collection_owned: [], collection_bookmarks: [], collection_hero_grow: [], changelog_seen: false };
 const nativeBridge = {
   getState() { return JSON.stringify(nativeState); },
   toggleOwned(id) { nativeCalls.push(["owned", id]); return JSON.stringify(nativeState); },
@@ -530,6 +530,7 @@ const nativeBridge = {
     return JSON.stringify(nativeState);
   },
   resetCollection() { nativeCalls.push(["reset"]); nativeState.collection_owned = []; nativeState.collection_hero_grow = []; return JSON.stringify(nativeState); },
+  setChangelogSeen() { nativeCalls.push(["changelog-seen"]); nativeState.changelog_seen = true; return JSON.stringify(nativeState); },
 };
 const nativeCalls = [];
 const androidWindow = {
@@ -543,6 +544,7 @@ vm.runInContext(bridgeFile, bridgeSandbox, { filename: "android/android-bridge.j
 const nativeGet = await androidWindow.fetch("https://gemindex.local/api/state");
 const nativeGetBody = await nativeGet.json();
 assert(nativeGetBody.collection_owned && nativeGetBody.collection_bookmarks && nativeGetBody.collection_hero_grow, "Android bridge state includes collection arrays and hero growth totals");
+assert(nativeGetBody.changelog_seen === false, "Android bridge state starts with the changelog unseen");
 const nativeToggle = await androidWindow.fetch("https://gemindex.local/api/state/collection/toggle", { method: "POST", body: JSON.stringify({ list: "owned", key: "h:11111:1000100100" }) });
 const nativeToggleBody = await nativeToggle.json();
 assert(nativeToggle.status === 200 && nativeToggleBody.collection_owned.includes("h:11111:1000100100"), "Android collection toggle persists collection progress");
@@ -560,7 +562,12 @@ const nativeResetBody = await nativeReset.json();
 assert(nativeReset.status === 200 && nativeResetBody.collection_owned.length === 0 && nativeResetBody.collection_hero_grow.length === 0 && nativeResetBody.collection_bookmarks.includes("hero-group:1111"), "Android collection reset clears progress and growth totals and keeps bookmarks");
 const nativeBad = await androidWindow.fetch("https://gemindex.local/api/state/collection/toggle", { method: "POST", body: JSON.stringify({ list: "bad", key: "x" }) });
 assert(nativeBad.status === 400 && (await nativeBad.json()).detail, "Android collection toggle rejects invalid lists");
-assert(mainJavaFile.includes("toggleCollection") && mainJavaFile.includes("setCollectionHeroGrow") && mainJavaFile.includes("resetCollection") && mainJavaFile.includes("collection_owned") && mainJavaFile.includes("collection_bookmarks") && mainJavaFile.includes("collection_hero_grow"), "Android native store implements collection toggle, hero growth, reset and state fields");
+const nativeChangelog = await androidWindow.fetch("https://gemindex.local/api/state/changelog-seen", { method: "POST" });
+const nativeChangelogBody = await nativeChangelog.json();
+assert(nativeChangelog.status === 200 && nativeChangelogBody.changelog_seen === true, "Android bridge saves the changelog seen flag");
+const nativeResetAfter = await androidWindow.fetch("https://gemindex.local/api/state/collection/reset", { method: "POST" });
+assert((await nativeResetAfter.json()).changelog_seen === true, "Android collection reset keeps the changelog seen flag");
+assert(mainJavaFile.includes("toggleCollection") && mainJavaFile.includes("setCollectionHeroGrow") && mainJavaFile.includes("resetCollection") && mainJavaFile.includes("setChangelogSeen") && mainJavaFile.includes("collection_owned") && mainJavaFile.includes("collection_bookmarks") && mainJavaFile.includes("collection_hero_grow") && mainJavaFile.includes("changelog_seen"), "Android native store implements collection toggle, hero growth, reset, changelog seen and state fields");
 
 // ---- Tools modal opens the right view or modal ----
 const toolsModal = run(`toolsModalHtml()`);

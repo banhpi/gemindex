@@ -56,7 +56,7 @@ class IndexAppAuditServerTests(unittest.TestCase):
     def test_state_crud_and_unknown_set_404(self):
         r = self.client.get("/api/state")
         self.assertEqual(r.status_code, 200)
-        self.assertEqual(r.json(), {"sets": [], "owned": [], "collection_owned": [], "collection_bookmarks": [], "collection_hero_grow": []})
+        self.assertEqual(r.json(), {"sets": [], "owned": [], "collection_owned": [], "collection_bookmarks": [], "collection_hero_grow": [], "changelog_seen": False})
 
         r = self.client.post("/api/state/sets", json={"name": "Audit set", "item_ids": [4010210002, 4010210002]})
         self.assertEqual(r.status_code, 200)
@@ -85,7 +85,7 @@ class IndexAppAuditServerTests(unittest.TestCase):
         self.assertEqual(r.json()["sets"], [])
 
         on_disk = json.loads(self.state_file.read_text(encoding="utf-8"))
-        self.assertEqual(on_disk, {"sets": [], "owned": [4010210002], "collection_owned": [], "collection_bookmarks": [], "collection_hero_grow": []})
+        self.assertEqual(on_disk, {"sets": [], "owned": [4010210002], "collection_owned": [], "collection_bookmarks": [], "collection_hero_grow": [], "changelog_seen": False})
 
     def test_import_validation_returns_400_not_500(self):
         bad_payloads = [

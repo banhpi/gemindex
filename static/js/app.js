@@ -3455,6 +3455,7 @@ async function boot() {
     owned.clear();
     (s.owned || []).forEach((id) => owned.add(id));
     applyCollectionState(s);
+    changelogSeenSaved = s && s.changelog_seen === true;
     const topOwnedCount = $("#top-owned-count"); if (topOwnedCount) topOwnedCount.textContent = owned.size ? `${owned.size}` : "0";
     renderFavoritesPanel();
 
@@ -10429,7 +10430,7 @@ function updateWebAppVersion() {
     ? document.querySelector('meta[name="app-version"]')
     : null;
   const text = meta && typeof meta.getAttribute === "function" ? meta.getAttribute("content") : "";
-  return String(text || "1.2.0").trim();
+  return String(text || "1.2.1").trim();
 }
 
 function detectUpdateRuntime() {
@@ -10865,7 +10866,7 @@ function updateModalHtml() {
   return html;
 }
 
-/* ---------------- Changelog (shown one time per app open) ---------------- */
+/* ---------------- Changelog (shown one time after install) ---------------- */
 const APP_CHANGELOG = {
   date: "1 Jan 2027",
   title: "What's new in GEM Index",
@@ -10876,9 +10877,10 @@ const APP_CHANGELOG = {
     "<strong>Live monster drops:</strong> 537 monsters now use live PatchTable drop pools: 12,808 drop rows across 702 items, and 28 missing drops are added when the app opens.",
     "<strong>Gear rarity colors:</strong> item and gear badges now use six rarity colors: Normal, Magic, Rare, Epic, Legendary and Mythic.",
   ],
-  note: "This notice opens one time each time the app opens. Open it again with What's new on the home screen.",
+  note: "This notice opens once on the first launch after install. Open it again with What's new on the home screen.",
 };
-let changelogShownThisOpen = false;
+let changelogSeenSaved = false; // true after the saved user state records the first-launch notice
+let changelogCheckedThisOpen = false;
 function changelogModalHtml() {
   return `<button class="btn sm modal-close" data-close aria-label="Close changelog">×</button>
     <div class="m-title">${esc(APP_CHANGELOG.title)}</div>
@@ -10891,11 +10893,19 @@ function openChangelog() {
   if (typeof closeShellPanels === "function") closeShellPanels();
   openModal(changelogModalHtml(), "modal-panel--changelog");
 }
-// The flag lives in memory only, so the changelog shows again on the next app open.
+function markChangelogSeen() {
+  return api("/api/state/changelog-seen", { method: "POST" }).then((s) => {
+    if (s && s.changelog_seen === true) changelogSeenSaved = true;
+  }).catch(() => {});
+}
+// The seen flag is saved in user state, so the notice opens only on the first launch after install.
+// A failed save leaves the flag unset, so the notice shows again on the next launch.
 function maybeShowChangelogOnOpen() {
-  if (changelogShownThisOpen) return;
-  changelogShownThisOpen = true;
+  if (changelogCheckedThisOpen) return;
+  changelogCheckedThisOpen = true;
+  if (changelogSeenSaved) return;
   openChangelog();
+  markChangelogSeen();
 }
 
 /* ---------------- Global click and keyboard delegation ---------------- */

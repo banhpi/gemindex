@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
     private static final String PREFS = "gem_index_beta";
     private static final String KEY_STATE = "state";
     private static final String KEY_STATE_CORRUPT_BACKUP = "state_corrupt_backup";
-    private static final String APP_VERSION_FALLBACK = "1.2.0";
+    private static final String APP_VERSION_FALLBACK = "1.2.1";
     private static final Pattern COLLECTION_OWNED_PATTERN = Pattern.compile("^(?:h:\\d+:\\d+|i:\\d+:\\d+|p:\\d+|m:\\d+:\\d+:\\d+)$");
     private static final Pattern COLLECTION_BOOKMARK_PATTERN = Pattern.compile("^(?:hero-group:\\d+|item-group:\\d+|pet:\\d+|monster-group:\\d+|monster:\\d+:\\d+)$");
     private static final Pattern COLLECTION_HERO_GROW_KEY_PATTERN = Pattern.compile("^(?:\\d+|h:\\d+):[012]$");
@@ -292,6 +292,7 @@ public class MainActivity extends Activity {
             state.put("collection_owned", new JSONArray());
             state.put("collection_bookmarks", new JSONArray());
             state.put("collection_hero_grow", new JSONArray());
+            state.put("changelog_seen", false);
         } catch (Exception ignored) {}
         return state;
     }
@@ -317,6 +318,9 @@ public class MainActivity extends Activity {
             }
             if (!(state.opt("collection_hero_grow") instanceof JSONArray)) {
                 state.put("collection_hero_grow", new JSONArray());
+            }
+            if (!(state.opt("changelog_seen") instanceof Boolean)) {
+                state.put("changelog_seen", false);
             }
             return state;
         } catch (Exception e) {
@@ -515,6 +519,20 @@ public class MainActivity extends Activity {
                     state.put("collection_hero_grow", new JSONArray());
                 } catch (Exception e) {
                     return errorJson("Could not save collection state");
+                }
+                saveState(state);
+                return state.toString();
+            }
+        }
+
+        @JavascriptInterface
+        public String setChangelogSeen() {
+            synchronized (storeLock) {
+                JSONObject state = loadState();
+                try {
+                    state.put("changelog_seen", true);
+                } catch (Exception e) {
+                    return errorJson("Could not save changelog state");
                 }
                 saveState(state);
                 return state.toString();
